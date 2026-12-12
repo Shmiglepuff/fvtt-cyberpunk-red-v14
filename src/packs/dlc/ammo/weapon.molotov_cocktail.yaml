@@ -1,0 +1,77 @@
+_id: 1004Olp4DHhMOc1z
+_key: "!items!1004Olp4DHhMOc1z"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/dlc/weapons/molotov-cocktail.svg
+name: Molotov Cocktail
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 5d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A fragile
+        @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.IJhN5QHmu4hAJxLo]{Incendiary Grenade}.
+        If you take damage while this item is in your inventory
+        [[/r 1dc #Coin Flip]]{Flip a Coin}. On a heads, all Molotov Cocktails
+        are destroyed and you are set <strong>On Fire (Deadly)</strong>.
+      </p>
+  dvTable: DV Thrown Weapon
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 20
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Black Chrome+
+      page: 4
+    - book: Danger Gal Dossier
+      page: 145
+    - book: Interface RED v4
+      page: 12
+  unarmedAutomaticCalculation: true
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Athletics
+  weaponType: thrownWeapon
+type: weapon

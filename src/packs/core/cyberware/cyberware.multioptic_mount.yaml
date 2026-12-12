@@ -1,0 +1,82 @@
+_id: Iu2wDz9q6Ov0UAKo
+_key: "!items!Iu2wDz9q6Ov0UAKo"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/cyberware/multioptic_mount.svg
+name: MultiOptic Mount
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: true
+  concealable:
+    concealable: false
+    isConcealed: false
+  core: false
+  critFailEffect: jammed
+  damage: 1d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>Allows you to install up to 5 additional eyes.</p>
+      <blockquote>
+        <p>
+          Additional
+          @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.aC234RUXPPUb08cO]{Cybereyes}
+          are sold &amp; installed separately. — Do not install your extra cybereyes
+          into this item.
+        </p>
+      </blockquote>
+  dvTable: ""
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  humanityLoss:
+    roll: 4d6
+    static: 14
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installLocation: hospital
+  installedItems:
+    allowed: false
+    allowedTypes:
+      - cyberware
+    list: []
+    slots: 0
+    usedSlots: 0
+  isElectronic: true
+  isFoundational: true
+  isRanged: false
+  isWeapon: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 1000
+  providesHardening: false
+  revealed: true
+  rof: 1
+  size: 0
+  sources:
+    - book: Cyberpunk RED
+      page: 367
+  type: borgware
+  unarmedAutomaticCalculation: true
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Archery
+  weaponType: assaultRifle
+type: cyberware

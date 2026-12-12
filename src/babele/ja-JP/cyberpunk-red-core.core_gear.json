@@ -1,0 +1,238 @@
+{
+  "label": "装備",
+  "mapping": {
+    "dvTable": "system.dvTable"
+  },
+  "entries": {
+    "Cyberdeck": {
+      "name": "サイバーデッキ",
+      "description": "<p>Netrunner deck. 7 slots.</p>"
+    },
+    "Cyberdeck (Excellent)": {
+      "name": "サイバーデッキ(高品質)",
+      "description": "<p>Netrunner deck. 9 slots.</p>"
+    },
+    "Cyberdeck (Poor)": {
+      "name": "サイバーデッキ(低品質)",
+      "description": "<p>Netrunner deck. 5 slots.</p>"
+    },
+    "Battleglove": {
+      "name": "バトルグローブ",
+      "description": "<p>\n  An exotic heavy gauntlet, that covers your hand and forearm. Provides three\n  option slots.\n</p>\n<blockquote>\n  <p>Remember to set HL to 0 when installing cyberware options.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Smart Glasses": {
+      "name": "スマート・グラス",
+      "description": "<p>Eyewear with two options slots for cybereye options.</p>\n<blockquote>\n  <p>Remember to set HL to 0 when installing cyberware options.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Agent": {
+      "name": "エージェント",
+      "description": "<p>\n  A <strong>Standard Quality</strong> Smartpohone with onboard AI that provides\n  +2 <strong>Library Search</strong>, +2\n  <strong>Wardrobe &amp; Style</strong> depending on circumstance. Includes a\n  touchscreen, microphone, camera, and flashlight.\n</p>\n"
+    },
+    "Airhypo": {
+      "name": "エアハイポ",
+      "description": "<p>Hypodermic syringe.</p>"
+    },
+    "Anti-Smog Breathing Mask": {
+      "name": "対スモッグ呼吸マスク",
+      "description": "<p>Airborne toxin filter.</p>"
+    },
+    "Audio Recorder": {
+      "name": "オーディオ・レコーダー",
+      "description": "<p>\n  Record up to 24 hours of audio on a\n  @UUID[Compendium.cyberpunk-red-core.core_gear.Item.LKAYRh3Oecskc6kH]{Memory Chip}.\n</p>\n"
+    },
+    "Auto Level Dampening Ear Protectors": {
+      "name": "自動制音イヤー・プロテクター",
+      "description": "<p>\n  Wearer is immune to loud sounds like those produced by\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.e8gDMbdK1oPKwhqW]{Flashbang Grenades}.\n</p>\n"
+    },
+    "Binoculars": {
+      "name": "双眼鏡",
+      "description": "<p>Magnification: x2 or x3.</p>"
+    },
+    "Braindance Viewer": {
+      "name": "ブレインダンス・ビューア",
+      "description": "<p>A braindance viewing device.</p>\n"
+    },
+    "Bug Detector": {
+      "name": "盗聴器検出器",
+      "description": "<p>Detect listening devices. Range 2m/yds.</p>"
+    },
+    "Carryall": {
+      "name": "旅行バッグ",
+      "description": "<p>A bag to carry and conceal items.</p>\n"
+    },
+    "Chemical Analyzer": {
+      "name": "化学物質分析器",
+      "description": "<p>Determines the chemical composition of a sample.</p>\n<blockquote>\n  <p>\n    Your GM may require a related <strong>Intelligence</strong> or\n    <strong>Tech</strong> check.\n  </p>\n</blockquote>\n"
+    },
+    "Computer": {
+      "name": "コンピュータ",
+      "description": "<p>A budget desktop or laptop that cannot be used as a Portable Net Arch.</p>\n"
+    },
+    "Cryopump": {
+      "name": "クリオポンプ",
+      "description": "<p>\n  Briefcase-sized tool used for hooking up a wounded person. Places them in\n  stasis.\n</p>\n<blockquote>\n  <p>\n    Can only be used by a <strong>Medtech</strong> with\n    <strong>Cryosystem</strong> training.\n  </p>\n</blockquote>\n"
+    },
+    "Cryotank": {
+      "name": "クリオタンク",
+      "description": "<p>Holds a fully-sized human, heals injuries faster than normal.</p>\n<blockquote>\n  <p>\n    Can only be used by a <strong>Medtech</strong> with\n    <strong>Cryosystem</strong> training.\n  </p>\n</blockquote>\n"
+    },
+    "Disposable Cell Phone": {
+      "name": "使い捨て携帯電話",
+      "description": "<p>Voice calls only.</p>"
+    },
+    "Drum Synthesizer": {
+      "name": "ドラム・シンセサイザー",
+      "description": "<p>\n  Makes drum sounds when connected to\n  @UUID[Compendium.cyberpunk-red-core.core_gear.Item.Zp8YbDBMTCl7sy61]{amplifier}.\n</p>\n"
+    },
+    "Duct Tape": {
+      "name": "ダクト・テープ",
+      "description": "<p>Use it to tape stuff.</p>"
+    },
+    "Electric Guitar/Other Instrument": {
+      "name": "エレキギター/その他の楽器",
+      "description": "<p>\n  Musical instrument. Electric instruments require an\n  @UUID[Compendium.cyberpunk-red-core.core_gear.Item.Zp8YbDBMTCl7sy61]{amplifier}\n  or other similar output device.\n</p>\n"
+    },
+    "Flashlight": {
+      "name": "懐中電灯",
+      "description": "<p>10h of light on a single charge. 100m/yd range.</p>"
+    },
+    "Food Stick": {
+      "name": "フード・スティック",
+      "description": "<p>Meal replacement bar.</p>"
+    },
+    "Glow Paint": {
+      "name": "夜光塗料",
+      "description": "<p>Spraypaint with glow-in-the-dark effect.</p>"
+    },
+    "Glow Stick": {
+      "name": "グロー・スティック",
+      "description": "<p>Duration: 10h. Range: 4m/yds.</p>"
+    },
+    "Grapple Gun": {
+      "name": "グラップル・ガン",
+      "description": "<p>Range: 30m/yds.</p>\n<blockquote>\n  <p>\n    Not usable as weapon, cannot be used to <strong>Grapple</strong> an\n    opponent.\n  </p>\n</blockquote>\n"
+    },
+    "Handcuffs": {
+      "name": "手錠",
+      "description": "<p>\n  Physically restrain any individual with less than 10 <strong>BODY</strong>.\n</p>\n"
+    },
+    "Homing Tracer": {
+      "name": "追跡装置",
+      "description": "<p>\n  Track a linked\n  @UUID[Compendium.cyberpunk-red-core.core_gear.Item.IqXTqNGBmSuigIWv]{Tracer Button}\n  up to 1 mile.\n</p>\n"
+    },
+    "Inflatable Bed & Sleep-bag": {
+      "name": "携帯用ベッド&寝袋",
+      "description": "<p>Portable sleeping set.</p>"
+    },
+    "Kibble Pack": {
+      "name": "キブル・パック",
+      "description": "<p>One meal.</p>"
+    },
+    "Linear Frame β (Beta)": {
+      "name": "リニア・フレームβ(ベータ)",
+      "description": "<p>Exoskeleton.</p>\n<ul>\n  <li>\n    Requires 2\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.KofoAolDFb3rvpbL]{Interface Plugs}\n  </li>\n  <li>Increases <strong>BODY</strong> to 14 while plugged in</li>\n</ul>\n<blockquote>\n  <p>\n    Does not affect <strong>HP</strong> or <strong>Deathsave</strong> due to\n    <strong>BODY</strong> increase — Not currently supported by system.\n  </p>\n</blockquote>\n"
+    },
+    "Linear Frame ∑ (Sigma)": {
+      "name": "リニア・フレーム∑(シグマ)",
+      "description": "<p>Exoskeleton.</p>\n<ul>\n  <li>\n    Requires 1\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.KofoAolDFb3rvpbL]{Interface Plug}\n  </li>\n  <li>Increases <strong>BODY</strong> to 12</li>\n</ul>\n<blockquote>\n  <p>\n    Does not affect <strong>HP</strong> or <strong>Deathsave</strong> due to\n    <strong>BODY</strong> increase — Not currently supported by system.\n  </p>\n</blockquote>\n"
+    },
+    "Lock Picking Set": {
+      "name": "鍵開けセット",
+      "description": "<p>Needed to pick mechanical locks.</p>"
+    },
+    "Medscanner": {
+      "name": "メドスキャナー",
+      "description": "<p>\n  Grants users +2 <strong>First Aid</strong> and\n  <strong>Paramedic</strong> checks.\n</p>\n"
+    },
+    "Medtech Bag": {
+      "name": "メドテク・バッグ",
+      "description": "<p>A bag filled with basic medical equipment.</p>\n"
+    },
+    "Memory Chip": {
+      "name": "メモリ・チップ",
+      "description": "<p>Universal data storage device.</p>\n<blockquote>\n  <p>\n    Use\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.gAfBLrpJzkKVtr8o]{Memory Chip}\n    to track items installed into\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.IJarQGKk5rPayoLT]{Chipware Sockets}.\n  </p>\n</blockquote>\n"
+    },
+    "MRE": {
+      "name": "MRE",
+      "description": "<p>Portable meal. Self-heating. Ready in 2 minutes.</p>\n"
+    },
+    "Personal CarePak": {
+      "name": "パーソナル・ケアパック",
+      "description": "<p>Contains a toothbrush and other personal grooming items.</p>\n"
+    },
+    "Pocket Amplifier": {
+      "name": "ポケット・アンプ",
+      "description": "<p>\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.MfuoJ69NL1FiP7B8]{Battery}\n  powered electronic device that can support up to two electronic instruments.\n</p>\n"
+    },
+    "Radar Detector": {
+      "name": "レーダー探知機",
+      "description": "<p>Detect radar beams up to 100m/yd away.</p>\n"
+    },
+    "Radiation Suit": {
+      "name": "放射線防護服",
+      "description": "<p>Protects the wearer from radiation.</p>"
+    },
+    "Radio Communicator": {
+      "name": "無線通信機",
+      "description": "<p>Range: 1 mile. In-ear.</p>"
+    },
+    "Radio Scanner/Music Player": {
+      "name": "通信スキャナー/音楽プレーヤー",
+      "description": "<p>Receive radio transmissions. Range: 1 mile.</p>"
+    },
+    "Road Flare": {
+      "name": "発炎筒",
+      "description": "<p>Range: 100m/yd. Duration: 1h. Provides illumination.</p>\n"
+    },
+    "Rope (60m/yd)": {
+      "name": "ロープ(60m)",
+      "description": "<p>Nylon.</p>"
+    },
+    "Scrambler/Descrambler": {
+      "name": "スクランブラー/ディスクランブラー",
+      "description": "<p>Comm scrambler/receiver.</p>"
+    },
+    "Spray Paint": {
+      "name": "Spray Paint",
+      "description": "<p>Generic spray paint. Make some art or blind a camera.</p>\n"
+    },
+    "Tech Bag": {
+      "name": "テク・バッグ",
+      "description": "<p>Tool bag filled with basic tools for everyday repairs.</p>\n"
+    },
+    "Techscanner": {
+      "name": "テクスキャナ",
+      "description": "<p>\n  An electronic device that grants +2 to <strong>Basic Tech</strong>,\n  <strong>Cybertech</strong>, <strong>Electronic/Security Tech</strong>,\n  <strong>Weaponstech</strong>, <strong>Land Vehicle Tech</strong>,\n  <strong>Sea Vehicle Tech</strong>, <strong>Air Vehicle Tech</strong> checks.\n</p>\n"
+    },
+    "Techtool": {
+      "name": "テクツール",
+      "description": "<p>Multi-purpose tool that fits in your pocket.</p>\n"
+    },
+    "Tent and Camping Equipment": {
+      "name": "テント&キャンプ用品",
+      "description": "<p>Provides shelter from the weather and space for one person.</p>\n"
+    },
+    "Tracer Button": {
+      "name": "追跡子",
+      "description": "<p>\n  Can be tracked from up to a mile away with a\n  @UUID[Compendium.cyberpunk-red-core.core_gear.Item.QIHx5oQOirtTlAaD]{Homing Tracer}\n  &amp; similar\n  @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.o3lADTIXaa3eLryF]{Cyberware Options}.\n</p>\n"
+    },
+    "Vial of Biotoxin": {
+      "name": "バイオトキシンの小瓶",
+      "description": "<p>\n  Deals [[/r 3d6dmg#Biotoxin Damage]]{3d6 Damage} directly to HP unless subject\n  makes a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{DV15 Resist Torture/Drugs}\n  check. Armor does not apply.\n</p>\n"
+    },
+    "Vial of Poison": {
+      "name": "毒の小瓶",
+      "description": "<p>\n  Deals [[/r 2d6dmg#Poison Damage]]{2d6 Damage} directly to HP unless subject\n  makes a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{DV13 Resist Torture/Drugs}\n  check. Armor does not apply.\n</p>\n"
+    },
+    "Video Camera": {
+      "name": "ビデオ・カメラ",
+      "description": "<p>\n  Record up to 12 hours of video on a\n  @UUID[Compendium.cyberpunk-red-core.core_gear.Item.LKAYRh3Oecskc6kH]{Memory Chip}.\n</p>\n"
+    },
+    "Virtuality Goggles": {
+      "name": "バーチャリティ・ゴーグル",
+      "description": "<p>Overlay cyberspace imagery onto vision.</p>"
+    }
+  }
+}

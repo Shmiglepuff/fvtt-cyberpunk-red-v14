@@ -1,0 +1,70 @@
+_id: gOlKaY8qWKVxge1p
+_key: "!items!gOlKaY8qWKVxge1p"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/dlc/weapons/thermal-dagger.svg
+name: Thermal Dagger
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 1
+  brand: Centurian Essentials
+  canIgnoreArmor: true
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 2d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A battery powered blade that applies the
+        <strong>Strongly On Fire</strong> condition to its target.
+      </p>
+      <blockquote>
+        <p>This is an <strong>Exotic</strong> weapon.</p>
+      </blockquote>
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes: []
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 1000
+  quality: excellent
+  revealed: true
+  rof: 2
+  sources:
+    - book: 12 Days of Redmas
+      page: 2
+  unarmedAutomaticCalculation: true
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Melee Weapon
+  weaponType: medMelee
+type: weapon

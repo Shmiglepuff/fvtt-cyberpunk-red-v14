@@ -1,0 +1,37 @@
+_id: e5wyX6r4Tem6bNwQ
+_key: "!items!e5wyX6r4Tem6bNwQ"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/critical_injuries/whiplash.svg
+name: Whiplash
+ownership:
+  default: 0
+sort: 0
+system:
+  deathSaveIncrease: true
+  description:
+    value: >
+      <p>No other effects beyond increasing the base Death Save Penalty by
+      1.</p>
+  favorite: false
+  ignoredByBrowser: false
+  location: head
+  quickFix:
+    dvFirstAid: 0
+    dvParamedic: 13
+    type: paramedic
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 188
+  treatment:
+    dvParamedic: 13
+    dvSurgery: 13
+    type: paramedicSurgery
+  usage: toggled
+type: criticalInjury

@@ -1,0 +1,82 @@
+_id: yBy9rlhgZeaWGtHh
+_key: "!items!yBy9rlhgZeaWGtHh"
+effects:
+  - _id: eHYkX8X9NklKx02I
+    _key: "!items.effects!yBy9rlhgZeaWGtHh.eHYkX8X9NklKx02I"
+    _stats:
+      compendiumSource: null
+      coreVersion: "13.351"
+      createdTime: null
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: null
+      modifiedTime: null
+      systemId: null
+      systemVersion: null
+    changes:
+      - key: system.stats.move.value
+        mode: 2
+        priority: null
+        value: "-4"
+    description: ""
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            "0": stat
+          situational:
+            "0":
+              isSituational: false
+              onByDefault: false
+    img: >-
+      systems/cyberpunk-red-core/icons/compendium/critical_injuries/broken_leg.svg
+    name: Broken Leg
+    origin: null
+    sort: 0
+    statuses: []
+    system: {}
+    tint: "#ffffff"
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/critical_injuries/broken_leg.svg
+name: Broken Leg
+ownership:
+  default: 0
+sort: 0
+system:
+  deathSaveIncrease: false
+  description:
+    value: |
+      <p>-4 MOVE (minimum MOVE of 1).</p>
+  favorite: false
+  ignoredByBrowser: false
+  location: body
+  quickFix:
+    dvFirstAid: 0
+    dvParamedic: 13
+    type: paramedic
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 187
+  treatment:
+    dvParamedic: 15
+    dvSurgery: 13
+    type: paramedicSurgery
+  usage: toggled
+type: criticalInjury

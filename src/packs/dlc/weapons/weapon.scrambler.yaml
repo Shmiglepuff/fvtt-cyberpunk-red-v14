@@ -1,0 +1,73 @@
+_id: hWKdkikIzRPXGjzL
+_key: "!items!hWKdkikIzRPXGjzL"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/dlc/weapons/scrambler.svg
+name: Scrambler
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - battery
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: "0"
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        Successful attacks instantly kill a <strong>Biodrone</strong>, but deal no
+        damage to other targets.
+      </p>
+      <blockquote>
+        <p>This is an <strong>Exotic</strong> weapon that cannot be reloaded.</p>
+      </blockquote>
+  dvTable: DV Pistol
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 8
+    value: 0
+  price:
+    market: 1000
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: TotR — Street Stories
+      page: 110
+  unarmedAutomaticCalculation: true
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Handgun
+  weaponType: vHeavyPistol
+type: weapon

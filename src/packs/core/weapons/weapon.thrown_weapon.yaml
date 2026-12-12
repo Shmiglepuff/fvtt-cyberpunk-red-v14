@@ -1,0 +1,74 @@
+_id: 29p2bEfPcAWHpsTY
+_key: "!items!29p2bEfPcAWHpsTY"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/thrown_weapon.svg
+name: Thrown Weapon
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - grenade
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: false
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 6d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A basic lob or pitch of an object. Use an Action to make a Ranged Attack at up
+        to 25m/yds. Targets can choose to Dodge your throw if they can Dodge bullets.
+        Melee weapons deal their base damage, but don't penetrate half SP.
+      </p>
+      <blockquote>
+        <p>Load grenades and other thrown objects into this weapon.</p>
+      </blockquote>
+  dvTable: DV Thrown Weapon
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 1
+    value: 0
+  price:
+    market: 0
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Cyberpunk RED
+      page: 177
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Athletics
+  weaponType: thrownWeapon
+type: weapon

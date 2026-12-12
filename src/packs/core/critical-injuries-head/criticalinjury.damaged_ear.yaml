@@ -1,0 +1,85 @@
+_id: qRkCxq0KTuBnw2wj
+_key: "!items!qRkCxq0KTuBnw2wj"
+effects:
+  - _id: Z1UtRgahC2BAOxh5
+    _key: "!items.effects!qRkCxq0KTuBnw2wj.Z1UtRgahC2BAOxh5"
+    _stats:
+      compendiumSource: null
+      coreVersion: "13.351"
+      createdTime: null
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: null
+      modifiedTime: null
+      systemId: null
+      systemVersion: null
+    changes:
+      - key: bonuses.perceptionHearing
+        mode: 2
+        priority: null
+        value: "-2"
+    description: ""
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            "0": skill
+          situational:
+            "0":
+              isSituational: true
+              onByDefault: false
+    img: >-
+      systems/cyberpunk-red-core/icons/compendium/critical_injuries/damaged_ear.svg
+    name: Damaged Ear
+    origin: null
+    sort: 0
+    statuses: []
+    system: {}
+    tint: "#ffffff"
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/critical_injuries/damaged_ear.svg
+name: Damaged Ear
+ownership:
+  default: 0
+sort: 0
+system:
+  deathSaveIncrease: false
+  description:
+    value: |
+      <p>
+        If move more than 4m/yds in a Turn, cannot move next turn. -2 to hearing based
+        Perception.
+      </p>
+  favorite: false
+  ignoredByBrowser: false
+  location: head
+  quickFix:
+    dvFirstAid: 0
+    dvParamedic: 13
+    type: paramedic
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 188
+  treatment:
+    dvParamedic: 0
+    dvSurgery: 13
+    type: surgery
+  usage: toggled
+type: criticalInjury

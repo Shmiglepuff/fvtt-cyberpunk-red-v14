@@ -1,0 +1,89 @@
+_id: X4SWCsdrRq7Dt5cg
+_key: "!items!X4SWCsdrRq7Dt5cg"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/RocketLauncher.svg
+name: Growler
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - rocket
+  attackmod: 0
+  brand: Militech
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 8d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        Anything with a biological brain must make a
+        [[/r 1d1r0red+@stats.will+@skills.resistTortureOrDrugs #DV19 Resist Torture/Drugs]]{DV 19 Resist Torture/Drugs}
+        check or suffer a
+        @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.oi3MEn9Y8zdbooNe]{Brain Injury}
+        Critical Injury. Reloading takes 2 Actions. Requires <strong>BODY</strong> 11+
+        unless mounted.
+      </p>
+      <blockquote>
+        <p>This is an <strong>Exotic</strong> weapon.</p>
+        <p>
+          The source material is unclear how this experimental weapon should function.
+        </p>
+        <p>
+          Ask your GM if it is able to shoot and deal damage via standard
+          @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.dHHTQLHUkd0IX8GI]{Rocket (Armor-Piercing)}
+          &amp;
+          @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.e2w1oKiv8t68chiI]{Rocket (Smart)}
+          or if it requires custom
+          @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.FzmgjXxurHiMxdlv]{Rocket (Growler)}
+          ammo that deals <strong>0</strong> damage.
+        </p>
+      </blockquote>
+  dvTable: DV Rocket Launcher
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 1
+    value: 0
+  price:
+    market: 10000
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: TotR — Street Stories
+      page: 71
+  unarmedAutomaticCalculation: true
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Heavy Weapons
+  weaponType: rocketLauncher
+type: weapon

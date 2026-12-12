@@ -1,0 +1,78 @@
+_id: yPKIpu75TmOHSXWi
+_key: "!items!yPKIpu75TmOHSXWi"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/SMG.svg
+name: Federated Arms Pepper Shaker
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - medPistol
+  attackmod: 0
+  brand: Federated Arms
+  canIgnoreArmor: false
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: "0"
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A cheap plastic SMG incapable of <strong>single shot</strong> or
+        <strong>aimed shot</strong> attacks.
+      </p>
+      <blockquote>
+        <p>This is an <strong>Exotic</strong> weapon.</p>
+        <p>
+          <strong>Autofire</strong> only use 6 bullets instead of 10 — currently
+          unsupported by the system.
+        </p>
+      </blockquote>
+  dvTable: DV SMG (Autofire)
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 3
+    suppressiveFire: true
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 30
+    value: 0
+  price:
+    market: 500
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Black Chrome
+      page: 105
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Handgun
+  weaponType: smg
+type: weapon

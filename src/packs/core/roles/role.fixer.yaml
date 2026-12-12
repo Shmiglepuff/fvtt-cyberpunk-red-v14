@@ -1,0 +1,74 @@
+_id: fR6KBqJgywWfhI2n
+_key: "!items!fR6KBqJgywWfhI2n"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/roles/fixer.svg
+name: Fixer
+ownership:
+  default: 0
+sort: 0
+system:
+  abilities:
+    - bonusRatio: 1
+      bonuses: []
+      hasRoll: true
+      isSituational: false
+      multiplier: 1
+      name: Haggle
+      onByDefault: false
+      rank: 4
+      skill:
+        _id: Y4RvJmUnCREbIP4N
+        data:
+          basic: false
+          category: socialSkills
+          core: true
+          description: ""
+          difficulty: typical
+          favorite: false
+          level: 0
+          skillmod: 0
+          source: ""
+          stat: cool
+          tags: []
+        effects: []
+        flags: {}
+        folder: null
+        img: icons/svg/item-bag.svg
+        name: Trading
+        permission:
+          default: 0
+          pcvDIRHcQv6CtHpF: 3
+        sort: 0
+        type: skill
+      stat: cool
+      universalBonuses: []
+  addRoleAbilityRank: true
+  bonusRatio: 1
+  bonuses: []
+  description:
+    value: |
+      <p>
+        They can get anyone anything, as long as the price is right. Using their charm
+        and skills of trade, they make the deals that keep the economy of the Dark
+        Future flowing.
+      </p>
+  favorite: false
+  hasRoll: false
+  ignoredByBrowser: false
+  isSituational: false
+  mainRoleAbility: Operator
+  onByDefault: false
+  rank: 4
+  skill: "--"
+  sources:
+    - book: Cyberpunk RED
+      page: 159
+  stat: "--"
+  universalBonuses: []
+type: role

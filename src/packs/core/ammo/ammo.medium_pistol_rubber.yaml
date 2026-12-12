@@ -1,0 +1,56 @@
+_id: n1vIKB6Mln9XgUXL
+_key: "!items!n1vIKB6Mln9XgUXL"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/ammo/pistolmedium_rubber.svg
+name: Medium Pistol (Rubber)
+ownership:
+  default: 0
+sort: 0
+system:
+  ablationValue: 0
+  amount: 10
+  brand: ""
+  concealable:
+    concealable: true
+    isConcealed: false
+  description:
+    value: |
+      <p>
+        Does not cause Critical Injury. Does not ablate armor. Leaves target at
+        minimum 1hp. Counts as Basic ammo for exotic weapons.
+      </p>
+      <blockquote>
+        <p>Non-lethal damage not currently supported by system.</p>
+      </blockquote>
+  favorite: false
+  ignoredByBrowser: false
+  installLocation: mall
+  overrides:
+    autofire:
+      minimum: 3
+      mode: none
+      value: -1
+    crit:
+      bonus: 5
+      count: 0
+      override: true
+      threshold: 0
+    damage:
+      minimum: 1d6
+      mode: none
+      value: 3d6
+  price:
+    market: 10
+  size: 0
+  sources:
+    - book: Cyberpunk RED
+      page: 346
+  type: rubber
+  variety: medPistol
+type: ammo

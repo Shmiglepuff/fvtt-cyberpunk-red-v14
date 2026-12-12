@@ -1,0 +1,632 @@
+{
+  "label": "Weapons",
+  "mapping": {
+    "dvTable": "system.dvTable"
+  },
+  "entries": {
+    "Aegis": {
+      "name": "Aegis",
+      "description": "<p>\n  Uses the <strong>Heavy Weapons</strong> skill to spray an area similar to\n  using shotgun shells. This weapon can't cause Critical Injuries, can't ablate\n  armor, and if it would reduce a target to under 1 HP it instead leaves them\n  <strong>Unconscious</strong> with 1 HP.\n</p>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Arasaka Minami 10": {
+      "name": "Arasaka Minami 10",
+      "description": "<p>A sleek compact SMG.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Arasaka Minami 10 P/M/S": {
+      "name": "Arasaka Minami 10 P/M/S",
+      "description": "<p>A sleek compact SMG equipped with a Silencer.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Arasaka Origami": {
+      "name": "Arasaka Origami",
+      "description": "<p>A sleek concealable folding bow, reloaded as part of an Attack Action.</p>\n<blockquote>\n  <p>Folding/Unfolding does not require an <strong>Action</strong></p>\n</blockquote>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Arasaka Rapid Assault": {
+      "name": "Arasaka Rapid Assault",
+      "description": "<p>A sleek all-purpose shotgun.</p>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Arasaka WSS Sniper System": {
+      "name": "Arasaka WSS Sniper System",
+      "description": "<p>A sleek sniper rifle ideal for long-distance shots.</p>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Archimedes": {
+      "name": "Archimedes",
+      "description": "<p>\n  Use your <strong>Pilot Air Vehicle Skill</strong> to fly this self-propelled\n  warhead from launchpad to crater. Comes pre-loaded with one Smart Rocket.\n</p>\n<blockquote>\n  <p>\n    Can only shoot\n    @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.e2w1oKiv8t68chiI]{Smart Rockets}\n    and requires\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{Targeting Scope Cyberware}\n    to function.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "ARS-5 Submachine Gun": {
+      "name": "ARS-5 Submachine Gun",
+      "description": "<p>\n  This fully upgraded model comes equipped with a Smartgun Link, Infrared\n  Nightvision Scope, and a Sniping Scope.\n</p>\n<blockquote><p>These upgrades cannot be removed.</p></blockquote>\n",
+      "dvTable": "DV SMG"
+    },
+    "Ballistic Harpoon Launcher": {
+      "name": "Ballistic Harpoon Launcher",
+      "description": "<p>\n  Designed for underwater use, this weapon functions as if it were a crossbow\n  that can also double as a melee weapon.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Big Dreem": {
+      "name": "Big Dreem",
+      "description": "<p>\n  Better hold tight! This weapon can only be fired in\n  <strong>Autofire</strong> mode. Once the trigger is pulled it won't stop until\n  the magazine is empty. If dropped the GM makes an\n  [[/r 1d10red+10 #Unattended Autofire Attack]]{Autofire Attack} roll at a\n  target of their choice.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Can only load custom\n    @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.OCEWvjde4ZKq78ao]{Big Dreem Rounds},\n    sold separately.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV SMG (Autofire)"
+    },
+    "Burst Flamethrower": {
+      "name": "Burst Flamethrower",
+      "description": "<p>\n  Can only fire\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.MdA5gBfCKbBuHGof]{Incendiary Shotgun Shells},\n  and sets targets <strong>On Fire (Strong)</strong>.\n</p>\n<blockquote>\n  <p>\n    This weapon can consume all it's remaining ammo to shoot a fireball, which\n    explodes in a similar fashion to an\n    @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.IJhN5QHmu4hAJxLo]{Incendiary Grenade}.\n    The user of the weapon is also set <strong>On Fire (Deadly)</strong>.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Captain Cuddlefish Ultra Snag-Em": {
+      "name": "Captain Cuddlefish Ultra Snag-Em",
+      "description": "<p>\n  Buy and equip collectible outfits for your Captain Cuddlefish! This stuffed\n  cephalopod is able to make melee attacks up to 10 m/yds away and provides a +2\n  bonus for <strong>aimed shots</strong> against held items when using this\n  weapon.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>Additional outfits sold separately.</p>\n</blockquote>\n",
+      "dvTable": "DV Thrown Weapon"
+    },
+    "Chadran Arms City Reaper": {
+      "name": "Chadran Arms City Reaper",
+      "description": "<p>A large bulky SMG.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV SMG"
+    },
+    "Chadran Arms Jungle Reaper": {
+      "name": "Chadran Arms Jungle Reaper",
+      "description": "<p>A standard-issue assault rifle.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Chainknife": {
+      "name": "Chainknife",
+      "description": "<p>A loud motorized knife.</p>\n",
+      "dvTable": ""
+    },
+    "Crusher": {
+      "name": "Crusher",
+      "description": "<p>A tactical pistol that fires shotgun shells. What's not to love?</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Dai Lung Cybermag 20": {
+      "name": "Dai Lung Cybermag 20",
+      "description": "<p>A cheap plastic SMG equipped with a Drum Magazine.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV SMG"
+    },
+    "Dai Lung Magnum": {
+      "name": "Dai Lung Magnum",
+      "description": "<p>A pistol with moderate stopping power.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Dai Lung Streetmaster": {
+      "name": "Dai Lung Streetmaster",
+      "description": "<div class=\"editor-content\">\n  <p>A pistol with low stopping power.</p>\n  <blockquote>\n    <p>\n      If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n      clear.\n    </p>\n  </blockquote>\n</div>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Darra Polytechnic Binary": {
+      "name": "Darra Polytechnic Binary",
+      "description": "<p>\n  A standard-issue assault rifle equipped with Grenade Launcher Underbarrel.\n</p>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Dragon Flamethrower": {
+      "name": "Dragon Flamethrower",
+      "description": "<p>\n  Fire at your finger tips. Can only shoot\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.MdA5gBfCKbBuHGof]{Incendiary Shotgun Shells},\n  but targets are set <strong>On Fire (Strong)</strong>.\n</p>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "E-TACK Rapid Responder": {
+      "name": "E-TACK Rapid Responder",
+      "description": "<p>\n  This weapon may shoot 3 rounds at a time in\n  <strong>Burst Mode</strong> dealing\n  [[/r 3d6dmgab2 #Burst Mode (Armor Piercing)]]{3d6 damage}.\n</p>\n<blockquote>\n  <p>Burst Mode is currently unsupported .</p>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Eagletech Arbelest": {
+      "name": "Eagletech Arbelest",
+      "description": "<p>\n  A smart crossbow, reloaded as part of an Attack action. Perfect for any\n  outdoor enthusiast.\n</p>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Eagletech Bearcat": {
+      "name": "Eagletech Bearcat",
+      "description": "<p>\n  A recurve bow, branded with the Eagletech logo. Reloaded as part of an Attack\n  action. Perfect for any outdoor enthusiast.\n</p>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Eagletech Scorpion": {
+      "name": "Eagletech Scorpion",
+      "description": "<p>\n  A crossbow, branded with the Eagletech logo. Reloaded as part of an Attack\n  action. Perfect for any outdoor enthusiast.\n</p>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Eagletech Stryker": {
+      "name": "Eagletech Stryker",
+      "description": "<p>\n  A crossbow branded with the Eagletech logo, reloaded as part of an Attack\n  action. Perfect for any outdoor enthusiast.\n</p>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Eagletech Tigercat": {
+      "name": "Eagletech Tigercat",
+      "description": "<p>\n  A recurve bow, outfitted with a smartlink. Reloaded as part of an Attack\n  action. Perfect for any outdoor enthusiast.\n</p>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Eagletech Tomcat": {
+      "name": "Eagletech Tomcat",
+      "description": "<p>\n  A revitalized bow branded with the Eagletech logo, reloaded as part of an\n  Attack Action. Perfect for any outdoor enthusiast.\n</p>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Enviro-launcher": {
+      "name": "Enviro-launcher",
+      "description": "<p>\n  Leave no trace with this single-use self-digesting rocket launcher. Full\n  decomposition takes 1 hour once initiated as an action.\n</p>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "EVW Mountaineer": {
+      "name": "EVW Mountaineer",
+      "description": "<p>\n  A must-have for any Superhero Billionaire Playboy Exec, this hunting crossbow\n  is equipped with an underbarrel grapple gun. Reloaded as part of an Attack\n  action.\n</p>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Faisal's Convenience (Armor-Piercing)": {
+      "name": "Faisal's Convenience (Armor-Piercing)",
+      "description": "<p>\n  A single use disposable weapon loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.oFcsVOL1UHu7MTnu]{8 Armor-Piercing Rounds}.\n  It can't be concealed or reloaded.\n</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Faisal's Convenience (Basic)": {
+      "name": "Faisal's Convenience (Basic)",
+      "description": "<p>\n  A single use disposable weapon loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.NQP4I9heyv9fXj46]{8 Basic Rounds}.\n  It can't be concealed or reloaded.\n</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Faisal's Convenience (Expansive)": {
+      "name": "Faisal's Convenience (Expansive)",
+      "description": "<p>\n  A single use disposable very heavy pistol loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.6FCKkulioIa0IQOr]{8\n Expansive Rounds}.\n  It can't be concealed or reloaded.\n</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Faisal's Convenience (Incendiary)": {
+      "name": "Faisal's Convenience (Incendiary)",
+      "description": "<p>\n  A single use disposable weapon loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.TIDzfziwhCxuIrnT]{8 Incendiary Rounds}.\n  It can't be concealed or reloaded.\n</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Faisal's Convenience (Rubber)": {
+      "name": "Faisal's Convenience (Rubber)",
+      "description": "<p>\n  A single use disposable weapon loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.6ta0PBU9FFrkg97B]{8 Rubber Rounds}.\n  It can't be concealed or reloaded.\n</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Faisal's Escape Plan": {
+      "name": "Faisal's Escape Plan",
+      "description": "<p>\n  A pistol with low stopping power hiding one of Faisal's tricks. Can be thrown\n  as if it were a\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.7xhKxgwOELzaPyYr]{Smoke Grenade}.\n  When thrown, any installed attachments and loaded ammunition are\n  <strong>Destroyed Beyond Repair</strong>.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Faisal's Only Chance (Armor-Piercing)": {
+      "name": "Faisal's Only Chance (Armor-Piercing)",
+      "description": "<p>\n  A single use disposable shotgun loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.YFtrIcr5qsT2zO9V]{4 Armor-Piercing Rounds}.\n  It can't be concealed or reloaded.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Faisal's Only Chance (Basic)": {
+      "name": "Faisal's Only Chance (Basic)",
+      "description": "<p>\n  A single use disposable shotgun loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.YFnV9OetCCRru5Ky]{4 Basic Rounds}.\n  It can't be concealed or reloaded.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Faisal's Only Chance (Expansive)": {
+      "name": "Faisal's Only Chance (Expansive)",
+      "description": "<p>\n  A single use disposable shotgun loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.WjWIkjjjMW4j5Bzp]{4 Expansive Rounds}.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Faisal's Only Chance (Incendiary)": {
+      "name": "Faisal's Only Chance (Incendiary)",
+      "description": "<p>\n  A single use disposable shotgun loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.yxGinCJXUJjdsK0g]{4 Incendiary Rounds}.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Faisal's Only Chance (Rubber)": {
+      "name": "Faisal's Only Chance (Rubber)",
+      "description": "<p>\n  A single use disposable shotgun loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.qRKLIX7yU2n83JKJ]{4 Rubber Rounds}.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Federated Arms Super Chief Plus": {
+      "name": "Federated Arms Super Chief Plus",
+      "description": "<p>A cheap plastic pistol with excellent stopping power.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Federated Arms Tech-Assault III": {
+      "name": "Federated Arms Tech-Assault III",
+      "description": "<p>A cheap plastic compact SMG.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV SMG"
+    },
+    "Federated Arms X-9mm": {
+      "name": "Federated Arms X-9mm",
+      "description": "<p>A cheap plastic pistol with low stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Fire Extinguisher": {
+      "name": "Fire Extinguisher",
+      "description": "<p>\n  A fire-suppression system that extinguishes burning objects and edgerunners.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    <em\n      >Maximum Range 6m/yds, roll combat damage only when fighting fires as\n      described in <strong>TOTR: Hope Reborn</strong>.</em\n    >\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Flare Gun": {
+      "name": "Flare Gun",
+      "description": "<p>\n  This weapon can fire\n  @UUID[Compendium.cyberpunk-red-core.core_gear.Item.EUZBOSRdQWOqKVUg]{Road Flares}\n  in addition to normal grenades. Flares do not deal damage, but if fired into\n  the air can be seen from 3 miles.\n</p>\n<blockquote>\n  <p>\n    <em\n      >Currently not supported — manually delete a road flare from actors\n      inventory after firing.</em\n    >\n  </p>\n  <p>\n    You cannot install this weapon in\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.gUvoOayETJInctg8]{Pop-up Cyberware}.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Growler": {
+      "name": "Growler",
+      "description": "<p>\n  Anything with a biological brain must make a\n  [[/r 1d1r0red+@stats.will+@skills.resistTortureOrDrugs #DV19 Resist Torture/Drugs]]{DV 19 Resist Torture/Drugs}\n  check or suffer a\n  @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.oi3MEn9Y8zdbooNe]{Brain Injury}\n  Critical Injury. Reloading takes 2 Actions. Requires <strong>BODY</strong> 11+\n  unless mounted.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    The source material is unclear how this experimental weapon should function.\n  </p>\n  <p>\n    Ask your GM if it is able to shoot and deal damage via standard\n    @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.dHHTQLHUkd0IX8GI]{Rocket (Armor-Piercing)}\n    &amp;\n    @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.e2w1oKiv8t68chiI]{Rocket (Smart)}\n    or if it requires custom\n    @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.FzmgjXxurHiMxdlv]{Rocket (Growler)}\n    ammo that deals <strong>0</strong> damage.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "GunMart Hawk's Eye": {
+      "name": "GunMart Hawk's Eye",
+      "description": "<p>A heavy duty plastic folding bow, reloaded as part of an Attack action.</p>\n<blockquote>\n  <p>Folding/Unfolding does not require an <strong>Action</strong></p>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon jams and requires an action\n    to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "GunMart Home Defender": {
+      "name": "GunMart Home Defender",
+      "description": "<p>A heavy duty plastic shotgun.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "GunMart Hunter": {
+      "name": "GunMart Hunter",
+      "description": "<p>\n  A heavy duty plastic crossbow branded with the GunMart logo, reloaded as part\n  of an Attack action.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "GunMart Midnight Defender": {
+      "name": "GunMart Midnight Defender",
+      "description": "<p>\n  A heavy duty plastic gun with moderate stopping power. Comes with an\n  integrated IR/Nightvision Scope.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "GunMart Midnight Hunter": {
+      "name": "GunMart Midnight Hunter",
+      "description": "<p>\n  A heavy duty plastic crossbow equipped with a night vision scope, reloaded as\n  part of an Attack action.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "GunMart Porta-Morta": {
+      "name": "GunMart Porta-Morta",
+      "description": "<p>\n  A heavy duty plastic grenade launcher equipped with a drum magazine. You can\n  use a variety of grenades with this.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "GunMart Sherwood": {
+      "name": "GunMart Sherwood",
+      "description": "<p>\n  A heavy duty plastic bow branded with the GunMart logo, reloaded as part of an\n  Attack action.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "GunMart Snipe-Starr": {
+      "name": "GunMart Snipe-Starr",
+      "description": "<p>A heavy duty plastic sniper rifle ideal for long-distance shots.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Hellbringer": {
+      "name": "Hellbringer",
+      "description": "<p>\n  When this things shoots, you know about it. If fired by someone with less than\n  10 <strong>BODY</strong>, this pistol jams. An action is required to unjam it.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Hello Cutie 1TruLuv": {
+      "name": "Hello Cutie 1TruLuv",
+      "description": "<p>\n  A cute sniper rifle ideal for long-distance shots equipped with a Sniping\n  Scope, Infrared Night Vision Scope, and a built-in Agent which includes a\n  pseudo AI girlfriend who can recognize and talk to the owner.\n</p>\n<blockquote>\n  <p>\n    This is an <strong>Exotic</strong> weapon that can load non-basic\n    ammunition.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Hello Cutie Fisher Kitty": {
+      "name": "Hello Cutie Fisher Kitty",
+      "description": "<p>\n  Fires mini-harpoon electrodes that stick to the target but cannot cause\n  critcal injuries. Each mini-harpoon is detached and recovered when the gun is\n  reloaded.\n</p>\n<p>\n  The user may use an action to electrify the cables connected to each\n  mini-harpoon and deal [[/r 2d6dmgab0cd0#Electric Damage (Ignores Armor)]]{2d6}\n  damage directly to any connected target's HP. If a target is connected by 3 or\n  more mini-harpoons they take\n  [[/r 3d6dmgab0cd0#Electric Damage (Ignores Armor)]]{3d6} damage instead.\n</p>\n<p>Removing a mini-harpoon from your body requires an Action.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Hello Cutie Gun-Gun Friend-Friend": {
+      "name": "Hello Cutie Gun-Gun Friend-Friend",
+      "description": "<p>\n  A not so standard-issue assault rifle that allows you to conceal another\n  one-handed gun inside its frame as an action. Contains two available upgrade\n  slots that do not affect the concealed weapon.\n</p>\n<blockquote>\n  <p>\n    Currently unsupported — You can re-create your gun as an upgrade if you want\n    to install it.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Hello Cutie Happy Dancer": {
+      "name": "Hello Cutie Happy Dancer",
+      "description": "<p>A cute SMG that plays video game sounds when fired.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Hello Cutie Hidden Cougar": {
+      "name": "Hello Cutie Hidden Cougar",
+      "description": "<p>\n  A cute SMG incompatible with any\n  @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.eGEFGoNkBzbqv8jh]{magazine upgrades}.\n</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Hello Cutie Hypurr-Hammer": {
+      "name": "Hello Cutie Hypurr-Hammer",
+      "description": "<p>\n  A cute massive hammer that requires <strong>BODY</strong> 9 or higher to wield\n  effectively. Does not halve SP like normal melee weapons. Comes in 4 styles:\n  Bengal, Egyptian Mau, Sphinx, and Ussuri.\n</p>\n<blockquote>\n  <p>\n    User rolls twice and chooses the outcome when determining critical injuries.\n  </p>\n  <p>\n    Users with <strong>BODY</strong> 8 or less deal <strong>1d6</strong> less\n    damage — not currently supported.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Hello Cutie Janus Hex": {
+      "name": "Hello Cutie Janus Hex",
+      "description": "<p>\n  A modified air pistol that shoots proprietary\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.ZpPvMg14E4R4BWPV]{Scent Balls}.\n  Targets with organic eyes suffer -3 penalty to Ranged Attacks and\n  <strong>Perception</strong> checks unless they succeed a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{DV 15 Resist Torture/Drugs}\n  check in which case the penalty is reduced to -1.\n</p>\n<blockquote>\n  <p>\n    Incompatible with all\n    @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.utFnYSEQcCxYgwAE]{magazine upgrades}.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Hello Cutie MicroCutie": {
+      "name": "Hello Cutie MicroCutie",
+      "description": "<p>\n  A cute little handgun with a unique Hypurrburst™ fire mode that makes this gun\n  purr.\n</p>\n<blockquote>\n  <p>Hypurrburst™ is disabled when less than 4 bullets remain.</p>\n  <p>\n    Hypurrburst™ mode reduces <strong>ROF</strong> to 1, deals\n    [[/r 4d6dmg #Hypurrburst™ Damage]]{4d6 damage}, and cannot be used to make\n    <strong>aimed shots</strong>.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Hello Cutie Modball Gun": {
+      "name": "Hello Cutie Modball Gun",
+      "description": "<p>\n  A cute upgradable air pistol that shoots ModBalls. Incompatible with\n  @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.nV0EYctCZSP41Cp0]{magazine upgrades}.\n</p>\n<blockquote>\n  <p>\n    ModBall ammo can be purchased or created with a\n    @UUID[Compendium.cyberpunk-red-core.dlc_gear.Item.GXDG81umRLRFJh46]{ModBall Construction Kit}.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Hello Cutie My Friend The Ocelot": {
+      "name": "Hello Cutie My Friend The Ocelot",
+      "description": "<p>\n  A cute shotgun that thinks it's a cat. Reloading takes 1 Action to pet the\n  gun's fur and unlock the Biometric Key.\n</p>\n<blockquote>\n  <p>\n    Uses only shotgun <strong>Slug</strong> ammunition, cannot install\n    @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.I7Uv0EmzaDAmdFeV]{magazine upgrades}.\n  </p>\n  <p>\n    <strong>Autofire</strong> attacks consume 4 <strong>Slugs</strong> — Not\n    currently supported.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Hello Cutie Thundercat Bat": {
+      "name": "Hello Cutie Thundercat Bat",
+      "description": "<p>\n  Comes with an integrated speaker that plays beloved baseball sound effects.\n  Both user and target suffer the\n  @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.qRkCxq0KTuBnw2wj]{Damaged Ear}\n  critical injury if they fail a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{DV15 Resist Torture/Drugs}\n  check. The target is knocked unconscious if any damage dealt would reduce them\n  to under 1 HP. Doesn't cause Critical Injuries or ablate armor.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "IMI UZ 2045 Pro": {
+      "name": "IMI UZ 2045 Pro",
+      "description": "<p>A large bulky SMG equipped with a Smartgun Link.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Kodiak Hunter": {
+      "name": "Kodiak Hunter",
+      "description": "<p>A big-game hunting rifle ideal for long-distance shots.</p>\n<blockquote>\n  <p>\n    An action is required to eject the spent round each time the rifle is fired.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "M-02 Heavy Rifle": {
+      "name": "M-02 Heavy Rifle",
+      "description": "<p>\n  A heavy assault rifle that fires it's own\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.TTn8GdqM6rnjHSCX]{custom ammunition}.\n</p>\n<blockquote>\n  <p>Can only install <strong>Scope</strong> type upgrades.</p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "M-95A4 Assault Weapon": {
+      "name": "M-95A4 Assault Weapon",
+      "description": "<p>\n  A standard-issue assault rifle equipped with a Drum Magazine &amp; Sniping\n  Scope.\n</p>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "MetaCorp Hela Smart Launcher": {
+      "name": "MetaCorp Hela Smart Launcher",
+      "description": "<p>\n  Bring out the big guns. This smartgun link equipped rocket launcher will do\n  some damage.\n</p>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Militech Avenger": {
+      "name": "Militech Avenger",
+      "description": "<p>A tactical pistol with low stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Militech Boomer Buster": {
+      "name": "Militech Boomer Buster",
+      "description": "<p>A tactical pistol with excellent stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Militech Bulldog": {
+      "name": "Militech Bulldog",
+      "description": "<p>A tactical all-purpose shotgun.</p>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Militech Dragon": {
+      "name": "Militech Dragon",
+      "description": "<p>A standard-issue tactical assault rifle.</p>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Militech Hotshot L-ATGM": {
+      "name": "Militech Hotshot L-ATGM",
+      "description": "<p>Bring out the big guns. This rocket launcher will do some damage.</p>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Militech Hotshot L-ATGM-N": {
+      "name": "Militech Hotshot L-ATGM-N",
+      "description": "<p>\n  Bring out the big guns. Equipped with an IR/Nightvision scope, this rocket\n  launcher will do some damage.\n</p>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Militech Mini-Gat": {
+      "name": "Militech Mini-Gat",
+      "description": "<p>A compact SMG with 5 rotating barrels.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Militech Mini-Grenade": {
+      "name": "Militech Mini-Grenade",
+      "description": "<p>\n  A high-impact tactical grenade launcher. You can use a variety of grenades\n  with this.\n</p>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Militech Ninja Sniper": {
+      "name": "Militech Ninja Sniper",
+      "description": "<p>\n  A tactical sniper rifle equipped with a silencer that is ideal for\n  long-distance covert engagements.\n</p>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Militech Ronin": {
+      "name": "Militech Ronin",
+      "description": "<p>A standard-issue tactical assault rifle.</p>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Militech Ronin Hyperlight Assault": {
+      "name": "Militech Ronin Hyperlight Assault",
+      "description": "<p>A tactical assault rifle equipped with an Extended Magazine.</p>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Militech Sherriff": {
+      "name": "Militech Sherriff",
+      "description": "<div class=\"editor-content\">\n  <p>\n    A pistol with moderate stopping power. Incompatible with\n    @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.eGEFGoNkBzbqv8jh]{magazine upgrades}.\n  </p>\n</div>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Militech Urban": {
+      "name": "Militech Urban",
+      "description": "<p>\n  Bring out the big guns. This tactical rocket launcher will do some damage.\n</p>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Militech Viper": {
+      "name": "Militech Viper",
+      "description": "<p>A large bulky SMG.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Multiple Ammunition Pistol": {
+      "name": "Multiple Ammunition Pistol",
+      "description": "<p>\n  A very heavy pistol capable of loading up to five different ammo types at\n  once, with the user able to pick between them before firing.\n</p>\n<blockquote>\n  <p>Incompatible with magazine upgrades.</p>\n  <p>\n    <em\n      >Currently not supported — users must manually change or track ammo\n      types.</em\n    >\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Mustang Arms Deathstalker": {
+      "name": "Mustang Arms Deathstalker",
+      "description": "<p>An all-purpose shotgun equipped with an Airhypo Bayonet.</p>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Mustang Arms Mark II": {
+      "name": "Mustang Arms Mark II",
+      "description": "<p>\n  A pistol with moderate stopping power, equipped with an Extended Magazine.\n</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Mustang Arms Mark III": {
+      "name": "Mustang Arms Mark III",
+      "description": "<p>A pistol with moderate stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Mustang Arms Rodeo": {
+      "name": "Mustang Arms Rodeo",
+      "description": "<p>\n  A cheap plastic compact SMG with heavy recoil. User must make a\n  [[/r 1d10red+@stats.ref+@skills.handgun #DV15 Handgun]]{DV15 Handgun} check\n  when making an <strong>Autofire</strong> attack or the damage multiplier\n  cannot exceed x2.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV SMG"
+    },
+    "Nat's Long-Barreled Pistol": {
+      "name": "Nat's Long-Barreled Pistol",
+      "description": "<p>A pistol with excellent stopping power ideal for targets at medium range.</p>\n",
+      "dvTable": "DV Long-Barrel Pistol"
+    },
+    "Nomad .357 Magnum": {
+      "name": "Nomad .357 Magnum",
+      "description": "<p>A pistol with low stopping power with an extended magazine.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Nomad Air Cannon": {
+      "name": "Nomad Air Cannon",
+      "description": "<p>\n  Rather than normal shotgun ammunition, this weapon fires whatever liquid is\n  placed into it.\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.CiskMOqNs2y5axDS]{Acid} can\n  be purchased to reduce the SP of your target, or\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.frnQaR6QRCqmSUZk]{Poison} and\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.oZCZLAUVwbWZnHgj]{Biotoxin}\n  can be used to reduce their HP.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Nomad Big Gulp": {
+      "name": "Nomad Big Gulp",
+      "description": "<p>\n  A double-barreled pistol with excellent stopping power incompatible with all\n  @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.utFnYSEQcCxYgwAE]{magazine upgrades}.\n</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Nomad Long Rifle": {
+      "name": "Nomad Long Rifle",
+      "description": "<p>A sniper rifle ideal for long-distance shots.</p>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Nomad Pneumatic Bolt Gun": {
+      "name": "Nomad Pneumatic Bolt Gun",
+      "description": "<p>\n  A pre-war weapon that uses pressurized air to launch\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.CTfIn76uMH5nGGqB]{Arrows}.\n</p>\n<blockquote>\n  <p>\n    This is an <strong>Exotic</strong> weapon capable of firing all non-basic\n    ammo.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Nova Cityhunter X": {
+      "name": "Nova Cityhunter X",
+      "description": "<p>A pistol with moderate stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Nova Model 757 Cityhunter": {
+      "name": "Nova Model 757 Cityhunter",
+      "description": "<p>\n  This pistol fires it's own custom rounds bought in packs of 18. Comes with a\n  Smartgun Link.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Pocket Launcher": {
+      "name": "Pocket Launcher",
+      "description": "<p>While unloaded, this weapon can be concealed.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Scrambler": {
+      "name": "Scrambler",
+      "description": "<p>\n  Successful attacks instantly kill a <strong>Biodrone</strong>, but deal no\n  damage to other targets.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon that cannot be reloaded.</p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "SDF-45": {
+      "name": "SDF-45",
+      "description": "<p>\n  A double-barrel rocket launcher that can only load\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.dHHTQLHUkd0IX8GI]{Armor-Piercing rockets}.\n</p>\n<blockquote>\n  <p>\n    This is an <strong>Exotic</strong> weapon that always fires 2 rockets as a\n    ROF2 action.\n  </p>\n  <p>\n    The GM chooses where each rocket lands, each blast radius must be within 50\n    m/yds of your target, and at least 10m/yds away from the the other blast\n    radius.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "SlamDance ElectroMag": {
+      "name": "SlamDance ElectroMag",
+      "description": "<p>An electromagnetic shotgun that shoots proprietary rounds.</p>\n<p>\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.LjJChw12H7TJSkm5]{ElectroMag\n (Basic-Shell)}\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.BhtcF9fMOrI5tsQE]{ElectroMag\n (Incendiary-Shell)}\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.CCEXsWo665wo7cD3]{ElectroMag\n (Basic-Slug)}\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.F3uxV0pSScgCgKat]{ElectroMag\n (Incendiary-Slug)}\n</p>\n<blockquote>\n  <p>\n    User may switch proprietary ammo between <strong>Slug</strong> or\n    <strong>Shell</strong> each time they fire the weapon. (Alternate Fire-Modes\n    are not currently supported.)\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "SportMaster": {
+      "name": "SportMaster",
+      "description": "<p>\n  A sport rifle for varmint hunting and target practice. Can only load\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.DP2OBdCL01QtUk1p]{Small Game Ammunition}\n  and is incapable of <strong>Autofire</strong> and\n  <strong>Suppressive Fire</strong>.\n</p>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "ST-5 Assault Rifle": {
+      "name": "ST-5 Assault Rifle",
+      "description": "<p>A relatively reliable gun.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) you must then\n    [[/r 1dc#ST-5 Assult Rifle - Jam Check]]{toss a coin}. If you win, the gun\n    fires as normal, while if you lose the gun jams and requires using an action\n    to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Sternmeyer P-35": {
+      "name": "Sternmeyer P-35",
+      "description": "<p>A pistol with excellent stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Sternmeyer P-35 Covert": {
+      "name": "Sternmeyer P-35 Covert",
+      "description": "<p>A pistol with excellent stopping power equipped with a Silencer.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Sternmeyer SMG-21": {
+      "name": "Sternmeyer SMG-21",
+      "description": "<p>A large bulky SMG.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Sub-Flechette Gun": {
+      "name": "Sub-Flechette Gun",
+      "description": "<p>\n  A compact SMG equipped with a Smartgun Link that can only fire it's own custom\n  @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.V1DsAqTT45qL6ZUY]{Sub-Flechette Rounds}.\n</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "SurvivalMaster": {
+      "name": "SurvivalMaster",
+      "description": "<p>\n  A modular sport-rifle that cannot use <strong>Autofire</strong>, or\n  <strong>Suppressive Fire</strong>. Can be disassembled and packed into its\n  stock for easy concealment.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Tactical Umbrella": {
+      "name": "Tactical Umbrella",
+      "description": "<p>\n  A stylish umbrella with pop-out weapons. Provides the protection of a normal\n  @UUID[Compendium.cyberpunk-red-core.dlc_gear.Item.qLpYhxmPD1u2lMG8]{umbrella}.\n</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "TearJerker": {
+      "name": "TearJerker",
+      "description": "<p>\n  This weapon can only fire\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.7xhKxgwOELzaPyYr]{Smoke} or\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.3rtsVDMaB16lc5tY]{Teargas}\n  Ammunition.\n</p>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Teen Dreem": {
+      "name": "Teen Dreem",
+      "description": "<p>\n  A compact SMG that can use <strong>Autofire</strong> or\n  <strong>Suppressive Fire</strong> as long as there are at least 2 bullets\n  left.\n</p>\n<p>\n  Using either <strong>Autofire</strong> or\n  <strong>Suppressive Fire</strong> well destroy the gun beyond repair.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV SMG"
+    },
+    "Thermal Dagger": {
+      "name": "Thermal Dagger",
+      "description": "<p>\n  A battery powered blade that applies the\n  <strong>Strongly On Fire</strong> condition to its target.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n"
+    },
+    "Timeless WW1 Rifle to Pistol Conversion": {
+      "name": "Timeless WW1 Rifle to Pistol Conversion",
+      "description": "<p>\n  This refurbished weapon requires an action to manually re-arm the bolt between\n  each shot.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n  <p>\n    Cannot install any\n    @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.utFnYSEQcCxYgwAE]{magazine upgrades}.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Towa Manufacturing Type-G": {
+      "name": "Towa Manufacturing Type-G",
+      "description": "<p>\n  A high-impact grenade launcher. You can use a variety of grenades with this.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Towa Manufacturing Type-G*2": {
+      "name": "Towa Manufacturing Type-G*2",
+      "description": "<p>\n  A high-impact double-barrel grenade launcher. You can use a variety of\n  grenades with this.\n</p>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Towa Manufacturing Type-R": {
+      "name": "Towa Manufacturing Type-R",
+      "description": "<p>Bring out the big guns. This rocket launcher will do some damage.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Towa Manufacturing Type-R*2": {
+      "name": "Towa Manufacturing Type-R*2",
+      "description": "<p>\n  Bring out the big guns. This double-barrel rocket launcher will do some\n  damage. Reloading this weapon takes 2 actions.\n</p>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Towa Type-00-Kai": {
+      "name": "Towa Type-00-Kai",
+      "description": "<p>\n  A sniper rifle with Smart Link installed that is ideal for long-distance\n  shots.\n</p>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Triple Threat": {
+      "name": "Triple Threat",
+      "description": "<p>\n  Comes with a Grenade Launcher Underbarrel which cannot be removed. Both\n  weapons can fire non-Basic Ammunition.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Tsunami Arms Type-18": {
+      "name": "Tsunami Arms Type-18",
+      "description": "<p>\n  A high-impact grenade launcher. You can use a variety of grenades with this.\n</p>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Tsunami Arms Type-18-S": {
+      "name": "Tsunami Arms Type-18-S",
+      "description": "<p>\n  A high-impact grenade launcher equipped with Smartgun Link. You can use a\n  variety of grenades with this.\n</p>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Type-12 Police Pistol": {
+      "name": "Type-12 Police Pistol",
+      "description": "<p>\n  A pistol with low stopping power that comes with an integrated Smart Link, but\n  is incompatible with any\n  @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.nV0EYctCZSP41Cp0]{magazine upgrades}.\n</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "WAA Bullpup Assault Weapon": {
+      "name": "WAA Bullpup Assault Weapon",
+      "description": "<p>A sleek bullpup rifle that comes with an integrated Smartgun Link.</p>\n",
+      "dvTable": "DV Assault Rifle"
+    }
+  }
+}

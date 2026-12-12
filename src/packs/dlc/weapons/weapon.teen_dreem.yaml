@@ -1,0 +1,84 @@
+_id: eZM7VjirAA4bTsni
+_key: "!items!eZM7VjirAA4bTsni"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/dlc/weapons/teen-dreem.svg
+name: Teen Dreem
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - medPistol
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: false
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: destroyedBeyondRepair
+  damage: 2d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A compact SMG that can use <strong>Autofire</strong> or
+        <strong>Suppressive Fire</strong> as long as there are at least 2 bullets
+        left.
+      </p>
+      <p>
+        Using either <strong>Autofire</strong> or
+        <strong>Suppressive Fire</strong> well destroy the gun beyond repair.
+      </p>
+      <blockquote>
+        <p>This is an <strong>Exotic</strong> weapon.</p>
+        <p>
+          If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to
+          clear.
+        </p>
+      </blockquote>
+  dvTable: DV SMG
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 3
+    suppressiveFire: true
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 10
+    value: 0
+  price:
+    market: 20
+  quality: poor
+  revealed: true
+  rof: 1
+  sources:
+    - book: 12 Days of Gunmas
+      page: 6
+    - book: Danger Gal Dossier
+      page: 145
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Handgun
+  weaponType: smg
+type: weapon

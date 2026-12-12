@@ -1,0 +1,83 @@
+_id: dnfLVJnDKlEdLkpy
+_key: "!items!dnfLVJnDKlEdLkpy"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/dlc/weapons/big-dreem.svg
+name: Big Dreem
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - custom
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 2d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        Better hold tight! This weapon can only be fired in
+        <strong>Autofire</strong> mode. Once the trigger is pulled it won't stop until
+        the magazine is empty. If dropped the GM makes an
+        [[/r 1d10red+10 #Unattended Autofire Attack]]{Autofire Attack} roll at a
+        target of their choice.
+      </p>
+      <blockquote>
+        <p>This is an <strong>Exotic</strong> weapon.</p>
+        <p>
+          Can only load custom
+          @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.OCEWvjde4ZKq78ao]{Big Dreem Rounds},
+          sold separately.
+        </p>
+      </blockquote>
+  dvTable: DV SMG (Autofire)
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 3
+    suppressiveFire: true
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 30
+    value: 0
+  price:
+    market: 10
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Black Chrome+
+      page: 3
+    - book: Interface RED v4
+      page: 11
+  unarmedAutomaticCalculation: true
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Autofire
+  weaponType: smg
+type: weapon

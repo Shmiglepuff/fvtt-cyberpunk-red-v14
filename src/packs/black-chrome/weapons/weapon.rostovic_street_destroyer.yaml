@@ -1,0 +1,83 @@
+_id: s72mTsiZhAJHvLg5
+_key: "!items!s72mTsiZhAJHvLg5"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/Shotgun_poor.svg
+name: Rostović Street Destroyer
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - shotgunShell
+  attackmod: 0
+  brand: Rostović
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 3d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        The Rostović Ulični Uništitelj can only shoot shotgun <strong>Shells</strong>.
+        Fill the barrel with bits of scrap metal as an action to deal an extra 1d6
+        damage to your next shot.
+      </p>
+      <blockquote>
+        <p>
+          If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to
+          clear.
+        </p>
+        <p>
+          Incompatible with
+          @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.hGIBWetPmu8kxHwr]{magazine upgrades}
+          — Alternate Fire mode not supported.
+        </p>
+      </blockquote>
+  dvTable: DV Shotgun (Slug)
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+      - itemUpgrade
+    list: []
+    slots: 3
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 3
+    value: 0
+  price:
+    market: 1000
+  quality: poor
+  revealed: true
+  rof: 1
+  sources:
+    - book: Black Chrome
+      page: 117
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Shoulder Arms
+  weaponType: shotgun
+type: weapon

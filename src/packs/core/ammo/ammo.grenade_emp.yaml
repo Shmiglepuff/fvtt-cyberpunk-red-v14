@@ -1,0 +1,61 @@
+_id: iAEhmFnY7U26bKvN
+_key: "!items!iAEhmFnY7U26bKvN"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/ammo/grenade_emp.svg
+name: Grenade (EMP)
+ownership:
+  default: 0
+sort: 0
+system:
+  ablationValue: 1
+  amount: 1
+  brand: ""
+  concealable:
+    concealable: true
+    isConcealed: false
+  description:
+    value: |
+      <p>
+        On a hit, roll
+        [[/r 1d10red+@stats.tech+@skills.Cybertech #DV15 Cybertech]]{DV15 Cybertech}.
+        On a failure, 2 pieces of Cyberware or carried electronics (GM's choice) stop
+        working for 1 minute. Cyberlimbs hang loosely like a dismembered meat arm see
+        pg. 187.
+      </p>
+      <blockquote>
+        <p>
+          @UUID[Compendium.cyberpunk-red-core.other_macros.Macro.z8NN97JkdZUUFYud]{Get Random EMP'd Items}
+        </p>
+      </blockquote>
+  favorite: false
+  ignoredByBrowser: false
+  installLocation: mall
+  overrides:
+    autofire:
+      minimum: 3
+      mode: none
+      value: -1
+    crit:
+      bonus: 5
+      count: 2
+      override: false
+      threshold: 0
+    damage:
+      minimum: 1d6
+      mode: set
+      value: "0"
+  price:
+    market: 500
+  size: 0
+  sources:
+    - book: Cyberpunk RED
+      page: 345
+  type: emp
+  variety: grenade
+type: ammo

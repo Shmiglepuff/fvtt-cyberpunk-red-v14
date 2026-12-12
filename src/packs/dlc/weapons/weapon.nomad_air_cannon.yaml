@@ -1,0 +1,82 @@
+_id: EpnkbYJED7yNCwcy
+_key: "!items!EpnkbYJED7yNCwcy"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/dlc/weapons/nomad-air-cannon.svg
+name: Nomad Air Cannon
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - paintball
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 5d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        Rather than normal shotgun ammunition, this weapon fires whatever liquid is
+        placed into it.
+        @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.CiskMOqNs2y5axDS]{Acid} can
+        be purchased to reduce the SP of your target, or
+        @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.frnQaR6QRCqmSUZk]{Poison} and
+        @UUID[Compendium.cyberpunk-red-core.dlc_ammo.Item.oZCZLAUVwbWZnHgj]{Biotoxin}
+        can be used to reduce their HP.
+      </p>
+      <blockquote>
+        <p>This is an <strong>Exotic</strong> weapon.</p>
+      </blockquote>
+  dvTable: DV Shotgun (Slug)
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 1
+    value: 0
+  price:
+    market: 1000
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Woodchipper's Garage
+      page: 4
+    - book: Danger Gal Dossier
+      page: 145
+    - book: Interface RED v3
+      page: 28
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Shoulder Arms
+  weaponType: shotgun
+type: weapon

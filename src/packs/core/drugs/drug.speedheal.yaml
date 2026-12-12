@@ -1,0 +1,47 @@
+_id: 3xF0I3J9RnSxf4Ux
+_key: "!items!3xF0I3J9RnSxf4Ux"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/drugs/speedheal.svg
+name: Speedheal
+ownership:
+  default: 0
+sort: 0
+system:
+  amount: 1
+  brand: ""
+  concealable:
+    concealable: false
+    isConcealed: false
+  consumed: None
+  description:
+    value: |
+      <p>
+        Injecting a target with this pharmaceutical immediately causes them to heal HP
+        equal to [[/r @stats.body+@stats.will#Speedheal]]{BODY plus their WILL}.
+      </p>
+      <blockquote>
+        <p>
+          Pharmaceuticals must be administered by a trained <strong>Medtech</strong>
+        </p>
+        <p>
+          This effect does not work on <strong>Mortally Wounded</strong> targets, and
+          can only be used on a target once per day.
+        </p>
+      </blockquote>
+  equipped: owned
+  favorite: false
+  ignoredByBrowser: false
+  price:
+    market: 0
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 150
+  usage: toggled
+type: drug

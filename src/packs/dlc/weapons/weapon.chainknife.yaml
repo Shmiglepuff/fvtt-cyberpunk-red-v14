@@ -1,0 +1,179 @@
+_id: 2dYYGb00Ve96CBpS
+_key: "!items!2dYYGb00Ve96CBpS"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+    cprInstallTree:
+      - _id: 7JhArW5GcKRWDNPp
+        _stats:
+          compendiumSource: Item.XYrh9zPZUdVhFBP6
+          coreVersion: "13.351"
+          createdTime: 1795989022893
+          duplicateSource: null
+          exportSource: null
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1795989022893
+          systemId: cyberpunk-red-core
+          systemVersion: DUMMY_VALUE
+        effects: []
+        flags:
+          cyberpunk-red-core:
+            _migration:
+              current: 50
+              previous: null
+        folder: null
+        img: systems/cyberpunk-red-core/icons/dlc/upgrades/revved_up.svg
+        name: Revved Up
+        ownership:
+          default: 0
+        sort: 0
+        system:
+          ammoVariety: []
+          attackmod: 0
+          brand: ""
+          canIgnoreArmor: false
+          concealable:
+            concealable: false
+            isConcealed: false
+          critFailEffect: jammed
+          damage: 1d6
+          damageCrit:
+            bonus: 5
+            count: 2
+            threshold: 0
+          description:
+            value: >-
+              <p>You may rev up your ChainKnife as an action, granting you a +1
+              bonus to attacks and increasing your damage to
+              <strong>4d6</strong>. ChainKnife remains revved until it is
+              deactivated as an Action.</p>
+          favorite: false
+          fireModes:
+            autoFire: 0
+            suppressiveFire: false
+          handsReq: 0
+          ignoreArmorPercent: 0
+          ignoreBelowSP: 0
+          ignoredByBrowser: true
+          installLocation: mall
+          installedItems:
+            allowed: false
+            allowedTypes:
+              - itemUpgrade
+            list: []
+            slots: 3
+            usedSlots: 0
+          isElectronic: false
+          isRanged: false
+          magazine:
+            max: 0
+            value: 0
+          modifiers:
+            attackmod:
+              isSituational: true
+              onByDefault: true
+              type: modifier
+              value: 1
+            damage:
+              isSituational: false
+              onByDefault: false
+              type: override
+              value: null
+            magazine:
+              isSituational: false
+              onByDefault: false
+              type: modifier
+              value: null
+            rof:
+              isSituational: false
+              onByDefault: false
+              type: modifier
+              value: null
+            secondaryWeapon:
+              configured: false
+            slots:
+              isSituational: false
+              onByDefault: false
+              type: modifier
+              value: null
+          price:
+            market: 0
+          providesHardening: false
+          revealed: true
+          rof: 1
+          size: 0
+          sources:
+            - book: 12 Days of Gunmas
+              page: 3
+            - book: Danger Gal Dossier
+              page: 144
+          type: weapon
+          unarmedAutomaticCalculation: true
+          usage: toggled
+          usesType: magazine
+          weaponSkill: Handgun
+        type: itemUpgrade
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/Chainsaw_excellent.svg
+name: Chainknife
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: IMI
+  canIgnoreArmor: true
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 4d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>A loud motorized knife.</p>
+  dvTable: ""
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+    list:
+      - 7JhArW5GcKRWDNPp
+    slots: 0
+    usedSlots: 0
+  isRanged: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 500
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: 12 Days of Gunmas
+      page: 3
+    - book: Danger Gal Dossier
+      page: 144
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Melee Weapon
+  weaponType: vHeavyMelee
+type: weapon

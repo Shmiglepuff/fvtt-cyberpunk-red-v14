@@ -1,0 +1,91 @@
+_id: KwNqQrQpLzbhpDNR
+_key: "!items!KwNqQrQpLzbhpDNR"
+effects:
+  - _id: kN8ZSjESSuKrUSfU
+    _key: "!items.effects!KwNqQrQpLzbhpDNR.kN8ZSjESSuKrUSfU"
+    _stats:
+      compendiumSource: null
+      coreVersion: "13.351"
+      createdTime: null
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: null
+      modifiedTime: null
+      systemId: null
+      systemVersion: null
+    changes:
+      - key: bonuses.pathfinder
+        mode: 2
+        priority: null
+        value: "2"
+    description: ""
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            "0": netrun
+          situational:
+            "0":
+              isSituational: false
+              onByDefault: false
+    img: systems/cyberpunk-red-core/icons/compendium/programs/see_ya.svg
+    name: See Ya
+    origin: null
+    sort: 0
+    statuses: []
+    system: {}
+    tint: "#ffffff"
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/programs/see_ya.svg
+name: See Ya
+ownership:
+  default: 0
+sort: 0
+system:
+  atk: 0
+  blackIceType: antipersonnel
+  class: booster
+  damage:
+    blackIce: 1d6
+    standard: 1d6
+  def: 0
+  description:
+    value: |
+      <p>+2 to Pathfinder Checks while Rezzed.</p>
+  favorite: false
+  ignoredByBrowser: false
+  installLocation: mall
+  interface: 0
+  isRezzed: false
+  per: 0
+  price:
+    market: 20
+  prototypeActor: ""
+  revealed: true
+  rez:
+    max: 7
+    transactions: []
+    value: 7
+  size: 1
+  sources:
+    - book: Cyberpunk RED
+      page: 368
+  spd: 0
+  usage: rezzed
+type: program

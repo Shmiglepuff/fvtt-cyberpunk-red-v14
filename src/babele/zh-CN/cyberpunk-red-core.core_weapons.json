@@ -1,0 +1,508 @@
+{
+  "label": "Weapons",
+  "mapping": {
+    "dvTable": "system.dvTable"
+  },
+  "entries": {
+    "Air Pistol": {
+      "name": "Air Pistol",
+      "description": "<p>\n  Fires\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.XrmjWt5BvX6meuUs]{Paintballs}.\n  If loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.CiskMOqNs2y5axDS]{acid} it\n  is able to ablate armor by one with each hit.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Assault Rifle": {
+      "name": "Assault Rifle",
+      "description": "<p>A standard-issue assault rifle. </p>",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Assault Rifle (Excellent)": {
+      "name": "Assault Rifle (Excellent)",
+      "description": "<p>A standard-issue assault rifle.</p>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Assault Rifle (Poor)": {
+      "name": "Assault Rifle (Poor)",
+      "description": "<p>A standard-issue assault rifle.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Baseball Bat": {
+      "name": "Baseball Bat",
+      "description": "<p>A firmly weighted bat. A favourite weapon of the Baseball Furies. </p>",
+      "dvTable": ""
+    },
+    "Baseball Bat (Excellent)": {
+      "name": "Baseball Bat (Excellent)",
+      "description": "<p>A firmly weighted bat. A favourite weapon of the Baseball Furies.</p>\n",
+      "dvTable": ""
+    },
+    "Baseball Bat (Poor)": {
+      "name": "Baseball Bat (Poor)",
+      "description": "<p>A firmly weighted bat. A favourite weapon of the Baseball Furies.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Bow": {
+      "name": "Bow",
+      "description": "<p>A revitalized bow, reloaded as part of an Attack action.</p>",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Bow (Excellent)": {
+      "name": "Bow (Excellent)",
+      "description": "<p>A revitalized bow, reloaded as part of an Attack action.</p>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Bow (Poor)": {
+      "name": "Bow (Poor)",
+      "description": "<p>A revitalized bow, reloaded as part of an Attack action.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Chainsaw": {
+      "name": "Chainsaw",
+      "description": "<p>A portable, refuelable saw that runs on CHOOH2. Lasts about 2-3 hours on one tank. </p>",
+      "dvTable": ""
+    },
+    "Chainsaw (Excellent)": {
+      "name": "Chainsaw (Excellent)",
+      "description": "<p>\n  A portable, refuellable saw that runs on CHOOH<sup>2</sup>. Lasts about 2-3\n  hours on one tank.\n</p>\n",
+      "dvTable": ""
+    },
+    "Chainsaw (Poor)": {
+      "name": "Chainsaw (Poor)",
+      "description": "<p>\n  A portable, refuellable saw that runs on CHOOH<sup>2</sup>. Lasts about 2-3\n  hours on one tank.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Combat Knife": {
+      "name": "Combat Knife",
+      "description": "<p>A knife fit for the streets.</p>",
+      "dvTable": ""
+    },
+    "Combat Knife (Excellent)": {
+      "name": "Combat Knife (Excellent)",
+      "description": "<p>A knife fit for the streets.</p>\n",
+      "dvTable": ""
+    },
+    "Combat Knife (Poor)": {
+      "name": "Combat Knife (Poor)",
+      "description": "<p>A knife fit for the streets.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Constitutional Arms Hurricane Assault Weapon": {
+      "name": "Constitutional Arms Hurricane Assault Weapon",
+      "description": "<p>A double barrelled shotgun that takes 2 actions to reload.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Requires <strong>BODY</strong> 11 or higher to use unless the weapon is\n    mounted.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Crossbow": {
+      "name": "Crossbow",
+      "description": "<p>A standard crossbow, reloaded as part of an Attack action.</p>",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Crossbow (Excellent)": {
+      "name": "Crossbow (Excellent)",
+      "description": "<p>A standard crossbow, reloaded as part of an Attack action.</p>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Crossbow (Poor)": {
+      "name": "Crossbow (Poor)",
+      "description": "<p>A poor quality crossbow, reloaded as part of an Attack action.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Bows & Crossbows"
+    },
+    "Crowbar": {
+      "name": "Crowbar",
+      "description": "<p>Useful as both a tool and a weapon. A rod of iron with split wedges on the ends. </p>",
+      "dvTable": ""
+    },
+    "Crowbar (Excellent)": {
+      "name": "Crowbar (Excellent)",
+      "description": "<p>\n  Useful as both a tool and a weapon. A rod of iron with split wedges on the\n  ends.\n</p>\n",
+      "dvTable": ""
+    },
+    "Crowbar (Poor)": {
+      "name": "Crowbar (Poor)",
+      "description": "<p>\n  Useful as both a tool and a weapon. A rod of iron with split wedges on the\n  ends.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Dartgun": {
+      "name": "Dartgun",
+      "description": "<p>A springloaded weapon that launches non-basic Arrows.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Flamethrower": {
+      "name": "Flamethrower",
+      "description": "<p>\n  Fill a 6x6m/yds area with flames using the\n  <strong>Heavy Weapons</strong> skill.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Can only load\n    @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.MdA5gBfCKbBuHGof]{Shotgun Shell (Incendiary)}\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Grenade Launcher": {
+      "name": "Grenade Launcher",
+      "description": "<p>A high-impact grenade launcher. You can use a variety of grenades with this. </p>",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Grenade Launcher (Excellent)": {
+      "name": "Grenade Launcher (Excellent)",
+      "description": "<p>\n  A high-impact grenade launcher. You can use a variety of grenades with this.\n</p>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Grenade Launcher (Poor)": {
+      "name": "Grenade Launcher (Poor)",
+      "description": "<p>\n  A high-impact grenade launcher. You can use a variety of grenades with this.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Heavy Melee": {
+      "name": "Heavy Melee",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Heavy Melee (Excellent)": {
+      "name": "Heavy Melee (Excellent)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Heavy Melee (Poor)": {
+      "name": "Heavy Melee (Poor)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Heavy Pistol": {
+      "name": "Heavy Pistol",
+      "description": "<p>A pistol with moderate stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Heavy Pistol (Excellent)": {
+      "name": "Heavy Pistol (Excellent)",
+      "description": "<p>A pistol with moderate stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Heavy Pistol (Poor)": {
+      "name": "Heavy Pistol (Poor)",
+      "description": "<p>A pistol with moderate stopping power.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Heavy SMG": {
+      "name": "Heavy SMG",
+      "description": "<p>A large bulky SMG.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Heavy SMG (Excellent)": {
+      "name": "Heavy SMG (Excellent)",
+      "description": "<p>A large bulky SMG.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "Heavy SMG (Poor)": {
+      "name": "Heavy SMG (Poor)",
+      "description": "<p>A large bulky SMG.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV SMG"
+    },
+    "Helicopter Blades": {
+      "name": "Helicopter Blades",
+      "description": "<p>Taken from a derelict aircraft, these blades are capable of slicing most things easily. </p>",
+      "dvTable": ""
+    },
+    "Helicopter Blades (Excellent)": {
+      "name": "Helicopter Blades (Excellent)",
+      "description": "<p>\n  Taken from a derelict aircraft, these blades are capable of slicing most\n  things easily.\n</p>\n",
+      "dvTable": ""
+    },
+    "Helicopter Blades (Poor)": {
+      "name": "Helicopter Blades (Poor)",
+      "description": "<p>\n  Taken from a derelict aircraft, these blades are capable of slicing most\n  things easily.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Kendachi Mono-Three": {
+      "name": "Kendachi Mono-Three",
+      "description": "<p>A high-tech katana that is able to ignore any armor below SP11.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Lead Pipe": {
+      "name": "Lead Pipe",
+      "description": "<p>A hollow cylinder, typically made of metal or fiberglass. It may have conveyed fluids once. </p>",
+      "dvTable": ""
+    },
+    "Lead Pipe (Excellent)": {
+      "name": "Lead Pipe (Excellent)",
+      "description": "<p>\n  A hollow cylinder, typically made of metal or fiberglass. It may have conveyed\n  fluids once.\n</p>\n",
+      "dvTable": ""
+    },
+    "Lead Pipe (Poor)": {
+      "name": "Lead Pipe (Poor)",
+      "description": "<p>\n  A hollow cylinder, typically made of metal or fiberglass. It may have conveyed\n  fluids once.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Light Melee": {
+      "name": "Light Melee",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Light Melee (Excellent)": {
+      "name": "Light Melee (Excellent)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Light Melee (Poor)": {
+      "name": "Light Melee (Poor)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Machete": {
+      "name": "Machete",
+      "description": "<p>A long-bladed knife with a variety of uses. Known to be a favourite to some gangs of Night City. </p>",
+      "dvTable": ""
+    },
+    "Machete (Excellent)": {
+      "name": "Machete (Excellent)",
+      "description": "<p>\n  A long-bladed knife with a variety of uses. Known to be a favourite to some\n  gangs of Night City.\n</p>\n",
+      "dvTable": ""
+    },
+    "Machete (Poor)": {
+      "name": "Machete (Poor)",
+      "description": "<p>\n  A long-bladed knife with a variety of uses. Known to be a favourite to some\n  gangs of Night City.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Malorian Arms 3516": {
+      "name": "Malorian Arms 3516",
+      "description": "<p>\n  Manufactured by a legend for a legend. Comes with a Smartgun Link that cannot\n  be uninstalled.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Martial Arts": {
+      "name": "Martial Arts",
+      "description": "<p>Throwing hands, does ignore half armor.</p>\n<blockquote>\n  <p>\n    <em\n      >Configure the correct skill before use — Martial Arts skills can be found\n      in Compendiums</em\n    >\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Medium Melee": {
+      "name": "Medium Melee",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Medium Melee (Excellent)": {
+      "name": "Medium Melee (Excellent)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Medium Melee (Poor)": {
+      "name": "Medium Melee (Poor)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Medium Pistol": {
+      "name": "Medium Pistol",
+      "description": "<p>A pistol with low stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Medium Pistol (Excellent)": {
+      "name": "Medium Pistol (Excellent)",
+      "description": "<p>A pistol with low stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Medium Pistol (Poor)": {
+      "name": "Medium Pistol (Poor)",
+      "description": "<p>A pistol with low stopping power.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Microwaver": {
+      "name": "Microwaver",
+      "description": "<p>\n  Causes cyberware or electrical components to be rendered inoperable for 1\n  minute unless the target passes a\n  [[/r 1d10red+@stats.tech+@skills.cybertech #DV15 Cybertech]]{DV15 Cybertech}\n  check.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    <em\n      >Select target token and use\n      @UUID[Compendium.cyberpunk-red-core.other_macros.Macro.z8NN97JkdZUUFYud]{Get EMP'd Items}\n      to determine what items are affected.</em\n    >\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Militech \"Cowboy\" U-56 Grenade Launcher": {
+      "name": "Militech \"Cowboy\" U-56 Grenade Launcher",
+      "description": "<p>A double barrelled Grenade Launcher that takes 2 turns to reload.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Requires <strong>BODY</strong> 11 or higher to use unless the weapon is\n    mounted.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Naginata": {
+      "name": "Naginata",
+      "description": "<p>A japanese wooden pole with a curved blade on one side. Favoured by Arasaka tactical teams for close engagements. </p>",
+      "dvTable": ""
+    },
+    "Naginata (Excellent)": {
+      "name": "Naginata (Excellent)",
+      "description": "<p>\n  A japanese wooden pole with a curved blade on one side. Favoured by Arasaka\n  tactical teams for close engagements.\n</p>\n",
+      "dvTable": ""
+    },
+    "Naginata (Poor)": {
+      "name": "Naginata (Poor)",
+      "description": "<p>\n  A japanese wooden pole with a curved blade on one side. Favoured by Arasaka\n  tactical teams for close engagements.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Rhinemetall EMG-86 Railgun": {
+      "name": "Rhinemetall EMG-86 Railgun",
+      "description": "<p>\n  A very heavy rifle fired with the <strong>Heavy Weapons</strong> skill that\n  ignores any armor below SP11. Reloading this behemoth takes 2 actions and\n  Aimed or Autofire shots cannot be made with this weapon.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Requires <strong>BODY</strong> 11 or higher to use unless the weapon is\n    mounted.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Rocket Launcher": {
+      "name": "Rocket Launcher",
+      "description": "<p>Bring out the big guns. This rocket launcher will do some damage. </p>",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Rocket Launcher (Excellent)": {
+      "name": "Rocket Launcher (Excellent)",
+      "description": "<p>Bring out the big guns. This rocket launcher will do some damage.</p>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Rocket Launcher (Poor)": {
+      "name": "Rocket Launcher (Poor)",
+      "description": "<p>Bring out the big guns. This rocket launcher will do some damage.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Rocket Launcher"
+    },
+    "Shotgun": {
+      "name": "Shotgun",
+      "description": "<p>An all-purpose shotgun. </p>",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Shotgun (Excellent)": {
+      "name": "Shotgun (Excellent)",
+      "description": "<p>An all-purpose shotgun.</p>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Shotgun (Poor)": {
+      "name": "Shotgun (Poor)",
+      "description": "<p>An all-purpose shotgun.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Shrieker": {
+      "name": "Shrieker",
+      "description": "<p>\n  A high tech acoustic disruptor designed to neutralize crowd coordination. Both\n  shooter and target must beat a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{DV15 Resist Torture/Drugs}\n  check or suffer the\n  @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.qRkCxq0KTuBnw2wj]{Damaged Ear}\n  critical injury.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Sledgehammer": {
+      "name": "Sledgehammer",
+      "description": "<p>A large mallet-like object with a flat metal head which distributes impacted force over a wide area. </p>",
+      "dvTable": ""
+    },
+    "Sledgehammer (Excellent)": {
+      "name": "Sledgehammer (Excellent)",
+      "description": "<p>\n  A large mallet-like object with a flat metal head which distributes impacted\n  force over a wide area.\n</p>\n",
+      "dvTable": ""
+    },
+    "Sledgehammer (Poor)": {
+      "name": "Sledgehammer (Poor)",
+      "description": "<p>\n  A large mallet-like object with a flat metal head which distributes impacted\n  force over a wide area.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "SMG": {
+      "name": "SMG",
+      "description": "<p>A compact SMG.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "SMG (Excellent)": {
+      "name": "SMG (Excellent)",
+      "description": "<p>A compact SMG.</p>\n",
+      "dvTable": "DV SMG"
+    },
+    "SMG (Poor)": {
+      "name": "SMG (Poor)",
+      "description": "<p>A compact SMG.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV SMG"
+    },
+    "Sniper Rifle": {
+      "name": "Sniper Rifle",
+      "description": "<p>A sniper rifle ideal for long-distance shots.</p>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Sniper Rifle (Excellent)": {
+      "name": "Sniper Rifle (Excellent)",
+      "description": "<p>A sniper rifle ideal for long-distance shots.</p>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Sniper Rifle (Poor)": {
+      "name": "Sniper Rifle (Poor)",
+      "description": "<p>A sniper rifle ideal for long-distance shots.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Sniper Rifle"
+    },
+    "Spiked Bat": {
+      "name": "Spiked Bat",
+      "description": "<p>An advancement over a regular bat. A number of nails have been hammered through towards the tip. </p>",
+      "dvTable": ""
+    },
+    "Spiked Bat (Excellent)": {
+      "name": "Spiked Bat (Excellent)",
+      "description": "<p>\n  An advancement over a regular bat. A number of nails have been hammered\n  through towards the tip.\n</p>\n",
+      "dvTable": ""
+    },
+    "Spiked Bat (Poor)": {
+      "name": "Spiked Bat (Poor)",
+      "description": "<p>\n  An advancement over a regular bat. A number of nails have been hammered\n  through towards the tip.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Stun Baton": {
+      "name": "Stun Baton",
+      "description": "<p>\n  The target is knocked <strong>Unconscious</strong> if damage dealt would\n  reduce them to under 1 HP. Doesn't cause Critical Injuries or ablate armor.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Stun Gun": {
+      "name": "Stun Gun",
+      "description": "<p>\n  The target is knocked <strong>Unconscious</strong> if damage dealt would\n  reduce them to under 1 HP. Doesn't cause Critical Injuries or ablate armor.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Sword": {
+      "name": "Sword",
+      "description": "<p>A bladed, hilted weapon. Specifically designed for cutting or thrusting. </p>",
+      "dvTable": ""
+    },
+    "Sword (Excellent)": {
+      "name": "Sword (Excellent)",
+      "description": "<p>A bladed, hilted weapon. Specifically designed for cutting or thrusting.</p>\n",
+      "dvTable": ""
+    },
+    "Sword (Poor)": {
+      "name": "Sword (Poor)",
+      "description": "<p>A bladed, hilted weapon. Specifically designed for cutting or thrusting.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Thrown Weapon": {
+      "name": "Thrown Weapon",
+      "description": "<p>\n  A basic lob or pitch of an object. Use an Action to make a Ranged Attack at up\n  to 25m/yds. Targets can choose to Dodge your throw if they can Dodge bullets.\n  Melee weapons deal their base damage, but don't penetrate half SP.\n</p>\n<blockquote>\n  <p>Load grenades and other thrown objects into this weapon.</p>\n</blockquote>\n",
+      "dvTable": "DV Thrown Weapon"
+    },
+    "Tomahawk": {
+      "name": "Tomahawk",
+      "description": "<p>A light axe that can be thrown. </p>",
+      "dvTable": ""
+    },
+    "Tomahawk (Excellent)": {
+      "name": "Tomahawk (Excellent)",
+      "description": "<p>A light axe that can be thrown.</p>\n",
+      "dvTable": ""
+    },
+    "Tomahawk (Poor)": {
+      "name": "Tomahawk (Poor)",
+      "description": "<p>A light axe that can be thrown.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Tsunami Arms Helix": {
+      "name": "Tsunami Arms Helix",
+      "description": "<p>\n  A heavy machine gun that requires 2 actions to reload and cannot make single\n  shot attacks.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Requires <strong>BODY</strong> 11 or higher to use unless the weapon is\n    mounted.\n  </p>\n  <p>\n    Uses 20 bullets with each attack — No automation provided. Users can roll a\n    second autofire attack to expend additional ammo.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle (Autofire)"
+    },
+    "Unarmed": {
+      "name": "Unarmed",
+      "description": "<p>Throwing hands, does not ignore half armor.</p>",
+      "dvTable": ""
+    },
+    "Very Heavy Melee": {
+      "name": "Very Heavy Melee",
+      "description": "<p>\n  A generic stand-in for any Very Heavy Melee Weapon that doesn't exist as a\n  stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Very Heavy Melee (Excellent)": {
+      "name": "Very Heavy Melee (Excellent)",
+      "description": "<p>\n  A generic stand-in for any Excellent Quality Very Heavy Melee Weapon that\n  doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Very Heavy Melee (Poor)": {
+      "name": "Very Heavy Melee (Poor)",
+      "description": "<p>\n  A generic stand-in for any Poor Quality Very Heavy Melee Weapon that doesn't\n  exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Very Heavy Pistol": {
+      "name": "Very Heavy Pistol",
+      "description": "<p>A pistol with excellent stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Very Heavy Pistol (Excellent)": {
+      "name": "Very Heavy Pistol (Excellent)",
+      "description": "<p>A pistol with excellent stopping power.</p>\n",
+      "dvTable": "DV Pistol"
+    },
+    "Very Heavy Pistol (Poor)": {
+      "name": "Very Heavy Pistol (Poor)",
+      "description": "<p>A pistol with excellent stopping power.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Pistol"
+    }
+  }
+}

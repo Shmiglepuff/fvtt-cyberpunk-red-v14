@@ -1,0 +1,74 @@
+_id: hW4eIbo01Hx2Jnc2
+_key: "!items!hW4eIbo01Hx2Jnc2"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/martial_arts.svg
+name: Martial Arts
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: true
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 1d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>Throwing hands, does ignore half armor.</p>
+      <blockquote>
+        <p>
+          <em
+            >Configure the correct skill before use — Martial Arts skills can be found
+            in Compendiums</em
+          >
+        </p>
+      </blockquote>
+  dvTable: ""
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: false
+    allowedTypes:
+      - itemUpgrade
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 0
+  quality: standard
+  revealed: true
+  rof: 2
+  sources:
+    - book: Cyberpunk RED
+      page: 178
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Brawling
+  weaponType: martialArts
+type: weapon

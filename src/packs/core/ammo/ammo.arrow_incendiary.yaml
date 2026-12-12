@@ -1,0 +1,55 @@
+_id: eRpD2JusdqIHCN7f
+_key: "!items!eRpD2JusdqIHCN7f"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/ammo/bow_incendiary.svg
+name: Arrow (Incendiary)
+ownership:
+  default: 0
+sort: 0
+system:
+  ablationValue: 1
+  amount: 10
+  brand: ""
+  concealable:
+    concealable: true
+    isConcealed: false
+  description:
+    value: |
+      <p>
+        If damage dealt to target they are set <strong>On Fire (Mild)</strong>. Target
+        takes 2 damage to HP at end of their turn unless they use action to extinguish
+        flames.
+      </p>
+      <blockquote><p>Fire effects do not stack.</p></blockquote>
+  favorite: false
+  ignoredByBrowser: false
+  installLocation: mall
+  overrides:
+    autofire:
+      minimum: 3
+      mode: none
+      value: -1
+    crit:
+      bonus: 5
+      count: 2
+      override: false
+      threshold: 0
+    damage:
+      minimum: 1d6
+      mode: none
+      value: 3d6
+  price:
+    market: 100
+  size: 0
+  sources:
+    - book: Cyberpunk RED
+      page: 346
+  type: incendiary
+  variety: arrow
+type: ammo

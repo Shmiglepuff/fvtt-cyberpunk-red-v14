@@ -1,0 +1,165 @@
+_id: WzgaetvvHUQeD19B
+_key: "!items!WzgaetvvHUQeD19B"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+    cprInstallTree:
+      - _id: jafPPihVXLEd3G7h
+        _stats:
+          compendiumSource: Compendium.cyberpunk-red-core.core_cyberware.Item.CgBrO0lr5fXzvcVY
+          coreVersion: "13.351"
+          createdTime: 1796583139271
+          duplicateSource: null
+          exportSource: null
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1796583192715
+          systemId: cyberpunk-red-core
+          systemVersion: DUMMY_VALUE
+        effects: []
+        flags:
+          cyberpunk-red-core:
+            _migration:
+              current: 50
+              previous: "42"
+        folder: null
+        img: systems/cyberpunk-red-core/icons/compendium/cyberware/meathand.svg
+        name: Meat Hand
+        ownership:
+          default: 0
+        sort: 400000
+        system:
+          ammoVariety: []
+          attackmod: 0
+          brand: ""
+          canIgnoreArmor: true
+          concealable:
+            concealable: false
+            isConcealed: false
+          core: false
+          critFailEffect: jammed
+          damage: 1d6
+          damageCrit:
+            bonus: 5
+            count: 2
+            threshold: 0
+          description:
+            value: <p>Looks like a normal hand for the most part.</p>
+          dvTable: ""
+          favorite: false
+          fireModes:
+            autoFire: 0
+            suppressiveFire: false
+          humanityLoss:
+            roll: "0"
+            static: 0
+          ignoreArmorPercent: 50
+          ignoreBelowSP: 0
+          ignoredByBrowser: true
+          installLocation: notApplicable
+          installedItems:
+            allowed: false
+            allowedTypes:
+              - itemUpgrade
+            list: []
+            slots: 0
+            usedSlots: 0
+          isElectronic: false
+          isFoundational: false
+          isRanged: false
+          isWeapon: false
+          magazine:
+            max: 0
+            value: 0
+          price:
+            market: 0
+          providesHardening: false
+          revealed: true
+          rof: 1
+          size: 0
+          sources:
+            - book: Cyberpunk RED
+              page: 364
+          type: cyberArm
+          unarmedAutomaticCalculation: true
+          usage: toggled
+          usesType: magazine
+          weaponSkill: Archery
+          weaponType: assaultRifle
+        type: cyberware
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/cyberware/meatarm.svg
+name: Meat Arm
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: true
+  concealable:
+    concealable: false
+    isConcealed: false
+  core: false
+  critFailEffect: jammed
+  damage: 1d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>A normal organic arm.</p>
+      <blockquote>
+        <p>
+          Can support attachments like a
+          @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.BUKAOysOkAkwaRqo]{Standard Hand}
+          or other weapons &amp; tools that can be installed into a meat arm.
+        </p>
+      </blockquote>
+  dvTable: ""
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  humanityLoss:
+    roll: "0"
+    static: 0
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installLocation: notApplicable
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - cyberware
+    list:
+      - jafPPihVXLEd3G7h
+    slots: 1
+    usedSlots: 0
+  isElectronic: false
+  isFoundational: true
+  isRanged: false
+  isWeapon: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 0
+  providesHardening: false
+  revealed: true
+  rof: 1
+  size: 0
+  sources:
+    - book: Cyberpunk RED
+      page: 364
+  type: cyberArm
+  unarmedAutomaticCalculation: true
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Archery
+  weaponType: assaultRifle
+type: cyberware

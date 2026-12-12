@@ -1,0 +1,263 @@
+{
+  "label": "Verbesserungen",
+  "mapping": {
+    "dvTable": "system.dvTable"
+  },
+  "entries": {
+    "Armored Chassis": {
+      "name": "Gepanzertes Chassis",
+      "description": "<p>Armors the vehicle to SP13. Doesn't affect the glass.</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 5</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "AV-4 Engine Upgrade": {
+      "name": "AV-4-Triebwerk",
+      "description": "<p>\n  Adds Aerodyne thrusters to the vehicle, allowing flight. While flying the\n  vehicle has a narrative speed of 200MPH / 322KPH, and a combat speed of 40.\n  The vehicle must be piloted using the <strong>Pilot Air Vehicle</strong> skill\n  while mid-air.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 7</p>\n  <p><strong>Availability:</strong> All Land Vehicles</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Backup Drive": {
+      "name": "Datensicherungslaufwerk",
+      "description": "<p>\n  Saves non-Black ICE <strong>Programs</strong> when destroyed. These programs\n  can be re-installed by a <strong>Netrunner</strong> as a meat action.\n</p>\n<blockquote>\n  <p>No automation provided — Does not prevent item deletion!</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Bayonet": {
+      "name": "Bajonett",
+      "description": "<p>\n  An old idea that still works just as good; lets you use your gun as a\n  @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.hvxl5hrwWBPZmSwF]{Light Melee}\n  weapon. While attached, the weapon can't be concealed under clothing.\n</p>\n",
+      "dvTable": ""
+    },
+    "Bulletproof Glass": {
+      "name": "Panzerglas",
+      "description": "<p>\n  All glass on the vehicle is now considered cover with 15 HP. Can be taken a\n  second time to upgrade to 30HP. All windows take damage individually. Refer to\n  the cover rules in CP:R, pg. 182.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Combat Plow": {
+      "name": "Kampfpflug",
+      "description": "<p>\n  When you ram something with the front of your vehicle, your vehicle doesn't\n  take damage and nobody inside suffers from the\n  @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.e5wyX6r4Tem6bNwQ]{Whiplash}\n  critical injury. You deal [[/r 2d6dmg #Bonus Ramming Damage]]{2d6} additional\n  ramming damage if your vehicle was boosted by\n  @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.LlcUvcVoCD6SeKOk]{NOS}\n  on the turn you ram the object.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p>\n    <strong>Availability:</strong> All Land and Sea Vehicles, except Bikes and\n    Jetskis.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Communications Center": {
+      "name": "Kommunikationszentrum",
+      "description": "<p>\n  Touchscreen console that functions as an\n  @UUID[Compendium.cyberpunk-red-core.core_gear.Item.GqYz689ddSKQHMen]{Agent},\n  along with a storage unit containing the following items:\n</p>\n<ul>\n  <li>\n    <p>\n      @UUID[Compendium.cyberpunk-red-core.core_gear.Item.Lo7rXsc5ToQf2KlN]{Audio Recorder}\n    </p>\n  </li>\n  <li>\n    <p>\n      @UUID[Compendium.cyberpunk-red-core.core_gear.Item.sMAZKb9ErPoQJ1vV]{Radio Scanner/Music Player}\n    </p>\n  </li>\n  <li>\n    <p>\n      @UUID[Compendium.cyberpunk-red-core.core_gear.Item.DO2Nzq3dw0R72dpm]{Radio Communicators}\n      x6\n    </p>\n  </li>\n  <li>\n    <p>\n      @UUID[Compendium.cyberpunk-red-core.core_gear.Item.CLaUNQ7cqa05XfFg]{Scrambler/Descramblers}\n      x6\n    </p>\n  </li>\n  <li>\n    <p>\n      @UUID[Compendium.cyberpunk-red-core.core_gear.Item.QIHx5oQOirtTlAaD]{Homing tracer}\n      &amp;\n      @UUID[Compendium.cyberpunk-red-core.core_gear.Item.IqXTqNGBmSuigIWv]{Tracer Button}\n      x6\n    </p>\n  </li>\n</ul>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Deployable Spike Strip": {
+      "name": "Entfaltbares Nagelband",
+      "description": "<p>\n  As an Action, the driver can deploy a spike strip. While deployed, any closely\n  trailing vehicles with tires must make a\n  [[/r 1d10red+@stats.ref+@skills.driveLandVehicle #DV17 Drive Land Vehicle]]{DV17 Drive Land Vehicle}\n  check. On a failure, their vehicle takes\n  [[/r 4d6dmg #Weak Point Damage]]{4d6} damage as if hitting a weak point.\n  Replacement spike strips cost 10eb.\n</p>\n<p>\n  You may install this upgrade multiple times, each upgrade increases the amount\n  of spike strips that can be deployed before the system requires reloading, and\n  it cannot be reloaded while the vehicle is moving.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p><strong>Availability:</strong> All Groundcars</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "DNA Lock": {
+      "name": "DNS-Schloss",
+      "description": "<p>\n  Uses biometrics to lock the cyberdeck. Requires a\n  [[/r 1d10red+@stats.tech+@skills.electronicsAndSecurityTech #DV17 Electronics/Security Tech]]{DV17 Electronics/Security Tech}\n  check to crack.\n</p>\n",
+      "dvTable": ""
+    },
+    "Drum Magazine (Assault Rifle)": {
+      "name": "Trommelmagazin (Sturmgewehr)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 45 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Drum Magazine (Grenade Launcher)": {
+      "name": "Trommelmagazin (Granatwerfer)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 6 Granaten.</p>",
+      "dvTable": ""
+    },
+    "Drum Magazine (Heavy Pistol)": {
+      "name": "Trommelmagazin (Schwere Pistole)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 28 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Drum Magazine (Heavy SMG)": {
+      "name": "Trommelmagazin (Schwere MP)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 60 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Drum Magazine (Medium Pistol)": {
+      "name": "Trommelmagazin (Mittelschwere Pistole)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 36 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Drum Magazine (Rocket Launcher)": {
+      "name": "Trommelmagazin (Raketenwerfer)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 3 Raketen. Viel Boom!</p>",
+      "dvTable": ""
+    },
+    "Drum Magazine (Shotgun)": {
+      "name": "Trommelmagazin (Flinte)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 16 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Drum Magazine (SMG)": {
+      "name": "Trommelmagazin (MP)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 50 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Drum Magazine (Sniper Rifle)": {
+      "name": "Trommelmagazin (Scharfschützengewehr)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 12 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Drum Magazine (Very Heavy Pistol)": {
+      "name": "Trommelmagazin (Sehr Schwere Pistole)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 28 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Enhanced Interface Plug Integration": {
+      "name": "Verbesserte Interface-Buchsenintegrierung",
+      "description": "<p>\n  While using\n  @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.KofoAolDFb3rvpbL]{Interface Plugs}\n  to drive this vehicle, if you have a REF 8 or higher and you, a passenger, or\n  your bike are the target of an attack, you can attempt to dodge as you would\n  on foot.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 5</p>\n  <p><strong>Availability:</strong> All Bikes</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Extended Magazine (Assault Rifle)": {
+      "name": "Erweitertes Magazin (Sturmgewehr)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 35 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Extended Magazine (Grenade Launcher)": {
+      "name": "Erweitertes Magazin (Granatwerfer)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 4 Granaten.</p>",
+      "dvTable": ""
+    },
+    "Extended Magazine (Heavy Pistol)": {
+      "name": "Erweitertes Magazin (Schwere Pistole)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 14 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Extended Magazine (Heavy SMG)": {
+      "name": "Erweitertes Magazin (Schwere MP)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 50 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Extended Magazine (Medium Pistol)": {
+      "name": "Erweitertes Magazin (Mittelschwere Pistole)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 18 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Extended Magazine (Rocket Launcher)": {
+      "name": "Erweitertes Magazin (Raketenwerfer)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 2 Raketen.</p>",
+      "dvTable": ""
+    },
+    "Extended Magazine (Shotgun)": {
+      "name": "Erweitertes Magazin (Flinte)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 8 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Extended Magazine (SMG)": {
+      "name": "Erweitertes Magazin (MP)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 40 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Extended Magazine (Sniper Rifle)": {
+      "name": "Erweitertes Magazin (Scharfschützengewehr)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 8 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Extended Magazine (Very Heavy Pistol)": {
+      "name": "Erweitertes Magazin (Sehr Schwere Pistole)",
+      "description": "<p>Vergrößert das Magazin auf sagenhafte 14 Schuss.</p>",
+      "dvTable": ""
+    },
+    "Grenade Launcher Underbarrel": {
+      "name": "Granatwerferunterlauf",
+      "description": "<p>\n  Functions like a single shot\n  @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.KgqUdz9Fs55747gv]{Grenade Launcher}.\n</p>\n<blockquote>\n  <p>While attached, the weapon can't be concealed under clothing.</p>\n</blockquote>\n",
+      "dvTable": "SG Granatwerfer"
+    },
+    "Hardened Circuitry": {
+      "name": "Schaltkreisabschirmung",
+      "description": "<p>Ein Cyberdeck mit Schaltkreisabschirmung kann durch EMP-Effekte, wie Mikrowellenimpulse, oder die Effekte von Nicht-Schwarzes-ICE-Programmen nicht zeitweise abgeschaltet, außer Betrieb gesetzt oder zerstört werden.</p>",
+      "dvTable": ""
+    },
+    "Heavy Chassis": {
+      "name": "Schweres Chassis",
+      "description": "<p>\n  Adds 20 SDP to the vehicle. This doesn't affect the glass, and vehicle can now\n  tow up to 10 tons.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p>\n    <strong>Availability:</strong> All Vehicles except Bikes Jetskis and\n    Gyrocopters\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Housing Capacity": {
+      "name": "Wohnraum",
+      "description": "<p>\n  When installed onto a Groundcar or AV-4, it adds a sleeping area with 1 bed, a\n  toilet, a shower, and a small kitchen to the vehicle. When installed into a\n  Cabin Cruiser, Yacht, or Aerozep, it adds one room to the vehicle.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p>\n    <strong>Availability:</strong> Aerozep, AV-4, Cabin Cruiser, Groundcars,\n    Yachts\n  </p>\n  <p>\n    Requires a\n    @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.YRDJbfFA4knBhApR]{Heavy Chassis}\n    on a Compact Groundcar and High Performance Groundcar.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Hover Upgrade": {
+      "name": "Schwebeflug",
+      "description": "<p>\n  Adds fans onto the vehicle that allow it to traverse water at a narrative\n  speed of 15 MPH/ 24KPH while hovering, and a combat speed of 10.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 5</p>\n  <p><strong>Availability:</strong> All Land Vehicles</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Infrared Nightvision Scope": {
+      "name": "Infrarot-Nachtsicht-Zielfernrohr",
+      "description": "<p>Reduziert die Mali auf 0, denen du üblicherweise unterliegst wenn du auf ein Ziel schießt, das teilweise durch Dunkelheit, Rauch, Nebel und so weiter verdeckt ist.</p>",
+      "dvTable": ""
+    },
+    "Insulated Wiring": {
+      "name": "Kabelisolierung",
+      "description": "<p>\n  Cyberdeck and user clothing cannot catch fire from\n  <strong>Program</strong> effects.\n</p>\n",
+      "dvTable": ""
+    },
+    "KRASH Barrier": {
+      "name": "KRASH-Barriere",
+      "description": "<p>\n  Cyberdeck is immune to effects that force the <strong>Netrunner</strong> to\n  <strong>Jack Out</strong> (safely or unsafely).\n</p>\n",
+      "dvTable": ""
+    },
+    "NOS": {
+      "name": "NOS",
+      "description": "<p>\n  Adds a tank of nitrous oxide to the vehicle. Allows you to use your Action to\n  use an additional <strong>Move Action</strong> while driving. You may install\n  this upgrade multiple times, each upgrade adds an additional tank and each\n  tank may be used once per day.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Onboard Flamethrower": {
+      "name": "Eingebauter Flammenwerfer",
+      "description": "<p>\n  A\n  @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.qAqYtbD1yFgQNelR]{Flamethrower}\n  that can be mounted facing the front, side or back of the vehicle. The driver\n  may fire it using an Action. It cannot be reloaded while driving, and cannot\n  accept weapon attachments.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n  <p>You may install this upgrade multiple times.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Onboard Machine Gun": {
+      "name": "Eingebautes Maschinengewehr",
+      "description": "<p>\n  An\n  @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.QrQNdHTuEDxrfIxS]{Assault Rifle}\n  with a 30 round capacity and only capable of <strong>Autofire</strong>, that\n  can be mounted facing the front of the vehicle. The driver may fire it using\n  an Action, cannot be reloaded while driving and cannot accept weapon\n  attachments.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n  <p>You may install this upgrade multiple times.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Onboard Melee Weapon": {
+      "name": "Eingebaute Nahkampfwaffe",
+      "description": "<p>\n  A\n  @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.PxOjhUUs7cRULv75]{Very Heavy Melee Weapon}\n  that can be mounted facing the front, side or back of the vehicle. The driver\n  may attack with it using an Action. The weapon cannot be removed.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n  <p>You may install this upgrade multiple times.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Onboard Rocket Pod": {
+      "name": "Eingebauter Raketensockel",
+      "description": "<p>\n  A\n  @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.Fl6F6x2PstAthge7]{Rocket Launcher}\n  with a drum of three rockets, that can be mounted facing the front of the\n  vehicle. The driver may fire it using an Action. It cannot be reloaded while\n  driving, and cannot accept weapon attachments.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 5</p>\n  <p>\n    <strong>Availability:</strong> All Vehicles except Bikes, Jetskis and\n    Gyrocopters\n  </p>\n  <p>\n    You may install this upgrade multiple times — Requires\n    @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.YRDJbfFA4knBhApR]{Heavy Chassis}.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Range Upgrade": {
+      "name": "Reichweitenverbesserung",
+      "description": "<p>Ein Cyberdeck mit einer Reichweitenaufrüstung kann sich mit einem Zugangspunkt verbinden, der bis zu 8 Meter entfernt ist.</p>",
+      "dvTable": ""
+    },
+    "Seating Upgrade": {
+      "name": "Sitzaufrüstung",
+      "description": "<p>\n  Can be installed as an external sidecar, they may also be installed as ejector\n  seats with removable parachutes.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n  <p>\n    Can be taken multiple times with the exception of Bikes, Jetskis and\n    Gyrocopters.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Security Upgrade": {
+      "name": "Sicherheitsaufrüstung",
+      "description": "<p>\n  Adds DNA Locks to the vehicle requiring the correct biometrics or a\n  [[/r 1d10red+@stats.tech+@skills.electronicsAndSecurityTech #DV17 Electronics/Security Tech]]{DV17 Electronics/Security Tech}\n  check to unlock. An individual who fails to unlock the vehicle takes damage as\n  if hit with a\n  @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.O1brHdazB6mqbVp1]{Stun Baton}.\n</p>\n<p>\n  After remaining stationary for 1 minute, the vehicle is cloaked and requires a\n  [[/r 1d10red+@stats.int+@skills.perception #DV17 Perception]]{DV17 Perception}\n  check to spot.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 5</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Shotgun Underbarrel": {
+      "name": "Flintenunterlauf",
+      "description": "<p>Requires 2 hands to use, and takes up 2 attachment slots.</p>\n<blockquote>\n  <p>While attached, the weapon can't be concealed under clothing.</p>\n</blockquote>\n",
+      "dvTable": "SG Flinte (Flintenpatrone)"
+    },
+    "Smartgun Link": {
+      "name": "Smartgun-Verbindung",
+      "description": "<p>\n  Turns weapon into a \"Smartgun\" that provides +1 bonus to attack if you have\n  @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.2vSTximwCOxNPGJX]{Subdermal Grip}\n  or\n  @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.KofoAolDFb3rvpbL]{Interface Plugs}\n  installed.\n</p>\n",
+      "dvTable": ""
+    },
+    "Smuggling Upgrade": {
+      "name": "Schmuggleraufrüstung",
+      "description": "<p>\n  Adds two\n  @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.WDAHvqIooCSGWnCz]{Hidden Holsters}\n  to the vehicle, and a large hidden compartment for smuggling purposes. These\n  can be discovered with a\n  [[/r 1d10red+@stats.int+@skills.concealOrRevealObject #DV17 Conceal/Reveal Object]]{DV17 Conceal/Reveal Object}\n  check.\n</p>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 1</p>\n  <p><strong>Availability:</strong> All Vehicles</p>\n  <p>\n    Can be taken multiple times with the exception of Bikes, Jetskis and\n    Gyrocopters.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Sniping Scope": {
+      "name": "Scharfschützen-Zielfernrohr",
+      "description": "<p>Erlaubt, Details aus bis zu 800m Entfernung zu erkennen. +1 auf Angriffe für Einzelschüsse oder Gezielte Schüsse gegen Ziele, die weiter als 50m entfernt sind.</p>",
+      "dvTable": ""
+    },
+    "Vehicle Heavy Weapon Mount": {
+      "name": "Schwerer Fahrzeugwaffenaufsatz",
+      "description": "<p>\n  One of the vehicles seats becomes a swivel mount for any two-handed ranged\n  weapon. If the vehicle has the\n  @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.Pj3nZU2coYUGIjR3]{Bulletproof Glass}\n  upgrade, the gunner is protected by the same glass. A passenger may fire the\n  weapon using an Action. The passenger can reload the weapon. The weapon can be\n  removed or reinstalled using an Action. The first time this upgrade is taken,\n  choose one of the following:\n</p>\n<ul>\n  <li>\n    <p>\n      @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.Rju0qV9mEaZ8oJhG]{Tsunami Arms Helix}\n    </p>\n  </li>\n  <li>\n    <p>\n      @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.DXVvTnvnQKLp9Uky]{Rhinemetall EMG-86 Railgun}\n    </p>\n  </li>\n  <li>\n    <p>\n      @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.IctYbE3ZOOR2yw5H]{Militech \"Cowboy\" U-56 Grenade Launcher}\n    </p>\n  </li>\n</ul>\n<blockquote>\n  <p><strong>Moto Rank Required:</strong> 5</p>\n  <p>\n    <strong>Availability:</strong> All Vehicles except Bikes, Jetskis and\n    Gyrocopters\n  </p>\n  <p>\n    You may install this upgrade multiple times if the vehicle has the\n    @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.qFItKouR0zGYlnta]{Housing Capacity}\n    upgrade. Requires\n    @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.YRDJbfFA4knBhApR]{Heavy Chassis}.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    }
+  }
+}

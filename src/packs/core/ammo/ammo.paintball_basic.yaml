@@ -1,0 +1,50 @@
+_id: XrmjWt5BvX6meuUs
+_key: "!items!XrmjWt5BvX6meuUs"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/ammo/paintball_basic.svg
+name: Paintball (Basic)
+ownership:
+  default: 0
+sort: 0
+system:
+  ablationValue: 0
+  amount: 10
+  brand: ""
+  concealable:
+    concealable: true
+    isConcealed: false
+  description:
+    value: |
+      <p>Regular paintballs that don't do any damage. Can obstruct vision.</p>
+  favorite: false
+  ignoredByBrowser: false
+  installLocation: mall
+  overrides:
+    autofire:
+      minimum: 3
+      mode: none
+      value: -1
+    crit:
+      bonus: 5
+      count: 2
+      override: false
+      threshold: 0
+    damage:
+      minimum: 1d6
+      mode: set
+      value: "0"
+  price:
+    market: 10
+  size: 0
+  sources:
+    - book: Cyberpunk RED
+      page: 347
+  type: basic
+  variety: paintball
+type: ammo

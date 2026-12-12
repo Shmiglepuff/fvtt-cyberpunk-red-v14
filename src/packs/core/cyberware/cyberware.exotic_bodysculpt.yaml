@@ -1,0 +1,122 @@
+_id: Drgv2kRDTThpCxEM
+_key: "!items!Drgv2kRDTThpCxEM"
+effects:
+  - _id: IjZT0JB5maErYGcL
+    _key: "!items.effects!Drgv2kRDTThpCxEM.IjZT0JB5maErYGcL"
+    _stats:
+      compendiumSource: null
+      coreVersion: "13.351"
+      createdTime: 1794762222199
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: L5BVRBGb798QfKk9
+      modifiedTime: 1794762287455
+      systemId: cyberpunk-red-core
+      systemVersion: DUMMY_VALUE
+    changes:
+      - key: system.derivedStats.humanity.max
+        mode: 2
+        value: "2"
+    description: ""
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            "0": custom
+          situational:
+            "0":
+              isSituational: false
+              onByDefault: false
+    img: >-
+      systems/cyberpunk-red-core/icons/compendium/cyberware/exotic_bodysculpt.svg
+    name: Exotic Bodyscupt
+    origin: Compendium.cyberpunk-red-core.core_cyberware.Item.Drgv2kRDTThpCxEM
+    sort: 0
+    statuses: []
+    system: {}
+    tint: "#ffffff"
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/cyberware/exotic_bodysculpt.svg
+name: Exotic Bodysculpt
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  core: false
+  critFailEffect: jammed
+  damage: 1d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>Embrace the inhuman and give yourself fins, feathers, or fur.</p>
+      <blockquote>
+        <p>
+          A <strong>MEDTECH</strong> may perform this procedure by passing a
+          <strong>DV17 Surgery Check</strong> and consuming materials worth 500eb.
+        </p>
+      </blockquote>
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  humanityLoss:
+    roll: 4d6
+    static: 14
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installLocation: hospital
+  installedItems:
+    allowed: false
+    allowedTypes: []
+    list: []
+    slots: 0
+    usedSlots: 0
+  isElectronic: false
+  isFoundational: false
+  isRanged: false
+  isWeapon: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 1000
+  providesHardening: false
+  revealed: true
+  rof: 1
+  size: 0
+  sources:
+    - book: Cyberpunk RED
+      page: 227
+  type: fashionware
+  unarmedAutomaticCalculation: true
+  usage: installed
+  usesType: magazine
+  weaponSkill: Handgun
+type: cyberware

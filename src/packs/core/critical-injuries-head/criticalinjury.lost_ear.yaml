@@ -1,0 +1,84 @@
+_id: q7yxRKUMzOf9o5qO
+_key: "!items!q7yxRKUMzOf9o5qO"
+effects:
+  - _id: ioMOVsyk9FRbs9EI
+    _key: "!items.effects!q7yxRKUMzOf9o5qO.ioMOVsyk9FRbs9EI"
+    _stats:
+      compendiumSource: null
+      coreVersion: "13.351"
+      createdTime: null
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: null
+      modifiedTime: null
+      systemId: null
+      systemVersion: null
+    changes:
+      - key: bonuses.perceptionHearing
+        mode: 2
+        priority: null
+        value: "-4"
+    description: ""
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            "0": skill
+          situational:
+            "0":
+              isSituational: true
+              onByDefault: false
+    img: systems/cyberpunk-red-core/icons/compendium/critical_injuries/lost_ear.svg
+    name: Lost Ear
+    origin: null
+    sort: 0
+    statuses: []
+    system: {}
+    tint: "#ffffff"
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/critical_injuries/lost_ear.svg
+name: Lost Ear
+ownership:
+  default: 0
+sort: 0
+system:
+  deathSaveIncrease: true
+  description:
+    value: |
+      <p>
+        Ear is removed. If move more than 4m/yds in a Turn, cannot move next turn. -4
+        to hearing based Perception.
+      </p>
+  favorite: false
+  ignoredByBrowser: false
+  location: head
+  quickFix:
+    dvFirstAid: 0
+    dvParamedic: 0
+    type: notApplicable
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 188
+  treatment:
+    dvParamedic: 0
+    dvSurgery: 17
+    type: surgery
+  usage: toggled
+type: criticalInjury

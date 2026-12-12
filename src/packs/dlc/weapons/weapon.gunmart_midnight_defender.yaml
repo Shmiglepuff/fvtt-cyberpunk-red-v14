@@ -1,0 +1,208 @@
+_id: f5npS0Qbks91TgT0
+_key: "!items!f5npS0Qbks91TgT0"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+    cprInstallTree:
+      - _id: yAj7vc1Hn7jBkjJH
+        _stats:
+          compendiumSource: Compendium.cyberpunk-red-core.core_upgrades.Item.pEXcsIk1FYMNdbUc
+          coreVersion: "13.351"
+          createdTime: 1795989023843
+          duplicateSource: null
+          exportSource: null
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1795989023843
+          systemId: cyberpunk-red-core
+          systemVersion: DUMMY_VALUE
+        effects: []
+        flags:
+          cyberpunk-red-core:
+            _migration:
+              current: 50
+              previous: "42"
+        folder: Em6tnWjMgSob6YcK
+        img: >-
+          systems/cyberpunk-red-core/icons/compendium/upgrades/infrared_nightvision_scope.svg
+        name: Infrared Nightvision Scope
+        ownership:
+          default: 0
+        sort: 262500
+        system:
+          ammoVariety: []
+          attackmod: 0
+          brand: ""
+          canIgnoreArmor: true
+          concealable:
+            concealable: false
+            isConcealed: false
+          critFailEffect: jammed
+          damage: 1d6
+          damageCrit:
+            bonus: 5
+            count: 2
+            threshold: 0
+          description:
+            value: >-
+              <p>Reduces penalties against targets in darkness, smoke/fog to
+              0.</p>
+          dvTable: ""
+          favorite: false
+          fireModes:
+            autoFire: 0
+            suppressiveFire: false
+          handsReq: 0
+          ignoreArmorPercent: 50
+          ignoreBelowSP: 0
+          ignoredByBrowser: false
+          installLocation: mall
+          installedItems:
+            allowed: false
+            allowedTypes:
+              - itemUpgrade
+            list: []
+            slots: 0
+            usedSlots: 0
+          isElectronic: true
+          isRanged: false
+          magazine:
+            max: 0
+            value: 0
+          modifiers:
+            attackmod:
+              isSituational: false
+              onByDefault: false
+              type: modifier
+              value: null
+            bodySp:
+              isSituational: false
+              onByDefault: false
+              value: null
+            damage:
+              isSituational: false
+              onByDefault: false
+              type: modifier
+              value: null
+            headSp:
+              isSituational: false
+              onByDefault: false
+              value: null
+            magazine:
+              isSituational: false
+              onByDefault: false
+              type: modifier
+              value: null
+            rof:
+              isSituational: false
+              onByDefault: false
+              type: modifier
+              value: null
+            sdp:
+              isSituational: false
+              onByDefault: false
+              value: null
+            seats:
+              isSituational: false
+              onByDefault: false
+              value: null
+            secondaryWeapon:
+              configured: false
+            shieldHp:
+              isSituational: false
+              onByDefault: false
+              value: null
+            slots:
+              isSituational: false
+              onByDefault: false
+              value: null
+          price:
+            market: 500
+          providesHardening: false
+          revealed: true
+          rof: 1
+          size: 1
+          sources:
+            - book: Cyberpunk RED
+              page: 343
+          type: weapon
+          unarmedAutomaticCalculation: true
+          usage: toggled
+          usesType: magazine
+          weaponSkill: ""
+          weaponType: ""
+        type: itemUpgrade
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/heavyPistol_poor.svg
+name: GunMart Midnight Defender
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - heavyPistol
+  attackmod: 0
+  brand: GunMart
+  canIgnoreArmor: false
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 3d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A heavy duty plastic gun with moderate stopping power. Comes with an
+        integrated IR/Nightvision Scope.
+      </p>
+      <blockquote>
+        <p>
+          If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to
+          clear.
+        </p>
+      </blockquote>
+  dvTable: DV Pistol
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list:
+      - yAj7vc1Hn7jBkjJH
+    slots: 3
+    usedSlots: 1
+  isRanged: true
+  magazine:
+    max: 8
+    value: 0
+  price:
+    market: 550
+  quality: poor
+  revealed: true
+  rof: 2
+  sources:
+    - book: Toggle's Temple
+      page: 4
+    - book: Interface RED v5
+      page: 38
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Handgun
+  weaponType: heavyPistol
+type: weapon

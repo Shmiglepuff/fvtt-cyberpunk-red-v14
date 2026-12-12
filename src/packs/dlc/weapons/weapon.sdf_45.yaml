@@ -1,0 +1,85 @@
+_id: tk2g10vp4EdMXLPK
+_key: "!items!tk2g10vp4EdMXLPK"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/RocketLauncher.svg
+name: SDF-45
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - rocket
+  attackmod: 0
+  brand: Midnight Arms
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 8d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A double-barrel rocket launcher that can only load
+        @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.dHHTQLHUkd0IX8GI]{Armor-Piercing rockets}.
+      </p>
+      <blockquote>
+        <p>
+          This is an <strong>Exotic</strong> weapon that always fires 2 rockets as a
+          ROF2 action.
+        </p>
+        <p>
+          The GM chooses where each rocket lands, each blast radius must be within 50
+          m/yds of your target, and at least 10m/yds away from the the other blast
+          radius.
+        </p>
+      </blockquote>
+  dvTable: DV Rocket Launcher
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 4
+    value: 0
+  price:
+    market: 1000
+  quality: standard
+  revealed: true
+  rof: 2
+  sources:
+    - book: Woodchipper's Garage
+      page: 3
+    - book: Danger Gal Dossier
+      page: 144
+    - book: Interface RED v3
+      page: 27
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Heavy Weapons
+  weaponType: rocketLauncher
+type: weapon

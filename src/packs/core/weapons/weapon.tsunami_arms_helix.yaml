@@ -1,0 +1,81 @@
+_id: Rju0qV9mEaZ8oJhG
+_key: "!items!Rju0qV9mEaZ8oJhG"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/AssaultRifle.svg
+name: Tsunami Arms Helix
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - rifle
+  attackmod: 0
+  brand: Tsunami Arms
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 2d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A heavy machine gun that requires 2 actions to reload and cannot make single
+        shot attacks.
+      </p>
+      <blockquote>
+        <p>This is an <strong>Exotic</strong> weapon.</p>
+        <p>
+          Requires <strong>BODY</strong> 11 or higher to use unless the weapon is
+          mounted.
+        </p>
+        <p>
+          Uses 20 bullets with each attack — No automation provided. Users can roll a
+          second autofire attack to expend additional ammo.
+        </p>
+      </blockquote>
+  dvTable: DV Assault Rifle (Autofire)
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 5
+    suppressiveFire: true
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 40
+    value: 0
+  price:
+    market: 5000
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Cyberpunk RED
+      page: 349
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Autofire
+  weaponType: assaultRifle
+type: weapon

@@ -1,0 +1,74 @@
+_id: my1ugVO4a5VjJSuH
+_key: "!items!my1ugVO4a5VjJSuH"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/black-chrome/weapons/tr-4-detonator-fluid.svg
+name: TR-4 Detonator Fluid
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: true
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 6d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        Causes a vehicle to explode when started. Must be poured into a vehicle's fuel
+        tank over 10 rounds. A successful
+        [[/r 1d10red+@stats.tech+@skills.demolition #DV15 Demolitions]]{DV15 Demolitions}
+        check can reduce this time to a single action.
+      </p>
+      <blockquote>
+        <p>Deals double damage to the vehicle and ignores any armor.</p>
+      </blockquote>
+  dvTable: ""
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 500
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Black Chrome
+      page: 90
+  unarmedAutomaticCalculation: true
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Demolitions
+  weaponType: thrownWeapon
+type: weapon

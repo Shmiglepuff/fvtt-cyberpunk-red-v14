@@ -1,0 +1,40 @@
+_id: jcOCxBFrKo5oBmOy
+_key: "!items!jcOCxBFrKo5oBmOy"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: >-
+  systems/cyberpunk-red-core/icons/compendium/critical_injuries/cracked_skull.svg
+name: Cracked Skull
+ownership:
+  default: 0
+sort: 0
+system:
+  deathSaveIncrease: true
+  description:
+    value: |
+      <p>
+        Triples damage to HP on aimed headshots (rather than the normal double
+        damage).
+      </p>
+  favorite: false
+  ignoredByBrowser: false
+  location: head
+  quickFix:
+    dvFirstAid: 0
+    dvParamedic: 15
+    type: paramedic
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 188
+  treatment:
+    dvParamedic: 15
+    dvSurgery: 15
+    type: paramedicSurgery
+  usage: toggled
+type: criticalInjury

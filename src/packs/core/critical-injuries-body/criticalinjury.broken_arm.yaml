@@ -1,0 +1,36 @@
+_id: Y65igO9rtakP4qSs
+_key: "!items!Y65igO9rtakP4qSs"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/critical_injuries/broken_arm.svg
+name: Broken Arm
+ownership:
+  default: 0
+sort: 0
+system:
+  deathSaveIncrease: false
+  description:
+    value: |
+      <p>Arm unusable. Drop what it was holding</p>
+  favorite: false
+  ignoredByBrowser: false
+  location: body
+  quickFix:
+    dvFirstAid: 0
+    dvParamedic: 13
+    type: paramedic
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 187
+  treatment:
+    dvParamedic: 15
+    dvSurgery: 13
+    type: paramedicSurgery
+  usage: toggled
+type: criticalInjury

@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "favorite": {
+      "type": "boolean",
+      "const": false
+    },
+    "ignoredByBrowser": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "book": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "page"
+        ]
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "book": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "page"
+      ]
+    }
+  },
+  "required": [
+    "description",
+    "favorite",
+    "ignoredByBrowser",
+    "sources"
+  ]
+}

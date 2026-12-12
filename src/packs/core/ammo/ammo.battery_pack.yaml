@@ -1,0 +1,53 @@
+_id: MfuoJ69NL1FiP7B8
+_key: "!items!MfuoJ69NL1FiP7B8"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/ammo/battery.svg
+name: Battery Pack
+ownership:
+  default: 0
+sort: 0
+system:
+  ablationValue: 1
+  amount: 8
+  brand: ""
+  concealable:
+    concealable: true
+    isConcealed: false
+  description:
+    value: |
+      <p>
+        A rechargeable (1 hour) battery pack, commonly used with Exotic weapons.
+        Contains 8 shots and can be recharged.
+      </p>
+  favorite: false
+  ignoredByBrowser: false
+  installLocation: mall
+  overrides:
+    autofire:
+      minimum: 3
+      mode: none
+      value: -1
+    crit:
+      bonus: 5
+      count: 2
+      override: false
+      threshold: 0
+    damage:
+      minimum: 1d6
+      mode: none
+      value: 3d6
+  price:
+    market: 50
+  size: 0
+  sources:
+    - book: Cyberpunk RED
+      page: 349
+  type: basic
+  variety: battery
+type: ammo

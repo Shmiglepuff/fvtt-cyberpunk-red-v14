@@ -1,0 +1,49 @@
+_id: yommG7jwlXzoyf8Z
+_key: "!items!yommG7jwlXzoyf8Z"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/programs/armor.svg
+name: Armor
+ownership:
+  default: 0
+sort: 0
+system:
+  atk: 0
+  blackIceType: antipersonnel
+  class: defender
+  damage:
+    blackIce: 1d6
+    standard: 1d6
+  def: 0
+  description:
+    value: |
+      <p>
+        Reduce brain damage by 4 while Rezzed. Only 1 copy Rezzed at a time. Each copy
+        has 1 use per Netrun.
+      </p>
+  favorite: false
+  ignoredByBrowser: false
+  installLocation: mall
+  interface: 0
+  isRezzed: false
+  per: 0
+  price:
+    market: 50
+  prototypeActor: ""
+  revealed: true
+  rez:
+    max: 7
+    transactions: []
+    value: 7
+  size: 1
+  sources:
+    - book: Cyberpunk RED
+      page: 369
+  spd: 0
+  usage: toggled
+type: program

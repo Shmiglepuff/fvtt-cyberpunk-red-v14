@@ -1,0 +1,57 @@
+_id: Yzo60c2pXKZ88QzM
+_key: "!items!Yzo60c2pXKZ88QzM"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "42"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/ammo/bow_sleep.svg
+name: Arrow (Sleep)
+ownership:
+  default: 0
+sort: 0
+system:
+  ablationValue: 1
+  amount: 10
+  brand: ""
+  concealable:
+    concealable: true
+    isConcealed: false
+  description:
+    value: |
+      <p>
+        Deals no damage. Target rolls a
+        [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{DV13 Resist Torture/Drugs}.
+        On a failure, the target falls <strong>Prone</strong> (see pg. 169) and
+        unconscious for 1 minute. Can be woken by damage or another person using an
+        action to touch/shake them.
+      </p>
+      <blockquote><p>Does not affect inorganic targets.</p></blockquote>
+  favorite: false
+  ignoredByBrowser: false
+  installLocation: mall
+  overrides:
+    autofire:
+      minimum: 3
+      mode: none
+      value: -1
+    crit:
+      bonus: 5
+      count: 2
+      override: false
+      threshold: 0
+    damage:
+      minimum: 1d6
+      mode: set
+      value: "0"
+  price:
+    market: 500
+  size: 0
+  sources:
+    - book: Cyberpunk RED
+      page: 346
+  type: sleep
+  variety: arrow
+type: ammo

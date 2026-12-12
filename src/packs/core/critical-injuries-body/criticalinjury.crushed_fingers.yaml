@@ -1,0 +1,83 @@
+_id: IKKcCgHU1lBJ4wVd
+_key: "!items!IKKcCgHU1lBJ4wVd"
+effects:
+  - _id: ioMOVsyk9FRbs9EI
+    _key: "!items.effects!IKKcCgHU1lBJ4wVd.ioMOVsyk9FRbs9EI"
+    _stats:
+      compendiumSource: null
+      coreVersion: "13.351"
+      createdTime: null
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: null
+      modifiedTime: null
+      systemId: null
+      systemVersion: null
+    changes:
+      - key: bonuses.allActionsHands
+        mode: 2
+        priority: null
+        value: "-4"
+    description: ""
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            "0": misc
+          situational:
+            "0":
+              isSituational: true
+              onByDefault: false
+    img: >-
+      systems/cyberpunk-red-core/icons/compendium/critical_injuries/crushed_fingers.svg
+    name: Crushed Fingers
+    origin: null
+    sort: 0
+    statuses: []
+    system: {}
+    tint: "#ffffff"
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: >-
+  systems/cyberpunk-red-core/icons/compendium/critical_injuries/crushed_fingers.svg
+name: Crushed Fingers
+ownership:
+  default: 0
+sort: 0
+system:
+  deathSaveIncrease: false
+  description:
+    value: |
+      <p>-4 to hand actions.</p>
+  favorite: false
+  ignoredByBrowser: false
+  location: body
+  quickFix:
+    dvFirstAid: 0
+    dvParamedic: 13
+    type: paramedic
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 187
+  treatment:
+    dvParamedic: 0
+    dvSurgery: 15
+    type: surgery
+  usage: toggled
+type: criticalInjury

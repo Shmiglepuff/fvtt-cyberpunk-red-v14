@@ -1,0 +1,90 @@
+_id: qoegLCfpEOQifeZq
+_key: "!items!qoegLCfpEOQifeZq"
+effects:
+  - _id: exv56SDpa0UW3rxp
+    _key: "!items.effects!qoegLCfpEOQifeZq.exv56SDpa0UW3rxp"
+    _stats:
+      compendiumSource: null
+      coreVersion: "13.351"
+      createdTime: null
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: null
+      modifiedTime: null
+      systemId: null
+      systemVersion: null
+    changes:
+      - key: bonuses.ranged
+        mode: 2
+        priority: null
+        value: "-2"
+      - key: bonuses.perceptionSight
+        mode: 2
+        priority: null
+        value: "-2"
+    description: ""
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            "0": combat
+            "1": skill
+          situational:
+            "0":
+              isSituational: false
+              onByDefault: false
+            "1":
+              isSituational: true
+              onByDefault: true
+    img: >-
+      systems/cyberpunk-red-core/icons/compendium/critical_injuries/damaged_eye.svg
+    name: Damaged Eye
+    origin: null
+    sort: 0
+    statuses: []
+    system: {}
+    tint: "#ffffff"
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/critical_injuries/damaged_eye.svg
+name: Damaged Eye
+ownership:
+  default: 0
+sort: 0
+system:
+  deathSaveIncrease: false
+  description:
+    value: |
+      <p>-2 to Ranged and Perception (Sight).</p>
+  favorite: false
+  ignoredByBrowser: false
+  location: head
+  quickFix:
+    dvFirstAid: 0
+    dvParamedic: 15
+    type: paramedic
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 188
+  treatment:
+    dvParamedic: 0
+    dvSurgery: 13
+    type: surgery
+  usage: toggled
+type: criticalInjury

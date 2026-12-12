@@ -1,0 +1,86 @@
+_id: moqJ5beR4WqWCpZM
+_key: "!items!moqJ5beR4WqWCpZM"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/GrenadeLauncher.svg
+name: Flare Gun
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - grenade
+  attackmod: 0
+  brand: ""
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 6d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        This weapon can fire
+        @UUID[Compendium.cyberpunk-red-core.core_gear.Item.EUZBOSRdQWOqKVUg]{Road Flares}
+        in addition to normal grenades. Flares do not deal damage, but if fired into
+        the air can be seen from 3 miles.
+      </p>
+      <blockquote>
+        <p>
+          <em
+            >Currently not supported — manually delete a road flare from actors
+            inventory after firing.</em
+          >
+        </p>
+        <p>
+          You cannot install this weapon in
+          @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.gUvoOayETJInctg8]{Pop-up Cyberware}.
+        </p>
+      </blockquote>
+  dvTable: DV Grenade Launcher
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list: []
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 1
+    value: 0
+  price:
+    market: 100
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Woodchipper's Garage
+      page: 3
+    - book: Interface RED v3
+      page: 27
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Heavy Weapons
+  weaponType: grenadeLauncher
+type: weapon

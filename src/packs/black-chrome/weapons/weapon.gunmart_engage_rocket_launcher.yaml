@@ -1,0 +1,140 @@
+_id: Www5jXWJlfhyuAzn
+_key: "!items!Www5jXWJlfhyuAzn"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+    cprInstallTree:
+      - _id: PQfyR2tdA2bhjmNs
+        _stats:
+          compendiumSource: Compendium.cyberpunk-red-core.core_ammo.Item.dHHTQLHUkd0IX8GI
+          coreVersion: "13.351"
+          createdTime: 1795988161929
+          duplicateSource: null
+          exportSource: null
+          lastModifiedBy: t4lYqGN28ItNrNAJ
+          modifiedTime: 1795988161929
+          systemId: cyberpunk-red-core
+          systemVersion: DUMMY_VALUE
+        effects: []
+        flags:
+          cyberpunk-red-core:
+            _migration:
+              current: 50
+              previous: "42"
+        folder: null
+        img: >-
+          systems/cyberpunk-red-core/icons/compendium/ammo/rocket_armorpiercing.svg
+        name: Rocket (Armor-Piercing)
+        ownership:
+          default: 0
+        sort: 0
+        system:
+          ablationValue: 2
+          amount: 0
+          brand: Gunmart
+          concealable:
+            concealable: true
+            isConcealed: false
+          description:
+            value: >-
+              <p>Double ablation to armor. Cannot be removed from launcher
+              without exploding.</p>
+          favorite: false
+          ignoredByBrowser: true
+          installLocation: mall
+          overrides:
+            autofire:
+              minimum: 3
+              mode: none
+              value: -1
+            crit:
+              bonus: 5
+              count: 2
+              override: false
+              threshold: 0
+            damage:
+              minimum: 1d6
+              mode: none
+              value: 3d6
+          price:
+            market: 0
+          size: 0
+          sources:
+            - book: Black Chrome
+              page: 107
+          type: armorPiercing
+          variety: rocket
+        type: ammo
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/RocketLauncher_poor.svg
+name: GunMart Engage Rocket Launcher
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - rocket
+  attackmod: 0
+  brand: GunMart
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: destroyedBeyondRepair
+  damage: 8d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A heavy duty plastic rocket launcher that explodes on a
+        <strong>Critical Failure</strong> or when unloading the weapon.
+      </p>
+      <blockquote>
+        <p>This is an <strong>Exotic</strong> weapon.</p>
+        <p>
+          If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to
+          clear.
+        </p>
+      </blockquote>
+  dvTable: DV Rocket Launcher
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+    list:
+      - PQfyR2tdA2bhjmNs
+    slots: 0
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 1
+    value: 1
+  price:
+    market: 100
+  quality: poor
+  revealed: true
+  rof: 1
+  sources:
+    - book: Black Chrome
+      page: 107
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Heavy Weapons
+  weaponType: rocketLauncher
+type: weapon

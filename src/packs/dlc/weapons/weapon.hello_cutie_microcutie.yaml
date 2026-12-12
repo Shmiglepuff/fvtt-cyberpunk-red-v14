@@ -1,0 +1,81 @@
+_id: maC7pXPwRqULiTPF
+_key: "!items!maC7pXPwRqULiTPF"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/mediumPistol_excellent.svg
+name: Hello Cutie MicroCutie
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - medPistol
+  attackmod: 1
+  brand: Sanroo
+  canIgnoreArmor: false
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 2d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <p>
+        A cute little handgun with a unique Hypurrburst™ fire mode that makes this gun
+        purr.
+      </p>
+      <blockquote>
+        <p>Hypurrburst™ is disabled when less than 4 bullets remain.</p>
+        <p>
+          Hypurrburst™ mode reduces <strong>ROF</strong> to 1, deals
+          [[/r 4d6dmg #Hypurrburst™ Damage]]{4d6 damage}, and cannot be used to make
+          <strong>aimed shots</strong>.
+        </p>
+      </blockquote>
+  dvTable: DV Pistol
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - ammo
+      - itemUpgrade
+    list: []
+    slots: 3
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 10
+    value: 0
+  price:
+    market: 1000
+  quality: excellent
+  revealed: true
+  rof: 2
+  sources:
+    - book: Micro Chrome
+      page: 1
+    - book: Danger Gal Dossier
+      page: 145
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Handgun
+  weaponType: medPistol
+type: weapon

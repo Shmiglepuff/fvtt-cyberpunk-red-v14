@@ -1,0 +1,508 @@
+{
+  "label": "Armi",
+  "mapping": {
+    "dvTable": "system.dvTable"
+  },
+  "entries": {
+    "Air Pistol": {
+      "name": "Pistola Pneumatica",
+      "description": "<p>\n  Fires\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.XrmjWt5BvX6meuUs]{Paintballs}.\n  If loaded with\n  @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.CiskMOqNs2y5axDS]{acid} it\n  is able to ablate armor by one with each hit.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Assault Rifle": {
+      "name": "Fucile d'Assalto",
+      "description": "<p>Un fucile di assalto di tipo standard. </p>",
+      "dvTable": "VD Fucile d' Assalto"
+    },
+    "Assault Rifle (Excellent)": {
+      "name": "Fucile D'Assalto (Eccellente)",
+      "description": "<p>A standard-issue assault rifle.</p>\n",
+      "dvTable": "VD Fucile d' Assalto"
+    },
+    "Assault Rifle (Poor)": {
+      "name": "Fucile D'Assalto (Scarso)",
+      "description": "<p>A standard-issue assault rifle.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Fucile d' Assalto"
+    },
+    "Baseball Bat": {
+      "name": "Mazza da Baseball",
+      "description": "<p>Una mazza ben bilanciata. Arma preferita per i fans del Baseball. </p>",
+      "dvTable": ""
+    },
+    "Baseball Bat (Excellent)": {
+      "name": "Mazza da Baseball (Eccellente)",
+      "description": "<p>A firmly weighted bat. A favourite weapon of the Baseball Furies.</p>\n",
+      "dvTable": ""
+    },
+    "Baseball Bat (Poor)": {
+      "name": "Mazza da Baseball (Scarso)",
+      "description": "<p>A firmly weighted bat. A favourite weapon of the Baseball Furies.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Bow": {
+      "name": "Arco",
+      "description": "<p>A revitalized bow, reloaded as part of an Attack action.</p>",
+      "dvTable": "VD Arco e Balestro"
+    },
+    "Bow (Excellent)": {
+      "name": "Arco (Eccellente)",
+      "description": "<p>A revitalized bow, reloaded as part of an Attack action.</p>\n",
+      "dvTable": "VD Arco e Balestro"
+    },
+    "Bow (Poor)": {
+      "name": "Arco (Scarso)",
+      "description": "<p>A revitalized bow, reloaded as part of an Attack action.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon jams and requires using an\n    action to clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Arco e Balestro"
+    },
+    "Chainsaw": {
+      "name": "Motosega",
+      "description": "<p>Una sega portatile ricaricabile a CHOOH2. Dura circa 2-3 ore con un serbatoio. </p>",
+      "dvTable": ""
+    },
+    "Chainsaw (Excellent)": {
+      "name": "Motosega (Eccellente)",
+      "description": "<p>\n  A portable, refuellable saw that runs on CHOOH<sup>2</sup>. Lasts about 2-3\n  hours on one tank.\n</p>\n",
+      "dvTable": ""
+    },
+    "Chainsaw (Poor)": {
+      "name": "Motosega (Scarso)",
+      "description": "<p>\n  A portable, refuellable saw that runs on CHOOH<sup>2</sup>. Lasts about 2-3\n  hours on one tank.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Combat Knife": {
+      "name": "Coltello da Combattimento",
+      "description": "<p>Un coltello adatto per le strade.</p>",
+      "dvTable": ""
+    },
+    "Combat Knife (Excellent)": {
+      "name": "Coltello da Combattimento (Eccellente)",
+      "description": "<p>A knife fit for the streets.</p>\n",
+      "dvTable": ""
+    },
+    "Combat Knife (Poor)": {
+      "name": "Coltello da Combattimento (Scarso)",
+      "description": "<p>A knife fit for the streets.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Constitutional Arms Hurricane Assault Weapon": {
+      "name": "Constitutional Arms Hurricane Assault Weapon",
+      "description": "<p>A double barrelled shotgun that takes 2 actions to reload.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Requires <strong>BODY</strong> 11 or higher to use unless the weapon is\n    mounted.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Shotgun (Slug)"
+    },
+    "Crossbow": {
+      "name": "Balestra",
+      "description": "<p>A standard crossbow, reloaded as part of an Attack action.</p>",
+      "dvTable": "VD Arco e Balestro"
+    },
+    "Crossbow (Excellent)": {
+      "name": "Balestra (Eccellente)",
+      "description": "<p>A standard crossbow, reloaded as part of an Attack action.</p>\n",
+      "dvTable": "VD Arco e Balestro"
+    },
+    "Crossbow (Poor)": {
+      "name": "Balestra (Scarso)",
+      "description": "<p>A poor quality crossbow, reloaded as part of an Attack action.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Arco e Balestro"
+    },
+    "Crowbar": {
+      "name": "Piede di Porco",
+      "description": "<p>Utile sia come strumento che come arma. Una barra di ferro con cunei divisi alle estremità. </p>",
+      "dvTable": ""
+    },
+    "Crowbar (Excellent)": {
+      "name": "Piede di Porco (Eccellente)",
+      "description": "<p>\n  Useful as both a tool and a weapon. A rod of iron with split wedges on the\n  ends.\n</p>\n",
+      "dvTable": ""
+    },
+    "Crowbar (Poor)": {
+      "name": "Piede di Porco (Scarso)",
+      "description": "<p>\n  Useful as both a tool and a weapon. A rod of iron with split wedges on the\n  ends.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Dartgun": {
+      "name": "Lanciadardi",
+      "description": "<p>A springloaded weapon that launches non-basic Arrows.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Flamethrower": {
+      "name": "Lanciafiamme",
+      "description": "<p>\n  Fill a 6x6m/yds area with flames using the\n  <strong>Heavy Weapons</strong> skill.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Can only load\n    @UUID[Compendium.cyberpunk-red-core.core_ammo.Item.MdA5gBfCKbBuHGof]{Shotgun Shell (Incendiary)}\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Fucile (Slug)"
+    },
+    "Grenade Launcher": {
+      "name": "Lanciagranate",
+      "description": "<p>Un lanciagranate ad alto impatto. È possibile utilizzare una varietà di granate. </p>",
+      "dvTable": "VD Lanciagranate"
+    },
+    "Grenade Launcher (Excellent)": {
+      "name": "Lanciagranate (Eccellente)",
+      "description": "<p>\n  A high-impact grenade launcher. You can use a variety of grenades with this.\n</p>\n",
+      "dvTable": "VD Lanciagranate"
+    },
+    "Grenade Launcher (Poor)": {
+      "name": "Lanciagranate (Scarso)",
+      "description": "<p>\n  A high-impact grenade launcher. You can use a variety of grenades with this.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Lanciagranate"
+    },
+    "Heavy Melee": {
+      "name": "Arma da Mischia Pesante",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Heavy Melee (Excellent)": {
+      "name": "Arma da Mischia Pesante (Eccellente)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Heavy Melee (Poor)": {
+      "name": "Arma da Mischia Pesante (Scarsa)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Heavy Pistol": {
+      "name": "Pistola Pesante",
+      "description": "<p>A pistol with moderate stopping power.</p>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Heavy Pistol (Excellent)": {
+      "name": "Pistola Pesante (Eccellente)",
+      "description": "<p>A pistol with moderate stopping power.</p>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Heavy Pistol (Poor)": {
+      "name": "Pistola Pesante (Scarso)",
+      "description": "<p>A pistol with moderate stopping power.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Heavy SMG": {
+      "name": "Mitra Pesante",
+      "description": "<p>A large bulky SMG.</p>\n",
+      "dvTable": "VD Mitra"
+    },
+    "Heavy SMG (Excellent)": {
+      "name": "Mitra Pesante (Eccellente)",
+      "description": "<p>A large bulky SMG.</p>\n",
+      "dvTable": "VD Mitra"
+    },
+    "Heavy SMG (Poor)": {
+      "name": "Mitra Pesante (Scarso)",
+      "description": "<p>A large bulky SMG.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Mitra"
+    },
+    "Helicopter Blades": {
+      "name": "Pala di Elicottero",
+      "description": "<p>Preso da un derelitto, queste lame sono in grado di affettare cose molto facilmente. </p>",
+      "dvTable": ""
+    },
+    "Helicopter Blades (Excellent)": {
+      "name": "Pala di Elicottero (Eccellente)",
+      "description": "<p>\n  Taken from a derelict aircraft, these blades are capable of slicing most\n  things easily.\n</p>\n",
+      "dvTable": ""
+    },
+    "Helicopter Blades (Poor)": {
+      "name": "Pala di Elicottero (Scarso)",
+      "description": "<p>\n  Taken from a derelict aircraft, these blades are capable of slicing most\n  things easily.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Kendachi Mono-Three": {
+      "name": "Kendachi Mono-Three",
+      "description": "<p>A high-tech katana that is able to ignore any armor below SP11.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Lead Pipe": {
+      "name": "Tubo di Piombo",
+      "description": "<p>Un tubo, tipicamente in metallo o vetroresina. Può aver trasportato fluidi in passato. </p>",
+      "dvTable": ""
+    },
+    "Lead Pipe (Excellent)": {
+      "name": "Tubo di Piombo (Eccellente)",
+      "description": "<p>\n  A hollow cylinder, typically made of metal or fiberglass. It may have conveyed\n  fluids once.\n</p>\n",
+      "dvTable": ""
+    },
+    "Lead Pipe (Poor)": {
+      "name": "Tubo di Piombo (Scarso)",
+      "description": "<p>\n  A hollow cylinder, typically made of metal or fiberglass. It may have conveyed\n  fluids once.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Light Melee": {
+      "name": "Arma da Mischia Leggera",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Light Melee (Excellent)": {
+      "name": "Arma da Mischia Leggera (Eccellente)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Light Melee (Poor)": {
+      "name": "Arma da Mischia Leggera (Scarsa)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Machete": {
+      "name": "Machete",
+      "description": "<p>Un coltello a lama lunga per una varietà di usi. Preferito da alcune bande di Night City. </p>",
+      "dvTable": ""
+    },
+    "Machete (Excellent)": {
+      "name": "Machete (Eccellente)",
+      "description": "<p>\n  A long-bladed knife with a variety of uses. Known to be a favourite to some\n  gangs of Night City.\n</p>\n",
+      "dvTable": ""
+    },
+    "Machete (Poor)": {
+      "name": "Machete (Scarso)",
+      "description": "<p>\n  A long-bladed knife with a variety of uses. Known to be a favourite to some\n  gangs of Night City.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Malorian Arms 3516": {
+      "name": "Malorian Arms 3516",
+      "description": "<p>\n  Manufactured by a legend for a legend. Comes with a Smartgun Link that cannot\n  be uninstalled.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Martial Arts": {
+      "name": "Arti Marziali",
+      "description": "<p>Throwing hands, does ignore half armor.</p>\n<blockquote>\n  <p>\n    <em\n      >Configure the correct skill before use — Martial Arts skills can be found\n      in Compendiums</em\n    >\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Medium Melee": {
+      "name": "Arma da Mischia Media",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Medium Melee (Excellent)": {
+      "name": "Arma da Mischia Media (Eccellente)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Medium Melee (Poor)": {
+      "name": "Arma da Mischia Media (Scarsa)",
+      "description": "<p>\n  A generic stand-in for any weapon that doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Medium Pistol": {
+      "name": "Pistola Media",
+      "description": "<p>A pistol with low stopping power.</p>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Medium Pistol (Excellent)": {
+      "name": "Pistola Media (Eccellente)",
+      "description": "<p>A pistol with low stopping power.</p>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Medium Pistol (Poor)": {
+      "name": "Pistola Media (Scarso)",
+      "description": "<p>A pistol with low stopping power.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Microwaver": {
+      "name": "Microwaver",
+      "description": "<p>\n  Causes cyberware or electrical components to be rendered inoperable for 1\n  minute unless the target passes a\n  [[/r 1d10red+@stats.tech+@skills.cybertech #DV15 Cybertech]]{DV15 Cybertech}\n  check.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    <em\n      >Select target token and use\n      @UUID[Compendium.cyberpunk-red-core.other_macros.Macro.z8NN97JkdZUUFYud]{Get EMP'd Items}\n      to determine what items are affected.</em\n    >\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Militech \"Cowboy\" U-56 Grenade Launcher": {
+      "name": "Militech \"Cowboy\" U-56 Grenade Launcher",
+      "description": "<p>A double barrelled Grenade Launcher that takes 2 turns to reload.</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Requires <strong>BODY</strong> 11 or higher to use unless the weapon is\n    mounted.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Grenade Launcher"
+    },
+    "Naginata": {
+      "name": "Naginata",
+      "description": "<p>Un bastone di legno giapponese con una lama curva alla sua estremità. Preferito dalle squadre tattiche di Arasaka per scontri ravvicinati. + all'Attacco.</p>",
+      "dvTable": ""
+    },
+    "Naginata (Excellent)": {
+      "name": "Naginata (Eccellente)",
+      "description": "<p>\n  A japanese wooden pole with a curved blade on one side. Favoured by Arasaka\n  tactical teams for close engagements.\n</p>\n",
+      "dvTable": ""
+    },
+    "Naginata (Poor)": {
+      "name": "Naginata (Scarso)",
+      "description": "<p>\n  A japanese wooden pole with a curved blade on one side. Favoured by Arasaka\n  tactical teams for close engagements.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Rhinemetall EMG-86 Railgun": {
+      "name": "Rhinemetall EMG-86 Railgun",
+      "description": "<p>\n  A very heavy rifle fired with the <strong>Heavy Weapons</strong> skill that\n  ignores any armor below SP11. Reloading this behemoth takes 2 actions and\n  Aimed or Autofire shots cannot be made with this weapon.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Requires <strong>BODY</strong> 11 or higher to use unless the weapon is\n    mounted.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle"
+    },
+    "Rocket Launcher": {
+      "name": "Lanciarazzi",
+      "description": "<p>Tira fuori l'arsenale. Questo lanciarazzi causerà qualche danno. </p>",
+      "dvTable": "VD Lanciarazzi"
+    },
+    "Rocket Launcher (Excellent)": {
+      "name": "Lanciagranate (Eccellente)",
+      "description": "<p>Bring out the big guns. This rocket launcher will do some damage.</p>\n",
+      "dvTable": "VD Lanciarazzi"
+    },
+    "Rocket Launcher (Poor)": {
+      "name": "Lanciarazzi (Scarso)",
+      "description": "<p>Bring out the big guns. This rocket launcher will do some damage.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Lanciarazzi"
+    },
+    "Shotgun": {
+      "name": "Fucile",
+      "description": "<p>Un fucile multiuso. </p>",
+      "dvTable": "VD Fucile (Slug)"
+    },
+    "Shotgun (Excellent)": {
+      "name": "Fucile (Eccellente)",
+      "description": "<p>An all-purpose shotgun.</p>\n",
+      "dvTable": "VD Fucile (Slug)"
+    },
+    "Shotgun (Poor)": {
+      "name": "Fucile (Scarso)",
+      "description": "<p>An all-purpose shotgun.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Fucile (Slug)"
+    },
+    "Shrieker": {
+      "name": "Urlatore",
+      "description": "<p>\n  A high tech acoustic disruptor designed to neutralize crowd coordination. Both\n  shooter and target must beat a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{DV15 Resist Torture/Drugs}\n  check or suffer the\n  @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.qRkCxq0KTuBnw2wj]{Damaged Ear}\n  critical injury.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Sledgehammer": {
+      "name": "Martello da Demolizione",
+      "description": "<p>Un grande martello con la testa di metallo piatto che distribuisce la forza colpita su una vasta area. </p>",
+      "dvTable": ""
+    },
+    "Sledgehammer (Excellent)": {
+      "name": "Martello da Demolizione (Eccellente)",
+      "description": "<p>\n  A large mallet-like object with a flat metal head which distributes impacted\n  force over a wide area.\n</p>\n",
+      "dvTable": ""
+    },
+    "Sledgehammer (Poor)": {
+      "name": "Martello da Demolizione (Scarso)",
+      "description": "<p>\n  A large mallet-like object with a flat metal head which distributes impacted\n  force over a wide area.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "SMG": {
+      "name": "Mitra",
+      "description": "<p>A compact SMG.</p>\n",
+      "dvTable": "VD Mitra"
+    },
+    "SMG (Excellent)": {
+      "name": "Mitra (Eccellente)",
+      "description": "<p>A compact SMG.</p>\n",
+      "dvTable": "VD Mitra"
+    },
+    "SMG (Poor)": {
+      "name": "Mitra (Scarso)",
+      "description": "<p>A compact SMG.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Mitra"
+    },
+    "Sniper Rifle": {
+      "name": "Fucile da Cecchino",
+      "description": "<p>A sniper rifle ideal for long-distance shots.</p>\n",
+      "dvTable": "VD Fucile da Cecchino"
+    },
+    "Sniper Rifle (Excellent)": {
+      "name": "Fucile da Cecchino (Eccellente)",
+      "description": "<p>A sniper rifle ideal for long-distance shots.</p>\n",
+      "dvTable": "VD Fucile da Cecchino"
+    },
+    "Sniper Rifle (Poor)": {
+      "name": "Fucile da Cecchino (Scarso)",
+      "description": "<p>A sniper rifle ideal for long-distance shots.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Fucile da Cecchino"
+    },
+    "Spiked Bat": {
+      "name": "Randello Chiodato",
+      "description": "<p>Un progresso da una mazza regolare. Una manciata di chiodi sono stati martellati dalla punta. </p>",
+      "dvTable": ""
+    },
+    "Spiked Bat (Excellent)": {
+      "name": "Randello Chiodato (Eccellente)",
+      "description": "<p>\n  An advancement over a regular bat. A number of nails have been hammered\n  through towards the tip.\n</p>\n",
+      "dvTable": ""
+    },
+    "Spiked Bat (Poor)": {
+      "name": "Randello Chiodato (Scarso)",
+      "description": "<p>\n  An advancement over a regular bat. A number of nails have been hammered\n  through towards the tip.\n</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Stun Baton": {
+      "name": "Storditore",
+      "description": "<p>\n  The target is knocked <strong>Unconscious</strong> if damage dealt would\n  reduce them to under 1 HP. Doesn't cause Critical Injuries or ablate armor.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Stun Gun": {
+      "name": "Taser",
+      "description": "<p>\n  The target is knocked <strong>Unconscious</strong> if damage dealt would\n  reduce them to under 1 HP. Doesn't cause Critical Injuries or ablate armor.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n</blockquote>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Sword": {
+      "name": "Spada",
+      "description": "<p>Un'arma lamata ed elsata. Volutamente progettata per tagliare o perforare. </p>",
+      "dvTable": ""
+    },
+    "Sword (Excellent)": {
+      "name": "Spada (Eccellente)",
+      "description": "<p>A bladed, hilted weapon. Specifically designed for cutting or thrusting.</p>\n",
+      "dvTable": ""
+    },
+    "Sword (Poor)": {
+      "name": "Spada (Scarso)",
+      "description": "<p>A bladed, hilted weapon. Specifically designed for cutting or thrusting.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Thrown Weapon": {
+      "name": "Lanciare",
+      "description": "<p>\n  A basic lob or pitch of an object. Use an Action to make a Ranged Attack at up\n  to 25m/yds. Targets can choose to Dodge your throw if they can Dodge bullets.\n  Melee weapons deal their base damage, but don't penetrate half SP.\n</p>\n<blockquote>\n  <p>Load grenades and other thrown objects into this weapon.</p>\n</blockquote>\n",
+      "dvTable": "VD Arma da Lancio"
+    },
+    "Tomahawk": {
+      "name": "Tomahawk",
+      "description": "<p>Un'ascia leggera che può essere lanciata. </p>",
+      "dvTable": ""
+    },
+    "Tomahawk (Excellent)": {
+      "name": "Tomahawk (Eccellente)",
+      "description": "<p>A light axe that can be thrown.</p>\n",
+      "dvTable": ""
+    },
+    "Tomahawk (Poor)": {
+      "name": "Tomahawk (Scarso)",
+      "description": "<p>A light axe that can be thrown.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Tsunami Arms Helix": {
+      "name": "Tsunami Arms Helix",
+      "description": "<p>\n  A heavy machine gun that requires 2 actions to reload and cannot make single\n  shot attacks.\n</p>\n<blockquote>\n  <p>This is an <strong>Exotic</strong> weapon.</p>\n  <p>\n    Requires <strong>BODY</strong> 11 or higher to use unless the weapon is\n    mounted.\n  </p>\n  <p>\n    Uses 20 bullets with each attack — No automation provided. Users can roll a\n    second autofire attack to expend additional ammo.\n  </p>\n</blockquote>\n",
+      "dvTable": "DV Assault Rifle (Autofire)"
+    },
+    "Unarmed": {
+      "name": "Disarmato",
+      "description": "<p>Combattere a mani nude, non ignora metà armatura.</p>",
+      "dvTable": ""
+    },
+    "Very Heavy Melee": {
+      "name": "Arma da Mischia Molto Pesante",
+      "description": "<p>\n  A generic stand-in for any Very Heavy Melee Weapon that doesn't exist as a\n  stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Very Heavy Melee (Excellent)": {
+      "name": "Arma da Mischia Molto Pesante (Eccellente)",
+      "description": "<p>\n  A generic stand-in for any Excellent Quality Very Heavy Melee Weapon that\n  doesn't exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Very Heavy Melee (Poor)": {
+      "name": "Arma da Mischia Molto Pesante (Scarsa)",
+      "description": "<p>\n  A generic stand-in for any Poor Quality Very Heavy Melee Weapon that doesn't\n  exist as a stand-alone item.\n</p>\n<blockquote>\n  <p>\n    <strong># of Hands</strong> varies by type, ask your GM what seems\n    appropriate.\n  </p>\n\n  <p>\n    If you roll 1 on Attack (Crit Fail) the weapon fails in some way and\n    requires an action to be made usable again.\n  </p>\n</blockquote>\n",
+      "dvTable": ""
+    },
+    "Very Heavy Pistol": {
+      "name": "Pistola Molto Pesante",
+      "description": "<p>A pistol with excellent stopping power.</p>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Very Heavy Pistol (Excellent)": {
+      "name": "Pistola Molto Pesante (Eccellente)",
+      "description": "<p>A pistol with excellent stopping power.</p>\n",
+      "dvTable": "VD Pistola"
+    },
+    "Very Heavy Pistol (Poor)": {
+      "name": "Pistola Molto Pesante (Scarso)",
+      "description": "<p>A pistol with excellent stopping power.</p>\n<blockquote>\n  <p>\n    If you roll 1 on Attack (Crit Fail) the gun jams and requires an action to\n    clear.\n  </p>\n</blockquote>\n",
+      "dvTable": "VD Pistola"
+    }
+  }
+}

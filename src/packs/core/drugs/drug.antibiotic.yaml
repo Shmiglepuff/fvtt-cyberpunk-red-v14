@@ -1,0 +1,45 @@
+_id: ags0aoY9ViaGvTIb
+_key: "!items!ags0aoY9ViaGvTIb"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "33"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/drugs/antibiotics.svg
+name: Antibiotic
+ownership:
+  default: 0
+sort: 0
+system:
+  amount: 1
+  brand: ""
+  concealable:
+    concealable: false
+    isConcealed: false
+  consumed: None
+  description:
+    value: |
+      <p>
+        If a target has started the natural healing process, injecting them with an
+        antibiotic will cause them to heal an additional
+        <strong>2 Hit Points</strong> per day for a week.
+      </p>
+      <blockquote>
+        <p>
+          Pharmaceuticals must be administered by a trained <strong>Medtech</strong>
+        </p>
+        <p>Effect does not stack</p>
+      </blockquote>
+  equipped: owned
+  favorite: false
+  ignoredByBrowser: false
+  price:
+    market: 0
+  revealed: true
+  sources:
+    - book: Cyberpunk RED
+      page: 150
+  usage: toggled
+type: drug

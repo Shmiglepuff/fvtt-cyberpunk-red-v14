@@ -1,0 +1,75 @@
+_id: cu7RHtUnTg9SFGWs
+_key: "!items!cu7RHtUnTg9SFGWs"
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: "44"
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/heavyPistol_excellent.svg
+name: Militech Sherriff
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - heavyPistol
+  attackmod: 1
+  brand: Nova Arms
+  canIgnoreArmor: false
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 3d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: |
+      <div class="editor-content">
+        <p>
+          A pistol with moderate stopping power. Incompatible with
+          @UUID[Compendium.cyberpunk-red-core.core_upgrades.Item.eGEFGoNkBzbqv8jh]{magazine upgrades}.
+        </p>
+      </div>
+  dvTable: DV Pistol
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list: []
+    slots: 3
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 6
+    value: 0
+  price:
+    market: 200
+  quality: excellent
+  revealed: true
+  rof: 2
+  sources:
+    - book: Toggle's Temple
+      page: 4
+    - book: Interface RED v5
+      page: 38
+  unarmedAutomaticCalculation: true
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Handgun
+  weaponType: heavyPistol
+type: weapon
