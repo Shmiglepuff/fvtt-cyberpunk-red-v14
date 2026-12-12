@@ -2,22 +2,21 @@ import SystemUtils from "../../../utils/cpr-systemUtils.js";
 
 const PersistSectionViews = () => {
   /**
-   * Persist collapsed sections of a character when it is closed. That way they
-   * are not lost when it is re-opened.
-   *
-   * @public
-   * @memberof hookEvents
-   * @param {CPRActorSheet} actorSheet - application object (the sheet)
+   * Persist collapsed sections of ApplicationV2 actor sheets when closed.
    */
-  Hooks.on("closeActorSheet", (actorSheet) => {
+  const persist = (actorSheet) => {
+    if (!Array.isArray(actorSheet?.collapsedSections)) return;
     SystemUtils.SetUserSetting(
       "sheetConfig",
       "sheetCollapsedSections",
-      actorSheet.options.collapsedSections,
+      actorSheet.collapsedSections,
       actorSheet.id,
     );
-    actorSheet.options.setConfig = true;
-  });
+  };
+
+  Hooks.on("closeCPRCharacterActorSheet", persist);
+  Hooks.on("closeCPRMookActorSheet", persist);
+  Hooks.on("closeCPRContainerActorSheet", persist);
 };
 
 export default PersistSectionViews;

@@ -21,7 +21,9 @@ const INLINE_ROLL = /\[\[(.+?)\]\]/g;
  * @returns {boolean}
  */
 export function formulaHasRedAndDmg(formula) {
-  const str = String(formula);
+  // Strip bracketed roll flavor tags (e.g. `[infrared]`, `[red]`) so flavor
+  // prose never causes a false-positive collision with the `red`/`dmg` modifiers.
+  const str = String(formula).replace(/\[[^\]]*\]/g, "");
   return /red/i.test(str) && /dmg/i.test(str);
 }
 

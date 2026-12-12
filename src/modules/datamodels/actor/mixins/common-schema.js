@@ -99,36 +99,46 @@ export default class CommonSchema extends CPRSystemDataModel {
    * }
    */
   get skills() {
-    const skills = this.parent.itemTypes.skill;
+    const cached = skillsMicrotaskCache.get(this);
+    if (cached) return cached;
 
-    const effects = Array.from(this.parent.allApplicableEffects());
+    const actor = this.parent;
+    const skills = actor?.itemTypes?.skill ?? [];
+    const effects = actor ? Array.from(actor.allApplicableEffects()) : [];
     const allMods = CPRMod.getAllModifiers(effects);
-    const filteredMods = allMods.filter(
-      (m) => !m.isSituational || (m.isSituational && m.onByDefault),
-    );
+
+    // Index all applicable add/subtract skill bonuses in a single O(M) pass.
+    const modTotalsBySlug = new Map();
+    for (const mod of allMods) {
+      if (mod.isSituational && !mod.onByDefault) continue;
+      if (mod.changeMode !== 2 && mod.changeType !== "add" && mod.changeType !== "subtract") {
+        continue;
+      }
+      if (typeof mod.key !== "string" || !mod.key.startsWith("bonuses.")) {
+        continue;
+      }
+      const slug = mod.key.slice("bonuses.".length);
+      const delta =
+        mod.changeType === "subtract" ? -Math.abs(mod.value) : mod.value;
+      if (Number.isFinite(delta)) {
+        modTotalsBySlug.set(slug, (modTotalsBySlug.get(slug) ?? 0) + delta);
+      }
+    }
 
     const output = {};
-
-    // Get the level and base (STAT) of each Skill
     for (const skill of skills) {
-      // Get the total Mods from Active Effects
-      const skillMods = CPRMod.getRelevantMods(
-        filteredMods,
-        SystemUtils.slugify(skill.name),
-      ).reduce((acc, mod) => {
-        if (mod.changeMode === 2) {
-          return acc + mod.value;
-        }
-        return acc;
-      }, 0);
-
-      output[SystemUtils.slugify(skill.name)] = {
+      const slug = SystemUtils.slugify(skill.name);
+      output[slug] = {
         level: skill.system.level,
-        stat: this.parent.system.stats[skill.system.stat].value,
-        mods: skillMods,
+        stat: actor.system.stats[skill.system.stat]?.value ?? 0,
+        mods: modTotalsBySlug.get(slug) ?? 0,
       };
     }
 
+    skillsMicrotaskCache.set(this, output);
+    queueMicrotask(() => skillsMicrotaskCache.delete(this));
     return output;
   }
 }
+
+const skillsMicrotaskCache = new WeakMap();

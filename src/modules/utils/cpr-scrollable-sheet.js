@@ -27,6 +27,7 @@ export default function CPRScrollableSheetMixin(Base) {
         const saved = this.#savedEditorPositions.get(editor);
         if (saved || content?.getClientRects().length) {
           positions.set(editor.name, saved ?? readScrollPosition(content));
+          if (saved) this.#savedEditorPositions.delete(editor);
         }
       }
       this.#editorPositions.set(partId, positions);
@@ -71,14 +72,17 @@ export default function CPRScrollableSheetMixin(Base) {
     async _postRender(context, options) {
       await super._postRender(context, options);
 
-      // CPR's tab controllers activate their content during _onRender, after
-      // Foundry's normal part-state restoration has already run.
-      for (const [partId, { newElement, priorElement, state }] of this
-        .#scrollStates) {
-        super._syncPartState(partId, newElement, priorElement, state);
-        this.#restoreEditorPositions(partId, newElement);
+      try {
+        // CPR's tab controllers activate their content during _onRender, after
+        // Foundry's normal part-state restoration has already run.
+        for (const [partId, { newElement, priorElement, state }] of this
+          .#scrollStates) {
+          super._syncPartState(partId, newElement, priorElement, state);
+          this.#restoreEditorPositions(partId, newElement);
+        }
+      } finally {
+        this.#scrollStates.clear();
       }
-      this.#scrollStates.clear();
     }
 
     /** @override */
@@ -94,7 +98,7 @@ export default function CPRScrollableSheetMixin(Base) {
       element.addEventListener(
         "click",
         (event) => {
-          if (event.target.closest(".cpr-tabs [data-tab]")) {
+          if (event.target?.closest?.(".cpr-tabs [data-tab]")) {
             this.#captureEditorPositions(partId, element);
           }
         },
@@ -103,7 +107,7 @@ export default function CPRScrollableSheetMixin(Base) {
       element.addEventListener(
         "click",
         (event) => {
-          if (event.target.closest(".cpr-tabs [data-tab]")) {
+          if (event.target?.closest?.(".cpr-tabs [data-tab]")) {
             this.#restoreEditorPositions(partId, element);
           }
         },
@@ -129,7 +133,7 @@ export default function CPRScrollableSheetMixin(Base) {
         editor.addEventListener(
           "click",
           (event) => {
-            if (event.target.closest("button.toggle")) capture();
+            if (event.target?.closest?.("button.toggle")) capture();
           },
           { capture: true, signal },
         );

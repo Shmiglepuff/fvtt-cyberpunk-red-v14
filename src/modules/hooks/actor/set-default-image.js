@@ -15,10 +15,11 @@ const SetDefaultImage = () => {
   Hooks.on("preCreateActor", (doc, createData) => {
     if (typeof createData.img === "undefined") {
       const actorImage = SystemUtils.GetDefaultImage("Actor", createData.type);
-      doc.updateSource({
-        img: actorImage,
-        "prototypeToken.texture.src": actorImage,
-      });
+      const sourceUpdate = { img: actorImage };
+      if (!createData.prototypeToken?.texture?.src) {
+        sourceUpdate["prototypeToken.texture.src"] = actorImage;
+      }
+      doc.updateSource(sourceUpdate);
     }
   });
 };

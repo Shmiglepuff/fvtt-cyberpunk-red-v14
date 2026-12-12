@@ -56,9 +56,12 @@ export default class CPRDemonActorSheet extends CPRScrollableSheetMixin(
     context.owner = this.actor.isOwner;
     context.editable = this.isEditable;
     context.enrichedHTML = {
-      notes: await TextEditor.enrichHTML(this.actor.system.notes, {
-        async: true,
-      }),
+      notes: this.actor.system.notes
+        ? await TextEditor.enrichHTML(this.actor.system.notes, {
+            relativeTo: this.actor,
+            secrets: this.actor.isOwner,
+          })
+        : "",
     };
     return context;
   }
@@ -69,8 +72,8 @@ export default class CPRDemonActorSheet extends CPRScrollableSheetMixin(
    *
    * @override
    */
-  _onRender(context, options) {
-    super._onRender(context, options);
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
     createImageContextMenu(this.element, ".demon-icon", this.actor);
   }
 
@@ -86,6 +89,7 @@ export default class CPRDemonActorSheet extends CPRScrollableSheetMixin(
   static async #onRoll(event, target) {
     const rollName = target.dataset.rollTitle;
     const cprRoll = this.actor.createStatRoll(rollName);
+    if (!cprRoll) return;
 
     const keepRolling = await cprRoll.handleRollDialog(event, this.actor);
     if (!keepRolling) {

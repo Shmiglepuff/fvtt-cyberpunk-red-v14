@@ -50,7 +50,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
     });
     characterSheetData.netRoleSelectOptions = netRoleSelectOptions;
 
-    return foundry.utils.mergeObject(characterSheetData, actorSheetData);
+    return { ...actorSheetData, ...characterSheetData };
   }
 
   /**
@@ -162,8 +162,9 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
    * @private
    * @param {} event - object with details of the event
    */
-  _cycleEquipState(event) {
+  async _cycleEquipState(event) {
     const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
+    if (!item) return;
     const prop = CPRActorSheet._getObjProp(event);
     let newValue;
     switch (item.system.equipped) {
@@ -178,15 +179,16 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
             "CPR.messages.warningTooManyHands",
           );
         }
-        // If moving from carried to equipped cycle state, auto-track the new armor by slot
+        // Auto-track ALL covered locations for armor (supports dual head+body).
         if (item.type === "armor") {
-          const actorData = this.actor.getOwnedItem(item.id);
-          if (actorData.system.isHeadLocation) {
-            this.actor.updateTrackedArmor("head", item.id);
-          } else if (actorData.system.isBodyLocation) {
-            this.actor.updateTrackedArmor("body", item.id);
-          } else if (actorData.system.isShield) {
-            this.actor.updateTrackedArmor("shield", item.id);
+          if (item.system.isHeadLocation) {
+            await this.actor.updateTrackedArmor("head", item.id);
+          }
+          if (item.system.isBodyLocation) {
+            await this.actor.updateTrackedArmor("body", item.id);
+          }
+          if (item.system.isShield) {
+            await this.actor.updateTrackedArmor("shield", item.id);
           }
         }
         newValue = "equipped";
@@ -199,17 +201,15 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
         break;
       }
       case "equipped": {
-        const actorData = this.actor.getOwnedItem(item.id);
-        // If it's an armor item, and isTracked, untrack it when we unequip it
-        if (item.type === "armor") {
-          if (item.system.isTracked) {
-            if (actorData.system.isHeadLocation) {
-              this.actor.updateTrackedArmor("head");
-            } else if (actorData.system.isBodyLocation) {
-              this.actor.updateTrackedArmor("body");
-            } else if (actorData.system.isShield) {
-              this.actor.updateTrackedArmor("shield");
-            }
+        if (item.type === "armor" && item.system.isTracked) {
+          if (item.system.isHeadLocation) {
+            await this.actor.updateTrackedArmor("head");
+          }
+          if (item.system.isBodyLocation) {
+            await this.actor.updateTrackedArmor("body");
+          }
+          if (item.system.isShield) {
+            await this.actor.updateTrackedArmor("shield");
           }
         }
         newValue = "owned";
@@ -220,67 +220,66 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
         break;
       }
     }
-    this._updateOwnedItemProp(item, prop, newValue);
-    const containerTypes = SystemUtils.getDocTypesFromMixin("container");
-    if (containerTypes.includes(item.type)) {
-      const allInstalledItems = item.recursiveGetAllInstalledItems();
-      if (allInstalledItems.length > 0) {
-        for (const installedItem of allInstalledItems) {
-          this._updateOwnedItemProp(installedItem, prop, newValue);
+
+    // Batch parent + nested installed equip-state updates into one DB write.
+    const updates = [{ _id: item.id, [prop]: newValue }];
+    if (SystemUtils.hasMixin(item.type, "container")) {
+      const equippableTypes = SystemUtils.getDocTypesFromMixin("equippable");
+      for (const installedItem of item.recursiveGetAllInstalledItems()) {
+        if (equippableTypes.includes(installedItem.type)) {
+          updates.push({ _id: installedItem.id, [prop]: newValue });
         }
       }
     }
+    await this.actor.updateEmbeddedDocuments("Item", updates);
   }
 
-  /**
-   * Called when a user clicks the repair armor glyph in the gear tab. It only shows
-   * up when the armor has been ablated at least once.
-   *
-   * @callback
-   * @private
-   * @param {*} event - object with details of the event
-   */
-  _repairArmor(event) {
-    const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
-    const upgradeData = item.getTotalUpgradeValues("shieldHp");
-    const currentArmorBodyValue = item.system.bodyLocation.sp;
-    const currentArmorHeadValue = item.system.headLocation.sp;
-    const currentArmorShieldValue =
-      upgradeData.type === "override"
-        ? upgradeData.value
-        : item.system.shieldHitPoints.max + upgradeData.value;
-    // XXX: cannot use _getObjProp since we need to update 2 props
-    this._updateOwnedItemProp(item, "system.headLocation.ablation", 0);
-    this._updateOwnedItemProp(item, "system.bodyLocation.ablation", 0);
-    this._updateOwnedItemProp(
-      item,
-      "system.shieldHitPoints.value",
-      currentArmorShieldValue,
+  async _repairArmor(event) {
+    const itemId = CPRActorSheet._getItemId(event);
+    const item = this.actor.getOwnedItem(itemId);
+    if (!item) return;
+
+    const resolveEffectiveSp = (baseSp, upgradeKey) => {
+      const upg = item.getTotalUpgradeValues(upgradeKey);
+      return upg.type === "override" ? upg.value : baseSp + upg.value;
+    };
+
+    const currentArmorBodyValue = resolveEffectiveSp(
+      item.system.bodyLocation.sp,
+      "bodySp",
     );
-    // Update actor external data when armor is repaired:
-    if (
-      CPRActorSheet._getItemId(event) ===
-      this.actor.system.externalData.currentArmorBody.id
-    ) {
-      this.actor.update({
-        "system.externalData.currentArmorBody.value": currentArmorBodyValue,
-      });
+    const currentArmorHeadValue = resolveEffectiveSp(
+      item.system.headLocation.sp,
+      "headSp",
+    );
+    const currentArmorShieldValue = resolveEffectiveSp(
+      item.system.shieldHitPoints.max,
+      "shieldHp",
+    );
+
+    // Batch all 3 item repairs into one DB roundtrip.
+    await item.update({
+      "system.headLocation.ablation": 0,
+      "system.bodyLocation.ablation": 0,
+      "system.shieldHitPoints.value": currentArmorShieldValue,
+    });
+
+    // Batch all tracked externalData updates into one actor write with loop guard.
+    const actorUpdates = {};
+    if (itemId === this.actor.system.externalData.currentArmorBody.id) {
+      actorUpdates["system.externalData.currentArmorBody.value"] =
+        currentArmorBodyValue;
     }
-    if (
-      CPRActorSheet._getItemId(event) ===
-      this.actor.system.externalData.currentArmorHead.id
-    ) {
-      this.actor.update({
-        "system.externalData.currentArmorHead.value": currentArmorHeadValue,
-      });
+    if (itemId === this.actor.system.externalData.currentArmorHead.id) {
+      actorUpdates["system.externalData.currentArmorHead.value"] =
+        currentArmorHeadValue;
     }
-    if (
-      CPRActorSheet._getItemId(event) ===
-      this.actor.system.externalData.currentArmorShield.id
-    ) {
-      this.actor.update({
-        "system.externalData.currentArmorShield.value": currentArmorShieldValue,
-      });
+    if (itemId === this.actor.system.externalData.currentArmorShield.id) {
+      actorUpdates["system.externalData.currentArmorShield.value"] =
+        currentArmorShieldValue;
+    }
+    if (Object.keys(actorUpdates).length > 0) {
+      await this.actor.update(actorUpdates, { cprSkipArmorSync: true });
     }
   }
 
@@ -402,6 +401,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
    */
   _updateWeaponAmmo(event) {
     const item = this.actor.getOwnedItem(CPRActorSheet._getItemId(event));
+    if (!item) return;
     const updateType = SystemUtils.GetEventDatum(event, "data-item-prop");
     if (updateType === "system.magazine.value") {
       if (!Number.isNaN(parseInt(event.target.value, 10))) {
@@ -409,7 +409,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       } else {
         SystemUtils.DisplayMessage(
           "error",
-          SystemUtils.Localize("CPR.amountnotnumber"),
+          SystemUtils.Localize("CPR.messages.amountNotNumber"),
         );
       }
     }
@@ -495,13 +495,13 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       case "create":
         return this.actor.createEffect();
       case "edit":
-        return effect.sheet.render(true);
+        return effect?.sheet?.render({ force: true }) ?? null;
       case "copy":
-        return this.actor.copyEffect(effect);
+        return effect ? this.actor.copyEffect(effect) : null;
       case "delete":
-        return this.actor.constructor.deleteEffect(effect);
+        return effect ? this.actor.constructor.deleteEffect(effect) : null;
       case "toggle":
-        return effect.update({ disabled: !effect.disabled });
+        return effect ? effect.update({ disabled: !effect.disabled }) : null;
       default:
         return null;
     }
@@ -589,33 +589,31 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
     const program = this.actor.getOwnedItem(programId);
     const cyberdeckId = SystemUtils.GetEventDatum(event, "data-cyberdeck-id");
     const cyberdeck = this.actor.getOwnedItem(cyberdeckId);
+    if (!program || !cyberdeck) return;
+
     const { token } = this;
     switch (executionType) {
       case "rez": {
         if (!program.system.isRezzed) {
           await cyberdeck.rezProgram(program, token);
-          this._updateOwnedItem(cyberdeck);
         }
         break;
       }
       case "derez": {
         if (program.system.isRezzed) {
           await cyberdeck.derezProgram(program);
-          this._updateOwnedItem(cyberdeck);
         }
         break;
       }
       case "reduce-rez": {
         if (program.system.isRezzed) {
           await cyberdeck.reduceRezProgram(program);
-          this._updateOwnedItem(cyberdeck);
         }
         break;
       }
       case "reset-rez": {
         if (program.system.isRezzed) {
           await cyberdeck.resetRezProgram(program);
-          this._updateOwnedItem(cyberdeck);
         }
         break;
       }
@@ -626,19 +624,6 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
         break;
       }
       default:
-    }
-
-    const updateList = [];
-    if (cyberdeck.isOwned && cyberdeck.isEmbedded) {
-      updateList.push({ _id: cyberdeck.id, system: cyberdeck.system });
-    }
-
-    if (program.isOwned && program.isEmbedded) {
-      updateList.push({ _id: program.id, system: program.system });
-    }
-
-    if (updateList.length > 0) {
-      this.actor.updateEmbeddedDocuments("Item", updateList);
     }
   }
 }

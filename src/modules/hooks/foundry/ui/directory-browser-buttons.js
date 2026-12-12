@@ -36,7 +36,7 @@ function injectBrowserButton(html, mode) {
   icon.className = "fa-solid fa-magnifying-glass";
   button.append(icon, ` ${SystemUtils.Localize(LAUNCH_LABEL[mode])}`);
   button.addEventListener("click", () =>
-    new CPRDocumentBrowser({ mode }).render(true),
+    new CPRDocumentBrowser({ mode }).render({ force: true }),
   );
 
   container.append(button);

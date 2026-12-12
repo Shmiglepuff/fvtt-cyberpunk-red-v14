@@ -16,9 +16,23 @@ import Upgradable from "./mixins/cpr-upgradable.js";
 import Valuable from "./mixins/cpr-valuable.js";
 import Container, { ContainerUtils } from "./mixins/cpr-container.js";
 
+const MIXIN_MAP = {
+  attackable: Attackable,
+  effects: Effects,
+  electronic: Electronic,
+  equippable: Equippable,
+  loadable: Loadable,
+  installable: Installable,
+  container: Container,
+  physical: Physical,
+  quality: Quality,
+  stackable: Stackable,
+  upgradable: Upgradable,
+  valuable: Valuable,
+};
+
 /**
- * We extend the base Item object (document) provided by Foundry. All items in the system derive from it.
- * By itself, it is mostly useless and too generic to be used practically in game.
+ * Base CPR Item document.
  *
  * @extends {Item}
  */
@@ -26,22 +40,13 @@ export default class CPRItem extends Item {
   /**
    * Create items and rebuild installed-item references for newly created world items.
    *
-   * Foundry's single-document creation delegates to this bulk method, as do
-   * compendium imports. Handling installed items here keeps both paths aligned.
-   *
    * @override
-   * @param {Object[]} data - Raw data from which the Items are created
-   * @param {Object} operation - Options for the Item creation operation
-   * @param {Boolean} operation.cprSkipInstalledProcessing - Skip installed-item reconstruction handled by the caller
-   * @returns {Promise<CPRItem[]>} The created Items
    */
   static async createDocuments(data = [], operation = {}) {
     const items = await super.createDocuments(data, operation);
     if (operation.cprSkipInstalledProcessing) return items;
 
     for (const item of items) {
-      // Embedded items have their installed data handled by their owning Actor.
-      // Compendium items keep their install tree serialized until world import.
       if (item.parent || item.pack) continue;
 
       const installTree = ContainerUtils.getInstallTreeFlag(item);
@@ -51,41 +56,37 @@ export default class CPRItem extends Item {
       }
       if (!item.system.hasInstalled) continue;
 
-      // World item templates can reference existing installed world items. Make
-      // unique copies so each created parent owns its own installed-item tree.
       const installedItemList = item.system.installedItems.list
         .map((id) => game.items.get(id))
         .filter(Boolean);
+      if (installedItemList.length === 0) {
+        await item.update({
+          "system.installedItems": { list: [], usedSlots: 0 },
+        });
+        continue;
+      }
+
+      // Reset slots before cloning so availableInstallSlots reflects full capacity,
+      // and only proceed when the container can still accept the resolved items.
       await item.update({
         "system.installedItems": { list: [], usedSlots: 0 },
       });
-      await item.installItems(installedItemList);
+      if (item.canInstallItems(installedItemList)) {
+        await item.installItems(installedItemList);
+      }
     }
 
     return items;
   }
 
-  /**
-   * Expose roll data for `@`-references in this item's own formulas (e.g. a weapon's damage field).
-   * Merges the owning actor's roll data — so `@stats.body`, `@skills.handgun` resolve — and exposes the
-   * item's own system data under `@item`.
-   *
-   * @override
-   * @returns {Object}
-   */
+  /** @override */
   getRollData() {
     const actorData = this.actor?.getRollData() ?? {};
     return { ...actorData, item: this.system };
   }
 
-  /**
-   * TODO: figure out what to do with this, hopefully not needed
-   * TODO: this should figure out owned vs. not owned items too
-   * @override
-   * @param {Item} data - details/changes for the Item itself
-   * @param {Object} options options (from Foundry) to the Item update process
-   */
-  update(data, options = {}) {
+  /** @override */
+  async update(data = {}, options = {}) {
     const cprData = data;
     const incomingType = data["system.type"] ?? data.system?.type;
     if (
@@ -99,307 +100,188 @@ export default class CPRItem extends Item {
         cprData["system.isFoundational"] = false;
       }
     }
-    if (this.type === "weapon") {
-      cprData["system.dvTable"] =
-        data["system.dvTable"] === null ? "" : data["system.dvTable"];
-    }
 
-    // If an AE has a usage !== "toggled", then any active effects should not be disabled
-    // (ie: Always On, Installed, etc) otherwise the disabled flag takes precedence when
-    // determining if the effect is suppressed or not
-    const usage = data["system.usage"];
-    if (usage && usage !== this.system.usage) {
-      if (usage !== "toggled" && usage !== "snorted") {
-        this.effects.forEach((e) => {
-          if (e.disabled) {
-            this.toggleEffect(e._id);
-          }
-        });
+    // Only normalize dvTable when explicitly included in the update payload.
+    if (this.type === "weapon") {
+      if (data["system.dvTable"] === null) {
+        cprData["system.dvTable"] = "";
+      } else if (data.system && data.system.dvTable === null) {
+        cprData.system.dvTable = "";
       }
     }
+
+    // Batch re-enabling disabled effects when switching away from toggled/snorted.
+    const usage = data["system.usage"] ?? data.system?.usage;
+    if (
+      usage &&
+      usage !== this.system.usage &&
+      usage !== "toggled" &&
+      usage !== "snorted"
+    ) {
+      const enableUpdates = [];
+      for (const e of this.effects) {
+        if (e.disabled) {
+          enableUpdates.push({ _id: e.id, disabled: false });
+        }
+      }
+      if (enableUpdates.length > 0) {
+        await this.updateEmbeddedDocuments("ActiveEffect", enableUpdates);
+      }
+    }
+
     return super.update(cprData, options);
   }
 
-  /**
-   * Before deleting a container item, prompt the user whether to delete nested installed items,
-   * or just uninstall them. NOTE: This function affects world items only. See `_deleteOwnedItem` (cpr-actor-sheet.js)
-   * and `deleteEmbeddedDocuments` (cpr-actor.js) for owned items.
-   *
-   * @override
-   * @param {Object} context
-   * @returns {Promise<CPRItem>}
-   */
+  /** @override */
   async delete(context) {
     if (!this.system.hasInstalled || this.pack) return super.delete(context);
 
     const formData = await ContainerUtils.confirmContainerDelete(this);
-    if (!formData)
-      return LOGGER.debug("Form submission cancelled or dialog closed.");
+    if (!formData) {
+      LOGGER.debug("Form submission cancelled or dialog closed.");
+      return undefined;
+    }
     if (formData.deleteInstalled) {
       const deleteItems = this.recursiveGetAllInstalledItems().map((i) => i.id);
-      Item.deleteDocuments(deleteItems);
+      if (deleteItems.length > 0) {
+        await Item.deleteDocuments(deleteItems);
+      }
 
-      // Remove flags so that the datapoint does not get bloated.
       const showInstallFlag = { [`-=${this.id}`]: null };
       deleteItems.forEach((id) => {
         showInstallFlag[`-=${id}`] = null;
       });
-      game.user.setFlag(game.system.id, "showInstalledList", showInstallFlag);
+      await game.user.setFlag(
+        game.system.id,
+        "showInstalledList",
+        showInstallFlag,
+      );
     }
     return super.delete(context);
   }
 
   /**
-   * Load all mixins configured in the Item metadata.
-   * TODO: enum this
+   * Bind all mixins configured for this Item type once per document instance,
+   * while refreshing ephemeral DataModel-derived fields on every prepare pass.
    *
    * @public
    */
   loadMixins() {
-    const mixins = SystemUtils.getMixins(this.type);
-    const cprItemData = this.system;
-    for (let m = 0; m < mixins.length; m += 1) {
-      switch (mixins[m]) {
-        case "attackable": {
-          Attackable.call(this);
-          break;
-        }
-        case "effects": {
-          Effects.call(this);
-          cprItemData.allowedUsage = this.getAllowedUsage();
-          // To Do: we could toggle on/off if there's exactly 1 effect enforced...
-          break;
-        }
-        case "electronic": {
-          Electronic.call(this);
-          break;
-        }
-        case "equippable": {
-          Equippable.call(this);
-          break;
-        }
-        case "loadable": {
-          Loadable.call(this);
-          break;
-        }
-        case "installable": {
-          Installable.call(this);
-          break;
-        }
-        case "container": {
-          Container.call(this);
-          break;
-        }
-        case "physical": {
-          Physical.call(this);
-          break;
-        }
-        case "quality": {
-          Quality.call(this);
-          break;
-        }
-        case "stackable": {
-          Stackable.call(this);
-          break;
-        }
-        case "upgradable": {
-          Upgradable.call(this);
-          break;
-        }
-        case "valuable": {
-          Valuable.call(this);
-          break;
-        }
-        default:
+    if (!this._cprMixinsBound) {
+      const mixins = SystemUtils.getMixins(this.type);
+      for (let m = 0; m < mixins.length; m += 1) {
+        const mixinFn = MIXIN_MAP[mixins[m]];
+        if (mixinFn) {
+          mixinFn.call(this);
+        } else {
           LOGGER.warn(`Tried to load an unknown mixin, ${mixins[m]}`);
+        }
       }
-      // LOGGER.debug(`Added mixin ${mixins[m]} to ${this.id}`);
+      this._cprMixinsBound = true;
+    }
+
+    if (typeof this.getAllowedUsage === "function") {
+      this.system.allowedUsage = this.getAllowedUsage();
     }
   }
 
-  /**
-   * Whenever an item is created or updated this method is called by Foundry. We use it
-   * to add in the "mixins" enabled for this item type.
-   *
-   * This seems excessive (once on item creation seems enough) but this is what DND5E does.
-   *
-   * @override
-   */
+  /** @override */
   prepareDerivedData() {
     super.prepareDerivedData();
     this.loadMixins();
   }
 
-  /**
-   * We override this function so that when items that have installed items in them are exported,
-   * either to JSON or to compendia, we package the data of their installed items with them. Then,
-   * when these are imported this data can be converted into actual items in the world.
-   *
-   * @override
-   * @param {CompendiumCollection} [pack]   A specific pack being exported to
-   * @param {object} [options]              Additional options which modify how the document is converted
-   * @param {boolean} [options.clearFlags=false]      Clear the flags object
-   * @param {boolean} [options.clearSource=true]      Clear any prior sourceId flag
-   * @param {boolean} [options.clearSort=true]        Clear the currently assigned sort order
-   * @param {boolean} [options.clearFolder=false]     Clear the currently assigned folder
-   * @param {boolean} [options.clearOwnership=true]   Clear document ownership
-   * @param {boolean} [options.clearState=true]       Clear fields which store document state
-   * @param {boolean} [options.keepId=false]          Retain the current Document id
-   * @returns {object}                      A data object of cleaned data suitable for compendium import
-   */
+  /** @override */
   toCompendium(pack, options) {
     const data = super.toCompendium(pack, options);
 
     const containerTypes = SystemUtils.getDocTypesFromMixin("container");
-    // Return data if this is not a container object.
     if (!containerTypes.includes(this.type)) {
       return data;
     }
 
-    // Get the data for all installed objects.
     const cprInstallTree = this.createInstalledObjectData();
+    if (cprInstallTree) {
+      data.flags = foundry.utils.duplicate(data.flags ?? this.flags ?? {});
+      ContainerUtils.setInstallTreeFlag(data, cprInstallTree);
+    }
 
-    // Set the installed object data as a flag.
-    // Note, if you ever change the name of `cprInstallTree` to something else,
-    // you would have to change it in `createInstalledObjectData()` too.
-    ContainerUtils.setInstallTreeFlag(this, cprInstallTree);
-    data.flags = this.flags;
-
-    // Update the item data with the new flags.
     return data;
   }
 
-  /**
-   * We override this so that when items with installed items are dragged
-   * from one actor to another, the installed items get brought along as well.
-   * Similarly to `toCompendium()` above, we package the installed item information
-   * in Object form and store it in the flags of the original item. Then, using the
-   * `createItem` hook we recursively create all the installed items from this data.
-   *
-   * @override
-   * @param {Object} data - The data object extracted from a DataTransfer event
-   * @param {Object} options - Additional options which affect drop data behavior
-   * @returns {Promise<CPRItem>} - The resolved item
-   */
+  /** @override */
   static async fromDropData(data, options) {
     const item = await super.fromDropData(data, options);
+    if (!item) return item;
 
-    // Return if not a container item or if this item doesn't have a parent.
     const containerTypes = SystemUtils.getDocTypesFromMixin("container");
-    if (!containerTypes.includes(item.type) || !item.parent) {
+    if (
+      !containerTypes.includes(item.type) ||
+      !item.parent ||
+      !item.system.hasInstalled
+    ) {
       return item;
     }
 
-    // Get the data for all installed objects.
     const cprInstallTree = item.createInstalledObjectData();
-
-    // Set the installed object data as a flag.
-    // Note, if you ever change the name of `cprInstallTree` to something else,
-    // you would have to change it in `createInstalledObjectData()` too.
-    ContainerUtils.setInstallTreeFlag(item, cprInstallTree);
-
-    // Update the item with the new flags.
-    await item.update({
-      flags: item.flags,
-    });
+    if (cprInstallTree) {
+      const flags = foundry.utils.duplicate(item.flags ?? {});
+      ContainerUtils.setInstallTreeFlag({ flags }, cprInstallTree);
+      await item.update({
+        [`flags.${game.system.id}.cprInstallTree`]: cprInstallTree,
+      });
+    }
 
     return item;
   }
 
-  /**
-   * We override this function so that when items that have installed items in them are imported,
-   * from JSON, they convert the data of their installed items in into world objects
-   *
-   * @override
-   * @param {string} json          Raw JSON data to import
-   * @returns {Promise<CPRItem>}   The updated Document instance
-   */
+  /** @override */
   async importFromJSON(json) {
-    // Import the item so that we can then manipulate it.
     const item = await super.importFromJSON(json);
-    // Only manipulate the imported item if it contains installed item data.
     if (ContainerUtils.getInstallTreeFlag(item)) {
-      // Recursively create installed items from the item data embedded in
-      // `item.flags.cprInstallTree`
       return item.importInstalledToWorld(true);
     }
-
-    // If item does not have embedded installed data, just return the item.
     return item;
   }
 
-  /**
-   * Generic item.doAction() method so any item can be called to
-   * perform an action.  This can be easily extended in the
-   * switch statement and adding additional methods for each item.
-   * Prepatory work for
-   * Click to Consume (Apply mods / effect / state change)
-   * Opening Agent Dialog
-   * Any calls to functions not related to rolls, triggered from actions.
-   *
-   * @param {Actor} actor - the actor (parent) associated with the item doing something
-   * @param {*} actionAttributes - arbitrary data to control the action
-   */
   doAction(actor, actionAttributes) {
-    const itemType = this.type;
-    switch (itemType) {
-      case "cyberware": {
+    switch (this.type) {
+      case "cyberware":
         return this._cyberwareAction(actor, actionAttributes);
-      }
-      case "itemUpgrade": {
+      case "itemUpgrade":
         return this._itemUpgradeAction(actor, actionAttributes);
-      }
-      case "weapon": {
+      case "weapon":
         return this._weaponAction(actor, actionAttributes);
-      }
-      case "ammo": {
+      case "ammo":
         return this._ammoAction(actionAttributes);
-      }
       default:
+        return Promise.resolve();
     }
-    return Promise.resolve();
   }
 
-  /**
-   * Dispatcher for update-specific actions.
-   *
-   * @param {CPRActor} actor - who is performing the upgrade action?
-   * @param {Object} actionAttributes - details from the event data about the action
-   * @returns null for invalid actions
-   */
   _itemUpgradeAction(actor, actionAttributes) {
     switch (this.system.type) {
-      case "weapon": {
+      case "weapon":
         if (this.system.modifiers.secondaryWeapon.configured) {
           return this._weaponAction(actor, actionAttributes);
         }
         break;
-      }
       default:
     }
     return null;
   }
 
-  /**
-   * Pop up a confirmation dialog box when performing a roll. Depending on the type,
-   * the fields may be changed in the form. Properties in the CPRRoll object may
-   * be modified by the form answers, and that is what is returned.
-   *
-   * @param {CPRRoll} cprRoll
-   * @returns {CPRRoll}
-   */
   confirmRoll(cprRoll) {
     const itemType = this.type;
     const cprItemData = this.system;
     const localCprRoll = cprRoll;
 
-    const hasLoadableTemplate = SystemUtils.hasMixin(itemType, "loadable");
-    if (hasLoadableTemplate) {
+    if (SystemUtils.hasMixin(itemType, "loadable")) {
       if (localCprRoll instanceof CPRRolls.CPRAttackRoll) {
         if (cprItemData.isRanged) {
           this.dischargeItem(localCprRoll);
           const ammoType = this._getLoadedAmmoProp("type");
-          if (ammoType !== "undefined") {
+          if (ammoType !== undefined && ammoType !== "undefined") {
             localCprRoll.rollCardExtraArgs.ammoType = ammoType;
           }
         }
@@ -413,46 +295,31 @@ export default class CPRItem extends Item {
     return localCprRoll;
   }
 
-  /**
-   * Set whether the item is a favorite for the player, highlighting it in the UI/sheet
-   */
   toggleFavorite() {
-    this.update({ "system.favorite": !this.system.favorite });
+    return this.update({ "system.favorite": !this.system.favorite });
   }
 
-  /**
-   * Dispatcher method for creating item-based rolls.
-   *
-   * @param {String} type - type of roll to be created
-   * @param {CPRActor} actor - actor doing the roll
-   * @param {Object} extraData - extra data about the roll to consider
-   * @returns {CPRRoll} or null for invalid roll types
-   */
-  createRoll(type, actor, extraData = []) {
+  createRoll(type, actor, extraData = {}) {
     switch (type) {
-      case CPRRolls.rollTypes.SKILL: {
+      case CPRRolls.rollTypes.SKILL:
         return this._createSkillRoll(actor);
-      }
       case CPRRolls.rollTypes.INTERFACEABILITY:
         return this._createInterfaceRoll(actor, extraData);
-      case CPRRolls.rollTypes.ROLEABILITY: {
+      case CPRRolls.rollTypes.ROLEABILITY:
         return this._createRoleRoll(type, actor, extraData);
-      }
       case CPRRolls.rollTypes.SUPPRESSIVE:
       case CPRRolls.rollTypes.AUTOFIRE:
       case CPRRolls.rollTypes.AIMED:
-      case CPRRolls.rollTypes.ATTACK: {
+      case CPRRolls.rollTypes.ATTACK:
         return this._createAttackRoll(type, actor);
-      }
       case CPRRolls.rollTypes.DAMAGE: {
         const damageType = extraData.damageType ? extraData.damageType : type;
         return this._createDamageRoll(damageType, actor);
       }
-      case CPRRolls.rollTypes.CYBERDECKPROGRAM: {
+      case CPRRolls.rollTypes.CYBERDECKPROGRAM:
         return this._createCyberdeckRoll(actor, extraData);
-      }
       default:
+        return null;
     }
-    return null;
   }
 }

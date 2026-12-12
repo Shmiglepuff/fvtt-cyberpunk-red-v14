@@ -4,9 +4,6 @@ const InitializeDragRulerIntegration = () => {
   /**
    * DragRuler Module Integration
    * https://github.com/manuelVo/foundryvtt-drag-ruler/
-   *
-   * @public
-   * @memberof hookEvents
    */
   Hooks.once("dragRuler.ready", (SpeedProvider) => {
     class cprSpeedProvider extends SpeedProvider {
@@ -18,15 +15,14 @@ const InitializeDragRulerIntegration = () => {
       }
 
       getRanges(token) {
-        const walkSpeed =
-          token.actor.system.derivedStats.walk.value + token.actor.bonuses.walk;
-        const runSpeed =
-          token.actor.system.derivedStats.run.value + token.actor.bonuses.run;
-        const ranges = [
+        const derived = token?.actor?.system?.derivedStats;
+        if (!derived?.walk || !derived?.run) return [];
+        const walkSpeed = derived.walk.value + (token.actor.bonuses?.walk ?? 0);
+        const runSpeed = derived.run.value + (token.actor.bonuses?.run ?? 0);
+        return [
           { range: walkSpeed, color: "walk" },
           { range: runSpeed, color: "run" },
         ];
-        return ranges;
       }
     }
 

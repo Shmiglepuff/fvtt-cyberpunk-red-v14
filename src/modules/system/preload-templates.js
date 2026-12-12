@@ -32,12 +32,10 @@ export default function preloadHandlebarsTemplates() {
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-clothing-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-cyberdeck-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-cyberware-content.hbs`,
-    `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-cyberware-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-drug-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-gear-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-itemUpgrade-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-netarch-content.hbs`,
-    `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-program-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-program-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-vehicle-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-weapon-content.hbs`,
@@ -141,7 +139,6 @@ export default function preloadHandlebarsTemplates() {
     `systems/${game.system.id}/templates/item/settings/mixin/cpr-container.hbs`,
     `systems/${game.system.id}/templates/item/settings/mixin/cpr-equippable.hbs`,
     `systems/${game.system.id}/templates/item/settings/mixin/cpr-electronic.hbs`,
-    `systems/${game.system.id}/templates/item/settings/mixin/cpr-loadable.hbs`,
     `systems/${game.system.id}/templates/item/settings/mixin/cpr-installable.hbs`,
     `systems/${game.system.id}/templates/item/settings/mixin/cpr-loadable.hbs`,
     `systems/${game.system.id}/templates/item/settings/mixin/cpr-physical.hbs`,
@@ -169,6 +166,10 @@ export default function preloadHandlebarsTemplates() {
 
     // Active Effects Sheet
     `systems/${game.system.id}/templates/effects/cpr-active-effect-changes.hbs`,
+
+    // HUD Templates
+    `systems/${game.system.id}/templates/hud/dv.hbs`,
+    `systems/${game.system.id}/templates/hud/waypoint-label-dv.hbs`,
 
     // Apps: Document Browser
     `systems/${game.system.id}/templates/apps/browser/cpr-browser-globals.hbs`,

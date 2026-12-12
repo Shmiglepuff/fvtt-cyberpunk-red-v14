@@ -90,18 +90,38 @@ export default class CPRDie extends Die {
    * @param {string} token - One modifier token (e.g. `dmgab2`, `dmg5`, `xred`).
    * @returns {string[]} One or more tokens with their params intact.
    */
+  static _sortedKeywords = null;
+
   static _cprSplitFused(token) {
     const command = token.match(/[A-Za-z]+/)?.[0]?.toLowerCase();
     // Already a whole registered modifier (letters then params, e.g. `dmg5`) — leave it to core.
     if (!command || command in CPRDie.MODIFIERS) return [token];
-    const keywords = Object.keys(CPRDie.MODIFIERS).sort(
-      (a, b) => b.length - a.length,
-    );
+    if (!CPRDie._sortedKeywords) {
+      CPRDie._sortedKeywords = Object.keys(CPRDie.MODIFIERS).sort(
+        (a, b) => b.length - a.length,
+      );
+    }
+    const keywords = CPRDie._sortedKeywords;
     const out = [];
     let rest = token;
     while (rest) {
-      const kw = keywords.find((k) => rest.toLowerCase().startsWith(k));
-      if (!kw) break; // Unknown leading letters — hand the remainder back to core untouched.
+      const lower = rest.toLowerCase();
+      // Pick the longest keyword whose remainder also starts with a valid modifier
+      // or ends cleanly (prevents `rred` from greedily splitting as `rr` + `ed`).
+      let kw = keywords.find((k) => {
+        if (!lower.startsWith(k)) return false;
+        const afterKw = lower
+          .slice(k.length)
+          .replace(/^[^A-Za-z\s(){}[\]+\-*/]+/, "");
+        return (
+          afterKw.length === 0 ||
+          keywords.some((nextKw) => afterKw.startsWith(nextKw))
+        );
+      });
+      if (!kw) {
+        kw = keywords.find((k) => lower.startsWith(k));
+      }
+      if (!kw) break;
       rest = rest.slice(kw.length);
       const params = rest.match(/^[^A-Za-z\s(){}[\]+\-*/]+/)?.[0] ?? "";
       rest = rest.slice(params.length);
@@ -253,12 +273,13 @@ export default class CPRDie extends Die {
    * @returns {Promise<false|void>} False if the modifier was unmatched.
    */
   async red(modifier) {
-    const match = modifier.match(/red([0-9]+)?/i);
+    const match = modifier.match(/^red([0-9]+)?$/i);
     if (!match) return false;
     const [rawThreshold] = match.slice(1);
-    const threshold = Number.isNumeric(rawThreshold)
-      ? parseInt(rawThreshold, 10)
-      : this.faces;
+    const parsedThreshold =
+      rawThreshold !== undefined ? Number.parseInt(rawThreshold, 10) : this.faces;
+    // Clamp threshold >= 2 so `red0`/`red1` cannot make natural 1s explode instead of implode.
+    const threshold = Math.max(2, parsedThreshold);
 
     // A d1 is degenerate: its only face (1) is simultaneously the max (explode) and a natural 1
     // (implode), so the two rules contradict. Ignore `red` entirely on a d1 — no bonus/penalty die —
@@ -301,23 +322,24 @@ export default class CPRDie extends Die {
    * @returns {false|void} False if the modifier was unmatched.
    */
   dmg(modifier) {
-    const match = modifier.match(/dmg([0-9]+)?([<>=]+)?([0-9]+)?/i);
+    const match = modifier.match(/^dmg([0-9]+)?([<>=]+)?([0-9]+)?$/i);
     if (!match) return false;
     const [n1, rawOp, n2] = match.slice(1);
 
     let count;
     let threshold;
-    if (n1 === "0") {
-      // Count-0 sentinel: a damage roll that never crits.
+    if (n1 !== undefined && Number.parseInt(n1, 10) === 0) {
+      // Count-0 sentinel (including "00"): a damage roll that never crits.
       count = 0;
-      threshold = Number.isNumeric(n2) ? parseInt(n2, 10) : this.faces;
+      threshold =
+        n2 !== undefined ? Number.parseInt(n2, 10) : this.faces;
     } else if (n1 && !rawOp && !n2) {
       // A lone number with no comparison is the threshold (e.g. dmg5 → 5s count).
       count = 2;
-      threshold = parseInt(n1, 10);
+      threshold = Number.parseInt(n1, 10);
     } else {
-      count = Number.isNumeric(n1) ? parseInt(n1, 10) : 2;
-      threshold = Number.isNumeric(n2) ? parseInt(n2, 10) : this.faces;
+      count = n1 !== undefined ? Number.parseInt(n1, 10) : 2;
+      threshold = n2 !== undefined ? Number.parseInt(n2, 10) : this.faces;
     }
     const op = rawOp || ">=";
 
@@ -346,14 +368,14 @@ export default class CPRDie extends Die {
    * @returns {false|void} False if the modifier was unmatched.
    */
   ab(modifier) {
-    const match = modifier.match(/ab([0-9]+)?/i);
+    const match = modifier.match(/^ab([0-9]+)?$/i);
     if (!match) return false;
     if (!this._cprHasDmg) {
       this._warnMarkerNeedsDamage(modifier);
       return undefined;
     }
     const [n] = match.slice(1);
-    this.options.cprAblation = Number.isNumeric(n) ? parseInt(n, 10) : 1;
+    this.options.cprAblation = n !== undefined ? Number.parseInt(n, 10) : 1;
     return undefined;
   }
 
@@ -366,14 +388,14 @@ export default class CPRDie extends Die {
    * @returns {false|void} False if the modifier was unmatched.
    */
   cd(modifier) {
-    const match = modifier.match(/cd([0-9]+)?/i);
+    const match = modifier.match(/^cd([0-9]+)?$/i);
     if (!match) return false;
     if (!this._cprHasDmg) {
       this._warnMarkerNeedsDamage(modifier);
       return undefined;
     }
     const [n] = match.slice(1);
-    this.options.cprCritBonus = Number.isNumeric(n) ? parseInt(n, 10) : 5;
+    this.options.cprCritBonus = n !== undefined ? Number.parseInt(n, 10) : 5;
     return undefined;
   }
 

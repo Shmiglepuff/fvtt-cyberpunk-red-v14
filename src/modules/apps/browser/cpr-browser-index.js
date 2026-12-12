@@ -2,17 +2,34 @@ import CPR from "../../system/config.js";
 import LOGGER from "../../utils/cpr-logger.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
+const PACK_INDEX_CONCURRENCY = 8;
+
+/**
+ * Run async tasks over `items` with a bounded concurrency pool.
+ *
+ * @template T, R
+ * @param {Array<T>} items
+ * @param {number} limit
+ * @param {(item: T) => Promise<R>} worker
+ * @returns {Promise<Array<R>>}
+ */
+async function mapWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  const workerCount = Math.min(limit, items.length);
+  const runners = Array.from({ length: workerCount }, async () => {
+    while (cursor < items.length) {
+      const idx = cursor;
+      cursor += 1;
+      results[idx] = await worker(items[idx]);
+    }
+  });
+  await Promise.all(runners);
+  return results;
+}
+
 /**
  * Lazy, session-scoped index powering the document browser (CPRDocumentBrowser).
- *
- * It builds a flat array of lightweight, source-agnostic entries for every
- * Item/Actor the current user can see, drawing from both world collections
- * (full documents) and compendium packs (via `pack.getIndex({ fields })` so
- * full documents are never loaded just to list them). Full documents are
- * resolved lazily with `fromUuid` only when a row is opened or dragged.
- *
- * The cache is built on first request, kept fresh by document create/update/
- * delete hooks, and can be rebuilt wholesale via the browser's refresh button.
  */
 export default class CPRBrowserIndex {
   /** @type {Array<object>|null} cached Item entries, null until built */
@@ -24,23 +41,19 @@ export default class CPRBrowserIndex {
   /** @type {{Item: Promise|null, Actor: Promise|null}} in-flight build guards */
   static #building = { Item: null, Actor: null };
 
+  /** @type {{Item: number, Actor: number}} monotonic epoch guards against stale rebuild races */
+  static #epoch = { Item: 0, Actor: 0 };
+
   /** @type {boolean} whether freshness hooks have been wired */
   static #hooksRegistered = false;
 
   /**
-   * Index fields requested from compendium packs for Items. These mirror the
-   * dot paths used by CPR.browserFilters plus the universal price path, so the
-   * filter predicates work identically against world and compendium entries.
-   *
-   * INVARIANT: every `system.*` path read by a filter (CPR.browserFilters and
-   * the range derivers), a stat chip (cpr-browser-chips.js) or a result row
-   * (#toRow) must appear here. Compendium entries carry only these fields, so a
-   * path omitted here silently reads `undefined` for compendium content even
-   * though it works for world items (which keep their full system data).
+   * Index fields requested from compendium packs for Items.
+   * Only fields actually read by filters, stat chips, breadcrumbs, or rows are indexed
+   * (omits bulky HTML `system.description.value` and unused `system.amount`).
    */
   static ITEM_FIELDS = [
     "img",
-    "system.description.value",
     "system.type",
     "system.variety",
     "system.style",
@@ -55,6 +68,7 @@ export default class CPRBrowserIndex {
     "system.isHeadLocation",
     "system.isShield",
     "system.class",
+    "system.blackIceType",
     "system.quality",
     "system.sources",
     "system.brand",
@@ -76,7 +90,6 @@ export default class CPRBrowserIndex {
     "system.ablationValue",
     "system.overrides.damage.mode",
     "system.overrides.damage.value",
-    "system.amount",
     "system.humanityLoss.static",
     "system.humanityLoss.roll",
     "system.atk",
@@ -98,8 +111,8 @@ export default class CPRBrowserIndex {
    * request. Concurrent callers share a single in-flight build.
    *
    * @async
-   * @param {"Item"|"Actor"} docClass - the document class to index
-   * @returns {Promise<Array<object>>} the normalized entries
+   * @param {"Item"|"Actor"} docClass
+   * @returns {Promise<Array<object>>}
    */
   static async getEntries(docClass) {
     this.#registerHooks();
@@ -107,22 +120,25 @@ export default class CPRBrowserIndex {
     const cache = this.#cacheFor(key);
     if (cache !== null) return cache;
     if (!this.#building[key]) {
-      this.#building[key] = this.#build(key).finally(() => {
-        this.#building[key] = null;
+      const buildEpoch = this.#epoch[key];
+      const promise = this.#build(key, buildEpoch).finally(() => {
+        if (this.#epoch[key] === buildEpoch && this.#building[key] === promise) {
+          this.#building[key] = null;
+        }
       });
+      this.#building[key] = promise;
     }
     return this.#building[key];
   }
 
   /**
-   * Discard the cached indices so the next request rebuilds them from scratch.
-   * Used by the browser's manual refresh control for bulk/compendium changes
-   * the incremental hooks can't catch one-by-one. Any in-flight build is
-   * abandoned too, so a refresh during a build doesn't re-cache stale data.
+   * Discard the cached indices and invalidate any in-flight build via epoch bump.
    *
    * @async
    */
   static async rebuild() {
+    this.#epoch.Item += 1;
+    this.#epoch.Actor += 1;
     this.#items = null;
     this.#actors = null;
     this.#building.Item = null;
@@ -135,30 +151,35 @@ export default class CPRBrowserIndex {
    * @async
    * @private
    * @param {"Item"|"Actor"} docClass
+   * @param {number} buildEpoch
    * @returns {Promise<Array<object>>}
    */
-  static async #build(docClass) {
+  static async #build(docClass, buildEpoch) {
     const isActor = docClass === "Actor";
     const fields = isActor ? this.ACTOR_FIELDS : this.ITEM_FIELDS;
     const worldCollection = isActor ? game.actors : game.items;
+    const activeCompendia =
+      game.settings.get(game.system.id, "browserActiveCompendia") ?? {};
     const entries = [];
 
-    // World documents (full documents — read fields directly).
     for (const doc of worldCollection) {
-      if (this.#shouldIndexDoc(doc)) entries.push(this.#entryFromDocument(doc));
+      if (this.#shouldIndexDoc(doc, activeCompendia)) {
+        entries.push(this.#entryFromDocument(doc));
+      }
     }
 
-    // Compendium packs (lightweight indices fetched in parallel): only those
-    // eligible at the system level, kept active by the GM, and visible.
     const packs = game.packs.filter(
       (pack) =>
         pack.documentName === docClass &&
         this.isPackEligible(pack) &&
-        this.#isPackActive(pack) &&
+        activeCompendia[pack.metadata.id] !== false &&
         (game.user.isGM || pack.visible),
     );
-    const results = await Promise.all(
-      packs.map(async (pack) => {
+
+    const results = await mapWithConcurrency(
+      packs,
+      PACK_INDEX_CONCURRENCY,
+      async (pack) => {
         try {
           const index = await pack.getIndex({ fields });
           return { pack, index };
@@ -168,8 +189,9 @@ export default class CPRBrowserIndex {
           );
           return null;
         }
-      }),
+      },
     );
+
     for (const result of results) {
       if (!result) continue;
       for (const indexEntry of result.index) {
@@ -179,85 +201,57 @@ export default class CPRBrowserIndex {
       }
     }
 
-    if (isActor) this.#actors = entries;
-    else this.#items = entries;
-    LOGGER.debug(
-      `Document browser indexed ${entries.length} ${docClass} entries`,
-    );
+    // Only commit the built array if no rebuild() superseded this build.
+    if (this.#epoch[docClass] === buildEpoch) {
+      if (isActor) this.#actors = entries;
+      else this.#items = entries;
+      LOGGER.debug(
+        `Document browser indexed ${entries.length} ${docClass} entries`,
+      );
+    }
     return entries;
   }
 
   /**
-   * Whether a document should be indexed: viewable, not an excluded item type,
-   * and not from an internal compendium.
-   *
    * @private
    * @param {Document} doc
+   * @param {object} [activeCompendia]
    * @returns {boolean}
    */
-  static #shouldIndexDoc(doc) {
-    // Only world-directory and compendium items belong in the browser — never
-    // items embedded on an actor/sheet. Those fire the same create/update hooks,
-    // but an embedded document has a parent, so exclude it.
+  static #shouldIndexDoc(doc, activeCompendia) {
     if (doc.isEmbedded || doc.parent) return false;
     if (!this.#canView(doc)) return false;
     if (this.#isExcludedType(doc.documentName, doc.type)) return false;
     if (this.#isIgnoredByBrowser(doc)) return false;
     if (!doc.pack) return true;
     const pack = this.#packById(doc.pack);
-    return !!pack && this.isPackEligible(pack) && this.#isPackActive(pack);
+    return (
+      !!pack &&
+      this.isPackEligible(pack) &&
+      this.#isPackActive(pack, activeCompendia)
+    );
   }
 
-  /**
-   * Whether a document opts out of the browser via its `ignoredByBrowser` flag.
-   *
-   * @private
-   * @param {Document|object} source
-   * @returns {boolean}
-   */
+  /** @private */
   static #isIgnoredByBrowser(source) {
     return (
       foundry.utils.getProperty(source, "system.ignoredByBrowser") === true
     );
   }
 
-  /**
-   * Whether the current user may view a document. GMs see everything; for
-   * compendium documents the pack's visibility governs, for world documents the
-   * document's own ownership does.
-   *
-   * @private
-   * @param {Document} doc
-   * @returns {boolean}
-   */
+  /** @private */
   static #canView(doc) {
     if (game.user.isGM) return true;
     if (doc.pack) return this.#packById(doc.pack)?.visible ?? false;
     return doc.testUserPermission(game.user, "LIMITED");
   }
 
-  /**
-   * Whether an item type is excluded from the browser (character mechanics
-   * rather than discoverable content). Only applies to Items.
-   *
-   * @private
-   * @param {string} docClass
-   * @param {string} type
-   * @returns {boolean}
-   */
+  /** @private */
   static #isExcludedType(docClass, type) {
     return docClass === "Item" && CPR.browserExcludedItemTypes.includes(type);
   }
 
   /**
-   * Whether a pack may appear in the browser at the system level. A pack is
-   * eligible when it is not in CPR.browserIgnoredPacks (the system-internal
-   * packs) and it belongs to the active world or declares this system. Both the
-   * system's own packs and a module's content packs set `metadata.system`, which
-   * (unlike module relationships) survives the dev builds that strip them, so it
-   * is the reliable signal. Shared by the index and the GM compendia settings
-   * menu so they agree on eligibility.
-   *
    * @param {CompendiumCollection} pack
    * @returns {boolean}
    */
@@ -267,38 +261,21 @@ export default class CPRBrowserIndex {
     return pack.metadata.system === game.system.id;
   }
 
-  /**
-   * Resolve a pack collection by its id. Uses `find` rather than
-   * `game.packs.get`, which the compendia-use lint forbids outside SystemUtils.
-   *
-   * @private
-   * @param {string} id - the pack collection id
-   * @returns {CompendiumCollection|undefined}
-   */
+  /** @private */
   static #packById(id) {
     return game.packs.find((pack) => pack.metadata.id === id);
   }
 
-  /**
-   * Whether the GM has kept a pack active in the browser (active unless
-   * explicitly disabled in the browser-compendia setting).
-   *
-   * @private
-   * @param {CompendiumCollection} pack
-   * @returns {boolean}
-   */
-  static #isPackActive(pack) {
-    const active = game.settings.get(game.system.id, "browserActiveCompendia");
+  /** @private */
+  static #isPackActive(pack, activeCompendia) {
+    const active =
+      activeCompendia ??
+      game.settings.get(game.system.id, "browserActiveCompendia") ??
+      {};
     return active[pack.metadata.id] !== false;
   }
 
-  /**
-   * Normalize a full document into an index entry.
-   *
-   * @private
-   * @param {Document} doc
-   * @returns {object}
-   */
+  /** @private */
   static #entryFromDocument(doc) {
     const pack = doc.pack ? this.#packById(doc.pack) : null;
     return this.#entry(doc, {
@@ -314,14 +291,7 @@ export default class CPRBrowserIndex {
     });
   }
 
-  /**
-   * Normalize a compendium index record into an index entry.
-   *
-   * @private
-   * @param {object} indexEntry - a record from pack.getIndex
-   * @param {CompendiumCollection} pack
-   * @returns {object}
-   */
+  /** @private */
   static #entryFromIndex(indexEntry, pack) {
     return this.#entry(indexEntry, {
       uuid: indexEntry.uuid,
@@ -334,18 +304,7 @@ export default class CPRBrowserIndex {
     });
   }
 
-  /**
-   * Assemble a normalized entry from a raw source (a full document or a
-   * compendium index record) and the per-source identity already resolved by
-   * the caller. The computed fields (price category, armour location, drug type)
-   * and the stored `system` data are derived from `raw`, so both index paths
-   * produce an identically-shaped entry.
-   *
-   * @private
-   * @param {Document|object} raw - the document or index record to read from
-   * @param {object} identity - {uuid, name, img, docClass, type, source, sourceLabel}
-   * @returns {object}
-   */
+  /** @private */
   static #entry(raw, { uuid, name, img, docClass, type, source, sourceLabel }) {
     return {
       uuid,
@@ -362,17 +321,7 @@ export default class CPRBrowserIndex {
     };
   }
 
-  /**
-   * The display name for a compendium index entry, translated by Babele when it
-   * is active. A fresh getIndex with custom fields isn't covered by Babele's
-   * index translation, so translate the name explicitly. No-op (returns the raw
-   * name) when Babele is absent.
-   *
-   * @private
-   * @param {CompendiumCollection} pack
-   * @param {object} indexEntry
-   * @returns {string}
-   */
+  /** @private */
   static #translateName(pack, indexEntry) {
     const babele = game.babele;
     if (!babele) return indexEntry.name;
@@ -397,14 +346,7 @@ export default class CPRBrowserIndex {
     return indexEntry.name;
   }
 
-  /**
-   * Derive an armor's location sub-type (body / head / both / shield) from its
-   * location and shield flags. Undefined for non-armor entries.
-   *
-   * @private
-   * @param {Document|object} source
-   * @returns {string|undefined}
-   */
+  /** @private */
   static #armorLocationFor(source) {
     if (foundry.utils.getProperty(source, "type") !== "armor") return undefined;
     if (foundry.utils.getProperty(source, "system.isShield")) return "shield";
@@ -416,14 +358,7 @@ export default class CPRBrowserIndex {
     return undefined;
   }
 
-  /**
-   * Derive a drug's category from its price: free drugs (market 0) are treated
-   * as pharmaceuticals, priced drugs as street drugs. Undefined for non-drugs.
-   *
-   * @private
-   * @param {Document|object} source
-   * @returns {string|undefined}
-   */
+  /** @private */
   static #drugTypeFor(source) {
     if (foundry.utils.getProperty(source, "type") !== "drug") return undefined;
     const market = foundry.utils.getProperty(source, "system.price.market");
@@ -431,27 +366,14 @@ export default class CPRBrowserIndex {
     return market === 0 ? "pharmaceutical" : "street";
   }
 
-  /**
-   * The canonical price category for an entry, matching what item sheets show.
-   * Reuses the system's cprGetPriceCategory helper so the browser never drifts
-   * from the rest of the system. Undefined for entries without a market price.
-   *
-   * @private
-   * @param {Document|object} source - a document or compendium index record
-   * @returns {string|undefined}
-   */
+  /** @private */
   static #priceCategoryFor(source) {
     const market = foundry.utils.getProperty(source, "system.price.market");
     if (typeof market !== "number") return undefined;
     return Handlebars.helpers.cprGetPriceCategory(market);
   }
 
-  /**
-   * Register the create/update/delete hooks that keep a built index fresh.
-   * Idempotent — safe to call on every getEntries.
-   *
-   * @private
-   */
+  /** @private */
   static #registerHooks() {
     if (this.#hooksRegistered) return;
     this.#hooksRegistered = true;
@@ -462,26 +384,23 @@ export default class CPRBrowserIndex {
     }
   }
 
-  /**
-   * The cached array for a document name, or null if not yet built.
-   *
-   * @private
-   * @param {string} docClass
-   * @returns {Array<object>|null}
-   */
+  /** @private */
   static #cacheFor(docClass) {
     return docClass === "Actor" ? this.#actors : this.#items;
   }
 
   /** @private @param {Document} doc */
   static #onCreate(doc) {
+    if (!doc || doc.isEmbedded || doc.parent) return;
     const cache = this.#cacheFor(doc.documentName);
     if (!cache || !this.#shouldIndexDoc(doc)) return;
+    if (cache.some((entry) => entry.uuid === doc.uuid)) return;
     cache.push(this.#entryFromDocument(doc));
   }
 
   /** @private @param {Document} doc */
   static #onUpdate(doc) {
+    if (!doc || doc.isEmbedded || doc.parent) return;
     const cache = this.#cacheFor(doc.documentName);
     if (!cache) return;
     const index = cache.findIndex((entry) => entry.uuid === doc.uuid);
@@ -497,6 +416,7 @@ export default class CPRBrowserIndex {
 
   /** @private @param {Document} doc */
   static #onDelete(doc) {
+    if (!doc || doc.isEmbedded || doc.parent) return;
     const cache = this.#cacheFor(doc.documentName);
     if (!cache) return;
     const index = cache.findIndex((entry) => entry.uuid === doc.uuid);

@@ -91,12 +91,18 @@ export default class InstallableSchema extends CPRSystemDataModel {
    * @returns {Number} - The amount of layers deep that this item is installed. Returns 0 if uninstalled.
    */
   get installDepth() {
+    const visited = new Set();
     function getDepth(doc, n = 0) {
-      const actor = doc?.isEmbedded ? doc.actor : false;
-      if (doc.system.isInstalled && doc.documentName !== "Actor") {
+      if (!doc || visited.has(doc.id)) return n;
+      visited.add(doc.id);
+      const actor = doc.isEmbedded ? doc.actor : false;
+      if (doc.system?.isInstalled && doc.documentName !== "Actor") {
+        const parentId = doc.system.installedIn?.[0];
+        if (!parentId) return n;
         const parentDoc = actor
-          ? actor.getOwnedItem(doc.system.installedIn[0]) || actor
-          : game.items.get(doc.system.installedIn[0]);
+          ? actor.getOwnedItem(parentId) || actor
+          : game.items.get(parentId);
+        if (!parentDoc || visited.has(parentDoc.id)) return n;
         return getDepth(parentDoc, n + 1);
       }
       return n;

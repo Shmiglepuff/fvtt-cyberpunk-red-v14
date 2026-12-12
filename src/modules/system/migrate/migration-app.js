@@ -300,7 +300,7 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
       const active = Boolean(mod?.active);
       if (!active) context.hasInactiveModules = true;
       const modData = {
-        title: mod.title,
+        title: mod?.title ?? moduleId,
         active,
         selected: active && defaultMods.includes(moduleId),
       };
@@ -336,13 +336,18 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
     const headerCloseButton = element.querySelector(
       ".window-header [data-action='close']",
     );
-    headerCloseButton.style = "display: none";
+    if (headerCloseButton) headerCloseButton.style.display = "none";
+
+    // Bind Escape suppression once on first render (instead of leaking per render).
+    element.addEventListener("keydown", this._preventEscape.bind(this));
   }
 
   /** @override */
-  _onRender(_context, _options) {
-    const dialog = this.element;
-    dialog.addEventListener("keydown", this._preventEscape.bind(this));
+  _onClose(_options) {
+    if (this._mouseUpCleanup) {
+      this._mouseUpCleanup();
+      this._mouseUpCleanup = null;
+    }
   }
 
   /**
@@ -560,12 +565,18 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
    * @return {Promise<void>}
    */
   static async showChangelog() {
-    // Pop Up the relevant Changelog Journal from
-    const changelog = await CPRSystemUtils.GetCompendiumDoc(
-      CPR.changelogCompendium,
-      `Changelog ${CONFIG.supportedLanguages[game.i18n.lang]}`,
-    );
-    changelog.sheet.render(true);
+    // Pop Up the relevant Changelog Journal from the compendium, falling back to English.
+    const langName = CONFIG.supportedLanguages?.[game.i18n.lang] ?? "English";
+    const changelog =
+      (await CPRSystemUtils.GetCompendiumDoc(
+        CPR.changelogCompendium,
+        `Changelog ${langName}`,
+      )) ??
+      (await CPRSystemUtils.GetCompendiumDoc(
+        CPR.changelogCompendium,
+        "Changelog English",
+      ));
+    changelog?.sheet?.render({ force: true });
   }
 
   /**
@@ -710,45 +721,37 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
     const confirmButton = this.element.querySelector(
       ".migration-button[data-action='confirmMigration']",
     );
-    // Set button's position relative, so that the hold-meter
-    // we create can be positioned correctly.
-    confirmButton.style = "position: relative";
+    confirmButton.style.position = "relative";
     confirmButton.setAttribute("data-tooltip", "Click and Hold");
     confirmButton.setAttribute("data-tooltip-direction", "DOWN");
 
-    // Prevent Foundry default click event from firing for now.
-    // Name function so we can delete it later.
     const stopImmediatePropagation = (event) => {
       event.stopImmediatePropagation();
     };
     confirmButton.addEventListener("click", stopImmediatePropagation);
 
-    // The div that grows in size within the button, while the user
-    // clicks and holds.
     const holdMeter = document.createElement("div");
     holdMeter.classList.add("hold-meter");
     confirmButton.appendChild(holdMeter);
 
-    // Grow hold-meter while holding
     confirmButton.addEventListener("mousedown", () => {
       holdMeter.classList.add("mouse-down");
     });
 
-    // Shrink hold-meter after releasing mouse (anywhere in window).
-    // Name the function so we can remove it later.
     const mouseUpListener = () => {
       holdMeter.classList.remove("mouse-down");
     };
     window.addEventListener("mouseup", mouseUpListener);
+    this._mouseUpCleanup = () => {
+      window.removeEventListener("mouseup", mouseUpListener);
+    };
 
-    // Click the button when the hold-meter is full.
     holdMeter.addEventListener("transitionend", () => {
       if (holdMeter.classList.contains("mouse-down")) {
-        // Re-allow Foundry default click event.
         confirmButton.removeEventListener("click", stopImmediatePropagation);
-        confirmButton.click(); // Click!
-        // Remove mouseup listener from window.
-        window.removeEventListener("mouseup", mouseUpListener);
+        confirmButton.click();
+        this._mouseUpCleanup?.();
+        this._mouseUpCleanup = null;
       }
     });
   }
@@ -866,7 +869,7 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
     const { height, width } = getComputedStyle(container);
     alertOverlay.style.height = height;
     alertOverlay.style.width = width;
-    alertOverlay.style["line-height"] = height;
+    alertOverlay.style.lineHeight = height;
 
     // Add custom classes.
     alertOverlay.classList.add(...classes);

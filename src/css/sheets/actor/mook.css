@@ -1,14 +1,14 @@
 /* Cyberpunk Red Core Mook Sheet Styling */
 
 /* Overall Sheet Layout */
-*:focus {
+.mook-sheet *:focus {
   outline: none;
 }
 
-.side-banner {
+.mook-sheet .side-banner {
   writing-mode: vertical-lr;
   transform: rotate(180deg);
-  min-height: -webkit-fill-available;
+  min-height: 100%;
   text-align: center;
 }
 

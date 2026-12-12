@@ -1,34 +1,25 @@
 /**
- * Lessons:
- *   1. Arrow functions do not work here, because they are not bound to "this", and are generally
- *      unsuitable for "call" functions, which is this is.
- *   2. You cannot put properties in this definition, only functions. Locally scoped variables
- *      are ok though.
- *   3. eslint recommends these functions must have names to assist with debugging
+ * Electronic mixin for items that can be EMP-affected or provide EMP hardening.
  */
 const Electronic = function Electronic() {
   /**
    * Set whether this Item is electronic or not.
    *
-   * @param {Boolean}
+   * @param {Boolean} val
+   * @returns {Promise}
    */
   this.setElectronic = function setElectronic(val) {
-    const cprItemData = foundry.utils.duplicate(this.system);
-    const target = "system.isElectronic";
-    foundry.utils.setProperty(cprItemData, target, val);
-    this.update({ system: cprItemData });
+    return this.update({ "system.isElectronic": Boolean(val) });
   };
 
   /**
-   * Set whether this Item EMP Hardening
+   * Set whether this Item provides EMP Hardening.
    *
-   * @param {Boolean}
+   * @param {Boolean} val
+   * @returns {Promise}
    */
   this.setProvidesHardening = function setProvidesHardening(val) {
-    const cprItemData = foundry.utils.duplicate(this.system);
-    const target = "system.providesHardening";
-    foundry.utils.setProperty(cprItemData, target, val);
-    this.update({ system: cprItemData });
+    return this.update({ "system.providesHardening": Boolean(val) });
   };
 };
 

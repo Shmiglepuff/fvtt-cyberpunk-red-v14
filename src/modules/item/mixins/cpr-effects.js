@@ -74,11 +74,17 @@ const Effects = function Effects() {
       },
     ]);
 
-    return effectDoc[0].sheet.render(render);
+    if (render && effectDoc[0]?.sheet) {
+      return effectDoc[0].sheet.render({ force: true });
+    }
+    return effectDoc[0] ?? null;
   };
 
   this.copyEffect = function copyEffect(eid) {
-    const effect = foundry.utils.duplicate(this.getEffect(eid));
+    const existing = this.getEffect(eid);
+    if (!existing) return null;
+    const effect = existing.toObject();
+    delete effect._id;
     return this.createEmbeddedDocuments("ActiveEffect", [effect]);
   };
 
@@ -90,6 +96,7 @@ const Effects = function Effects() {
    */
   this.deleteEffect = function deleteEffect(eid) {
     const effect = this.getEffect(eid);
+    if (!effect) return null;
     return effect.delete();
   };
 
@@ -101,7 +108,8 @@ const Effects = function Effects() {
    */
   this.editEffect = function editEffect(eid) {
     const effect = this.getEffect(eid);
-    return effect.sheet.render(true);
+    if (!effect) return null;
+    return effect.sheet.render({ force: true });
   };
 
   /**
@@ -153,6 +161,7 @@ const Effects = function Effects() {
    */
   this.toggleEffect = function toggleEffect(eid) {
     const effect = this.getEffect(eid);
+    if (!effect) return null;
     const value = !effect.disabled;
     LOGGER.debug(`Setting disabled on ${eid} to ${value}`);
     return effect.update({ disabled: value });
@@ -230,20 +239,17 @@ const Effects = function Effects() {
    * @param {String} usage - the value to set usage to
    */
   this._setUsage = function _setUsage(usage) {
-    if (usage === "snorted") {
+    if (usage === "snorted" || usage === "equipped") {
+      const disabled = usage === "snorted";
       const aeUpdates = [];
       this.effects.forEach((ae) =>
-        aeUpdates.push({ _id: ae.id, disabled: true }),
+        aeUpdates.push({ _id: ae.id, disabled }),
       );
-      this.updateEmbeddedDocuments("ActiveEffect", aeUpdates);
+      if (aeUpdates.length > 0) {
+        return this.updateEmbeddedDocuments("ActiveEffect", aeUpdates);
+      }
     }
-    if (usage === "equipped") {
-      const aeUpdates = [];
-      this.effects.forEach((ae) =>
-        aeUpdates.push({ _id: ae.id, disabled: false }),
-      );
-      this.updateEmbeddedDocuments("ActiveEffect", aeUpdates);
-    }
+    return Promise.resolve();
   };
 };
 

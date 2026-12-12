@@ -1,0 +1,142 @@
+import LOGGER from "../../../utils/cpr-logger.js";
+import SystemUtils from "../../../utils/cpr-systemUtils.js";
+import {
+  lookupContainerItem,
+  resolveContainerActor,
+  wouldCreateInstallCycle,
+} from "./container-utils.js";
+
+/**
+ * Read-only query and validation methods for the Container mixin.
+ */
+
+export function availableInstallSlots() {
+  const itemTemplates = SystemUtils.getDocTypesFromMixin("upgradable");
+  let totalSlots = this.system.installedItems.slots;
+  if (itemTemplates.includes(this.type)) {
+    const upgradeData = this.getTotalUpgradeValues("slots");
+    totalSlots =
+      upgradeData.type === "override"
+        ? upgradeData.value
+        : totalSlots + upgradeData.value;
+  }
+  return parseInt(totalSlots - this.system.installedItems.usedSlots, 10);
+}
+
+export function getInstalledItems(type = false) {
+  const actor = resolveContainerActor(this);
+  const installedItems = [];
+
+  for (const id of this.system.installedItems.list) {
+    const item = lookupContainerItem(actor, id);
+    if (item && (!type || item.type === type)) {
+      installedItems.push(item);
+    }
+  }
+  return installedItems;
+}
+
+export function getInstallableItems(type = false) {
+  const actor = resolveContainerActor(this);
+  const allowedTypes = type ? [type] : this.system.installedItems.allowedTypes;
+
+  const sourceCollection = actor ? actor.items : game.items;
+  return sourceCollection.filter((i) => {
+    if (!allowedTypes.includes(i.type)) return false;
+    if (i.type === "itemUpgrade" && this.type !== i.system.type) return false;
+    return true;
+  });
+}
+
+export function recursiveGetAllInstalledItems() {
+  const installedItems = [];
+  const containerTypes = SystemUtils.getDocTypesFromMixin("container");
+  const actor = resolveContainerActor(this);
+
+  if (!this.system.hasInstalled) return installedItems;
+
+  const visited = new Set(this.documentName === "Item" ? [this.id] : []);
+  const queue = [...this.system.installedItems.list];
+
+  while (queue.length > 0) {
+    const id = queue.shift();
+    if (!id || visited.has(id)) continue;
+    visited.add(id);
+
+    const item = lookupContainerItem(actor, id);
+    if (!item) continue;
+
+    installedItems.push(item);
+    if (
+      containerTypes.includes(item.type) &&
+      item.system?.installedItems?.list?.length > 0
+    ) {
+      for (const childId of item.system.installedItems.list) {
+        if (!visited.has(childId)) queue.push(childId);
+      }
+    }
+  }
+  return installedItems;
+}
+
+export function canInstallItems(itemList) {
+  if (!Array.isArray(itemList)) {
+    LOGGER.debug(
+      `CPRActor.canInstallItems argument is not an array: ${itemList}`,
+    );
+    return false;
+  }
+
+  let result = this.system.installedItems.allowed;
+  let totalInstallationSize = 0;
+
+  for (const item of itemList) {
+    if (!item) {
+      result = false;
+      continue;
+    }
+
+    if (wouldCreateInstallCycle(this, item)) {
+      SystemUtils.DisplayMessage(
+        "error",
+        SystemUtils.Format("CPR.messages.installInvalidType", {
+          target: this.name,
+          item: item.name,
+        }),
+      );
+      result = false;
+      continue;
+    }
+
+    if (
+      this.system.installedItems.allowedTypes.includes(item.type) &&
+      SystemUtils.getMixins(item.type).includes("installable")
+    ) {
+      totalInstallationSize += item.system.size;
+    } else {
+      SystemUtils.DisplayMessage(
+        "error",
+        SystemUtils.Format("CPR.messages.installInvalidType", {
+          target: this.name,
+          item: item.name,
+        }),
+      );
+      result = false;
+    }
+  }
+
+  if (this.documentName === "Item") {
+    const availableSlots = this.availableInstallSlots();
+    if (totalInstallationSize > availableSlots) {
+      SystemUtils.DisplayMessage(
+        "error",
+        SystemUtils.Format("CPR.messages.installInsufficientSlots", {
+          item: this.name,
+        }),
+      );
+      result = false;
+    }
+  }
+
+  return result;
+}

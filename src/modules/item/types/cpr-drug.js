@@ -41,10 +41,13 @@ export default class CPRDrugItem extends CPRItem {
           });
         } else {
           const aeObj = this.getEffectByName(consumed);
-          const effect = this.effects.find((ae) => ae.name === aeObj.name);
-          effectUpdates.push({ _id: effect.id, disabled: false });
+          if (aeObj) {
+            effectUpdates.push({ _id: aeObj.id, disabled: false });
+          }
         }
-        await this.updateEmbeddedDocuments("ActiveEffect", effectUpdates); // update AEs
+        if (effectUpdates.length > 0) {
+          await this.updateEmbeddedDocuments("ActiveEffect", effectUpdates); // update AEs
+        }
       }
       await this.update({ "system.amount": newAmount }); // update the amount
     }

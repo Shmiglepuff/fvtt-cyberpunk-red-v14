@@ -6,7 +6,7 @@
       </div>
       <div class="rollcard-subtitle">
         {{#if (cprCompare (cprCompare rollCardExtraArgs.program.system.class "===" "antiprogramattacker") "&&" (cprCompare rollCardExtraArgs.program.system.damage.blackIce "!==" "")) }}
-          {{#if (cprCompare formula "===" rollCardExtraArgs.program.system.damage.standard) }}
+          {{#if (cprCompare baseDamageFormula "===" rollCardExtraArgs.program.system.damage.standard) }}
             <div class="rollcard-subtitle-center text-small">
               {{localize "CPR.itemSheet.program.damageTo" programType=(localize "CPR.itemSheet.program.nonBlackIce")}}
             </div>
@@ -25,10 +25,12 @@
            data-action="applyDamage"
            data-scope="global"
            data-total-damage="{{resultTotal}}"
-           data-bonus-damage="{{#if criticalCard }}{{bonusDamage }}{{else }}0{{/if }}"
+           data-bonus-damage="0"
            data-damage-location="brain"
+           data-damage-lethal="true"
            data-ablation="0"
-           data-ignore-armor-percent="0">
+           data-ignore-armor-percent="0"
+           data-ignore-below-sp="0">
           <i class="fas fa-bolt"
              data-tooltip="{{localize "CPR.chat.damageApplication.applyDamage"}}"></i>
         </a>
@@ -104,10 +106,12 @@
            data-actor-id="{{token.actor.id}}"
            data-token-id="{{token.id}}"
            data-total-damage="{{../resultTotal}}"
-           data-bonus-damage="{{#if ../criticalCard }}{{../bonusDamage }}{{else }}0{{/if }}"
+           data-bonus-damage="0"
            data-damage-location="brain"
+           data-damage-lethal="true"
            data-ablation="0"
-           data-ignore-armor-percent="0">
+           data-ignore-armor-percent="0"
+           data-ignore-below-sp="0">
           <i class="fas fa-bolt"
              data-tooltip="{{localize "CPR.chat.damageApplication.applyDamage"}}"></i>
         </a>

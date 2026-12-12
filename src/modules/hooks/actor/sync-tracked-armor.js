@@ -1,91 +1,66 @@
 const SyncTrackedArmor = () => {
   /**
-   *
-   * If the corresponding token for the actor is displaying a resource bar for
-   * armor SP, update it to use newly equipped armor items when the equipment
-   * changes.
-   *
-   *
-   * @public
-   * @memberof hookEvents
-   * @param {CPRCharacterActor} actor - The pending document which is requested for creation
-   * @param {object} updatedData      - The changed data object provided to the document creation request
+   * Keep tracked armor items synchronized when token resource bars for
+   * currentArmorHead / currentArmorBody / currentArmorShield are edited directly.
+   * Uses minimal dot-path updates and skips no-op writes to avoid ping-pong loops.
    */
-  Hooks.on("preUpdateActor", async (doc, updatedData) => {
-    if (updatedData.system?.externalData) {
-      Object.keys(updatedData.system.externalData).forEach((itemType) => {
-        if (!updatedData.system.externalData[itemType].id) {
-          const itemId = doc.system.externalData[itemType].id;
-          const item = doc.getOwnedItem(itemId);
-          const currentValue = updatedData.system.externalData[itemType].value;
-          if (item) {
-            switch (item.type) {
-              case "armor": {
-                if (itemType === "currentArmorBody") {
-                  const armorList = doc.getEquippedArmors("body");
-                  const updateList = [];
-                  const diff =
-                    item.system.bodyLocation.sp -
-                    item.system.bodyLocation.ablation -
-                    currentValue;
-                  armorList.forEach((a) => {
-                    const armorData = a.system;
-                    if (diff > 0) {
-                      armorData.bodyLocation.ablation = Math.min(
-                        armorData.bodyLocation.ablation + diff,
-                        armorData.bodyLocation.sp,
-                      );
-                    }
-                    if (diff < 0 && item._id === a._id) {
-                      armorData.bodyLocation.ablation = Math.max(
-                        armorData.bodyLocation.ablation + diff,
-                        0,
-                      );
-                    }
-                    updateList.push({ _id: a.id, system: armorData });
-                  });
-                  doc.updateEmbeddedDocuments("Item", updateList);
-                }
-                if (itemType === "currentArmorHead") {
-                  const armorList = doc.getEquippedArmors("head");
-                  const updateList = [];
-                  const diff =
-                    item.system.headLocation.sp -
-                    item.system.headLocation.ablation -
-                    currentValue;
-                  armorList.forEach((a) => {
-                    const armorData = a.system;
-                    if (diff > 0) {
-                      armorData.headLocation.ablation = Math.min(
-                        armorData.headLocation.ablation + diff,
-                        armorData.headLocation.sp,
-                      );
-                    }
-                    if (diff < 0 && item._id === a._id) {
-                      armorData.headLocation.ablation = Math.max(
-                        armorData.headLocation.ablation + diff,
-                        0,
-                      );
-                    }
-                    updateList.push({ _id: a.id, system: armorData });
-                  });
-                  doc.updateEmbeddedDocuments("Item", updateList);
-                }
-                if (itemType === "currentArmorShield") {
-                  if (currentValue) {
-                    item.system.shieldHitPoints.value = currentValue;
-                  }
-                  doc.updateEmbeddedDocuments("Item", [
-                    { _id: item.id, system: item.system },
-                  ]);
-                }
-                break;
-              }
-              default:
-            }
+  Hooks.on("preUpdateActor", (doc, updatedData, options) => {
+    if (options?.cprSkipArmorSync) return;
+    const extUpdate = updatedData.system?.externalData;
+    if (!extUpdate) return;
+
+    const embeddedUpdates = [];
+    for (const [itemType, change] of Object.entries(extUpdate)) {
+      if (!change || change.id !== undefined) continue;
+      if (change.value === undefined) continue;
+
+      const trackedEntry = doc.system?.externalData?.[itemType];
+      const itemId = trackedEntry?.id;
+      if (!itemId) continue;
+
+      const item = doc.getOwnedItem(itemId);
+      if (!item || item.type !== "armor") continue;
+
+      const currentValue = Number(change.value);
+      if (!Number.isFinite(currentValue)) continue;
+
+      if (itemType === "currentArmorBody" || itemType === "currentArmorHead") {
+        const loc = itemType === "currentArmorBody" ? "body" : "head";
+        const locField = `${loc}Location`;
+        const armorData = item.system[locField];
+        const currentSp = Math.max(armorData.sp - armorData.ablation, 0);
+        const diff = currentSp - currentValue;
+        if (diff === 0) continue;
+
+        const armorList = doc.getEquippedArmors(loc);
+        for (const a of armorList) {
+          const aLoc = a.system[locField];
+          let nextAblation = aLoc.ablation;
+          if (diff > 0) {
+            nextAblation = Math.min(aLoc.ablation + diff, aLoc.sp);
+          } else if (diff < 0 && item._id === a._id) {
+            nextAblation = Math.max(aLoc.ablation + diff, 0);
+          }
+          if (nextAblation !== aLoc.ablation) {
+            embeddedUpdates.push({
+              _id: a.id,
+              [`system.${locField}.ablation`]: nextAblation,
+            });
           }
         }
-      });
+      } else if (itemType === "currentArmorShield") {
+        const clamped = Math.max(0, currentValue);
+        if (clamped !== item.system.shieldHitPoints.value) {
+          embeddedUpdates.push({
+            _id: item.id,
+            "system.shieldHitPoints.value": clamped,
+          });
+        }
+      }
+    }
+
+    if (embeddedUpdates.length > 0) {
+      doc.updateEmbeddedDocuments("Item", embeddedUpdates);
     }
   });
 };

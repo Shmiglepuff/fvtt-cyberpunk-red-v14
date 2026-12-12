@@ -49,7 +49,10 @@ const InitializeDSNPreset = () => {
         name: "user",
         description: SystemUtils.Localize("CPR.module.dsn.colorsetDefault"),
         category: SystemUtils.Localize("CPR.module.dsn.groupName"),
-        background: game.user.color.toString(16), // Omitting the background turns the numbers black.
+        background:
+          typeof game.user?.color === "string"
+            ? game.user.color
+            : game.user?.color?.css ?? "#E64539", // Omitting the background turns the numbers black.
         edge: "#000000",
         outline: "#000000",
         foreground: "#000000",

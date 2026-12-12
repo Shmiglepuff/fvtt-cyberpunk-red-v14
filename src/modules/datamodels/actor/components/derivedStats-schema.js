@@ -140,13 +140,14 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
      */
     const attackSkills = SystemUtils.GetAttackableSkills(actorData);
 
+    // Resolve skills once via the microtask-cached getter.
+    const actorSkills = actorData.system.skills;
+
     // REF >= 8 and Evasion >= 6
     if (
       actorData.system.stats.ref.value >= 8 &&
-      actorData.system.skills.evasion && // Make sure the character actually has evasion.
-      actorData.system.skills.evasion.level +
-        actorData.system.skills.evasion.mods >=
-        6
+      actorSkills.evasion && // Make sure the character actually has evasion.
+      actorSkills.evasion.level + actorSkills.evasion.mods >= 6
     ) {
       const ref = SystemUtils.Localize("CPR.global.stats.ref");
       const evasion = SystemUtils.Localize("CPR.global.itemType.skill.evasion");
@@ -163,12 +164,9 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
 
     // Can Attack with STAT + Skill + Mod > 15
     for (const skill of attackSkills) {
-      if (
-        actorData.system.skills[skill].level +
-          actorData.system.skills[skill].stat +
-          actorData.system.skills[skill].mods >=
-        15
-      ) {
+      const entry = actorSkills[skill];
+      if (!entry) continue;
+      if (entry.level + entry.stat + entry.mods >= 15) {
         const skillName = getSkillName(skill);
         const reason = SystemUtils.Format(
           "CPR.characterSheet.leftPane.hardened.reasons.canAttack",
@@ -235,11 +233,9 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
       : martialArtSkills;
 
     for (const skill of skillsToCheck) {
-      if (
-        actorData.system.skills[skill].level +
-          actorData.system.skills[skill].mods >=
-        6
-      ) {
+      const entry = actorSkills[skill];
+      if (!entry) continue;
+      if (entry.level + entry.mods >= 6) {
         const skillName = getSkillName(skill);
         const reason = SystemUtils.Format(
           "CPR.characterSheet.leftPane.hardened.reasons.autofireMartialArts",

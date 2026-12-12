@@ -1,20 +1,30 @@
 import LOGGER from "./cpr-logger.js";
 
+const WIDTH_STYLE_PROPS = [
+  "fontSize",
+  "fontFamily",
+  "fontWeight",
+  "fontStyle",
+  "letterSpacing",
+  "textTransform",
+  "paddingLeft",
+  "paddingRight",
+  "borderLeftWidth",
+  "borderRightWidth",
+  "boxSizing",
+];
+
 /**
- * CPR-C utilities that are used in sheets
+ * CPR-C utilities for sheet layout and typography measurements.
  */
 export default class CPRSheetUtils {
   /**
-   * Dynamically adjusts the width of all elements with the specified class
-   * within the provided HTML context. It ensures that all elements have a
-   * consistent width equal to the width of the widest element. The width is
-   * calculated by cloning the elements, appending them to the body invisibly,
-   * measuring their width, and then applying this maximum width to all
-   * elements in rem units.
+   * Synchronize the width of all matching elements inside `element` to the
+   * widest element's content width (in rem), batching all style reads before
+   * a single offscreen container mount to avoid layout thrashing.
    *
-   * @param {HTMLElement} element - The sheet's root element in which to find
-   *                                and adjust the matching elements.
-   * @param {String} cssClass - The CSS selector to target
+   * @param {HTMLElement} element
+   * @param {string} cssClass
    */
   static setCssClassWidth(element, cssClass) {
     if (!(element instanceof HTMLElement)) return;
@@ -24,80 +34,85 @@ export default class CPRSheetUtils {
     const maxWidth = CPRSheetUtils._measureMaxContentWidth(typeTags);
     if (maxWidth <= 0) return;
 
-    // Convert the maxWidth from px to rem and apply it to every element so they
-    // share a uniform width equal to the widest one's content.
-    const rootFontSize = parseFloat(
-      window.getComputedStyle(document.documentElement).fontSize,
-    );
-    const maxWidthInRem = maxWidth / rootFontSize;
-    typeTags.forEach((tag) => {
+    const rootFontSize =
+      parseFloat(window.getComputedStyle(document.documentElement).fontSize) ||
+      16;
+    const widthCss = `${maxWidth / rootFontSize}rem`;
+    for (const tag of typeTags) {
       tag.style.boxSizing = "border-box";
-      tag.style.width = `${maxWidthInRem}rem`;
-    });
+      tag.style.width = widthCss;
+    }
   }
 
   /**
-   * Measure the widest content width across the given elements. Some are hidden
-   * (collapsed expandos / inactive tabs), so measuring in place returns 0; each
-   * is cloned to the body — copying the style properties that affect width,
-   * since the source styling is scoped to the sheet and would be lost off-DOM —
-   * sized to content, measured, then removed.
+   * Measure the widest content width across `typeTags` with a single batched
+   * layout pass (deduplicating tags with identical text & font signature).
    *
-   * @param {HTMLElement[]} typeTags - the elements to measure
-   * @returns {number} the largest content width in pixels
+   * @param {HTMLElement[]} typeTags
+   * @returns {number}
    */
   static _measureMaxContentWidth(typeTags) {
-    const widthProps = [
-      "fontSize",
-      "fontFamily",
-      "fontWeight",
-      "fontStyle",
-      "letterSpacing",
-      "textTransform",
-      "paddingLeft",
-      "paddingRight",
-      "borderLeftWidth",
-      "borderRightWidth",
-      "boxSizing",
-    ];
-    const clones = typeTags.map((tag) => {
+    // Phase 1: Read computed styles without mutating the DOM.
+    const uniqueSpecs = new Map();
+    for (const tag of typeTags) {
+      const text = tag.textContent ?? "";
       const computed = window.getComputedStyle(tag);
+      const styleSnapshot = {};
+      let sig = text;
+      for (const prop of WIDTH_STYLE_PROPS) {
+        const val = computed[prop];
+        styleSnapshot[prop] = val;
+        sig += `|${val}`;
+      }
+      if (!uniqueSpecs.has(sig)) {
+        uniqueSpecs.set(sig, { tag, styleSnapshot });
+      }
+    }
+
+    // Phase 2: Mount all unique clones inside a single offscreen container.
+    const host = document.createElement("div");
+    host.style.position = "fixed";
+    host.style.left = "-99999px";
+    host.style.top = "0";
+    host.style.visibility = "hidden";
+    host.style.pointerEvents = "none";
+
+    const clones = [];
+    for (const { tag, styleSnapshot } of uniqueSpecs.values()) {
       const clone = tag.cloneNode(true);
-      widthProps.forEach((prop) => {
-        clone.style[prop] = computed[prop];
-      });
-      clone.style.position = "absolute";
-      clone.style.visibility = "hidden";
+      for (const prop of WIDTH_STYLE_PROPS) {
+        clone.style[prop] = styleSnapshot[prop];
+      }
       clone.style.display = "inline-block";
       clone.style.width = "auto";
       clone.style.whiteSpace = "nowrap";
-      document.body.appendChild(clone);
-      return clone;
-    });
-    const maxWidth = Math.max(
-      ...clones.map((clone) => clone.getBoundingClientRect().width),
-    );
-    clones.forEach((clone) => clone.remove());
+      host.appendChild(clone);
+      clones.push(clone);
+    }
+
+    document.body.appendChild(host);
+    let maxWidth = 0;
+    try {
+      for (const clone of clones) {
+        const w = clone.getBoundingClientRect().width;
+        if (w > maxWidth) maxWidth = w;
+      }
+    } finally {
+      host.remove();
+    }
     return maxWidth;
   }
 
   /**
-   * Dynamically adjusts the font size of the input element to fit its contents
-   * within its bounds. It reduces the font size step by step until the text fits
-   * or the minimum font size is reached.
+   * Adjust an input element's font size so its contents fit within its width
+   * using binary search (at most 4 layout reads instead of up to 16).
    *
-   * @param {HTMLElement|jQuery} inputElement - The DOM or jQuery object for the
-   *                                            input field whose font size will
-   *                                            be adjusted. It accepts both a raw
-   *                                            DOM element or a jQuery element.
+   * @param {HTMLElement|jQuery|null|undefined} inputElement
    */
   static adjustFontSizeToFit(inputElement) {
-    // Use LOGGER to trace the call
-
-    // Ensure we have the DOM element
+    if (!inputElement) return;
     const input = inputElement.jquery ? inputElement.get(0) : inputElement;
 
-    // Make sure we have a valid element to work with
     if (!input || !input.style) {
       LOGGER.warn(
         "adjustFontSizeToFit | CPRSheetUtils | No input element found or input element has no style property.",
@@ -105,24 +120,30 @@ export default class CPRSheetUtils {
       return;
     }
 
-    // Maximum and minimum font sizes in rem
-    const minFontSize = 0.5;
-    const maxFontSize = 2;
-    // How much to adjust the font size each time (in rem)
-    const step = 0.1;
+    // Work in tenths of rem (5..20 => 0.5rem..2.0rem) to avoid float drift.
+    const minSteps = 5;
+    const maxSteps = 20;
 
-    let fontSize = maxFontSize;
-    input.style.fontSize = `${fontSize}rem`;
-
-    // Decrease the font size until the text fits within the input width
-    while (fontSize > minFontSize && input.scrollWidth > input.clientWidth) {
-      fontSize -= step;
-      input.style.fontSize = `${fontSize}rem`;
+    input.style.fontSize = `${maxSteps / 10}rem`;
+    if (input.clientWidth <= 0 || input.scrollWidth <= input.clientWidth) {
+      return;
     }
 
-    // If the minimum font size is still too big, set it to the minimum
-    if (input.scrollWidth > input.clientWidth) {
-      input.style.fontSize = `${minFontSize}rem`;
+    let low = minSteps;
+    let high = maxSteps;
+    let best = minSteps;
+
+    while (low <= high) {
+      const mid = (low + high) >> 1;
+      input.style.fontSize = `${mid / 10}rem`;
+      if (input.scrollWidth <= input.clientWidth) {
+        best = mid;
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
     }
+
+    input.style.fontSize = `${best / 10}rem`;
   }
 }

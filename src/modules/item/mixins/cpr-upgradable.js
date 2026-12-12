@@ -130,7 +130,9 @@ const Upgradable = function Upgradable() {
             b.system.modifiers[dataPoint].value -
             a.system.modifiers[dataPoint].value,
         );
-        const mod = overrides[0].system.modifiers[dataPoint];
+        const mod = foundry.utils.duplicate(
+          overrides[0].system.modifiers[dataPoint],
+        );
         mod.id = `${overrides[0].name}-${key}-0`; // This should create a unique ID for the mod.
         mod.source = overrides[0].name; // Where the upgrade comes from.
         mod.key = key; // Datapoint being upgraded.

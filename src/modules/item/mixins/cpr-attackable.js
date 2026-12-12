@@ -4,46 +4,35 @@ import CPRMod from "../../rolls/cpr-modifiers.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 /**
- * The Attackable mixin is for items that can be attacked with, usually guns and
- * melee weapons. Since melee and ranged weapons are the same item type,
- * it makes sense to keep all weapon logic together in "Attackable."
+ * The Attackable mixin is for items that can be attacked with (weapons,
+ * cyberweapons, secondary-weapon upgrades).
  */
 const Attackable = function Attackable() {
   /**
-   * Dispatcher method for interacting with the attackable item. Most of these methods are implemented
-   * in the Loadable mixin. Note that this cannot be implemented in the weapon item code because
-   * cyberware can also be a "weapon."
+   * Dispatcher for interacting with the attackable item.
    *
    * @async
-   * @callback
-   * @param {CPRActor} actor  - who is doing something with this weapon?
-   * @param {*} actionAttributes - details from the event indicating what the actor is doing
+   * @param {CPRActor} actor
+   * @param {*} actionAttributes
    */
   this._weaponAction = async function _weaponAction(actor, actionAttributes) {
-    const actionData = actionAttributes["data-action"].nodeValue;
+    const actionData = actionAttributes?.["data-action"]?.nodeValue;
     switch (actionData) {
       case "select-ammo":
-        await this.load();
-        break;
+        return this.load();
       case "reload-ammo":
-        await this.reload();
-        break;
+        return this.reload();
       case "measure-dv":
         return this._setDvTable(actor, this.system.dvTable);
       default:
+        return Promise.resolve();
     }
-    if (this.actor) {
-      return this.actor.updateEmbeddedDocuments("Item", [
-        { _id: this.id, system: this.system },
-      ]);
-    }
-    return Promise.resolve();
   };
 
   /**
-   * reduces the ammo count for this item after firing it
+   * Reduce the ammo count for this item after firing it.
    *
-   * @param {CPRRoll} cprRoll - a roll (presumably an attack roll)
+   * @param {CPRRoll} cprRoll
    */
   this.dischargeItem = function dischargeItem(cprRoll) {
     const discharged = this.bulletConsumption(cprRoll);
@@ -51,24 +40,24 @@ const Attackable = function Attackable() {
   };
 
   /**
-   * Creates a CPRAttackRoll object for the item. Does not actually "roll" it.
+   * Create a CPRAttackRoll object for the item.
    *
-   * @param {String} type - type of attack (normal, suppressive, autofire, etc)
-   * @param {CPRActor} actor - who is attacking?
+   * @param {String} type
+   * @param {CPRActor} actor
    * @returns {CPRAttackRoll}
    */
   this._createAttackRoll = function _createAttackRoll(type, actor) {
     const cprWeaponData = this.system;
     const weaponName = this.name;
     const { weaponType } = cprWeaponData;
-    let skillItem = actor.items.find(
-      (i) => i.name === cprWeaponData.weaponSkill,
-    );
+    let targetSkillName = cprWeaponData.weaponSkill;
+    let skillItem = actor.items.find((i) => i.name === targetSkillName);
 
     if (
       type === CPRRolls.rollTypes.SUPPRESSIVE ||
       type === CPRRolls.rollTypes.AUTOFIRE
     ) {
+      targetSkillName = "Autofire";
       skillItem = actor.items.find((i) => i.name === "Autofire");
       if (!cprWeaponData.fireModes.suppressiveFire) {
         if (
@@ -80,8 +69,15 @@ const Attackable = function Attackable() {
         }
       }
     }
-    const skillName = skillItem.name;
-    const skillValue = actor.getSkillLevel(skillName);
+
+    if (!skillItem) {
+      SystemUtils.DisplayMessage(
+        "warn",
+        `${SystemUtils.Localize("CPR.noskillbythatname")}: ${targetSkillName}`,
+      );
+    }
+    const skillName = skillItem?.name ?? targetSkillName ?? "";
+    const skillValue = skillItem ? actor.getSkillLevel(skillName) : 0;
 
     let statName;
     if (cprWeaponData.isRanged && cprWeaponData.weaponType !== "thrownWeapon") {
@@ -93,12 +89,8 @@ const Attackable = function Attackable() {
     const statValue = actor.getStat(statName);
 
     let roleMods = [];
-    // Get all mods for skills from role abilities and subRole abilities
     actor.itemTypes.role.forEach((r) => {
       roleMods = roleMods.concat(r.getRoleMods(skillName));
-    });
-    // Get all mods for attack bonuses directly from role abilities (not indirectly from skills)
-    actor.itemTypes.role.forEach((r) => {
       roleMods = roleMods.concat(r.getRoleMods("attack", true));
     });
     roleMods = roleMods.filter(
@@ -114,17 +106,17 @@ const Attackable = function Attackable() {
       );
     }, false);
 
-    const effects = Array.from(actor.allApplicableEffects()); // Active effects on the actor.
-    const allMods = CPRMod.getAllModifiers(effects); // Effects list converted into CPRMods.
-    // Filter for mods that should always be on (not situational) or are situational but on by default.
+    const effects = Array.from(actor.allApplicableEffects());
+    const allMods = CPRMod.getAllModifiers(effects);
     const filteredMods = allMods.filter(
       (m) => !m.isSituational || (m.isSituational && m.onByDefault),
     );
 
+    const skillSlug = SystemUtils.slugify(skillName);
     const skillMods = CPRMod.getRelevantMods(filteredMods, [
-      SystemUtils.slugify(skillName),
-      `${SystemUtils.slugify(skillName)}Hearing`,
-      `${SystemUtils.slugify(skillName)}Sight`,
+      skillSlug,
+      `${skillSlug}Hearing`,
+      `${skillSlug}Sight`,
     ]);
 
     const attackMods = CPRMod.getRelevantMods(filteredMods, "universalAttack");
@@ -134,7 +126,6 @@ const Attackable = function Attackable() {
     const autofireMods = CPRMod.getRelevantMods(filteredMods, "autofire");
     const suppressiveMods = CPRMod.getRelevantMods(filteredMods, "suppressive");
     const singleShotMods = CPRMod.getRelevantMods(filteredMods, "singleShot");
-    // Mods that affect all actions.
     const allActionsMods = CPRMod.getRelevantMods(filteredMods, [
       "allActions",
       "allActionsSpeech",
@@ -142,7 +133,6 @@ const Attackable = function Attackable() {
     ]);
 
     let cprRoll;
-    // Create the roll based on the type and apply relevant mods to it.
     switch (type) {
       case CPRRolls.rollTypes.AIMED: {
         cprRoll = CPRRolls.CPRAimedAttackRoll.create(
@@ -154,11 +144,7 @@ const Attackable = function Attackable() {
           weaponType,
         );
         cprRoll.addMod(aimedShotMods);
-        if (cprWeaponData.isRanged) {
-          cprRoll.addMod(rangedMods);
-        } else {
-          cprRoll.addMod(meleeMods);
-        }
+        cprRoll.addMod(cprWeaponData.isRanged ? rangedMods : meleeMods);
         break;
       }
       case CPRRolls.rollTypes.AUTOFIRE: {
@@ -204,7 +190,6 @@ const Attackable = function Attackable() {
         }
     }
 
-    // apply other known mods
     cprRoll.addMod([
       {
         value: actor.getArmorPenaltyMods(statName),
@@ -212,8 +197,6 @@ const Attackable = function Attackable() {
           stat: niceStatName,
         }),
       },
-    ]);
-    cprRoll.addMod([
       {
         value: actor.getWoundStateMods(),
         source: SystemUtils.Localize(
@@ -226,7 +209,6 @@ const Attackable = function Attackable() {
     cprRoll.addMod(roleMods);
     cprRoll.addMod(allActionsMods);
 
-    // Upgrade attackmods exist only on `upgradable` items; aggregate them there.
     let relevantUpgradeMods = [];
     if (SystemUtils.hasMixin(this.type, "upgradable")) {
       relevantUpgradeMods = this.getAllUpgradeMods("attackmod").filter(
@@ -235,9 +217,6 @@ const Attackable = function Attackable() {
       cprRoll.addMod(relevantUpgradeMods);
     }
 
-    // The weapon's own attackmod applies to ANY attackable item — including a
-    // secondary-weapon itemUpgrade, which has no `upgradable` mixin (issue #1181).
-    // Skip it only when an upgrade override replaces the value.
     if (
       relevantUpgradeMods.length === 0 ||
       relevantUpgradeMods.some((m) => m.type !== "override")
@@ -266,9 +245,10 @@ const Attackable = function Attackable() {
   };
 
   /**
-   * Creates a CPRDamageRoll object for the item. Does not actually "roll" it.
+   * Create a CPRDamageRoll object for the item.
    *
-   * @param {String} type - type of attack (autofire, etc)
+   * @param {String} type
+   * @param {CPRActor} actor
    * @returns {CPRDamageRoll}
    */
   this._createDamageRoll = function _createDamageRoll(type, actor) {
@@ -277,11 +257,6 @@ const Attackable = function Attackable() {
     const { weaponType } = cprWeaponData;
     let damage = this.getWeaponDamage();
 
-    // Resolve damage upgrades before the roll is constructed: an override replaces the base damage
-    // formula outright (mirroring how the attackmod path suppresses the base value when overridden),
-    // and CPRDamageRoll.create fixes the formula at construction time, so it must be folded in here.
-    // With no override present, `relevantUpgradeMods` holds the modifier upgrades, which are added
-    // to the roll as mods below.
     let relevantUpgradeMods = [];
     if (SystemUtils.hasMixin(this.type, "upgradable")) {
       relevantUpgradeMods = this.getAllUpgradeMods("damage").filter(
@@ -295,10 +270,6 @@ const Attackable = function Attackable() {
       }
     }
 
-    // Resolve the damage-critical config: when the loaded ammo's crit override is enabled, the ammo's
-    // crit values replace the weapon's own damageCrit; otherwise the weapon's config is used, defaulting
-    // to RAW (2+ dice at max face → +5). A `cprDamageCrit` hook lets modules tweak it for homebrew rules
-    // the datamodel knobs can't express.
     const weaponCrit = cprWeaponData.damageCrit ?? {};
     const ammoCrit = this._getLoadedAmmoProp("overrides")?.crit;
     const critConfig =
@@ -322,22 +293,20 @@ const Attackable = function Attackable() {
       critConfig,
       this.getRollData(),
     );
+
+    // Derive fallback autofire cap locally without mutating live weapon system data.
+    let autoFireMax = cprWeaponData.fireModes.autoFire;
     if (
-      cprWeaponData.fireModes.autoFire === 0 &&
+      autoFireMax === 0 &&
       (cprWeaponData.weaponType === "smg" ||
         cprWeaponData.weaponType === "heavySmg" ||
         cprWeaponData.weaponType === "assaultRifle")
     ) {
-      cprWeaponData.fireModes.autoFire =
-        cprWeaponData.weaponType === "assaultRifle" ? 4 : 3;
+      autoFireMax = cprWeaponData.weaponType === "assaultRifle" ? 4 : 3;
     }
 
     const autofireOverride = this._getLoadedAmmoProp("overrides")?.autofire;
-    cprRoll.configureAutofire(
-      1,
-      cprWeaponData.fireModes.autoFire,
-      autofireOverride,
-    );
+    cprRoll.configureAutofire(1, autoFireMax, autofireOverride);
 
     switch (type) {
       case CPRRolls.rollTypes.AIMED: {
@@ -352,11 +321,8 @@ const Attackable = function Attackable() {
       default:
     }
 
-    // Assume all melee weapons and ranged weapons with no ammo deal 1 ablation if they damage a target.
     cprRoll.rollCardExtraArgs.ablationValue = 1;
 
-    // If weapon is ranged, feed ammo type and variety into the rollCard arguments for the damage application button.
-    // This will reassign the ablation value from the ammo.
     if (cprWeaponData.isRanged) {
       const ammoType = this._getLoadedAmmoProp("type");
       const ammoVariety = this._getLoadedAmmoProp("variety");
@@ -374,10 +340,8 @@ const Attackable = function Attackable() {
 
     cprRoll.rollCardExtraArgs.ignoreArmorPercent =
       cprWeaponData.ignoreArmorPercent;
-
     cprRoll.rollCardExtraArgs.ignoreBelowSP = cprWeaponData.ignoreBelowSP;
 
-    // Get all mods for universal damage bonuses from role abilities.
     let roleMods = [];
     actor.itemTypes.role.forEach((r) => {
       roleMods = roleMods.concat(r.getRoleMods("damage", true));
@@ -387,13 +351,10 @@ const Attackable = function Attackable() {
     );
     cprRoll.addMod(roleMods);
 
-    // Modifier-type damage upgrades stack onto the base formula; an override was already folded
-    // into `damage` above, before the roll's formula was fixed at construction.
     cprRoll.addMod(relevantUpgradeMods.filter((m) => m.type !== "override"));
 
-    const effects = Array.from(actor.allApplicableEffects()); // Active effects on the actor.
-    const allMods = CPRMod.getAllModifiers(effects); // Effects list converted into CPRMods.
-    // Filter for mods that should always be on (not situational) or are situational but on by default.
+    const effects = Array.from(actor.allApplicableEffects());
+    const allMods = CPRMod.getAllModifiers(effects);
     const filteredMods = allMods.filter(
       (m) => !m.isSituational || (m.isSituational && m.onByDefault),
     );
@@ -404,21 +365,20 @@ const Attackable = function Attackable() {
   };
 
   /**
-   * Calculates the damage for a weapon. For unarmed or martial arts damage rolls, calculate based on the body stat.
-   * For ranged weapons, factor in if the ammo overrides the weapon's base damage.
+   * Calculate weapon damage, factoring unarmed/martial arts BODY scaling and
+   * loaded ammo overrides.
    *
-   * @returns {String} - Damage formula in the form of `Xd6`.
+   * @returns {String}
    */
   this.getWeaponDamage = function _getWeaponDamage() {
     let { damage } = this.system;
     const { weaponType } = this.system;
     if (
       (weaponType === "unarmed" || weaponType === "martialArts") &&
-      this.system.unarmedAutomaticCalculation
+      this.system.unarmedAutomaticCalculation &&
+      this.actor
     ) {
-      // calculate damage based on BODY stat
-      const cprActorData = this.actor.system;
-      const actorBodyStat = cprActorData.stats.body.value;
+      const actorBodyStat = this.actor.system.stats.body.value;
       if (actorBodyStat <= 4) {
         if (
           weaponType === "unarmed" &&
@@ -429,7 +389,6 @@ const Attackable = function Attackable() {
               c.system.isFoundational === true,
           )
         ) {
-          // If the user has an installed Cyberarm, which is a foundational. This is only for unarmed damage, not martial arts damage.
           damage = "2d6";
         } else {
           damage = "1d6";
@@ -443,40 +402,42 @@ const Attackable = function Attackable() {
       }
     }
 
-    const damageOverride = this._getLoadedAmmoProp("overrides")?.damage; // Get damage override information.
+    const damageOverride = this._getLoadedAmmoProp("overrides")?.damage;
     if (damageOverride?.mode === "set") {
-      damage = damageOverride.value; // If mode is "set", then set the value.
+      damage = damageOverride.value;
     } else if (damageOverride?.mode === "modify") {
-      // If mode is "modify",
-      const overrideDiceMod = damageOverride.value.match(/(\+|-)?[0-9]+/); // Get the override's number of dice (and math operator)
-      const overrideResultMod =
-        damageOverride.value.match(/d6\s*((\+|-)[0-9])/); // Get the override's +X or -X from the end of the formula (e.g. 2d6 +4)
+      const overrideVal = String(damageOverride.value ?? "");
+      const overrideDiceMod = overrideVal.match(/([+-]?\d+)/);
+      const overrideResultMod = overrideVal.match(/d6\s*([+-]\d+)/i);
       if (!overrideDiceMod) {
-        return SystemUtils.DisplayMessage(
+        SystemUtils.DisplayMessage(
           "warn",
           `This ammo's damage override has an invalid value (${damageOverride.value}). Check the ammo's settings.`,
         );
+        return damage;
       }
-      const currentDamageDie = damage.match(/[0-9]+/); // Get current damage's number of dice.
-      const currentDamageResultMod = damage.match(/d6\s*((\+|-)[0-9])/); // Get current damage's +X or -X from the end of the formula.
+      const currentDamageStr = String(damage ?? "");
+      const currentDamageDie = currentDamageStr.match(/\d+/);
+      if (!currentDamageDie) {
+        return damage;
+      }
+      const currentDamageResultMod = currentDamageStr.match(/d6\s*([+-]\d+)/i);
       const newDamage =
-        // Add current damage dice and override's damage dice.
         Number.parseInt(currentDamageDie[0], 10) +
         Number.parseInt(overrideDiceMod[0], 10);
-      const minimumDamage = Number.parseInt(
-        damageOverride.minimum.match(/[0-9]+/),
-        10,
-      );
+      const minMatch = String(damageOverride.minimum ?? "").match(/\d+/);
+      const minimumDamage = minMatch ? Number.parseInt(minMatch[0], 10) : 1;
+
       if (newDamage <= minimumDamage) {
-        damage = damageOverride.minimum;
+        damage = damageOverride.minimum || `${minimumDamage}d6`;
       } else {
         damage = `${newDamage}d6`;
       }
       if (overrideResultMod) {
-        damage += overrideResultMod[1]; // Re-add override's +X or -X from end of formula.
+        damage += overrideResultMod[1];
       }
       if (currentDamageResultMod) {
-        damage += currentDamageResultMod[1]; // Re-add current damage's +X or -X from the end of formula.
+        damage += currentDamageResultMod[1];
       }
     }
 
@@ -484,20 +445,16 @@ const Attackable = function Attackable() {
   };
 
   /**
-   * Get mods to the attack roll from upgrades. You might think this could be removed in favor of
-   * active effects, but alas, we cannot. Active Effects can only affect the item it is on, or
-   * the actors that own said item. (or actors themselves). An AE cannot by applied to a different
-   * item. In other words, an itemUpgrade cannot provide an AE that affects the item it is installed
-   * into. Therefore, we have to use this attackmod property instead.
+   * Get mods to the attack roll from upgrades.
    *
    * @returns {Number}
    */
   this._getAttackMod = function _getAttackMod() {
     const cprWeaponData = this.system;
-    let returnValue = 0;
-    if (typeof cprWeaponData.attackmod !== "undefined") {
-      returnValue = cprWeaponData.attackmod;
-    }
+    let returnValue =
+      typeof cprWeaponData.attackmod !== "undefined"
+        ? cprWeaponData.attackmod
+        : 0;
     const upgradeData = this.getTotalUpgradeValues("attackmod");
     returnValue =
       upgradeData.type === "override"

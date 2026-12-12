@@ -1,78 +1,74 @@
+const UUID_REGEX = /@UUID\[[^\]]+\]{([^}]+)}/g;
+const STRIP_CACHE_LIMIT = 1000;
+/** @type {Map<string, string>} */
+const plainTextCache = new Map();
+
+/** @type {DOMParser|null} */
+let sharedParser = null;
+
+function htmlToPlainText(html) {
+  if (typeof html !== "string" || html.length === 0) return "";
+  const cached = plainTextCache.get(html);
+  if (cached !== undefined) return cached;
+
+  let text;
+  if (typeof DOMParser !== "undefined") {
+    // Inert parsing: never executes <script> or triggers <img>/<iframe/> network loads.
+    sharedParser ??= new DOMParser();
+    const doc = sharedParser.parseFromString(html, "text/html");
+    text = doc.body?.textContent ?? "";
+  } else {
+    // Bare-Node fallback for unit tests without DOMParser.
+    text = html.replace(/<[^>]*>/g, "");
+  }
+
+  if (plainTextCache.size >= STRIP_CACHE_LIMIT) {
+    plainTextCache.clear();
+  }
+  plainTextCache.set(html, text);
+  return text;
+}
+
 /**
- * CPR-C utilities that are used for Text manipulation.
- *
- * Until FoundryVTT supports server-side html sanitation, we have client side
- * methods defined here. In Foundry's discord there were loose commitments to
- * implement server-side in v12. Newer editors built into Foundry may solve
- * this for us too.
- *
- * For more information, see the comments in MR !1143
+ * CPR-C utilities for safe text sanitization and formatting.
  */
 export default class CPRTextUtils {
   /**
-   * Strip out html markup from a string. This is done with a combination of
-   * jQuery to remove the html tags, and a JavaScript built-in to remove URL
-   * codes like "&nbsp;".
+   * Strip HTML markup from a string safely without executing scripts or
+   * triggering media loads.
    *
-   * @static
-   * @param {String} html - the html string to convert into plain text
-    @returns {String}
+   * @param {string} html - HTML string to convert into plain text
+   * @returns {Handlebars.SafeString|string}
    */
   static stripHTML(html) {
-    return new Handlebars.SafeString($("<div>").html(html).text());
+    const plain = htmlToPlainText(html);
+    return typeof Handlebars !== "undefined"
+      ? new Handlebars.SafeString(plain)
+      : plain;
   }
 
   /**
-   * Sanitize a string with EnrichedText and HTML.
+   * Strip HTML tags and replace @UUID[...]{Label} references with their label.
    *
-   * This static method takes a string containing enriched text and performs
-   * sanitization by stripping HTML tags and replacing @UUID references with
-   * their associated text.
-   *
-   * @param {string} str - The enriched text to be sanitized.
-   * @returns {string} The sanitized text with HTML tags removed and @UUID
-   *                   references replaced.
-   *
-   * @example
-   * const enrichedText = "Some text @UUID[Actor.xjfzYCPKxygh3dSZ]{...}";
-   * const sanitizedText = YourClass.sanitizeEnrichedText(enrichedText);
-   * // Returns the sanitized version of the enriched text.
+   * @param {string} str
+   * @returns {string}
    */
   static sanitizeEnrichedText(str) {
-    // Ensure str is not empty before proceeding
-    if (typeof str !== "string") {
-      // Handle cases where str is not a string
-      // For example, you can return an empty string or handle it differently
+    if (typeof str !== "string" || str.length === 0) {
       return "";
     }
-
-    // Strip any UUID references from the string
-    const uuidRegex = /@UUID\[[^\]]+\]{([^}]+)}/g;
-    const strippedUuids = str.replace(
-      uuidRegex,
-      (match, capturedText) => capturedText,
-    );
-    // Then strip any HTML
-    const sanitizedText = this.stripHTML(strippedUuids).toString();
-
-    return sanitizedText;
+    const strippedUuids = str.replace(UUID_REGEX, (_match, label) => label);
+    return htmlToPlainText(strippedUuids);
   }
 
   /**
-   * Title case string values.
+   * Convert a string value to Title Case.
    *
-   * This static method takes a string and returns it in title case.
-   *
-   * @param {string} str - The text to be title cased.
-   * @returns {string} The text with the correct title casing.
-   *
-   * @example
-   * const str = "some string"
-   * const str = "Some String"
+   * @param {string} str
+   * @returns {string}
    */
-
   static toTitleCase(str) {
-    // converts the string value to title case.
+    if (typeof str !== "string" || str.length === 0) return "";
     return str.toLowerCase().replace(/\b\w/g, (s) => s.toUpperCase());
   }
 }

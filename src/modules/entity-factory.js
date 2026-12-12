@@ -28,83 +28,78 @@ import CPRWeaponItem from "./item/types/cpr-weapon.js";
 import { validateOverride } from "./system/overrides.js";
 
 /**
- * This code is heavily borrowed from the Burning Wheel system module. The jist
- * is to provide a Proxy object (this a native thing in JavaScript) whenever an actor
- * object is created with a sheet. We associate the Proxy object to CONFIG.Actor.documentClass
- * in the top-level cpr.js, which allows us to have custom classes underneath for each actor
- * type.
+ * Proxy factory dispatching Foundry Document instantiation/creation to the
+ * concrete Cyberpunk RED Actor/Item subclass matching `data.type`.
  *
- * Beware, a lot of this code is inspected (loaded) when Foundry is initializing, so any code
- * that depends on basic things like system settings will not work. During that time they do
- * not exist yet.
- *
- * @param {} entities - a mapping of actor types to classes
- * @param {*} baseClass - the basic Actor class from Foundry we put the Proxy in front of
- * @returns - a Proxy object with interceptions routing to the desired actor class
+ * Installs `validateOverride` once per subclass prototype at factory creation
+ * time (avoiding repeated prototype mutation & V8 IC invalidation per `new`).
  */
 function factory(entities, baseClass) {
-  return new Proxy(baseClass, {
-    construct: (target, args) => {
-      const [data, options] = args;
-      const constructor = entities[data.type];
-      if (!constructor)
-        throw new Error(`Unsupported Entity type for create(): ${data.type}`);
+  for (const EntityClass of Object.values(entities)) {
+    EntityClass.prototype.validate = validateOverride;
+  }
 
-      // Override the validate() function to suppress validation if migration is happening.
-      constructor.prototype.validate = validateOverride;
-      return new constructor(data, options);
+  return new Proxy(baseClass, {
+    construct: (_target, args) => {
+      const [data, options] = args;
+      const type = data?.type;
+      const Constructor = entities[type];
+      if (!Constructor) {
+        throw new Error(`Unsupported Entity type for create(): ${type}`);
+      }
+      return new Constructor(data, options);
     },
-    get: (target, prop) => {
+    get: (target, prop, receiver) => {
       switch (prop) {
         case "create":
-          // Calling the class' create() static function
           return (data, options) => {
-            const constructor = entities[data.type];
-            if (!constructor)
-              throw new Error(
-                `Unsupported Entity type for create(): ${data.type}`,
-              );
-            return constructor.create(data, options);
+            if (Array.isArray(data)) {
+              return baseClass.createDocuments(data, options);
+            }
+            const type = data?.type;
+            const Constructor = entities[type];
+            if (!Constructor) {
+              throw new Error(`Unsupported Entity type for create(): ${type}`);
+            }
+            return Constructor.create(data, options);
           };
         case Symbol.hasInstance:
-          // Applying the "instanceof" operator on the instance object
           return (instance) => {
-            const constr = entities[instance.type];
-            if (!constr) {
-              return false;
-            }
-            return instance instanceof constr;
+            if (!instance || typeof instance !== "object") return false;
+            const Constr = entities[instance.type];
+            return Constr ? instance instanceof Constr : false;
           };
         default:
-          // Just forward any requested properties to the base Actor class
-          return baseClass[prop];
+          return Reflect.get(target, prop, receiver);
       }
     },
   });
 }
 
-const actorTypes = {};
-actorTypes.blackIce = CPRBlackIceActor;
-actorTypes.character = CPRCharacterActor;
-actorTypes.container = CPRContainerActor;
-actorTypes.demon = CPRDemonActor;
-actorTypes.mook = CPRMookActor;
+const actorTypes = {
+  blackIce: CPRBlackIceActor,
+  character: CPRCharacterActor,
+  container: CPRContainerActor,
+  demon: CPRDemonActor,
+  mook: CPRMookActor,
+};
 export const actorConstructor = factory(actorTypes, CPRActor);
 
-const itemTypes = {};
-itemTypes.ammo = CPRAmmoItem;
-itemTypes.armor = CPRArmorItem;
-itemTypes.clothing = CPRClothingItem;
-itemTypes.criticalInjury = CPRCriticalInjuryItem;
-itemTypes.cyberdeck = CPRCyberdeckItem;
-itemTypes.cyberware = CPRCyberwareItem;
-itemTypes.drug = CPRDrugItem;
-itemTypes.gear = CPRGearItem;
-itemTypes.itemUpgrade = CPRUpgradeItem;
-itemTypes.netarch = CPRNetArchItem;
-itemTypes.program = CPRProgramItem;
-itemTypes.role = CPRRoleItem;
-itemTypes.skill = CPRSkillItem;
-itemTypes.vehicle = CPRVehicleItem;
-itemTypes.weapon = CPRWeaponItem;
+const itemTypes = {
+  ammo: CPRAmmoItem,
+  armor: CPRArmorItem,
+  clothing: CPRClothingItem,
+  criticalInjury: CPRCriticalInjuryItem,
+  cyberdeck: CPRCyberdeckItem,
+  cyberware: CPRCyberwareItem,
+  drug: CPRDrugItem,
+  gear: CPRGearItem,
+  itemUpgrade: CPRUpgradeItem,
+  netarch: CPRNetArchItem,
+  program: CPRProgramItem,
+  role: CPRRoleItem,
+  skill: CPRSkillItem,
+  vehicle: CPRVehicleItem,
+  weapon: CPRWeaponItem,
+};
 export const itemConstructor = factory(itemTypes, CPRItem);

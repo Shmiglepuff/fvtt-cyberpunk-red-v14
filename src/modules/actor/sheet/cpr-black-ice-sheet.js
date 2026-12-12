@@ -61,13 +61,14 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
     context.owner = this.actor.isOwner;
     context.editable = this.isEditable;
     context.enrichedHTML = {
-      notes: await TextEditor.enrichHTML(this.actor.system.notes, {
-        async: true,
-      }),
+      notes: this.actor.system.notes
+        ? await TextEditor.enrichHTML(this.actor.system.notes, {
+            relativeTo: this.actor,
+            secrets: this.actor.isOwner,
+          })
+        : "",
     };
 
-    // Get data for the linked program for the Black ICE.
-    // This will be helpful for displaying damage on the sheet, as it comes from the program, not the actor.
     const externalData = {
       programUUID: this.actor.token?.getFlag(game.system.id, "programUUID"),
       netrunnerTokenId: this.actor.token?.getFlag(
@@ -79,28 +80,26 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
 
     let program;
     if (externalData.netrunnerTokenId) {
-      const sceneList = externalData.sceneId
-        ? game.scenes.filter((s) => s.id === externalData.sceneId)
-        : game.scenes;
-      let netrunnerToken;
-      sceneList.forEach((scene) => {
-        const tokenList = scene.tokens.filter(
-          (t) => t.id === externalData.netrunnerTokenId,
-        );
-        if (tokenList.length === 1) {
-          [netrunnerToken] = tokenList;
+      let netrunnerToken = null;
+      if (externalData.sceneId) {
+        netrunnerToken =
+          game.scenes
+            .get(externalData.sceneId)
+            ?.tokens.get(externalData.netrunnerTokenId) ?? null;
+      } else {
+        for (const scene of game.scenes) {
+          const found = scene.tokens.get(externalData.netrunnerTokenId);
+          if (found) {
+            netrunnerToken = found;
+            break;
+          }
         }
-      });
-      if (netrunnerToken) {
+      }
+      if (netrunnerToken?.actor) {
         program = netrunnerToken.actor.getOwnedItem(externalData.programUUID);
       }
-    } else {
-      const programList = game.items.filter(
-        (i) => i.uuid === externalData.programUUID,
-      );
-      if (programList.length === 1) {
-        [program] = programList;
-      }
+    } else if (externalData.programUUID) {
+      program = game.items.find((i) => i.uuid === externalData.programUUID);
     }
 
     let damageFormula = SystemUtils.Localize(
@@ -124,8 +123,8 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
    *
    * @override
    */
-  _onRender(context, options) {
-    super._onRender(context, options);
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
     createImageContextMenu(this.element, ".bice-icon", this.actor);
   }
 
@@ -155,7 +154,9 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
         break;
       }
       default:
+        return;
     }
+    if (!cprRoll) return;
     cprRoll.setNetCombat(this.actor.name);
 
     const keepRolling = await cprRoll.handleRollDialog(event, this.actor);
@@ -228,13 +229,14 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
     if (programUUID === "unlink") {
       await this.actor.token.unsetFlag(game.system.id, "programUUID");
     } else {
-      const program = biPrograms.filter(
+      const program = biPrograms.find(
         (p) => p.uuid === dialogData.programUUID,
-      )[0];
+      );
+      if (!program) return;
       await this.actor.update({
         name: program.name,
         img: program.img,
-        "system.class": program.system.stats,
+        "system.class": program.system.blackIceType,
         "system.stats": {
           per: program.system.per,
           spd: program.system.spd,
@@ -249,12 +251,8 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
         texture: {
           src: program.img,
         },
+        [`flags.${game.system.id}.programUUID`]: program.uuid,
       });
-      await this.actor.token.setFlag(
-        game.system.id,
-        "programUUID",
-        program.uuid,
-      );
     }
     this.render();
   }

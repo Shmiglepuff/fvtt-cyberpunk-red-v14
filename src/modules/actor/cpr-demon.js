@@ -56,15 +56,16 @@ export default class CPRDemonActor extends Actor {
    * @param {int} damage - direct damage dealt
    */
   async _applyDamage(damage) {
-    // As a Demon does not have any armor, and do not suffer crit damage, the damage will be simply subtracted from the REZ.
     const currentRez = this.system.stats.rez.value;
+    const newRez = Math.max(0, currentRez - Math.max(damage || 0, 0));
+    const rezReduction = Math.max(0, currentRez - newRez);
     await this.update({
-      "system.stats.rez.value": currentRez - damage,
+      "system.stats.rez.value": newRez,
     });
-    CPRChat.RenderDamageApplicationCard({
+    await CPRChat.RenderDamageApplicationCard({
       actor: this,
       name: this.token?.name ?? this.name,
-      hpReduction: damage,
+      hpReduction: rezReduction,
       rezReduction: true,
     });
   }

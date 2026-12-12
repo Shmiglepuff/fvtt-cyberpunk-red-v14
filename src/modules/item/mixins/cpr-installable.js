@@ -1,11 +1,10 @@
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import { cprFormPrompt } from "../../dialog/cpr-dialog.js";
+import { wouldCreateInstallCycle } from "./container/container-utils.js";
 
 const Installable = function Installable() {
   /**
-   * Install this item into a container type item
-   *
-   * This is only ever called from the actor sheet.
+   * Install this item into a container type item.
    *
    * @async
    */
@@ -22,7 +21,8 @@ const Installable = function Installable() {
     const installationTargetTypes = [];
 
     for (const containerType of containerTypes) {
-      for (const item of actor.itemTypes[containerType]) {
+      for (const item of actor.itemTypes[containerType] ?? []) {
+        if (wouldCreateInstallCycle(item, this)) continue;
         if (
           item.system.installedItems.allowed &&
           item.system.installedItems.allowedTypes.includes(installationType) &&
@@ -44,6 +44,7 @@ const Installable = function Installable() {
         }
       }
     }
+
     const dialogPromptHeader =
       installationTargets.length > 0
         ? SystemUtils.Format("CPR.dialog.selectInstallTarget.header", {
@@ -60,13 +61,10 @@ const Installable = function Installable() {
       size: this.system.size,
     };
 
-    // Show "Select Install Targets" dialog.
     dialogData = await cprFormPrompt({
       data: dialogData,
       title: SystemUtils.Localize("CPR.dialog.selectInstallTarget.title"),
       template: `systems/${game.system.id}/templates/dialog/cpr-select-install-targets-prompt.hbs`,
-      // A blocking target choice: make it modal so it is centred and constrained
-      // to the viewport (and not lost behind the sheet that launched it).
       modal: true,
     });
     if (!dialogData || dialogData.selectedTarget === null) {
@@ -74,23 +72,18 @@ const Installable = function Installable() {
     }
 
     const targetItem = actor.getOwnedItem(dialogData.selectedTarget);
-
     if (targetItem) {
       await targetItem.installItems([this]);
     }
   };
 
   /**
-   * Uninstall this item.
-   *
-   * If specific container items are provided, this item will only be uninstalled from those.
-   * Otherwise, the item will be installed from all locations.
+   * Uninstall this item from one or all containers sequentially so shared ammo
+   * stack refunds never race on concurrent writes.
    *
    * @async
-   * @param {Object} [options={}] - Options for uninstalling
-   * @param {Array<CPRItem(Container)>} [options.providedContainers = []] - A list of specific containers to uninstall this item from.
-   * @param {Boolean} [options.skipDialog = false]                        - Whether or not to skip the dialog.
-   * @returns {Promise}
+   * @param {Object} [options={}]
+   * @returns {Promise<Array>}
    */
   this.uninstall = async function uninstall({
     providedContainers = [],
@@ -98,19 +91,17 @@ const Installable = function Installable() {
   } = {}) {
     const { actor } = this;
 
-    // In theory, something could be installed in multiple items.
-    // In practice, this is currently only true for ammo items (on a character sheet).
     let containers;
     if (providedContainers.length > 0) {
-      containers = providedContainers;
+      containers = providedContainers.filter(Boolean);
     } else {
+      const installedInIds = this.system.installedIn;
       containers = actor
-        ? this.actor.getMultipleOwnedItems(this.system.installedIn)
-        : game.items.filter((i) => this.system.installedIn.includes(i.id));
+        ? this.actor.getMultipleOwnedItems(installedInIds).filter(Boolean)
+        : game.items.filter((i) => installedInIds.includes(i.id));
     }
 
     if (!skipDialog) {
-      // Show "Uninstall" dialog.
       const dialogData = await cprFormPrompt({
         data: {
           containers,
@@ -120,8 +111,8 @@ const Installable = function Installable() {
               installableItemName: this.name,
             },
           ),
-          isAmmo: this.type === "ammo", // Size isn't relevant for ammo items.
-          selectedItems: containers.map((c) => c.id), // All items checked by default.
+          isAmmo: this.type === "ammo",
+          selectedItems: containers.map((c) => c.id),
           size: this.system.size,
         },
         template: `systems/${game.system.id}/templates/dialog/cpr-uninstall-single-item-prompt.hbs`,
@@ -129,26 +120,21 @@ const Installable = function Installable() {
       });
 
       if (!dialogData) {
-        return Promise.resolve();
+        return [];
       }
 
-      // An array of selected items from the dialog.
       const selectedItemIds = Array.isArray(dialogData.selectedItems)
         ? dialogData.selectedItems
         : [dialogData.selectedItems];
 
-      // Filter containers by the selectedItems array.
       containers = containers.filter((c) => selectedItemIds.includes(c.id));
     }
 
-    // Uninstall selected items.
-    const uninstallPromises = [];
+    const results = [];
     for (const container of containers) {
-      // Generate a list of promises.
-      uninstallPromises.push(container.uninstallItems([this]));
+      results.push(await container.uninstallItems([this]));
     }
-    // Resolve all of the promises.
-    return Promise.all(uninstallPromises);
+    return results;
   };
 };
 

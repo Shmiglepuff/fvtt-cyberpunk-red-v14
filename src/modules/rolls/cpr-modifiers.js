@@ -2,14 +2,17 @@ import CPR from "../system/config.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 
 const CHANGE_TYPE_TO_MODE = {
+  custom: 0,
   multiply: 1,
   add: 2,
+  subtract: "subtract",
   downgrade: 3,
   upgrade: 4,
   override: 5,
 };
 
 const MODE_TO_CHANGE_TYPE = {
+  0: "custom",
   1: "multiply",
   2: "add",
   3: "downgrade",
@@ -17,119 +20,111 @@ const MODE_TO_CHANGE_TYPE = {
   5: "override",
 };
 
+const GLOBAL_ACTION_KEYS = new Set([
+  "bonuses.allActions",
+  "bonuses.allActionsSpeech",
+  "bonuses.allActionsHands",
+]);
+
 export default class CPRMod {
   /**
-   *
-   * @param {ActiveEffect} effect - Active Effect from an actor directly, or indirectly from an item.
-   * @param {Object} change - individual change (read: modifier) on above Active Effect.
-   * @constructor
+   * @param {ActiveEffect} effect - Active Effect from an actor or embedded item.
+   * @param {object} change - Individual change on the Active Effect.
+   * @param {number} [changeIndex] - Optional known index to avoid O(C) indexOf scan.
    */
-  constructor(effect, change) {
+  constructor(effect, change, changeIndex) {
     const effectChanges = effect.system?.changes ?? effect.changes ?? [];
-    const index = effectChanges.indexOf(change); // Index of change on the effect.
-    // Effects created while Foundry's generic sheet was active may have changes
-    // without CPR's parallel category/situational flags. Treat those changes as
-    // custom so the CPR sheet can render and the user can repair them.
+    const index =
+      changeIndex !== undefined ? changeIndex : effectChanges.indexOf(change);
     const changeFlags = effect.flags?.[game.system.id]?.changes;
     this.category = changeFlags?.cats?.[index] ?? "custom";
-    // New flag to determine if the mod is situational or permanent. If it's situational, should it be on by default?
     this.isSituational = Boolean(
       changeFlags?.situational?.[index]?.isSituational,
     );
-    // If it's situational, should it be on by default?
     this.onByDefault = Boolean(changeFlags?.situational?.[index]?.onByDefault);
-    this.id = `${change.key}-${effect.id}`; // We enforce one change key per effect, so this should always be a unique ID.
+    this.id = `${change.key}-${effect.id}`;
     this.source = effect.name;
-    this.value = Number.parseInt(change.value, 10);
+    const parsedVal = Number.parseInt(change.value, 10);
+    this.value = Number.isFinite(parsedVal) ? parsedVal : 0;
     this.key = change.key;
     const changeType = change.type ?? MODE_TO_CHANGE_TYPE[change.mode];
-    this.changeType = changeType; // v14 change type (multiply/add/downgrade/upgrade/override)
-    this.changeMode = CHANGE_TYPE_TO_MODE[changeType]; // Numeric mode for legacy consumers; undefined when unsupported
+    this.changeType = changeType;
+    this.changeMode = CHANGE_TYPE_TO_MODE[changeType];
   }
 
   /**
-   * Convert each Change on each (non-disabled) Effect into a CPRMod and then return a list of those CPRMod objects.
+   * Convert each change on each active (non-suppressed, non-disabled) Effect
+   * into a CPRMod.
    *
-   * @param {Array<ActiveEffect>} effects - An array of ActiveEffects
-   * @param {Boolean} getDisabled - Boolean whether or not to consider disabled effects. Default false.
-   * @return {Array<CPRMod>}
+   * @param {Array<ActiveEffect>} effects
+   * @param {boolean} [getDisabled=false]
+   * @returns {Array<CPRMod>}
    */
   static getAllModifiers(effects, getDisabled = false) {
     const allModifiers = [];
-    effects.forEach((effect) => {
-      // Ignore suppressed/disabled effects, unless getDisabled = true. In that case, get all.
-      if ((!effect.system.isSuppressed && !effect.disabled) || getDisabled) {
+    for (const effect of effects ?? []) {
+      const isSuppressed = Boolean(
+        effect.isSuppressed || effect.system?.isSuppressed,
+      );
+      if ((!isSuppressed && !effect.disabled) || getDisabled) {
         const effectChanges = effect.system?.changes ?? effect.changes ?? [];
-        effectChanges.forEach((change, index) => {
-          const mod = new CPRMod(effect, change, index);
-          allModifiers.push(mod);
-        });
+        for (let index = 0; index < effectChanges.length; index += 1) {
+          allModifiers.push(new CPRMod(effect, effectChanges[index], index));
+        }
       }
-    });
+    }
     return allModifiers;
   }
 
   /**
-   * Get a list of relevant mods to a specific roll, based on a bonus's key.
+   * Filter modifiers matching a bonus key (or list of bonus keys).
    *
-   * @param {Array<CPRMod>} modifiers - An array of CPRMods.
-   * @param {String} key - String with an effect key to filter the array.
-   * @return {Array<CPRMod>} - Array of mods filtered for a specific key.
+   * @param {Array<CPRMod>} modifiers
+   * @param {string|string[]} key
+   * @returns {Array<CPRMod>}
    */
   static getRelevantMods(modifiers, key) {
-    let relevantMods;
     if (Array.isArray(key)) {
-      relevantMods = modifiers.filter((m) => {
-        const strippedKey = m.key.replace("bonuses.", "");
-        return key.includes(strippedKey);
+      const keySet = new Set(key);
+      return modifiers.filter((m) => {
+        const stripped = m.key.startsWith("bonuses.")
+          ? m.key.slice("bonuses.".length)
+          : m.key;
+        return keySet.has(stripped);
       });
-    } else {
-      relevantMods = modifiers.filter((m) => m.key === `bonuses.${key}`);
     }
-
-    return relevantMods;
+    const targetKey = `bonuses.${key}`;
+    return modifiers.filter((m) => m.key === targetKey);
   }
 
   /**
-   * Get all mods that are situational for the roll dialog.
+   * Gather situational modifiers applicable to the given roll.
    *
-   * @param {CPRRoll} rollData - CPRRoll object
-   * @param {Array<ActiveEffect>} effects - An array of ActiveEffects on the actor that triggered the roll.
-   * @param {CPRItem} item - CPRItem that the roll came from.
-   * @param {CPRActor} actor - CPRActor that the roll came from.
-   * @return {Array<CPRMod>} - Array of mods filtered to be applicable for a specific type of roll.
+   * @param {CPRRoll} rollData
+   * @param {Array<ActiveEffect>} effects
+   * @param {CPRItem|null} item
+   * @param {CPRActor|null} actor
+   * @returns {Array<CPRMod>}
    */
   static getSituationalRollMods(rollData, effects, item, actor) {
     const prototypeChain = SystemUtils.getPrototypeChain(rollData);
-
-    // Get effects relevant to the roll.
     const allSituationalMods = CPRMod.getAllModifiers(effects).filter(
       (m) => m.isSituational,
     );
+    const roles = actor?.itemTypes?.role ?? [];
     let filteredMods = [];
 
-    // Global mods.
+    // Global action mods (excluded from death saves, luck, damage, initiative).
     if (
       !prototypeChain.includes("CPRDeathSaveRoll") &&
       !prototypeChain.includes("CPRLuckRoll") &&
       !prototypeChain.includes("CPRDamageRoll") &&
-      !prototypeChain.includes("CPRInitiativeRoll")
+      !prototypeChain.includes("CPRInitiative")
     ) {
-      const globalMods = allSituationalMods.filter((m) =>
-        [
-          "bonuses.allActions",
-          "bonuses.allActionsSpeech",
-          "bonuses.allActionsHands",
-        ].includes(m.key),
+      filteredMods = filteredMods.concat(
+        allSituationalMods.filter((m) => GLOBAL_ACTION_KEYS.has(m.key)),
       );
-      filteredMods = filteredMods.concat(globalMods);
     }
-
-    // Stat mods. (This should either not be included or refactored, since the bonus is already applied via the native active effects.)
-    /*     if ((prototypeChain.includes("CPRStatRoll") || prototypeChain.includes("CPRRoleRoll")) && !prototypeChain.includes("CPRInterfaceRoll")) {
-      const statMods = allSituationalMods.filter((m) => m.key === `system.stats.${rollData.statName.toLowerCase()}.value`);
-      filteredMods = filteredMods.concat(statMods);
-    } */
 
     // Skill mods.
     if (
@@ -137,161 +132,127 @@ export default class CPRMod {
         prototypeChain.includes("CPRRoleRoll")) &&
       !prototypeChain.includes("CPRInterfaceRoll")
     ) {
-      const skillMods = allSituationalMods.filter((m) =>
-        [
-          `bonuses.${SystemUtils.slugify(rollData.skillName)}`,
-          `bonuses.${SystemUtils.slugify(rollData.skillName)}Hearing`,
-          `bonuses.${SystemUtils.slugify(rollData.skillName)}Sight`,
-        ].includes(m.key),
+      const skillSlug = SystemUtils.slugify(rollData.skillName ?? "");
+      const skillKeys = new Set([
+        `bonuses.${skillSlug}`,
+        `bonuses.${skillSlug}Hearing`,
+        `bonuses.${skillSlug}Sight`,
+      ]);
+      filteredMods = filteredMods.concat(
+        allSituationalMods.filter((m) => skillKeys.has(m.key)),
       );
-      filteredMods = filteredMods.concat(skillMods);
 
-      // Skill mods from role bonuses.
-      let roleMods = [];
-      actor.itemTypes.role.forEach((r) => {
-        roleMods = roleMods.concat(r.getRoleMods(rollData.skillName));
-      });
-      roleMods = roleMods.filter((m) => m.isSituational);
-      filteredMods = filteredMods.concat(roleMods);
+      for (const r of roles) {
+        filteredMods = filteredMods.concat(
+          r.getRoleMods(rollData.skillName).filter((m) => m.isSituational),
+        );
+      }
     }
 
-    // Initiative Mods.
+    // Initiative mods.
     if (prototypeChain.includes("CPRInitiative")) {
-      const initiativeMods = allSituationalMods.filter(
-        (m) => m.key === `bonuses.initiative`,
+      filteredMods = filteredMods.concat(
+        allSituationalMods.filter((m) => m.key === "bonuses.initiative"),
       );
-      filteredMods = filteredMods.concat(initiativeMods);
-
-      // Initiative mods from role bonuses.
-      let roleMods = [];
-      actor.itemTypes.role.forEach((r) => {
-        roleMods = roleMods.concat(r.getRoleMods("initiative", true));
-      });
-      roleMods = roleMods.filter((m) => m.isSituational);
-      filteredMods = filteredMods.concat(roleMods);
+      for (const r of roles) {
+        filteredMods = filteredMods.concat(
+          r.getRoleMods("initiative", true).filter((m) => m.isSituational),
+        );
+      }
     }
 
     // Attack mods.
     if (prototypeChain.includes("CPRAttackRoll")) {
-      const attackRollBonusKeys = ["bonuses.universalAttack"];
-
-      if (item.system.isRanged) {
-        attackRollBonusKeys.push("bonuses.ranged");
+      const attackRollBonusKeys = new Set(["bonuses.universalAttack"]);
+      if (item?.system?.isRanged) {
+        attackRollBonusKeys.add("bonuses.ranged");
       } else {
-        attackRollBonusKeys.push("bonuses.melee");
+        attackRollBonusKeys.add("bonuses.melee");
       }
 
       if (prototypeChain[0] === "CPRAttackRoll") {
-        attackRollBonusKeys.push("bonuses.singleShot");
+        attackRollBonusKeys.add("bonuses.singleShot");
       } else if (prototypeChain.includes("CPRAimedAttackRoll")) {
-        attackRollBonusKeys.push("bonuses.singleShot");
-        attackRollBonusKeys.push("bonuses.aimedShot");
+        attackRollBonusKeys.add("bonuses.singleShot");
+        attackRollBonusKeys.add("bonuses.aimedShot");
       } else if (prototypeChain.includes("CPRAutofireRoll")) {
-        /* The autofire key can be used by both combat and skill checks.
-           It's the only key that's used twice therefore we need to ensure
-           it's only added onece. This check only adds the autofire mod if
-           it hasn't been added as a skillmod already.
-        */
-        if (!filteredMods.find((m) => m.key === "bonuses.autofire")) {
-          attackRollBonusKeys.push("bonuses.autofire");
+        if (!filteredMods.some((m) => m.key === "bonuses.autofire")) {
+          attackRollBonusKeys.add("bonuses.autofire");
         }
       } else if (prototypeChain.includes("CPRSuppressiveFireRoll")) {
-        attackRollBonusKeys.push("bonuses.suppressive");
+        attackRollBonusKeys.add("bonuses.suppressive");
       }
-      const attackMods = allSituationalMods.filter((m) =>
-        attackRollBonusKeys.includes(m.key),
+
+      // Always include effect-based attack mods, even for non-upgradable items.
+      filteredMods = filteredMods.concat(
+        allSituationalMods.filter((m) => attackRollBonusKeys.has(m.key)),
       );
 
-      // Attack mods from upgrades.
       if (item && SystemUtils.hasMixin(item.type, "upgradable")) {
-        const upgradeMods = item
-          .getAllUpgradeMods("attackmod")
-          .filter((m) => m.isSituational);
-        filteredMods = filteredMods.concat(attackMods).concat(upgradeMods);
+        filteredMods = filteredMods.concat(
+          item.getAllUpgradeMods("attackmod").filter((m) => m.isSituational),
+        );
       }
 
-      // Attack mods from role bonuses.
-      let roleMods = [];
-      actor.itemTypes.role.forEach((r) => {
-        roleMods = roleMods.concat(r.getRoleMods("attack", true));
-      });
-      roleMods = roleMods.filter((m) => m.isSituational);
-      filteredMods = filteredMods.concat(roleMods);
+      for (const r of roles) {
+        filteredMods = filteredMods.concat(
+          r.getRoleMods("attack", true).filter((m) => m.isSituational),
+        );
+      }
     }
 
-    // Damage Mods.
+    // Damage mods.
     if (prototypeChain.includes("CPRDamageRoll")) {
-      const damageMods = allSituationalMods.filter(
-        (m) => m.key === `bonuses.universalDamage`,
+      // Always include universalDamage mods (weapons, programs, Black ICE, etc.).
+      filteredMods = filteredMods.concat(
+        allSituationalMods.filter((m) => m.key === "bonuses.universalDamage"),
       );
 
-      // Damage mods from upgrades.
       if (item && SystemUtils.hasMixin(item.type, "upgradable")) {
-        const upgradeMods = item
-          .getAllUpgradeMods("damage")
-          .filter((m) => m.isSituational);
-        filteredMods = filteredMods.concat(damageMods).concat(upgradeMods);
+        filteredMods = filteredMods.concat(
+          item.getAllUpgradeMods("damage").filter((m) => m.isSituational),
+        );
       }
 
-      // Damage mods from role bonuses.
-      let roleMods = [];
-      actor.itemTypes.role.forEach((r) => {
-        roleMods = roleMods.concat(r.getRoleMods("damage", true));
-      });
-      roleMods = roleMods.filter((m) => m.isSituational);
-      filteredMods = filteredMods.concat(roleMods);
+      for (const r of roles) {
+        filteredMods = filteredMods.concat(
+          r.getRoleMods("damage", true).filter((m) => m.isSituational),
+        );
+      }
     }
 
-    // Role Mods.
+    // Role mods.
     if (prototypeChain.includes("CPRRoleRoll")) {
-      const roleMods = allSituationalMods.filter(
-        (m) => m.key === `bonuses.${SystemUtils.slugify(rollData.roleName)}`,
+      const roleKey = `bonuses.${SystemUtils.slugify(rollData.roleName ?? "")}`;
+      filteredMods = filteredMods.concat(
+        allSituationalMods.filter((m) => m.key === roleKey),
       );
-      filteredMods = filteredMods.concat(roleMods);
     }
 
-    // Netrunner Mods.
+    // Netrunner interface mods.
     if (prototypeChain.includes("CPRInterfaceRoll")) {
-      let netrunnerMods = allSituationalMods.filter(
-        (m) => m.key === `bonuses.${rollData.ability}`,
-      );
-
-      // Zap is an attack, so we need to add relevant attack bonuses to it.
+      const netKeys = new Set([`bonuses.${rollData.ability}`]);
       if (rollData.ability === "zap") {
-        netrunnerMods = netrunnerMods.concat(
-          allSituationalMods.filter(
-            (m) =>
-              m.key === "bonuses.attack" || m.key === "bonuses.universalAttack",
-          ),
-        );
+        netKeys.add("bonuses.attack");
+        netKeys.add("bonuses.universalAttack");
+      } else if (rollData.ability === "attack") {
+        netKeys.add("bonuses.universalAttack");
       }
-
-      // Bonus to all attacks, meat or net.
-      if (rollData.ability === "attack") {
-        netrunnerMods = netrunnerMods.concat(
-          allSituationalMods.filter((m) => m.key === "bonuses.universalAttack"),
-        );
-      }
-
-      filteredMods = filteredMods.concat(netrunnerMods);
+      filteredMods = filteredMods.concat(
+        allSituationalMods.filter((m) => netKeys.has(m.key)),
+      );
     }
 
-    // Death Save Mods.
+    // Death Save mods.
     if (prototypeChain.includes("CPRDeathSaveRoll")) {
-      const deathSavePenaltyMods = allSituationalMods.filter(
-        (m) => m.key === "bonuses.deathSavePenalty",
+      filteredMods = filteredMods.concat(
+        allSituationalMods.filter((m) => m.key === "bonuses.deathSavePenalty"),
       );
-      filteredMods = filteredMods.concat(deathSavePenaltyMods);
     }
 
     return filteredMods;
   }
 
-  /**
-   * Get default situational mods which appear in the core rule book on page 130.
-   *
-   * @return {Array<CPRMod-like-objects>} - Array of mods from config.js.
-   */
   static getDefaultSituationalMods() {
     return Object.values(CPR.defaultSituationalMods);
   }

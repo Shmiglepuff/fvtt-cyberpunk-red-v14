@@ -63,33 +63,38 @@ export default class CPRRoleItem extends CPRItem {
       const subRoleAbility = cprItemData.abilities.find(
         (a) => a.name === rollInfo.subRoleName,
       );
-      roleName = subRoleAbility.name;
-      roleValue = Number.parseInt(subRoleAbility.rank, 10);
-      if (subRoleAbility.stat !== "--") {
-        statName = subRoleAbility.stat;
-        statValue = actor.getStat(statName);
-      }
-      if (subRoleAbility.skill !== "--" && subRoleAbility.skill !== "varying") {
-        skillName = subRoleAbility.skill.name;
-        const skillObject = actor.itemTypes.skill.find(
-          (i) => skillName === i.name,
-        );
-        if (skillObject !== undefined) {
-          skillValue = skillObject.system.level;
-        } else {
-          SystemUtils.DisplayMessage(
-            "error",
-            SystemUtils.Localize("CPR.noskillbythatname"),
-          );
-        }
-      } else if (subRoleAbility.skill === "varying") {
-        skillName = "varying";
+      if (subRoleAbility) {
+        roleName = subRoleAbility.name;
+        roleValue = Number.parseInt(subRoleAbility.rank, 10) || 0;
         if (subRoleAbility.stat !== "--") {
-          skillList = actor.itemTypes.skill.filter(
-            (s) => s.system.stat === subRoleAbility.stat,
+          statName = subRoleAbility.stat;
+          statValue = actor.getStat(statName);
+        }
+        if (
+          subRoleAbility.skill !== "--" &&
+          subRoleAbility.skill !== "varying"
+        ) {
+          skillName = subRoleAbility.skill?.name ?? subRoleAbility.skill;
+          const skillObject = actor.itemTypes.skill.find(
+            (i) => skillName === i.name,
           );
-        } else {
-          skillList = actor.itemTypes.skill;
+          if (skillObject !== undefined) {
+            skillValue = skillObject.system.level;
+          } else {
+            SystemUtils.DisplayMessage(
+              "error",
+              SystemUtils.Localize("CPR.noskillbythatname"),
+            );
+          }
+        } else if (subRoleAbility.skill === "varying") {
+          skillName = "varying";
+          if (subRoleAbility.stat !== "--") {
+            skillList = actor.itemTypes.skill.filter(
+              (s) => s.system.stat === subRoleAbility.stat,
+            );
+          } else {
+            skillList = actor.itemTypes.skill;
+          }
         }
       }
     }
@@ -168,12 +173,13 @@ export default class CPRRoleItem extends CPRItem {
     const roleBonusArray = [];
     // Check whether the main ability has the applicable bonus/universal bonus.
     if (
-      this.system[roleBonusKey].some(
+      this.system[roleBonusKey]?.some(
         (b) => b.name === bonusName || b === bonusName,
       )
     ) {
       const id = `${this.name}-${key}-${this.id}-main`; // Unique ID
-      const value = Math.floor(this.system.rank / this.system.bonusRatio);
+      const mainRatio = this.system.bonusRatio > 0 ? this.system.bonusRatio : 1;
+      const value = Math.floor(this.system.rank / mainRatio);
       const source = this.system.mainRoleAbility;
       const { isSituational } = this.system;
       const { onByDefault } = this.system;
@@ -190,12 +196,13 @@ export default class CPRRoleItem extends CPRItem {
       });
     }
     // Check whether each sub ability has the applicable bonus/universal bonus.
-    this.system.abilities.forEach((a, index) => {
+    (this.system.abilities ?? []).forEach((a, index) => {
       if (
-        a?.[roleBonusKey].some((b) => b.name === bonusName || b === bonusName)
+        a?.[roleBonusKey]?.some((b) => b.name === bonusName || b === bonusName)
       ) {
         const id = `${a.name}-${key}-${this.id}-${index}`;
-        const value = Math.floor(a.rank / a.bonusRatio);
+        const subRatio = a.bonusRatio > 0 ? a.bonusRatio : 1;
+        const value = Math.floor(a.rank / subRatio);
         const source = a.name;
         const { isSituational } = a;
         const { onByDefault } = a;

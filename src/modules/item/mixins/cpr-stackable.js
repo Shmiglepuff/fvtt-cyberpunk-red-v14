@@ -1,29 +1,29 @@
 /**
- * Note: a lot of direct item interaction from CPRActorSheet._splitItem()
+ * Stackable mixin for items with a numeric `system.amount` quantity.
  */
 const Stackable = function Stackable() {
   /**
-   * Set the amount field on this item. Understands deltas too.
+   * Set the amount field on this item. Understands "+X", "-X", or absolute values.
    *
-   * @param {String} value - "+X", "-X", or "X" to change the amount
+   * @param {String|Number} value
+   * @returns {Promise}
    */
   this.setItemAmount = function setItemAmount(value) {
+    const strVal = String(value).trim();
+    const parsed = Number.parseInt(strVal, 10);
+    if (!Number.isFinite(parsed)) return Promise.resolve();
+
     let newValue;
-    if (value.charAt(0) === "+" || value.charAt(0) === "-") {
-      // handle a delta provided rather than a straight value
-      newValue = this.system.amount + parseInt(value, 10);
+    if (strVal.startsWith("+") || strVal.startsWith("-")) {
+      newValue = (this.system.amount ?? 0) + parsed;
     } else {
-      // set to what the user provided
-      newValue = parseInt(value, 10);
+      newValue = parsed;
     }
-    this.update({ "system.amount": newValue });
+    return this.update({ "system.amount": Math.max(0, newValue) });
   };
 
-  /**
-   * Return true or false based on whether the given item can "stack" with this one.
-   */
   this.canStack = function canStack() {
-    // we'll need this later for splitting and merging stacks of items
+    // Reserved for future stack merging/splitting predicates.
   };
 };
 

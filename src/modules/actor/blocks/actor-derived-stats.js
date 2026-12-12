@@ -1,0 +1,143 @@
+import SystemUtils from "../../utils/cpr-systemUtils.js";
+
+/**
+ * Base bonus initialization, derived stats computation, wound states,
+ * and max HP / max Humanity calculations for CPRActor.
+ */
+
+const STATIC_BONUS_KEYS = [
+  "run",
+  "walk",
+  "deathSavePenalty",
+  "hands",
+  "initiative",
+  "maxHp",
+  "maxHumanity",
+  "universalAttack",
+  "universalDamage",
+  "universalDamageReduction",
+  "hasPainSuppression",
+  "speed",
+  "perception_net",
+  "attack",
+  "defense",
+  "rez",
+  "brainDamageReduction",
+  "aimedShot",
+  "melee",
+  "ranged",
+  "autofire",
+  "suppressive",
+  "singleShot",
+  "allActions",
+];
+
+export function initActorBonuses(actor) {
+  const bonuses = {};
+  for (const item of actor.items) {
+    if (item.type === "skill") {
+      bonuses[SystemUtils.slugify(item.name)] = 0;
+    } else if (item.type === "role") {
+      bonuses[SystemUtils.slugify(item.system.mainRoleAbility)] = 0;
+      for (const ability of item.system.abilities ?? []) {
+        bonuses[SystemUtils.slugify(ability.name)] = 0;
+      }
+    }
+  }
+  for (const key of STATIC_BONUS_KEYS) {
+    bonuses[key] = 0;
+  }
+  actor.bonuses = bonuses;
+}
+
+export function setWoundState(actor) {
+  const { derivedStats } = actor.system;
+  let newState = "invalidState";
+  if (derivedStats.hp.value < 1) {
+    newState = "mortallyWounded";
+  } else if (derivedStats.hp.value < derivedStats.seriouslyWounded) {
+    newState = "seriouslyWounded";
+  } else if (derivedStats.hp.value < derivedStats.hp.max) {
+    newState = "lightlyWounded";
+  } else if (derivedStats.hp.value === derivedStats.hp.max) {
+    newState = "notWounded";
+  }
+  derivedStats.currentWoundState = newState;
+}
+
+export function calculateDerivedStats(actor) {
+  const cprData = actor.system;
+  const { derivedStats } = cprData;
+
+  derivedStats.walk.value = cprData.stats.move.value * 2;
+  derivedStats.run.value = cprData.stats.move.value * 4;
+  derivedStats.seriouslyWounded = Math.ceil(derivedStats.hp.max / 2);
+
+  let basePenalty = 0;
+  for (const criticalInjury of actor.itemTypes.criticalInjury ?? []) {
+    if (criticalInjury.system.deathSaveIncrease) {
+      basePenalty += 1;
+    }
+  }
+  derivedStats.deathSave.basePenalty = basePenalty;
+  derivedStats.deathSave.value =
+    derivedStats.deathSave.penalty + derivedStats.deathSave.basePenalty;
+
+  derivedStats.hp.value = Math.min(derivedStats.hp.value, derivedStats.hp.max);
+  derivedStats.humanity.value = Math.min(
+    derivedStats.humanity.value,
+    derivedStats.humanity.max,
+  );
+
+  setWoundState(actor);
+}
+
+export function getWoundStateMods(actor) {
+  const state = actor.getWoundState();
+  if (state === "mortallyWounded") return -4;
+  if (state === "seriouslyWounded" && (actor.bonuses?.hasPainSuppression ?? 0) <= 0) {
+    return -2;
+  }
+  return 0;
+}
+
+export function calcMaxHp(actor) {
+  const { stats } = actor.system;
+  return (
+    10 +
+    5 * Math.ceil((stats.will.value + stats.body.value) / 2) +
+    (actor.bonuses?.maxHp ?? 0)
+  );
+}
+
+export function calcMaxHumanity(actor) {
+  const { stats } = actor.system;
+  let cyberwarePenalty = 0;
+  const installedCyberware = (actor.itemTypes.cyberware ?? []).filter(
+    (cw) => cw.system.isInstalledInActor,
+  );
+  for (const cyberware of installedCyberware) {
+    if (cyberware.system.type === "borgware") {
+      cyberwarePenalty += 4;
+    } else if (parseInt(cyberware.system.humanityLoss.static, 10) > 0) {
+      cyberwarePenalty += 2;
+    }
+  }
+  return (
+    10 * stats.emp.max - cyberwarePenalty + (actor.bonuses?.maxHumanity ?? 0)
+  );
+}
+
+export async function setMaxHumanity(actor) {
+  const maxHumanity = calcMaxHumanity(actor);
+  const { humanity } = actor.system.derivedStats;
+  const empValue = Math.floor(Math.min(humanity.value, maxHumanity) / 10);
+  const updateData = {
+    "system.derivedStats.humanity.max": maxHumanity,
+    "system.stats.emp.value": empValue,
+  };
+  if (humanity.max === humanity.value && maxHumanity < humanity.max) {
+    updateData["system.derivedStats.humanity.value"] = maxHumanity;
+  }
+  return actor.update(updateData);
+}

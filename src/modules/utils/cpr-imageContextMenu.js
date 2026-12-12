@@ -15,8 +15,10 @@ export default function createImageContextMenu(
   contextMenuTargetSelector,
   data,
 ) {
+  if (!root) return null;
   // Accept either a jQuery object (AppV1) or a native HTMLElement (AppV2).
   const html = root instanceof HTMLElement ? root : root[0];
+  if (!html) return null;
   const menuItems = [
     {
       name: SystemUtils.Format("CPR.sheets.image.showPlayers"),

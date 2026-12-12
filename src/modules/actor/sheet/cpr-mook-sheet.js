@@ -59,23 +59,22 @@ export default class CPRMookActorSheet extends CPRActorSheet {
    */
   async _prepareContext(options) {
     const foundryData = await super._prepareContext(options);
-    const cprActorData = foundryData.actor.system;
-    cprActorData.equippedArmor = this.actor.itemTypes.armor.filter(
+    const baseSystem = foundryData.actor.system;
+    const equippedArmor = this.actor.itemTypes.armor.filter(
       (item) => item.system.equipped === "equipped",
     );
-    cprActorData.equippedWeapons = this.actor.itemTypes.weapon.filter(
-      (item) => item.system.equipped === "equipped",
+    const installedWeapons = this.actor.itemTypes.cyberware.filter(
+      (cw) => cw.system.isInstalled && cw.system.isWeapon === true,
     );
+    const equippedWeapons = this.actor.itemTypes.weapon
+      .filter((item) => item.system.equipped === "equipped")
+      .concat(installedWeapons);
 
-    const installedCyberware = this.actor.itemTypes.cyberware.filter(
-      (cw) => cw.system.isInstalled,
-    );
-    const installedWeapons = installedCyberware.filter(
-      (c) => c.system.isWeapon === true,
-    );
-    cprActorData.equippedWeapons =
-      cprActorData.equippedWeapons.concat(installedWeapons);
-    foundryData.system = cprActorData;
+    // Expose view-only equipped arrays via prototype delegation without mutating live DataModel.
+    foundryData.system = Object.assign(Object.create(baseSystem), {
+      equippedArmor,
+      equippedWeapons,
+    });
     return foundryData;
   }
 
@@ -194,26 +193,24 @@ export default class CPRMookActorSheet extends CPRActorSheet {
       return;
     }
 
-    // go over each skill and see if the value differs from the skill objects on the mook (actor)
-    const skillById = new Map(this.actor.itemTypes.skill.map((s) => [s.id, s]));
-    let updatedCount = 0;
+    // Batch all modified skill levels into a single embedded document update.
+    const updates = [];
     for (const oldSkill of Object.values(skillObj)) {
       const newSkill = formData[oldSkill.id];
       if (newSkill === undefined) continue;
-      // form inputs submit strings even with type="number"; coerce before comparing
-      const newLevel = Number(newSkill.level);
-      if (oldSkill.level === newLevel) continue;
+      const newLevel = Math.max(0, Number(newSkill.level));
+      if (!Number.isFinite(newLevel) || oldSkill.level === newLevel) continue;
       LOGGER.debug(
         `you changed ${oldSkill.name} from ${oldSkill.level} to ${newLevel}`,
       );
-      await skillById.get(oldSkill.id).setSkillLevel(newLevel);
-      updatedCount++;
+      updates.push({ _id: oldSkill.id, "system.level": newLevel });
     }
-    if (!updatedCount) return;
+    if (updates.length === 0) return;
 
+    await this.actor.updateEmbeddedDocuments("Item", updates);
     SystemUtils.DisplayMessage(
       "notify",
-      `${updatedCount} ${SystemUtils.Localize("CPR.mookSheet.skills.updated")}`,
+      `${updates.length} ${SystemUtils.Localize("CPR.mookSheet.skills.updated")}`,
     );
   }
 
@@ -239,85 +236,62 @@ export default class CPRMookActorSheet extends CPRActorSheet {
       await this.actor.update(dialogData);
     } else {
       await this.token.update(dialogData);
+      await this.actor.update(dialogData);
     }
   }
 
-  /**
-   * Called when a user presses a key, but only does things if it was DEL. This is used in conjunction
-   * with jQuery's focus() call, which is called on hover. That way, an html element is "selected" just
-   * by hovering the mouse over. Then when DEL is pressed, we have a thing that can be deleted from the sheet
-   * and the actor object underneath.
-   *
-   * @async
-   * @callback
-   * @private
-   * @param {Object} event - event data such as a mouse click or key press
-   */
   async _handleKeyPress(event) {
-    LOGGER.debug(event.keyCode);
-    if (event.keyCode === 46) {
-      LOGGER.debug("DEL key was pressed");
-      const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
-      const item = this.actor.getOwnedItem(itemId);
-      switch (item.type) {
-        case "skill": {
-          item.setSkillLevel(0);
-          this._updateOwnedItem(item);
-          break;
-        }
-        case "cyberware": {
-          if (item.system.core === true) {
-            SystemUtils.DisplayMessage(
-              "error",
-              SystemUtils.Localize("CPR.messages.cannotDeleteCoreCyberware"),
-            );
-          } else {
-            const foundationalId = SystemUtils.GetEventDatum(
-              event,
-              "data-foundational-id",
-            );
-            const dialogTitle = SystemUtils.Localize(
-              "CPR.dialog.removeCyberware.title",
-            );
-            const dialogMessage = `${SystemUtils.Localize(
-              "CPR.dialog.removeCyberware.text",
-            )} ${item.name}?`;
+    if (event.key !== "Delete" && event.keyCode !== 46) return;
 
-            // Show confirmation dialog.
-            const confirmRemove = await cprConfirm(dialogMessage, {
-              title: dialogTitle,
-            });
-            if (!confirmRemove) return;
+    LOGGER.debug("DEL key was pressed");
+    const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
+    const item = this.actor.getOwnedItem(itemId);
+    if (!item) return;
 
-            await this.actor.uninstallCyberware(itemId, foundationalId, true);
-            this._deleteOwnedItem(item, true);
-          }
-          break;
-        }
-        default: {
-          this._deleteOwnedItem(item);
-          break;
-        }
+    switch (item.type) {
+      case "skill": {
+        await item.setSkillLevel(0);
+        break;
       }
-    } else if (event.keyCode === 18) {
-      LOGGER.debug("ALT key was pressed");
-      this.element.querySelectorAll(".skill-name").forEach((el) => {
-        el.style.display = "none";
-      });
+      case "cyberware": {
+        if (item.system.core === true) {
+          SystemUtils.DisplayMessage(
+            "error",
+            SystemUtils.Localize("CPR.messages.cannotDeleteCoreCyberware"),
+          );
+        } else {
+          const foundationalId = SystemUtils.GetEventDatum(
+            event,
+            "data-foundational-id",
+          );
+          const dialogTitle = SystemUtils.Localize(
+            "CPR.dialog.removeCyberware.title",
+          );
+          const dialogMessage = `${SystemUtils.Localize(
+            "CPR.dialog.removeCyberware.text",
+          )} ${item.name}?`;
+
+          const confirmRemove = await cprConfirm(dialogMessage, {
+            title: dialogTitle,
+          });
+          if (!confirmRemove) return;
+
+          await this.actor.uninstallCyberware(itemId, foundationalId, true);
+          await this._deleteOwnedItem(item, true);
+        }
+        break;
+      }
+      default: {
+        await this._deleteOwnedItem(item);
+        break;
+      }
     }
   }
 
-  /**
-   * Called when a user clicks their mouse on an element with "installable" class.
-   *
-   * @async
-   * @callback
-   * @private
-   * @param {Object} event - event data such as a mouse click or key press
-   */
   async _handleInstallAction(event) {
     const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
     const item = this.actor.getOwnedItem(itemId);
+    if (!item) return;
     if (event.shiftKey) {
       if (item.type === "cyberware") {
         if (item.system.core === true) {

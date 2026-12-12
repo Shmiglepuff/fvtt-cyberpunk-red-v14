@@ -5,8 +5,8 @@
     </div>
     <div class="text-center">
       <span class="text-semi">{{localize "CPR.global.generic.damage"}}:</span>
-        {{#if isAutofire}}
-          2d6 x{{autofireMultiplier}}
+        {{#if rollData.isAutofire}}
+          2d6 x{{rollData.autofireMultiplier}}
         {{else}}
           {{rollData.formula}}
         {{/if}}
@@ -46,7 +46,7 @@
                        name="autofireMultiplier"
                        data-dtype="Number"
                        value="{{rollData.autofireMultiplier}}"
-                       max="{{#if (cprCompare rollData.weaponType "===" "assaultRifle") }}4{{else }}3{{/if }}"
+                       max="{{#if (cprCompare rollData.autofireMultiplierMax ">" 0) }}{{rollData.autofireMultiplierMax}}{{else if (cprCompare rollData.weaponType "===" "assaultRifle") }}4{{else }}3{{/if }}"
                        min="1"/>
               </div>
             </li>

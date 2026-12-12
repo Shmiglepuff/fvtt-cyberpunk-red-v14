@@ -9,8 +9,7 @@ const { FormDataExtended } = foundry.applications.ux;
 /**
  * Extend Foundry's ApplicationV2 ActiveEffectConfig to give CPR a friendlier
  * "Changes" tab: user-readable, category-aware modifier keys plus situational /
- * on-by-default toggles. We keep Foundry's core Details/Duration/footer parts and
- * override only the `changes` part with our own template and data.
+ * on-by-default toggles.
  *
  * @extends {ActiveEffectConfig}
  */
@@ -40,58 +39,41 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
     },
   };
 
-  /**
-   * Core's handler updates the per-row priority placeholder when a mode select
-   * changes. CPR rows have no priority input, so calling super would throw on
-   * the missing element; skip it entirely (the base class adds nothing else:
-   * this sheet does not use submitOnChange).
-   *
-   * @override
-   */
+  /** @override */
   // eslint-disable-next-line class-methods-use-this
   _onChangeForm() {}
 
-  /**
-   * Core JSON-parses string change values on submit ("2" becomes 2). CPR stores
-   * change values as strings (CPRMod parseInts them; templates render them
-   * verbatim), so run core's processing and then normalize the value back to a
-   * string.
-   *
-   * @override
-   */
+  /** @override */
   _processChangeSubmission(change) {
     super._processChangeSubmission(change);
-    // tech debt here: should our code be expecting a string? Foundry doesn't
-    // think so.
     if (typeof change.value !== "string") change.value = String(change.value);
   }
 
-  /**
-   * Build the per-change CPRMod list (with category-aware key inputs) for the
-   * `changes` part. Other parts use the core context unchanged.
-   *
-   * @override
-   * @param {string} partId
-   * @param {object} context
-   * @returns {Promise<object>}
-   */
+  /** @override */
   async _preparePartContext(partId, context) {
     const partContext = await super._preparePartContext(partId, context);
     if (partId !== "changes") return partContext;
 
-    // Convert Changes into CPRMods, which have a more convenient data structure.
     const modList = CPRMod.getAllModifiers([this.document], true);
 
-    // Prepare the key input element for each Change (a select or a text input).
+    // Lazily compute option configs at most once per render instead of per row.
+    let skillOptionConfigs = null;
+    let otherOptionConfigs = null;
+
     modList.forEach((change, i) => {
       const name = `system.changes.${i}.key`;
       const selectClasses = ["key-key", "force-submit"];
       const value = change.key;
       switch (change.category) {
         case "skill": {
+          if (!skillOptionConfigs) {
+            skillOptionConfigs = CPRActiveEffectSheet.getSkillOptionConfigs(
+              this.document,
+            );
+          }
           const select = foundry.applications.fields.createSelectInput({
             name,
-            options: CPRActiveEffectSheet.getSkillOptionConfigs(this.document),
+            options: skillOptionConfigs,
             value,
           });
           select.classList.add(...selectClasses);
@@ -108,12 +90,14 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
           break;
         }
         default: {
-          const otherOptionConfigs = CPRActiveEffectSheet.getOtherOptionConfigs(
-            this.document,
-          );
+          if (!otherOptionConfigs) {
+            otherOptionConfigs = CPRActiveEffectSheet.getOtherOptionConfigs(
+              this.document,
+            );
+          }
           const select = foundry.applications.fields.createSelectInput({
             name,
-            options: otherOptionConfigs[change.category],
+            options: otherOptionConfigs[change.category] ?? [],
             value,
           });
           select.classList.add(...selectClasses);
@@ -128,26 +112,26 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
   }
 
   /**
-   * Wire CPR-specific change handlers that aren't expressible as declarative
-   * actions (form-field changes). `this.element` is a native HTMLElement.
+   * Bind listeners per rendered part so partial ApplicationV2 re-renders never
+   * stack duplicate listeners on surviving parts.
    *
    * @override
    */
-  _onRender(context, options) {
-    super._onRender(context, options);
+  _attachPartListeners(partId, htmlElement, options) {
+    super._attachPartListeners(partId, htmlElement, options);
     if (!this.isEditable) return;
 
-    // QoL — select all text when focusing a text input.
-    this.element.querySelectorAll('input[type="text"]').forEach((input) => {
+    htmlElement.querySelectorAll('input[type="text"]').forEach((input) => {
       input.addEventListener("focusin", () => input.select());
     });
 
-    // Persist key/value/mode edits (and re-render to disable already-used keys).
-    this.element.querySelectorAll(".force-submit").forEach((el) => {
+    if (partId !== "changes") return;
+
+    htmlElement.querySelectorAll(".force-submit").forEach((el) => {
       el.addEventListener("change", () => this.submit());
     });
 
-    this.element
+    htmlElement
       .querySelectorAll(".effect-key-category")
       .forEach((el) =>
         el.addEventListener("change", (event) =>
@@ -155,7 +139,7 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
         ),
       );
 
-    this.element
+    htmlElement
       .querySelectorAll(".toggle-situational")
       .forEach((el) =>
         el.addEventListener("change", (event) =>
@@ -163,7 +147,7 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
         ),
       );
 
-    this.element
+    htmlElement
       .querySelectorAll(".toggle-on-by-default")
       .forEach((el) =>
         el.addEventListener("change", (event) =>
@@ -173,77 +157,61 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
   }
 
   /**
-   * Change the key category flag on a change, then persist. Stats cannot be
-   * situational, so clear those flags when switching to the Stat category.
+   * Persist key category change (and clear situational flags for stat mods)
+   * in a single batched submit roundtrip.
    *
    * @private
-   * @param {Event} event
-   * @returns {Promise<void>}
    */
   async #changeModKeyCategory(event) {
-    const effect = this.document;
     const modnum = event.currentTarget.dataset.index;
     const keyCategory = event.target.value;
+    const updateData = {
+      [`flags.${game.system.id}.changes.cats.${modnum}`]: keyCategory,
+    };
 
-    await effect.setModKeyCategory(modnum, keyCategory);
-
-    if (effect.getFlag(game.system.id, `changes.cats.${modnum}`) === "stat") {
-      await effect.setFlag(
-        game.system.id,
-        `changes.situational.${modnum}.isSituational`,
-        false,
-      );
-      await effect.setFlag(
-        game.system.id,
-        `changes.situational.${modnum}.onByDefault`,
-        false,
-      );
+    if (keyCategory === "stat") {
+      updateData[
+        `flags.${game.system.id}.changes.situational.${modnum}.isSituational`
+      ] = false;
+      updateData[
+        `flags.${game.system.id}.changes.situational.${modnum}.onByDefault`
+      ] = false;
     }
-    await this.submit();
+
+    await this.submit({ updateData });
   }
 
   /**
-   * Toggle whether a change is situational.
+   * Toggle whether a change is situational in a single batched submit.
    *
    * @private
-   * @param {Event} event
-   * @returns {Promise<void>}
    */
   async #toggleSituational(event) {
     const modnum = event.target.dataset.index;
-    await this.document.setFlag(
-      game.system.id,
-      `changes.situational.${modnum}.isSituational`,
-      event.target.checked,
-    );
-    await this.submit();
+    await this.submit({
+      updateData: {
+        [`flags.${game.system.id}.changes.situational.${modnum}.isSituational`]:
+          event.target.checked,
+      },
+    });
   }
 
   /**
-   * Toggle whether a situational change is on by default.
+   * Toggle whether a situational change is on by default in a single batched submit.
    *
    * @private
-   * @param {Event} event
-   * @returns {Promise<void>}
    */
   async #toggleOnByDefault(event) {
     const modnum = event.target.dataset.index;
-    await this.document.setFlag(
-      game.system.id,
-      `changes.situational.${modnum}.onByDefault`,
-      event.target.checked,
-    );
-    await this.submit();
+    await this.submit({
+      updateData: {
+        [`flags.${game.system.id}.changes.situational.${modnum}.onByDefault`]:
+          event.target.checked,
+      },
+    });
   }
 
-  /**
-   * Add a new change (mod) to the end of the changes array, seeding its default
-   * category and situational flags. Bound as a declarative action.
-   *
-   * @private
-   * @this {CPRActiveEffectSheet}
-   * @returns {Promise<void>}
-   */
+  /** @private */
   static async #onAddMod() {
     const submitData = this._processFormData(
       null,
@@ -269,17 +237,7 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
     });
   }
 
-  /**
-   * Delete a change (mod). When deleting from the middle of the list, collapse
-   * the corresponding category/situational flags down one index so they stay
-   * aligned with the changes array.
-   *
-   * @private
-   * @this {CPRActiveEffectSheet}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target - the clicked control carrying `data-index`
-   * @returns {Promise<void>}
-   */
+  /** @private */
   static async #onDeleteMod(event, target) {
     const modnum = parseInt(target.dataset.index, 10);
     const submitData = this._processFormData(
@@ -288,7 +246,9 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
       new FormDataExtended(this.form),
     );
     const changes = Object.values(submitData.system?.changes ?? {});
-    changes.splice(modnum, 1);
+    if (Number.isInteger(modnum) && modnum >= 0 && modnum < changes.length) {
+      changes.splice(modnum, 1);
+    }
 
     const changeFlags =
       foundry.utils.getProperty(
@@ -296,13 +256,15 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
         `flags.${game.system.id}.changes`,
       ) ?? {};
     const newFlags = { cats: {}, situational: {} };
-    const flagArrayCats = Object.entries(changeFlags.cats ?? {});
-    const flagArraySituational = Object.entries(changeFlags.situational ?? {});
+    const flagArrayCats = Object.entries(changeFlags.cats ?? {}).sort(
+      (a, b) => Number(a[0]) - Number(b[0]),
+    );
+    const flagArraySituational = Object.entries(
+      changeFlags.situational ?? {},
+    ).sort((a, b) => Number(a[0]) - Number(b[0]));
 
-    flagArrayCats.sort();
-    flagArrayCats.forEach((chg) => {
-      const index = Number(chg[0]);
-      const category = chg[1];
+    flagArrayCats.forEach(([rawIdx, category]) => {
+      const index = Number(rawIdx);
       if (index < modnum) {
         newFlags.cats[String(index)] = category;
       } else if (index > modnum) {
@@ -310,10 +272,8 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
       }
     });
 
-    flagArraySituational.sort();
-    flagArraySituational.forEach((chg) => {
-      const index = Number(chg[0]);
-      const situationalSettings = chg[1];
+    flagArraySituational.forEach(([rawIdx, situationalSettings]) => {
+      const index = Number(rawIdx);
       if (index < modnum) {
         newFlags.situational[String(index)] = situationalSettings;
       } else if (index > modnum) {
@@ -332,58 +292,54 @@ export default class CPRActiveEffectSheet extends ActiveEffectConfig {
   /**
    * Generate a mapping of skill names and bonus object references for the AE sheet.
    *
-   * @param {ActiveEffect} effect - the effect whose parent provides the skill list
-   * @returns {Array<object>} sorted option configs of skill keys to names
+   * @param {ActiveEffect} effect
+   * @returns {Array<object>}
    */
   static getSkillOptionConfigs(effect) {
     const skillMap = { ...CPR.activeEffectKeys.skill };
     const skillList = [...game.items.filter((i) => i.type === "skill")];
-    if (effect.parent.documentName === "Item" && effect.parent.isOwned) {
+    const parent = effect.parent;
+    if (parent?.documentName === "Item" && parent.isOwned && parent.parent) {
       skillList.push(
-        ...effect.parent.parent.items.filter((i) => i.type === "skill"),
+        ...parent.parent.items.filter((i) => i.type === "skill"),
       );
-    } else if (effect.parent.documentName === "Actor") {
-      skillList.push(...effect.parent.items.filter((i) => i.type === "skill"));
+    } else if (parent?.documentName === "Actor") {
+      skillList.push(...parent.items.filter((i) => i.type === "skill"));
     }
 
     for (const skill of skillList) {
-      skillMap["bonuses.".concat(SystemUtils.slugify(skill.name))] = skill.name;
+      skillMap[`bonuses.${SystemUtils.slugify(skill.name)}`] = skill.name;
     }
 
-    const skillOptionConfigs = Object.entries(skillMap).map(([key, value]) => {
-      const changes = effect.system?.changes ?? effect.changes ?? [];
-      return {
-        value: key,
-        label: SystemUtils.Localize(value),
-        disabled: changes.some((change) => change.key === key),
-      };
-    });
+    const changes = effect.system?.changes ?? effect.changes ?? [];
+    const usedKeys = new Set(changes.map((c) => c.key));
 
-    return skillOptionConfigs.sort((a, b) => {
-      return SystemUtils.Localize(a.label).localeCompare(
-        game.i18n.localize(b.label),
-      );
-    });
+    const skillOptionConfigs = Object.entries(skillMap).map(([key, value]) => ({
+      value: key,
+      label: SystemUtils.Localize(value),
+      disabled: usedKeys.has(key),
+    }));
+
+    return skillOptionConfigs.sort((a, b) => a.label.localeCompare(b.label));
   }
 
   /**
    * Generate configuration options for all key categories except "skill".
    *
-   * @param {ActiveEffect} effect - the effect used to disable already-used keys
-   * @returns {object} the configuration options keyed by category
+   * @param {ActiveEffect} effect
+   * @returns {object}
    */
   static getOtherOptionConfigs(effect) {
     const configs = {};
-    const aeKeyEntries = Object.entries(CPR.activeEffectKeys);
     const changes = effect.system?.changes ?? effect.changes ?? [];
-    aeKeyEntries.forEach(([categoryKey, data]) => {
-      configs[categoryKey] = Object.entries(data).map(([effectKey, value]) => {
-        return {
-          value: effectKey,
-          label: SystemUtils.Localize(value),
-          disabled: changes.some((change) => change.key === effectKey),
-        };
-      });
+    const usedKeys = new Set(changes.map((c) => c.key));
+
+    Object.entries(CPR.activeEffectKeys).forEach(([categoryKey, data]) => {
+      configs[categoryKey] = Object.entries(data).map(([effectKey, value]) => ({
+        value: effectKey,
+        label: SystemUtils.Localize(value),
+        disabled: usedKeys.has(effectKey),
+      }));
     });
 
     return configs;

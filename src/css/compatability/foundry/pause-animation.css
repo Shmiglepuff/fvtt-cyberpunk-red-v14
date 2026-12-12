@@ -58,7 +58,7 @@
     &::after {
       top: 5px;
       left: -10px;
-      color: var(--cpr-pause-highlight);
+      color: var(--cpr-pause-highlight1);
       animation:
         paths 5s step-end infinite,
         opacity 5s step-end infinite,
@@ -398,7 +398,7 @@
 
   50% {
     font-weight: 300;
-    color: var(--cpr-pause-highlight);
+    color: var(--cpr-pause-highlight1);
     filter: blur(2px);
   }
 
@@ -412,5 +412,14 @@
     font-weight: 500;
     color: var(--cpr-pause-highlight2);
     filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pause .pause-glitch,
+  #pause .pause-glitch::before,
+  #pause .pause-glitch::after {
+    animation: none !important;
+    filter: none !important;
   }
 }

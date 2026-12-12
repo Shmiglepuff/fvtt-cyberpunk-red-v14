@@ -3,55 +3,33 @@ import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 const createDefaultBlackIceActor = () => {
   /**
-   * Create a default Black ICE Actor on first run
-   *
-   * @public
-   * @memberof hookEvents
+   * Create a default Black ICE Actor on first run (GM only, checked before scanning actors).
    */
   Hooks.on("ready", async () => {
+    if (!game.user.isGM) return;
+
     const settingKey = "firstRunCreateBlackIceActor";
+    if (game.settings.get(game.system.id, settingKey)) return;
 
-    // Check if we've already created the Actor
-    const setting = game.settings.get(game.system.id, settingKey);
-
-    // Also check if user has already creates a default actor
-
-    // Helper function to find black ice actors
-    // Search for the localized name, then just "blackice"
-    // removes spaces and lowercases for ease of matching
-    const _findBlackIceActors = (name) => {
-      return game.actors.filter(
-        (bi) =>
-          bi.type === "blackIce" &&
-          bi.name.toLowerCase().replace(/\s+/g, "") === name,
-      );
-    };
-
-    const blackIceSearch = SystemUtils.Localize(
-      "CPR.global.programClass.blackice",
-    )
+    const localizedName = SystemUtils.Localize("CPR.global.programClass.blackice")
       .toLowerCase()
       .replace(/\s+/g, "");
+    const searchNames = new Set([localizedName, "blackice"]);
 
-    const searchNames = [blackIceSearch, "blackice"];
-    let blackIceActors = [];
+    const hasExisting = game.actors.some(
+      (bi) =>
+        bi.type === "blackIce" &&
+        searchNames.has(bi.name.toLowerCase().replace(/\s+/g, "")),
+    );
 
-    for (const name of searchNames) {
-      blackIceActors = _findBlackIceActors(name);
-      if (blackIceActors.length) break;
-    }
-
-    // If no existing actor and we've not set the setting
-    if (!blackIceActors.length && !setting) {
+    if (!hasExisting) {
       await ActorUtils.createBlackIceActor({
         system: {
           notes: SystemUtils.Localize("CPR.blackIceSheet.defaultNotes"),
         },
       });
-
-      // Set the setting to say we've set the setting
-      game.settings.set(game.system.id, settingKey, true);
     }
+    await game.settings.set(game.system.id, settingKey, true);
   });
 };
 

@@ -116,46 +116,31 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
     const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
     const item = this.actor.getOwnedItem(itemId);
     const actionType = SystemUtils.GetEventDatum(event, "data-action-type");
-    if (item) {
-      switch (actionType) {
-        case "delete": {
-          await this._deleteOwnedItem(item);
-          break;
-        }
-        case "purchase": {
-          await this._purchaseItem(item, true);
-          break;
-        }
-        case "purchaseFraction": {
-          this._purchaseItem(item, false);
-          break;
-        }
-        default: {
-          item.doAction(this.actor, event.currentTarget.attributes);
-        }
+    if (!item) return;
+
+    switch (actionType) {
+      case "delete": {
+        await this._deleteOwnedItem(item);
+        break;
       }
-      // Only update if we aren't deleting the item.  Item deletion is handled in this._deleteOwnedItem()
-      // The same holds for purchasing the item, as it is handled by this._purchaseItem()
-      if (actionType !== "delete" && actionType !== "purchase") {
-        this.actor.updateEmbeddedDocuments("Item", [
-          { _id: item.id, system: item.system },
-        ]);
+      case "purchase": {
+        await this._purchaseItem(item, true);
+        break;
+      }
+      case "purchaseFraction": {
+        await this._purchaseItem(item, false);
+        break;
+      }
+      default: {
+        await item.doAction(this.actor, event.currentTarget.attributes);
       }
     }
   }
 
-  /**
-   * Render the item card (chat message) when ctrl-click happens on an item link, or display
-   * the item sheet if ctrl was not pressed.
-   *
-   * @override
-   * @private
-   * @callback
-   * @param {Object} event - object capturing event data (what was clicked and where?)
-   */
   _renderItemCard(event) {
     const itemId = CPRActorSheet._getItemId(event);
-    const item = this.actor.items.find((i) => i._id === itemId);
+    const item = this.actor.items.get(itemId);
+    if (!item) return;
     if (event.ctrlKey || event.metaKey) {
       CPRChat.RenderItemCard(item);
     } else {
@@ -163,11 +148,10 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
         this.actor,
         `flags.${game.system.id}.players-modify`,
       );
-      if (playersCanModify || game.user.isGM) {
-        item.sheet.render(true, { editable: true });
-      } else {
-        item.sheet.render(true, { editable: false });
-      }
+      item.sheet.render({
+        force: true,
+        editable: Boolean(playersCanModify || game.user.isGM),
+      });
     }
   }
 
@@ -266,17 +250,26 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
         );
         return;
       }
-      cost *= purchaseAmount;
+      cost = Math.round(cost * purchaseAmount);
     } else {
-      cost *=
-        typeof item.system.amount !== "undefined"
-          ? parseInt(item.system.amount, 10)
-          : 1;
+      cost = Math.round(
+        cost *
+          (typeof item.system.amount !== "undefined"
+            ? parseInt(item.system.amount, 10)
+            : 1),
+      );
     }
 
     // The buyer must be able to afford the item before anything on this
     // container is changed, including uninstalling it from other items.
     const tradePartnerActor = game.actors.get(tradePartnerId);
+    if (!tradePartnerActor) {
+      SystemUtils.DisplayMessage(
+        "warn",
+        SystemUtils.Localize("CPR.messages.tradeWithWarn"),
+      );
+      return;
+    }
     if (
       !foundry.utils.getProperty(
         this.actor,
@@ -347,11 +340,10 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
       await tradePartnerActor.deltaLedgerProperty("wealth", -1 * cost, reason);
       await this.actor.recordTransaction(cost, vendorReason, this.actor);
     }
-    if (
-      tradePartnerActor.automaticallyStackItems(
-        new CPRItem(transferredItemData),
-      ).length === 0
-    ) {
+    const stacked = await tradePartnerActor.automaticallyStackItems(
+      new CPRItem(transferredItemData),
+    );
+    if (!stacked || stacked.length === 0) {
       await tradePartnerActor.createEmbeddedDocuments("Item", [
         transferredItemData,
       ]);
@@ -418,6 +410,7 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
     const vendorData = this.actor.system;
     const vendorConfig = vendorData.vendor;
     const tradePartnerActor = game.actors.get(tradePartnerId);
+    if (!tradePartnerActor) return;
     const username = game.user.name;
 
     let cost;
@@ -495,106 +488,83 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
       );
 
       if (infiniteStock) {
-        const itemList = createItems;
-        itemList.forEach((infiniteItem) => {
-          if (this.actor.items.find((i) => i.name === infiniteItem.name)) {
-            createItems = createItems.filter(
-              (ci) => ci._id !== infiniteItem._id,
-            );
-          }
-        });
+        createItems = createItems.filter(
+          (infiniteItem) =>
+            !this.actor.items.some((i) => i.name === infiniteItem.name),
+        );
       }
 
+      // If infinite stock already holds this item, skip duplicating it on the vendor
+      // but STILL complete the sale (remove from seller & pay seller).
+      let saleSucceeded = true;
       if (createItems.length > 0) {
         const creationSuccess = await this.actor.createEmbeddedDocuments(
           "Item",
           createItems,
         );
-        if (creationSuccess.length > 0) {
-          await tradePartnerActor.deleteEmbeddedDocuments("Item", deleteItems);
-          let reason;
-          if (amount > 1) {
-            reason = `${SystemUtils.Format(
-              "CPR.containerSheet.tradeLog.multipleSold",
-              {
-                amount,
-                name: item.name,
-                price: vendorOffer,
-                vendor: this.actor.name,
-              },
-            )} - ${username}`;
-          } else {
-            reason = `${SystemUtils.Format(
-              "CPR.containerSheet.tradeLog.singleSold",
-              {
-                name: item.name,
-                price: vendorOffer,
-                vendor: this.actor.name,
-              },
-            )} - ${username}`;
-          }
-          const vendorReason = `${SystemUtils.Format(
-            "CPR.containerSheet.tradeLog.vendorPurchased",
+        saleSucceeded = creationSuccess.length > 0;
+      }
+
+      if (saleSucceeded) {
+        await tradePartnerActor.deleteEmbeddedDocuments("Item", deleteItems);
+        let reason;
+        if (amount > 1) {
+          reason = `${SystemUtils.Format(
+            "CPR.containerSheet.tradeLog.multipleSold",
             {
+              amount,
               name: item.name,
-              quantity: cprItemData.amount,
-              seller: tradePartnerActor.name,
               price: vendorOffer,
+              vendor: this.actor.name,
             },
           )} - ${username}`;
-          await tradePartnerActor.deltaLedgerProperty(
-            "wealth",
-            vendorOffer,
-            reason,
-          );
-          await this.actor.recordTransaction(
-            vendorOffer,
-            vendorReason,
-            tradePartnerActor,
-          );
+        } else {
+          reason = `${SystemUtils.Format(
+            "CPR.containerSheet.tradeLog.singleSold",
+            {
+              name: item.name,
+              price: vendorOffer,
+              vendor: this.actor.name,
+            },
+          )} - ${username}`;
         }
+        const vendorReason = `${SystemUtils.Format(
+          "CPR.containerSheet.tradeLog.vendorPurchased",
+          {
+            name: item.name,
+            quantity: cprItemData.amount,
+            seller: tradePartnerActor.name,
+            price: vendorOffer,
+          },
+        )} - ${username}`;
+        await tradePartnerActor.deltaLedgerProperty(
+          "wealth",
+          vendorOffer,
+          reason,
+        );
+        await this.actor.recordTransaction(
+          vendorOffer,
+          vendorReason,
+          tradePartnerActor,
+        );
       }
     }
   }
 
-  /**
-   * Set or unset a corresponding flag on the actor when a checkbox is clicked.
-   *
-   * @private
-   * @callback
-   * @param {Object} event - object capturing event data (what was clicked and where?)
-   */
   async _checkboxToggle(event) {
     const flagName = SystemUtils.GetEventDatum(event, "data-flag-name");
     await this.actor.toggleFlag(flagName);
-    await this.render();
   }
 
-  /**
-   * This is the callback for setting the container type.
-   *
-   * @callback
-   * @private
-   * @param {} event - object capturing event data (what was clicked and where?)
-   */
   async _setContainerType(event) {
     const containerType = event.currentTarget.value;
     await this.actor.setContainerType(containerType);
-    await this.render();
   }
 
-  /**
-   * _onDrop is provided by ActorSheet and extended here. When an Item is dragged to an ActorSheet a new
-   * copy is created. This extension ensures players are allowed to create items in the container-actor before doing so.
-   *
-   * @private
-   * @override
-   * @param {Object} event - an object capturing event details
-   */
   async _onDrop(event) {
     const dragData = TextEditor.getDragEventData(event);
     if (
-      dragData.type === "Item" &&
+      dragData?.type === "Item" &&
       dragData.system?.actorId === this.actor.id
     ) {
       return;
@@ -616,10 +586,18 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
     );
     if (game.user.isGM || playersCanCreate || playersCanSell) {
       if (!game.user.isGM && !playersCanCreate) {
-        const tradePartnerId = dragData.system.actorId;
+        const tradePartnerId = dragData?.system?.actorId;
+        if (!tradePartnerId) {
+          SystemUtils.DisplayMessage(
+            "warn",
+            SystemUtils.Localize("CPR.messages.tradeDragInWarn"),
+          );
+          return;
+        }
         const vendorData = this.actor.system.vendor;
         if (dragData.type === "Item") {
           const item = await Item.implementation.fromDropData(dragData);
+          if (!item) return;
           if (
             typeof vendorData.itemTypes[item.type] !== "undefined" &&
             vendorData.itemTypes[item.type].isPurchasing

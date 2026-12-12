@@ -1,15 +1,16 @@
 import SystemUtils from "../utils/cpr-systemUtils.js";
 import { cprFormPrompt } from "./cpr-dialog.js";
 
+function toArray(value) {
+  if (Array.isArray(value)) return value;
+  return value ? [value] : [];
+}
+
 /**
- * Show the "Select Role Bonuses" dialog and process its result. The form lets the
- * user pick which skills a role/sub-ability grants bonuses to, a bonus ratio, any
- * universal bonuses, and whether it is situational/on-by-default; the selections
- * are converted into the role's `bonuses` / `universalBonuses` / `bonusRatio` /
- * `isSituational` / `onByDefault` data.
+ * Show the "Select Role Bonuses" dialog and process its result.
  *
  * @param {object} dialogData - { skillList, roleData } for the form
- * @returns {Promise<object|null>} the dialogData with `roleData` updated, or null if cancelled
+ * @returns {Promise<object|null>}
  */
 export default async function selectRoleBonuses(dialogData) {
   return cprFormPrompt({
@@ -17,22 +18,21 @@ export default async function selectRoleBonuses(dialogData) {
     title: SystemUtils.Localize("CPR.dialog.selectRoleBonuses.title"),
     template: `systems/${game.system.id}/templates/dialog/cpr-select-role-bonuses-prompt.hbs`,
     process: (formData, data) => {
-      // Convert selected skills into a list of skill references.
       const bonuses = [];
-      (formData.selectedSkills ?? []).forEach((s) => {
-        if (s) bonuses.push(data.skillList.find((a) => a.name === s));
-      });
+      for (const s of toArray(formData.selectedSkills)) {
+        if (!s) continue;
+        const skill = data.skillList.find((a) => a.name === s);
+        if (skill) bonuses.push(skill);
+      }
 
-      // Make sure that we are not dividing by 0 or null/undefined.
+      const rawRatio = Number(formData.bonusRatio);
       const bonusRatio =
-        !formData.bonusRatio || formData.bonusRatio === 0
-          ? 1
-          : formData.bonusRatio;
+        !Number.isFinite(rawRatio) || rawRatio <= 0 ? 1 : rawRatio;
 
       foundry.utils.mergeObject(data.roleData, {
         bonusRatio,
         bonuses,
-        universalBonuses: (formData.universalBonuses ?? []).filter((b) => b),
+        universalBonuses: toArray(formData.universalBonuses).filter(Boolean),
         isSituational: Boolean(formData.isSituational),
         onByDefault: Boolean(formData.onByDefault),
       });

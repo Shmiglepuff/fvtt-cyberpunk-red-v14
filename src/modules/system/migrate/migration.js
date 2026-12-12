@@ -325,7 +325,21 @@ export default class MigrationRunner {
    * content - have nothing to migrate, but should still carry a real numeric
    * stamp so future version checks work.
    */
+  /**
+   * Synchronize in-memory data model version whenever the world setting updates
+   * (e.g. after stamping a new world or completing a migration).
+   *
+   * @param {string} rawVersion
+   */
+  syncDataModelVersion(rawVersion) {
+    this.currentDataModelVersion =
+      DataModelVersion.parseDataModelVersion(rawVersion);
+    this.#migrationClasses = null;
+  }
+
   async recordLatestDataModelVersion() {
+    this.currentDataModelVersion = this.newDataModelVersion;
+    this.#migrationClasses = null;
     await game.settings.set(
       game.system.id,
       "dataModelVersion",
@@ -434,24 +448,25 @@ export default class MigrationRunner {
       // If the pack is of type "Scene", filter the tokens in the scene.
       if (metadata.type === "Scene") {
         const sceneDocs = await pack.getDocuments();
-        let tokenList = [];
-        sceneDocs.forEach((scene) => {
-          tokenList = [...tokenList, ...scene.tokens];
-        });
+        const tokenList = [];
+        for (const scene of sceneDocs) {
+          tokenList.push(...scene.tokens);
+        }
         filteredDocuments = this.filterDocuments(tokenList);
       } else {
         // Else, filter the Actor/Item documents in the pack.
         const index = Array.from(await pack.getIndex({ fields: ["flags"] }));
         if (index.length === 0) continue; // Edge case where the pack has no documents.
 
-        // `filterDocuments()` looks at the first entry in the array for the property: `documentName`.
-        // Typically it's passed an array/map of Documents, in which each entry has this prop by default.
-        // However, in this case, we are passing it an index (array) of limited document data, in which
-        // no entries have that property, so we assign it manually to the first entry in the array.
-        index[0].documentName = metadata.type;
-        const filteredIds = this.filterDocuments(index).map(
+        // Clone the first entry instead of mutating Foundry's cached index entry.
+        const annotatedIndex = [
+          { ...index[0], documentName: metadata.type },
+          ...index.slice(1),
+        ];
+        const filteredIds = this.filterDocuments(annotatedIndex).map(
           (docData) => docData._id,
         );
+        if (filteredIds.length === 0) continue;
 
         filteredDocuments = await pack.getDocuments({ _id__in: filteredIds });
       }
@@ -733,28 +748,34 @@ export default class MigrationRunner {
     for (const [pack, docList] of this.documents.packMap) {
       // If we are migrating locked packs we need to unlock them before migrating
       const wasLocked = pack.locked;
-      await pack.configure({ locked: false });
-
-      // Perform Foundry server-side migration of the pack data model
-      await pack.migrate();
-
-      // Iterate over compendium entries - applying fine-tuned migration functions
-      switch (pack.metadata.type) {
-        case "Scene":
-          await this.migrateDocuments(docList, { batch: false });
-          break;
-        case "Actor":
-        case "Item": {
-          await this.migrateDocuments(docList, { pack: pack.metadata.id });
-          break;
-        }
-        default:
-          break;
+      if (wasLocked) {
+        await pack.configure({ locked: false });
       }
-      progress.packs.advance();
 
-      // Lock packs if they were locked pre-migration
-      pack.configure({ locked: wasLocked });
+      try {
+        // Perform Foundry server-side migration of the pack data model
+        await pack.migrate();
+
+        // Iterate over compendium entries - applying fine-tuned migration functions
+        switch (pack.metadata.type) {
+          case "Scene":
+            await this.migrateDocuments(docList, { batch: false });
+            break;
+          case "Actor":
+          case "Item": {
+            await this.migrateDocuments(docList, { pack: pack.metadata.id });
+            break;
+          }
+          default:
+            break;
+        }
+        progress.packs.advance();
+      } finally {
+        // Always restore lock state even if migration throws
+        if (wasLocked) {
+          await pack.configure({ locked: true });
+        }
+      }
     }
   }
 
@@ -804,7 +825,7 @@ export default class MigrationRunner {
    */
   alreadyMigrated(doc, ignore = false) {
     if (ignore) return false;
-    const systemFlags = doc.flags[game.system.id];
+    const systemFlags = doc?.flags?.[game.system.id];
     if (!systemFlags) return false;
     const migrationData = systemFlags._migration;
     const current = migrationData?.current === this.newDataModelVersion;
@@ -841,7 +862,7 @@ export default class MigrationRunner {
       item: null,
     };
 
-    const { documentName } = document;
+    const documentName = document?.documentName;
     switch (documentName) {
       case "Actor":
         errorInfo.actor = document;

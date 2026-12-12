@@ -1,37 +1,70 @@
+/**
+ * WeakMap cache for pre-parsed DV range bands (`[[start, end, dv], ...]`) so
+ * the 60 FPS ruler waypoint callback never allocates or splits strings per frame.
+ *
+ * @type {WeakMap<object, Array<[number, number, string]>>}
+ */
+const parsedDvBandsCache = new WeakMap();
+
+function getParsedDvBands(table) {
+  if (!table || typeof table !== "object") return [];
+  let bands = parsedDvBandsCache.get(table);
+  if (bands) return bands;
+
+  bands = [];
+  for (const [range, rawDv] of Object.entries(table)) {
+    const [startStr, endStr] = range.split("_");
+    const start = Number(startStr);
+    const end = Number(endStr);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+    const dv = typeof rawDv === "object" && rawDv !== null ? rawDv.description : rawDv;
+    bands.push([start, end, dv]);
+  }
+  parsedDvBandsCache.set(table, bands);
+  return bands;
+}
+
 export default function overrideRulerFunctions() {
   // Patch the ruler class prototype directly rather than a live instance from
-  // `canvas.controls.ruler` — the latter is null when no scene is active (the
-  // ruler is only constructed once the canvas is drawn), which threw on `ready`.
+  // `canvas.controls.ruler` — the latter is null when no scene is active.
   const proto = CONFIG.Canvas.rulerClass.prototype;
   const originalContext = proto._getWaypointLabelContext;
 
   proto._getWaypointLabelContext = function (waypoint, state) {
     const context = originalContext.call(this, waypoint, state);
-
     if (!context) return context;
 
-    if (this.user.isSelf) {
-      const token = canvas.tokens.controlled[0];
-      const dvTableFlag = token?.document.getFlag(game.system.id, "cprDvTable");
-      if (dvTableFlag) {
-        const distance = Number(
-          waypoint?.measurement?.distance ?? context.distance.total,
+    if (this.user?.isSelf) {
+      const token = canvas.tokens?.controlled?.[0];
+      const dvTableFlag = token?.document?.getFlag(
+        game.system.id,
+        "cprDvTable",
+      );
+      if (dvTableFlag?.table) {
+        const rawDistance = Number(
+          waypoint?.measurement?.distance ?? context.distance?.total,
         );
-
-        let DV = 0;
-        for (const range of Object.keys(dvTableFlag.table)) {
-          const [start, end] = range.split("_");
-          if (distance >= +start && distance <= +end) {
-            DV = dvTableFlag.table[range];
-            if (typeof DV === "object") {
-              DV = DV.description;
+        if (Number.isFinite(rawDistance)) {
+          // Round fractional diagonal/gridless distances up to the nearest whole
+          // unit so distances like 6.4m match band 7_12 instead of falling into
+          // the integer gap between 0_6 and 7_12.
+          const lookupDistance =
+            rawDistance > 0 ? Math.ceil(rawDistance) : rawDistance;
+          const bands = getParsedDvBands(dvTableFlag.table);
+          let dv = null;
+          for (const [start, end, bandDv] of bands) {
+            if (lookupDistance >= start && lookupDistance <= end) {
+              dv = bandDv;
+              break;
             }
-            break;
           }
-        }
-
-        if (DV) {
-          context.dvLabel = `DV: ${DV} ${dvTableFlag.name.replace(/^DV /, "")}`;
+          if (dv) {
+            const labelName = String(dvTableFlag.name ?? "").replace(
+              /^DV /,
+              "",
+            );
+            context.dvLabel = `DV: ${dv} ${labelName}`.trim();
+          }
         }
       }
     }
@@ -41,14 +74,15 @@ export default function overrideRulerFunctions() {
 }
 
 const foundryValidate = foundry.abstract.DataModel.prototype.validate;
+
 /**
  * Override for the validate function of Foundry's DataModel.
- * If migration is running, always return true.
- * Otherwise, call the original validate function.
+ * If migration is pending/running, bypass validation so legacy documents load.
+ *
  * @param {object} options
- * @returns {boolean} - The result of the validation.
+ * @returns {boolean}
  */
 export function validateOverride(options) {
-  if (game.cpr.MigrationRunner.needsMigration) return true;
+  if (game?.cpr?.MigrationRunner?.needsMigration) return true;
   return foundryValidate.call(this, options);
 }

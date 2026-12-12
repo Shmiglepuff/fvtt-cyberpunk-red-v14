@@ -20,12 +20,16 @@ const { renderTemplate } = foundry.applications.handlebars;
  * @returns {Promise<boolean>} true if confirmed; false if declined or dismissed
  */
 export async function cprConfirm(message, { title, yes, no } = {}) {
+  const safeMessage =
+    typeof foundry?.utils?.cleanHTML === "function"
+      ? foundry.utils.cleanHTML(String(message ?? ""))
+      : String(message ?? "");
   const confirmed = await DialogV2.confirm({
     window: {
       title: title ?? SystemUtils.Localize("CPR.global.generic.title"),
     },
     classes: ["cpr", "cpr-dialog"],
-    content: `<div class="cpr-dialog-message">${message}</div>`,
+    content: `<div class="cpr-dialog-message">${safeMessage}</div>`,
     ...(yes ? { yes } : {}),
     ...(no ? { no } : {}),
     rejectClose: false,
@@ -80,8 +84,18 @@ export async function cprFormPrompt({
     ...(width || height
       ? {
           position: {
-            width: width ? parseInt(width, 10) : undefined,
-            height: height ? parseInt(height, 10) : undefined,
+            width:
+              width === "auto"
+                ? "auto"
+                : width
+                  ? Number.parseInt(width, 10)
+                  : undefined,
+            height:
+              height === "auto"
+                ? "auto"
+                : height
+                  ? Number.parseInt(height, 10)
+                  : undefined,
           },
         }
       : {}),

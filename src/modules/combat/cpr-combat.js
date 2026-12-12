@@ -3,34 +3,20 @@ import CPRChat from "../chat/cpr-chat.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 
 /**
- * A custom class so we can override initiative behaviors for Black-ICE and Demons.
- * According to the rules, these actors do not "roll" an initiative, instead they
- * get put "at the top", with an initiative value 1 better than whoever else is
- * currently first on the list. Foundry does not support this natively, so we
- * override the _getInitiativeFormula to address that.
+ * Custom Combat class handling Cyberpunk RED initiative rules (including Black ICE
+ * and Demons placing 1 point above the highest rolled initiative) with batched DB updates.
  *
- * @extends
+ * @extends Combat
  */
 export default class CPRCombat extends Combat {
-  /**
-   * Here is where the Black-ICE and Demon initiative behavior is implemented. If nothing
-   * has an initiative set, the program gets "30", which should be high enough to always
-   * be at the top. Otherwise we take the best, and increase it by 1.
-   *
-   * For all other actor types, the initiative is the system default (defined in system.json),
-   * or the Foundry default if that is not specified.
-   *
-   * @param {*} combatant - the combatant object "rolling" for initiative
-   * @returns - a string representation of the roll formula for the initiative. "30" is a
-   *            valid formula, which is treated like a constant.
-   */
-  static _getInitiativeFormula(combatant) {
-    if (
-      combatant.actor.type === "blackIce" ||
-      combatant.actor.type === "demon"
-    ) {
-      const bestInit = CombatUtils.GetBestInit();
-      if (!bestInit) return "30";
+  static _getInitiativeFormula(combatant, knownBestInit = null) {
+    const actorType = combatant?.actor?.type;
+    if (actorType === "blackIce" || actorType === "demon") {
+      const bestInit =
+        knownBestInit !== null
+          ? knownBestInit
+          : CombatUtils.GetBestInit(combatant.combat);
+      if (bestInit === null || bestInit === undefined) return "30";
       if (bestInit !== combatant.initiative) {
         return String(bestInit + 1);
       }
@@ -40,59 +26,99 @@ export default class CPRCombat extends Combat {
   }
 
   /**
-   * Roll initiative for one or multiple Combatants within the Combat entity
+   * Roll initiative for one or multiple Combatants, batching embedded updates so
+   * multi-combatant rolls (e.g. Roll All / Roll NPCs) avoid N×2 round-trips.
    *
-   * @param {string|string[]} ids     A Combatant id or Array of ids for which to roll
-   * @param {object} [options={}]     Additional options which modify how initiative rolls are created or presented.
-   * @param {string|null} [options.formula]         A non-default initiative formula to roll. Otherwise the system default is used.
-   * @param {boolean} [options.updateTurn=true]     Update the Combat turn after adding new initiative scores to keep the turn on the same Combatant.
-   * @param {object} [options.messageOptions={}]    Additional options with which to customize created Chat Messages
-   * @return {Promise<Combat>}        A promise which resolves to the updated Combat entity once updates are complete.
+   * @override
    */
-  async rollInitiative(ids, { updateTurn = true } = {}) {
-    // Structure input data
-    const combatantIds = typeof ids === "string" ? [ids] : ids;
+  async rollInitiative(
+    ids,
+    { formula = null, updateTurn = true, messageOptions = {} } = {},
+  ) {
+    const combatantIds = typeof ids === "string" ? [ids] : [...ids];
     const currentId = this.combatant ? this.combatant.id : null;
 
-    // Iterate over Combatants, performing an initiative roll for each
-    let update;
+    // Evaluate non-net combatants first so Black ICE / Demons see the true best initiative.
+    const standardIds = [];
+    const topInitIds = [];
     for (const id of combatantIds) {
-      // Get Combatant data (non-strictly)
       const combatant = this.combatants.get(id);
-      if (!combatant?.isOwner) return;
-      const { actor } = combatant.token;
-      let cprRoll;
-      // Produce an initiative roll for the Combatant
-      if (actor.constructor.name === "CPRContainerActor") {
+      if (!combatant?.isOwner) continue;
+      const actor = combatant.actor;
+      if (!actor) continue;
+      if (actor.type === "blackIce" || actor.type === "demon") {
+        topInitIds.push(id);
+      } else {
+        standardIds.push(id);
+      }
+    }
+
+    const updates = [];
+    const rollsToRender = [];
+    let bestRolled = null;
+    for (const c of this.combatants) {
+      if (typeof c.initiative === "number" && Number.isFinite(c.initiative)) {
+        bestRolled =
+          bestRolled === null ? c.initiative : Math.max(bestRolled, c.initiative);
+      }
+    }
+
+    const processCombatant = async (id, useKnownBest) => {
+      const combatant = this.combatants.get(id);
+      const actor = combatant?.actor;
+      if (!combatant || !actor) return;
+
+      if (actor.type === "container") {
         const warningMessage = `${SystemUtils.Localize(
           "CPR.messages.invalidCombatantType",
         )}: ${actor.name} (${actor.type})`;
         SystemUtils.DisplayMessage("warn", warningMessage);
-        continue; // Skip one iteration so that the rest doesn't happen.
-      } else {
-        cprRoll = await combatant.getInitiativeRoll(
-          CPRCombat._getInitiativeFormula(combatant),
-        );
-
-        update = { _id: id, initiative: cprRoll.resultTotal };
-        cprRoll.entityData = {
-          actor: combatant.actor?.id,
-          token: combatant.token?.id,
-        };
+        return;
       }
 
-      // The roll is attached to its chat message in RenderRollCard, so Dice So Nice animates it
-      // natively — no manual 3D-dice handling needed here.
-      CPRChat.RenderRollCard(cprRoll);
+      const initFormula =
+        formula ??
+        CPRCombat._getInitiativeFormula(
+          combatant,
+          useKnownBest ? bestRolled : null,
+        );
+      const cprRoll = await combatant.getInitiativeRoll(initFormula);
+      if (!cprRoll) return; // User cancelled initiative dialog
 
-      await this.updateEmbeddedDocuments("Combatant", [update]);
+      const total = cprRoll.resultTotal;
+      if (typeof total === "number" && Number.isFinite(total)) {
+        bestRolled = bestRolled === null ? total : Math.max(bestRolled, total);
+      }
+
+      updates.push({ _id: id, initiative: total });
+      cprRoll.entityData = {
+        actor: actor.id,
+        token: combatant.token?.id ?? null,
+      };
+      rollsToRender.push(cprRoll);
+    };
+
+    for (const id of standardIds) {
+      await processCombatant(id, false);
+    }
+    for (const id of topInitIds) {
+      await processCombatant(id, true);
     }
 
-    // Ensure the turn order remains with the same combatant if the combat already started
+    if (updates.length > 0) {
+      await this.updateEmbeddedDocuments("Combatant", updates);
+    }
+
+    for (const cprRoll of rollsToRender) {
+      CPRChat.RenderRollCard(cprRoll, messageOptions);
+    }
+
     if (updateTurn && currentId) {
       await this.update({
         turn: this.turns.findIndex((t) => t.id === currentId),
       });
     }
+
+    return this;
   }
 }

@@ -2,6 +2,24 @@
 
 # Changelog
 
+## Version 0.95.0
+
+### Performance, Bug Audit & Modular Block Architecture
+
+- **Modular Block Architecture**: Decomposed 10 major monoliths (`cpr-actor.js`, `cpr-actor-sheet.js`, `cpr-document-browser.js`, `cpr-item-sheet.js`, `register-helpers.js`, `config.js`, `cpr-rolls.js`, `cpr-systemUtils.js`, `cpr-container.js`, `cpr-chat.js`) into ~50 focused, single-responsibility blocks behind backwards-compatible facades, and eliminated ~350 lines of duplicate code in `CPRContainerActor`.
+- **Major Performance Improvements**:
+  - Replaced 600+ redundant Active Effect scans per sheet render with an O(1) microtask-scoped modifier index in `cprGetSkillModInfo` and `CommonSchema#skills`.
+  - Replaced eager 1,469-row rendering in Document Browser with `IntersectionObserver` scroll pagination (60 rows/batch, `Promise.all`), dropped unused 337 KB HTML `description.value` indexing and `innerHTML` parsing, and pooled compendium `getIndex` concurrency.
+  - Parallelized non-empty `TextEditor.enrichHTML` calls on Actor sheets, debounced `.filter-contents`, batched mook skill edits / equip toggles / armor repairs / container preset flags / combat initiative updates, and cached compendium packs, mixin lookups, `slugify`, and ruler DV bands.
+  - Eliminated per-render `ContextMenu` and `ActiveEffectSheet` listener leaks, per-prepare mixin closure reallocation, and `SheetUtils` forced layout reflow loops.
+- **Critical & High Bug Fixes (incl. Foundry v14)**:
+  - Fixed Foundry v14 `TableResult.text` removal in NET Architecture generation and Critical Injury table rolling (`description`/`name` compatibility).
+  - Fixed `CPRActiveEffect#isSuppressed` native getter and stopped crashes on Black ICE / Demon / Container actor effects.
+  - Fixed `_applyDamage` async `forEach` race, negative HP/REZ schema crashes, non-lethal clamping, and dual-location (Head + Body) armor tracking/untracking.
+  - Fixed Black ICE token lifecycle (rezzing, derezzing, uninstalling, REZ reduction, and `Configure from Program` class bug), `CPRCharacterActor` `bar1.attribute` typo, `CPRNetArchItem` floor sorting & connector loop guard, `CPRContainer` `splice(-1, 1)` bug & install cycle guards, `cpr-electronic.js` double-`system` no-op, and `CPRLoadable` ranged cyberweapon ammo updates.
+  - Fixed multiplayer hook fan-out (guarding `userId === game.user.id`), new-world validation disable bug in `MigrationRunner`, infinite-stock vendor sales, broken Actor sheet content filter, and XSS risks in `TextUtils`, `cprConfirm`, and purchase chat logs.
+- **CSS Fixes**: Compiled missing `waypoint-label.css`, scoped `mook.css` focus rules, fixed `item-directory.css` opacity, light-theme variables, and reduced-motion pause animation support.
+
 ## Version 0.94.0
 
 ### Foundry VTT v14 Support & Unified Core + DLC Release

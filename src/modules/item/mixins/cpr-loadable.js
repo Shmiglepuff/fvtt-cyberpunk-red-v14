@@ -4,57 +4,46 @@ import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 /**
- * The Loadable mixin is meant for items that can be loaded with something. Usually
- * that means ammunition, but there are edge cases like batteries or other charges
- * that do not have a finite amount of shots. Note that "shooting" logic does not
- * belong here, this is just for loading and unloading.
+ * The Loadable mixin handles ammo loading, unloading, reloading, and magazine
+ * capacity syncing for ranged weapons, cyberweapons, and underbarrel upgrades.
  */
 const Loadable = function Loadable() {
   /**
-   * set the list of ammo types this item can load
+   * Set the list of ammo varieties this item can load.
    *
    * @async
-   * @param {String} ammoList - the ammo type that can be loaded
-   * @returns - the updated item document
+   * @param {Array<string>} ammoList
+   * @returns {Promise}
    */
   this.setCompatibleAmmo = async function setCompatibleAmmo(ammoList) {
-    this.system.ammoVariety = ammoList;
-    if (this.actor) {
-      this.actor.updateEmbeddedDocuments("Item", [
-        { _id: this.id, system: this.system },
-      ]);
-    }
     return this.update({ "system.ammoVariety": ammoList });
   };
 
   /**
-   * Set whether this item is a ranged weapon. When the item becomes ranged,
-   * ammo is added to the allowed installable types so it can be managed
-   * through the standard installed-items flow (WI #1253). Unticking Ranged
-   * does not remove ammo; the behavior is intentionally one-way.
+   * Set whether this item is a ranged weapon (one-way enables ammo installable).
    *
-   * @param {Boolean} val - whether the item is a ranged weapon
+   * @param {Boolean} val
+   * @returns {Promise}
    */
   this.setRanged = function setRanged(val) {
-    const cprItemData = foundry.utils.duplicate(this.system);
-    foundry.utils.setProperty(cprItemData, "isRanged", val);
+    const updateData = { "system.isRanged": Boolean(val) };
     if (val) {
-      // Mirrors migration 032's addAmmoAsInstallable.
-      cprItemData.installedItems.allowed = true;
-      if (!cprItemData.installedItems.allowedTypes.includes("ammo")) {
-        cprItemData.installedItems.allowedTypes.push("ammo");
+      updateData["system.installedItems.allowed"] = true;
+      const allowedTypes = [...(this.system.installedItems?.allowedTypes ?? [])];
+      if (!allowedTypes.includes("ammo")) {
+        allowedTypes.push("ammo");
       }
+      updateData["system.installedItems.allowedTypes"] = allowedTypes;
     }
-    this.update({ system: cprItemData });
+    return this.update(updateData);
   };
 
   /**
-   * Set DV table that a TOKEN (from an actor) will use when measuring distance. This also takes
-   * whether the item is set to autofire or not.
+   * Set DV table that a TOKEN (from an actor) will use when measuring distance.
    *
    * @async
-   * @param {CPRActor} actor - actor associated with the token
-   * @param {String} dvTable - which dvTable to use, overridden if autofire is set.
+   * @param {CPRActor} actor
+   * @param {String} dvTable
    */
   this._setDvTable = async function _setDvTable(actor, dvTable) {
     const flag = foundry.utils.getProperty(
@@ -62,21 +51,35 @@ const Loadable = function Loadable() {
       `flags.${game.system.id}.firetype-${this._id}`,
     );
     const activeTable = flag === "autofire" ? `${dvTable} (Autofire)` : dvTable;
-    if (actor.sheet.token !== null)
-      return SystemUtils.SetDvTable(actor.sheet.token.object, activeTable);
+    const tokenObj = actor?.sheet?.token?.object;
+    if (tokenObj) {
+      return SystemUtils.SetDvTable(tokenObj, activeTable);
+    }
     return Promise.resolve();
   };
 
   /**
-   * Unload this weapon. Put the ammo back in the ammo item.
-   * Called by `containerMixin.uninstallItems()`.
+   * Unload this weapon, returning loaded magazine rounds back to the ammo item.
    *
    * @async
    * @returns {Promise}
    */
   this.unload = async function unload() {
     const [currentAmmo] = this.getInstalledItems("ammo");
-    const newAmount = currentAmmo.system.amount + this.system.magazine.value;
+    if (!currentAmmo) {
+      if (this.system.magazine.value !== 0) {
+        return this.update({ "system.magazine.value": 0 });
+      }
+      return Promise.resolve();
+    }
+    const newAmount =
+      (currentAmmo.system.amount ?? 0) + (this.system.magazine.value ?? 0);
+    if (this.actor) {
+      return this.actor.updateEmbeddedDocuments("Item", [
+        { _id: this.id, "system.magazine.value": 0 },
+        { _id: currentAmmo.id, "system.amount": newAmount },
+      ]);
+    }
     await this.update({ "system.magazine.value": 0 });
     return currentAmmo.update({ "system.amount": newAmount });
   };
@@ -88,30 +91,29 @@ const Loadable = function Loadable() {
    * @returns {Promise}
    */
   this.load = async function load() {
+    if (!this.actor) return Promise.resolve();
+
     const [currentAmmo] = this.getInstalledItems("ammo");
-    const ownedAmmo = this.actor.itemTypes.ammo;
-    const validAmmo = [];
-    Object.keys(ownedAmmo).forEach((index) => {
-      const ammo = ownedAmmo[index];
-      if (this.system.ammoVariety.includes(ammo.system.variety)) {
-        validAmmo.push(ammo);
-      }
-    });
+    const ownedAmmo = this.actor.itemTypes.ammo ?? [];
+    const validAmmo = ownedAmmo.filter((ammo) =>
+      this.system.ammoVariety.includes(ammo.system.variety),
+    );
     if (validAmmo.length === 0) {
       return SystemUtils.DisplayMessage(
         "warn",
         SystemUtils.Localize("CPR.messages.noValidAmmo"),
       );
     }
-    // Prepare select options for ammo.
+
     const ammoSelectOptions = validAmmo.map((ammo) => {
       const ammoTypeSubstrings = [
         SystemUtils.Localize(CPR.ammoTypes[ammo.system.type]),
         ammo.system.type,
       ];
-      // Only programatically show the ammo type if it's not in the name.
-      const showAmmoType = !ammoTypeSubstrings.some((substring) =>
-        ammo.name.toLowerCase().includes(substring.toLowerCase()),
+      const showAmmoType = !ammoTypeSubstrings.some(
+        (substring) =>
+          substring &&
+          ammo.name.toLowerCase().includes(substring.toLowerCase()),
       );
 
       let label = ammo.name;
@@ -124,7 +126,7 @@ const Loadable = function Loadable() {
         value: ammo.id,
       };
     });
-    // Add an "unload" option if the weapon has loaded ammo.
+
     if (this.system.hasAmmoLoaded) {
       ammoSelectOptions.unshift({
         value: "",
@@ -138,7 +140,6 @@ const Loadable = function Loadable() {
       selectedAmmo: currentAmmo?.id || validAmmo[0].id,
     };
 
-    // Show "Load Ammo" dialog,
     dialogData = await cprFormPrompt({
       data: dialogData,
       template: `systems/${game.system.id}/templates/dialog/cpr-load-ammo-prompt.hbs`,
@@ -150,11 +151,11 @@ const Loadable = function Loadable() {
 
     const selectedAmmoId = dialogData.selectedAmmo;
     if (!selectedAmmoId) {
-      return this.uninstallItems([currentAmmo]);
+      return currentAmmo ? this.uninstallItems([currentAmmo]) : Promise.resolve();
     }
 
     const selectedAmmo = this.actor.getOwnedItem(selectedAmmoId);
-    if (selectedAmmo?.id !== currentAmmo?.id) {
+    if (selectedAmmo && selectedAmmo.id !== currentAmmo?.id) {
       if (currentAmmo) {
         await this.uninstallItems([currentAmmo]);
       }
@@ -175,7 +176,7 @@ const Loadable = function Loadable() {
     if (!loadedAmmo) {
       return this.load();
     }
-    if (loadedAmmo.system.amount === 0) {
+    if (loadedAmmo.system.amount <= 0) {
       return SystemUtils.DisplayMessage(
         "warn",
         SystemUtils.Localize("CPR.messages.reloadOutOfAmmo"),
@@ -183,16 +184,18 @@ const Loadable = function Loadable() {
     }
     const magazineSpace = this.getMagazineSpace();
     if (magazineSpace > 0) {
-      let newValue = this.system.magazine.value;
-      if (loadedAmmo.system.amount >= magazineSpace) {
-        newValue += magazineSpace;
-        await this.update({ "system.magazine.value": newValue });
-        return loadedAmmo._ammoDecrement(magazineSpace);
-      }
+      const roundsToLoad = Math.min(loadedAmmo.system.amount, magazineSpace);
+      const newMagValue = this.system.magazine.value + roundsToLoad;
+      const newAmmoAmount = Math.max(0, loadedAmmo.system.amount - roundsToLoad);
 
-      newValue = this.system.magazine.value + loadedAmmo.system.amount;
-      await this.update({ "system.magazine.value": newValue });
-      return loadedAmmo._ammoDecrement(loadedAmmo.system.amount);
+      if (this.actor) {
+        return this.actor.updateEmbeddedDocuments("Item", [
+          { _id: this.id, "system.magazine.value": newMagValue },
+          { _id: loadedAmmo.id, "system.amount": newAmmoAmount },
+        ]);
+      }
+      await this.update({ "system.magazine.value": newMagValue });
+      return loadedAmmo._ammoDecrement(roundsToLoad);
     }
     return Promise.resolve();
   };
@@ -200,19 +203,13 @@ const Loadable = function Loadable() {
   /**
    * Calculate this magazine's total capacity, including upgrades.
    *
-   * @returns {Number} - upgraded magazine capacity
+   * @returns {Number}
    */
   this.getMagazineCapacity = function getMagazineCapacity() {
     const magazineData = this.system.magazine;
-
-    // Sometimes we are checking the magazine of an item upgrade,
-    // e.g., an underbarrel weapon, which themselves cannot be upgraded.
-    // Early return with just the base magazine size, if so.
     if (!SystemUtils.hasMixin(this.type, "upgradable")) {
       return magazineData.max;
     }
-
-    // Otherwise, return the size, taking into account any magazine upgrades.
     const upgradeData = this.getTotalUpgradeValues("magazine");
     return upgradeData.type === "override"
       ? upgradeData.value
@@ -222,66 +219,66 @@ const Loadable = function Loadable() {
   /**
    * Calculate the amount of space in this magazine, including upgrades.
    *
-   * @returns {Number} - upgraded magazine space
+   * @returns {Number}
    */
   this.getMagazineSpace = function getMagazineSpace() {
     return this.getMagazineCapacity() - this.system.magazine.value;
   };
 
   /**
-   * Figure out how many bullets to consume given a roll. Autofire and Suppressive
-   * fire are 10 says the rules, it's 1 otherwise.
+   * Figure out how many bullets to consume given a roll.
    *
-   * @param {CPRRoll} cprRoll - a roll (presumably an attack roll)
-   * @returns {Number} how many bullets to consume given the roll
+   * @param {CPRRoll} cprRoll
+   * @returns {Number}
    */
   this.bulletConsumption = function bulletConsumption(cprRoll) {
-    let bulletCount = 1;
     if (
       cprRoll instanceof CPRRolls.CPRAutofireRoll ||
       cprRoll instanceof CPRRolls.CPRSuppressiveFireRoll
     ) {
-      bulletCount = 10;
+      return 10;
     }
-    return bulletCount;
+    return 1;
   };
 
   /**
    * Does this item have enough ammo for the attack?
-   * @returns - true or false
+   * @returns {Boolean}
    */
   this.hasAmmo = function hasAmmo(cprRoll) {
     return this.system.magazine.value - this.bulletConsumption(cprRoll) >= 0;
   };
 
   /**
-   * Set the amount of ammo in this item. If value has a + or - in front of it,
-   * then the amount of ammo is changed by the value, rather than set to it.
+   * Set the amount of ammo in any loadable item (weapons, ranged cyberweapons,
+   * underbarrel upgrades). Supports "+X", "-X", or absolute numbers.
    *
-   * @param {String} value - a number with an optional + or - prefixing it
+   * @param {String|Number} value
+   * @returns {Promise}
    */
   this.setWeaponAmmo = function setWeaponAmmo(value) {
-    if (this.type === "weapon") {
-      const maxAmmo = this.getMagazineCapacity();
-      let newValue;
-      if (value.charAt(0) === "+" || value.charAt(0) === "-") {
-        newValue = Math.clamp(
-          0,
-          this.system.magazine.value + parseInt(value, 10),
-          maxAmmo,
-        );
-      } else {
-        newValue = Math.clamp(0, value, maxAmmo);
-      }
-      this.update({ "system.magazine.value": newValue });
+    if (!SystemUtils.hasMixin(this.type, "loadable")) {
+      return Promise.resolve();
     }
+    const maxAmmo = this.getMagazineCapacity();
+    const strValue = String(value).trim();
+    const parsed = Number.parseInt(strValue, 10);
+    if (!Number.isFinite(parsed)) return Promise.resolve();
+
+    let newValue;
+    if (strValue.startsWith("+") || strValue.startsWith("-")) {
+      newValue = Math.clamp(this.system.magazine.value + parsed, 0, maxAmmo);
+    } else {
+      newValue = Math.clamp(parsed, 0, maxAmmo);
+    }
+    return this.update({ "system.magazine.value": newValue });
   };
 
   /**
-   * Get a property of the ammo that is currently loaded in this weapon.
+   * Get a property of the ammo currently loaded in this weapon.
    *
-   * @param {String} - the desired property to look up and return the value of
-   * @returns {*} - value of the ammo property
+   * @param {String} prop
+   * @returns {*}
    */
   this._getLoadedAmmoProp = function _getLoadedAmmoProp(prop) {
     if (this.actor) {
@@ -294,45 +291,38 @@ const Loadable = function Loadable() {
   };
 
   /**
-   * When a loadable item has an upgrade removed we need to sync the magazine data
-   * in case the magazine size decreased, we need to remove the extra bullets.
+   * Clamp magazine value to the effective magazine capacity when a magazine
+   * upgrade is removed, returning any excess bullets to the loaded ammo stack.
    *
-   * @returns {Promise<Array>} - updated embedded documents when the item has an
-   *                             owning actor, or top-level world items otherwise
+   * @returns {Promise<Array>}
    */
   this.syncMagazine = async function syncMagazine() {
     const updateData = [];
     const { actor } = this;
     const magazineData = this.system.magazine;
-    const upgradeInfo = this.getTotalUpgradeValues("magazine");
-    const upgradedMagazineSize =
-      upgradeInfo.type === "override"
-        ? upgradeInfo.value
-        : magazineData.max + upgradeInfo.value;
-    // If upgrade size is larger than the base magazine size...
-    if (upgradedMagazineSize > magazineData.max) {
-      // ...calculate how much over the base magazine size we are....
-      const overage = magazineData.value - magazineData.max;
-      // ....If overage is positive...
-      if (overage > 0) {
-        // ...restore magazine's current value to max size...
+    const effectiveCapacity = Math.max(0, this.getMagazineCapacity());
+
+    // When called from uninstallItems, the uninstalled upgrade may still be in
+    // installedItems.list until uninstallItems updates the list; clamp against
+    // base max if current capacity still reflects the removed upgrade.
+    const clampCap = Math.min(effectiveCapacity, magazineData.max);
+    const overage = magazineData.value - clampCap;
+
+    if (overage > 0) {
+      updateData.push({
+        _id: this._id,
+        "system.magazine.value": clampCap,
+      });
+      const ammoItem = this.system.loadedAmmo;
+      if (ammoItem) {
         updateData.push({
-          _id: this._id,
-          "system.magazine.value": magazineData.max,
+          _id: ammoItem._id,
+          "system.amount": ammoItem.system.amount + overage,
         });
-        const ammoItem = this.system.loadedAmmo;
-        if (ammoItem) {
-          // ...and restore excess to the ammo item.
-          const newAmmoAmount = ammoItem.system.amount + overage;
-          updateData.push({
-            _id: ammoItem._id,
-            "system.amount": newAmmoAmount,
-          });
-        }
       }
     }
-    // World items have no owning actor; their installed items are top-level
-    // documents rather than embedded ones.
+
+    if (updateData.length === 0) return [];
     return actor
       ? actor.updateEmbeddedDocuments("Item", updateData)
       : Item.updateDocuments(updateData);

@@ -1,11 +1,39 @@
 /* eslint no-console:0 */
+
+let cachedDebugLogs = null;
+let cachedTraceLogs = null;
+
+function isLogFlagEnabled(key) {
+  if (key === "debugLogs" && cachedDebugLogs !== null) return cachedDebugLogs;
+  if (key === "traceLogs" && cachedTraceLogs !== null) return cachedTraceLogs;
+  try {
+    if (!game?.settings || !game?.system?.id) return false;
+    return Boolean(game.settings.get(game.system.id, key));
+  } catch {
+    return false;
+  }
+}
+
 export default class LOGGER {
+  static setDebugEnabled(enabled) {
+    cachedDebugLogs = Boolean(enabled);
+  }
+
+  static setTraceEnabled(enabled) {
+    cachedTraceLogs = Boolean(enabled);
+  }
+
+  static resetCache() {
+    cachedDebugLogs = null;
+    cachedTraceLogs = null;
+  }
+
   static log(msg) {
     console.log(`CPR LOG | ${msg}`);
   }
 
   static debug(msg) {
-    if (game.settings.get(game.system.id, "debugLogs")) {
+    if (isLogFlagEnabled("debugLogs")) {
       console.debug(`CPR DBG | ${msg}`);
       if (typeof msg === "object" && msg !== null) {
         console.log(msg);
@@ -14,7 +42,7 @@ export default class LOGGER {
   }
 
   static debugObject(obj) {
-    if (game.settings.get(game.system.id, "debugLogs")) {
+    if (isLogFlagEnabled("debugLogs")) {
       console.debug(obj);
     }
   }
@@ -24,7 +52,7 @@ export default class LOGGER {
   }
 
   static trace(msg) {
-    if (game.settings.get(game.system.id, "traceLogs")) {
+    if (isLogFlagEnabled("traceLogs")) {
       console.log(`CPR TRC | ${msg}`);
     }
   }

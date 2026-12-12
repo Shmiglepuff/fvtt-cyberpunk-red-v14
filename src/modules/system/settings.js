@@ -7,6 +7,7 @@ import CPRHomebrewSettings from "../apps/cpr-homebrew-settings.js";
 import LOGGER from "../utils/cpr-logger.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 import ModuleMigrationSettings from "../apps/settings/module-migration-settings.js";
+import { syncScrollToEditNumbers } from "../hooks/foundry/ui/scroll-to-edit-numbers.js";
 
 /**
  * This file defines user settings for the system module.
@@ -74,6 +75,7 @@ const registerSystemSettings = () => {
     default: true,
     onChange: (value) => {
       LOGGER.log(`Changed enablePauseAnimation to ${value}`);
+      ui.pause?.render();
     },
   });
 
@@ -117,6 +119,7 @@ const registerSystemSettings = () => {
     default: false,
     onChange: (value) => {
       LOGGER.log(`Changed scrollToEditNumbers to ${value}`);
+      syncScrollToEditNumbers(Boolean(value));
     },
   });
 
@@ -362,6 +365,7 @@ const registerSystemSettings = () => {
     type: Boolean,
     default: false,
     onChange: (value) => {
+      LOGGER.setDebugEnabled(value);
       LOGGER.log(`Changed debugLogs to ${value}`);
     },
   });
@@ -386,6 +390,7 @@ const registerSystemSettings = () => {
     type: Boolean,
     default: false,
     onChange: (value) => {
+      LOGGER.setTraceEnabled(value);
       LOGGER.log(`Changed traceLogs to ${value}`);
     },
   });
@@ -400,6 +405,7 @@ const registerSystemSettings = () => {
     default: "newCprWorld",
     onChange: (value) => {
       LOGGER.log(`Changed dataModelVersion to ${value}`);
+      game.cpr?.MigrationRunner?.syncDataModelVersion?.(value);
     },
   });
 
@@ -438,6 +444,7 @@ const registerSystemSettings = () => {
     default: CPR.defaultDvTable,
     onChange: (value) => {
       LOGGER.log(`Changed dvRollTableCompendium to ${value}`);
+      SystemUtils.invalidateCompendiumCache();
     },
   });
 

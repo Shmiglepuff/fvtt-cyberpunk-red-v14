@@ -4,8 +4,6 @@ import SystemUtils from "../utils/cpr-systemUtils.js";
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } =
   foundry.applications.api;
 
-// Localization key per ledger property, kept as literals so the unused-string
-// CI check can find them (they were previously built by string concatenation).
 const LEDGER_NAMES = {
   wealth: "CPR.ledger.wealth",
   improvementpoints: "CPR.ledger.improvementpoints",
@@ -13,21 +11,28 @@ const LEDGER_NAMES = {
 };
 
 /**
- * A persistent window (ApplicationV2) to display and modify an actor's ledger
- * property (wealth / improvement points / reputation): a running total, add /
- * subtract / set controls, and a transaction history the GM can prune.
- *
- * @extends {ApplicationV2}
+ * Format ledger rows for display without ever mutating the actor's live
+ * transactions array.
+ */
+function formatLedgerRows(rawRecords, propName) {
+  return (rawRecords ?? []).map((entry) => {
+    const first = String(entry?.[0] ?? "");
+    const second = entry?.[1] ?? "";
+    const tmp = first.replace(propName, "").trim();
+    const readable = tmp ? tmp[0].toUpperCase() + tmp.slice(1) : first;
+    return [readable, second];
+  });
+}
+
+/**
+ * Persistent ApplicationV2 window displaying and modifying an actor's ledger
+ * property (wealth / improvementPoints / reputation).
  */
 export default class CPRLedger extends HandlebarsApplicationMixin(
   ApplicationV2,
 ) {
-  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     classes: ["cpr", "ledger"],
-    // The ledger is a fixed-layout window (total + edit controls + a scrolling
-    // transaction history), not a content-sized sheet, so it needs a real height
-    // for its grid to fill; it remains resizable.
     position: {
       width: 600,
       height: 400,
@@ -44,26 +49,20 @@ export default class CPRLedger extends HandlebarsApplicationMixin(
     },
   };
 
-  /** @inheritDoc */
   static PARTS = {
     form: {
       template: `systems/${CPR.systemId}/templates/dialog/cpr-ledger-form.hbs`,
     },
   };
 
-  /**
-   * @param {CPRActor} actor - the actor whose ledger is shown
-   * @param {string} propName - "wealth", "improvementPoints", or "reputation"
-   * @param {object} [options]
-   */
   constructor(actor, propName, options = {}) {
-    super(options);
+    super({
+      ...options,
+      id: options.id ?? `cpr-ledger-${actor.id}-${propName}`,
+    });
     this.actor = actor;
     this.propName = propName;
-    this.total = actor.system[propName].value;
     this.ledgername = LEDGER_NAMES[propName.toLowerCase()];
-    this.contents = actor.listRecords(propName);
-    this._makeLedgerReadable();
   }
 
   get title() {
@@ -72,37 +71,25 @@ export default class CPRLedger extends HandlebarsApplicationMixin(
     });
   }
 
-  /**
-   * Open a ledger window for an actor's property.
-   *
-   * @param {CPRActor} actor
-   * @param {string} propName
-   * @returns {Promise<CPRLedger>}
-   */
   static showDialog(actor, propName) {
-    return new CPRLedger(actor, propName).render(true);
+    return new CPRLedger(actor, propName).render({ force: true });
   }
 
-  /** @override */
   async _prepareContext() {
+    const total = this.actor.system?.[this.propName]?.value ?? 0;
+    const contents = formatLedgerRows(
+      this.actor.listRecords(this.propName),
+      this.propName,
+    );
     return {
-      total: this.total,
+      total,
       ledgername: this.ledgername,
-      contents: this.contents,
+      contents,
       isGM: game.user.isGM,
     };
   }
 
-  /**
-   * Apply an add / subtract / set change to the actor's ledger. Bound as a
-   * declarative action; the action name (`add`/`subtract`/`set`) is the operation.
-   *
-   * @private
-   * @this {CPRLedger}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target - the clicked control carrying `data-action`
-   */
-  static async #onModify(event, target) {
+  static async #onModify(_event, target) {
     const ledgerProp = this.propName;
     const action = target.dataset.action;
     const valueInput = this.element.querySelector('[name="modifyValue"]');
@@ -110,18 +97,15 @@ export default class CPRLedger extends HandlebarsApplicationMixin(
     const raw = valueInput?.value ?? "";
 
     if (raw === "") {
-      SystemUtils.DisplayMessage(
-        "warn",
-        SystemUtils.Localize("CPR.messages.eurobucksModifyWarn"),
-      );
+      SystemUtils.DisplayMessage("warn", "CPR.messages.eurobucksModifyWarn");
       return;
     }
 
-    const value = parseInt(raw, 10);
+    const value = Number.parseInt(raw, 10);
     if (Number.isNaN(value)) {
       SystemUtils.DisplayMessage(
         "error",
-        SystemUtils.Localize("CPR.messages.eurobucksModifyInvalidAction"),
+        "CPR.messages.eurobucksModifyInvalidAction",
       );
       return;
     }
@@ -129,53 +113,50 @@ export default class CPRLedger extends HandlebarsApplicationMixin(
     const note = `${reason} - ${game.user.name}`;
     switch (action) {
       case "add":
-        this.actor.sheet._gainLedger(ledgerProp, value, note);
-        this.total += value;
+        await this.actor.deltaLedgerProperty(ledgerProp, value, note);
         break;
-      case "subtract":
-        this.actor.sheet._loseLedger(ledgerProp, value, note);
-        // Mirror _loseLedger: a negative input is treated as an addition.
-        this.total += value <= 0 ? value : -value;
+      case "subtract": {
+        const delta = value <= 0 ? value : -value;
+        await this.actor.deltaLedgerProperty(ledgerProp, delta, note);
         break;
+      }
       case "set":
-        this.actor.sheet._setLedger(ledgerProp, value, note);
-        this.total = value;
+        await this.actor.setLedgerProperty(ledgerProp, value, note);
         break;
       default:
         return;
     }
 
-    this.contents = foundry.utils.duplicate(this.actor.listRecords(ledgerProp));
-    this._makeLedgerReadable();
     this.render();
   }
 
-  /**
-   * Delete a single ledger line (GM only), optionally adjusting the total.
-   * Shows a four-way prompt: delete and add back / delete and subtract / delete
-   * only / cancel.
-   *
-   * @private
-   * @this {CPRLedger}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target - the clicked control carrying `data-line`
-   */
-  static async #onDeleteLine(event, target) {
-    const lineId = target.dataset.line;
-    this.contents = foundry.utils.duplicate(
-      this.actor.listRecords(this.propName),
+  static async #onDeleteLine(_event, target) {
+    if (!game.user.isGM) return;
+
+    const lineId = Number.parseInt(target.dataset.line, 10);
+    const records = foundry.utils.deepClone(
+      this.actor.listRecords(this.propName) ?? [],
     );
-    let numbers = this.contents[lineId][0].match(/\d+/g);
-    if (numbers === null) {
-      numbers = ["NaN"];
+    if (!Number.isInteger(lineId) || lineId < 0 || lineId >= records.length) {
+      return;
     }
+
+    const entry = records[lineId];
+    // Parse integers including thousands separators (e.g. "1,000" -> 1000).
+    const match = String(entry[0] ?? "").match(/-?\d[\d,]*/);
+    const parsedNum = match
+      ? Number.parseInt(match[0].replaceAll(",", ""), 10)
+      : Number.NaN;
+    const displayValue = Number.isFinite(parsedNum)
+      ? String(Math.abs(parsedNum))
+      : "NaN";
 
     const content = await foundry.applications.handlebars.renderTemplate(
       `systems/${CPR.systemId}/templates/dialog/cpr-ledger-deletion-prompt.hbs`,
       {
-        transaction: this.contents[lineId][0],
-        reason: this.contents[lineId][1],
-        value: numbers[0],
+        transaction: entry[0],
+        reason: entry[1],
+        value: displayValue,
       },
     );
 
@@ -212,49 +193,22 @@ export default class CPRLedger extends HandlebarsApplicationMixin(
       ],
       rejectClose: false,
     });
-    // A clicked button without a callback resolves to its action identifier, so
-    // Cancel arrives as the string "cancel" rather than null.
+
     const choice = rawChoice === "cancel" ? null : (rawChoice ?? null);
-    if (!choice) {
-      return;
+    if (!choice) return;
+
+    records.splice(lineId, 1);
+    const updatePayload = {
+      [`system.${this.propName}.transactions`]: records,
+    };
+
+    if (choice.action && Number.isFinite(parsedNum)) {
+      const currentValue = this.actor.system?.[this.propName]?.value ?? 0;
+      updatePayload[`system.${this.propName}.value`] =
+        currentValue + choice.sign * Math.abs(parsedNum);
     }
 
-    this.contents.splice(lineId, 1);
-    const dataPointTransactions = `system.${this.propName}.transactions`;
-    const cprActorData = foundry.utils.duplicate(this.actor);
-    foundry.utils.setProperty(
-      cprActorData,
-      dataPointTransactions,
-      this.contents,
-    );
-
-    // Change the value if desired.
-    if (choice.action && numbers[0] !== "NaN") {
-      const dataPointValue = `system.${this.propName}.value`;
-      const value = foundry.utils.getProperty(cprActorData, dataPointValue);
-      foundry.utils.setProperty(
-        cprActorData,
-        dataPointValue,
-        value + choice.sign * numbers[0],
-      );
-      this.total = value + choice.sign * numbers[0];
-    }
-
-    await this.actor.update(cprActorData);
-    this._makeLedgerReadable();
+    await this.actor.update(updatePayload);
     this.render();
-  }
-
-  /**
-   * Strip the leading property name (wealth/reputation/improvementPoints) from each
-   * transaction string so the ledger reads naturally.
-   *
-   * @private
-   */
-  _makeLedgerReadable() {
-    this.contents.forEach((element, index) => {
-      const tmp = element[0].replace(this.propName, "").trim();
-      this.contents[index][0] = tmp[0].toUpperCase() + tmp.slice(1);
-    });
   }
 }
