@@ -12,6 +12,7 @@ import hideBlindRolls from "../hooks/chat/hide-blind-rolls.js";
 import initializeBabele from "../hooks/external/babele.js";
 import diceSoNicePreset from "../hooks/external/dice-so-nice-preset.js";
 import initializeDragRuler from "../hooks/external/drag-ruler.js";
+import nightCityMapSupport from "../hooks/external/night-city-map.js";
 import popoutSupport from "../hooks/external/popout.js";
 import preDeleteFolder from "../hooks/foundry/delete-folder.js";
 import compendiumSourceLabel from "../hooks/foundry/ui/compendium-source-label.js";
@@ -45,6 +46,7 @@ const HOOK_REGISTRARS = [
   initializeBabele,
   diceSoNicePreset,
   initializeDragRuler,
+  nightCityMapSupport,
   popoutSupport,
   preDeleteFolder,
   compendiumSourceLabel,
