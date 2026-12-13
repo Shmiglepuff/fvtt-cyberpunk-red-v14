@@ -24,13 +24,17 @@ export default class MigrationError extends Error {
 
     this.data = data && typeof data === "object" ? data : {};
 
-    // Set migration data safely even if MigrationRunner wasn't initialized yet.
+    // Preserve caller-supplied migrationData while filling any missing defaults.
     const runner = game.cpr?.MigrationRunner;
     this.data.migrationData = {
       MigrationScript: runner?.currentMigration ?? null,
       currentVersion: runner?.currentDataModelVersion ?? null,
       newVersion: runner?.newDataModelVersion ?? null,
       errorPhase: null, // This is applied in the migration app.
+      ...(this.data.migrationData &&
+      typeof this.data.migrationData === "object"
+        ? this.data.migrationData
+        : {}),
     };
 
     this.data.message = this.message;

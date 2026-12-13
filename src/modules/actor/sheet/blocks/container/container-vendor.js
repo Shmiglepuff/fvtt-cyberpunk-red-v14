@@ -25,6 +25,21 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
     return;
   }
 
+  if (item.system?.core) {
+    SystemUtils.DisplayMessage(
+      "warn",
+      SystemUtils.Localize("CPR.messages.dontAddCoreItems"),
+    );
+    return;
+  }
+  if (item.type === "cyberware" && item.system?.isInstalled) {
+    SystemUtils.DisplayMessage(
+      "warn",
+      SystemUtils.Localize("CPR.messages.cannotDropInstalledCyberware"),
+    );
+    return;
+  }
+
   const cprItemData = item.system;
   let cprItemName = item.name;
   const amount = getItemQuantity(item);
@@ -32,7 +47,7 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
   const vendorConfig = vendorData.vendor;
   const username = game.user.name;
 
-  const cost = Math.trunc(getUnitMarketCost(item));
+  const unitCost = getUnitMarketCost(item);
   const percent =
     Number.parseInt(
       vendorConfig.itemTypes?.[item.type]?.purchasePercentage,
@@ -40,8 +55,10 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
     ) || 0;
   const containerTypes = SystemUtils.getDocTypesFromMixin("container");
 
-  let vendorOffer = Math.trunc((amount * cost * percent) / 100);
-  vendorOffer = Math.min(vendorOffer, vendorData.wealth.value);
+  // Multiply fractional unit cost (e.g. ammo sold per 10) BEFORE truncating,
+  // and clamp offer >= 0 so negative vendor wealth never charges the seller.
+  let vendorOffer = Math.trunc((amount * unitCost * percent) / 100);
+  vendorOffer = Math.max(0, Math.min(vendorOffer, vendorData.wealth.value));
 
   if (cprItemData.isUpgraded) {
     cprItemName = `${SystemUtils.Localize(
@@ -74,7 +91,17 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
   let createItems = [];
   const deleteItems = [item._id];
 
-  const transferredItemData = foundry.utils.duplicate(item);
+  const transferredItemData = item.toObject();
+  delete transferredItemData._id;
+  if (SystemUtils.hasMixin(item.type, "equippable")) {
+    transferredItemData.system.equipped = "owned";
+  }
+  if ("isInstalled" in (transferredItemData.system ?? {})) {
+    transferredItemData.system.isInstalled = false;
+  }
+  if ("installedIn" in (transferredItemData.system ?? {})) {
+    transferredItemData.system.installedIn = [];
+  }
   if (SystemUtils.hasMixin(item.type, "container")) {
     const cprInstallTree = item.createInstalledObjectData();
     ContainerUtils.setInstallTreeFlag(transferredItemData, cprInstallTree);
@@ -110,6 +137,34 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
   }
 
   if (!saleSucceeded) return;
+
+  // Clear tracked armor references on the seller before deleting sold armor.
+  if (
+    item.type === "armor" &&
+    tradePartnerActor.type !== "container" &&
+    item.system?.isTracked
+  ) {
+    const ext = tradePartnerActor.system.externalData;
+    const clearPayload = {};
+    if (ext?.currentArmorHead?.id === item.id) {
+      clearPayload["system.externalData.currentArmorHead.id"] = null;
+      clearPayload["system.externalData.currentArmorHead.value"] = 0;
+      clearPayload["system.externalData.currentArmorHead.max"] = 0;
+    }
+    if (ext?.currentArmorBody?.id === item.id) {
+      clearPayload["system.externalData.currentArmorBody.id"] = null;
+      clearPayload["system.externalData.currentArmorBody.value"] = 0;
+      clearPayload["system.externalData.currentArmorBody.max"] = 0;
+    }
+    if (ext?.currentArmorShield?.id === item.id) {
+      clearPayload["system.externalData.currentArmorShield.id"] = null;
+      clearPayload["system.externalData.currentArmorShield.value"] = 0;
+      clearPayload["system.externalData.currentArmorShield.max"] = 0;
+    }
+    if (Object.keys(clearPayload).length > 0) {
+      await tradePartnerActor.update(clearPayload, { cprSkipArmorSync: true });
+    }
+  }
 
   await tradePartnerActor.deleteEmbeddedDocuments("Item", deleteItems, {
     deleteInstalled: true,

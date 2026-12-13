@@ -113,6 +113,7 @@ export async function togglePackSelection(event, target) {
 export async function confirmPackSelection(app) {
   const formElement = app.element?.querySelector("form");
   if (!formElement) {
+    app.modChoiceIds = [];
     app.modPackChoiceIds = [];
     return;
   }
@@ -139,5 +140,6 @@ export async function confirmPackSelection(app) {
     if (!moduleChoiceIds.includes(moduleId)) return;
     chosenPackIds.push(...packIdList);
   });
+  app.modChoiceIds = moduleChoiceIds;
   app.modPackChoiceIds = chosenPackIds;
 }

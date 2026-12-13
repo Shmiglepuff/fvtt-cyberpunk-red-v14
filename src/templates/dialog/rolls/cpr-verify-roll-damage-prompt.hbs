@@ -15,13 +15,13 @@
   <hr/>
   <div class="dialog-grid flexcol">
     <ol class="dialog-list">
-      {{#if (cprCompare (cprListContains "assaultRifle,smg,heavySmg" rollData.weaponType) "||" rollData.isAutofire) }}
+      {{#if (cprCompare (cprCompare rollData.autofireMultiplierMax ">" 0) "||" (cprCompare (cprListContains "assaultRifle,smg,heavySmg" rollData.weaponType) "||" rollData.isAutofire)) }}
         <li class="dialog-item flexrow">
           <div class="dialog-item-name text-nowrap">
             {{localize "CPR.global.itemType.skill.autofire"}}?
           </div>
           <div class="dialog-item-input text-nowrap">
-            <input type="checkbox" id="isAutofire" name="isAutofire" {{#if rollData.isAutofire }} checked{{/if }}/>
+            <input type="checkbox" name="isAutofire" {{#if rollData.isAutofire }} checked{{/if }}/>
           </div>
         </li>
         {{#if rollData.isAutofire }}

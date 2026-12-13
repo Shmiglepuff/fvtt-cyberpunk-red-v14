@@ -64,8 +64,14 @@ export function isAlreadyMigrated(runner, doc, ignore = false) {
   return current;
 }
 
+function capitalizeLabel(str) {
+  return str ? str[0].toUpperCase() + str.slice(1) : "";
+}
+
 export async function generateMigrationError(runner, uuid, error) {
-  const document = uuid ? await fromUuid(uuid).catch(() => null) : null;
+  const document = uuid
+    ? await foundry.utils.fromUuid(uuid).catch(() => null)
+    : null;
   const errorInfo = {
     pack: null,
     scene: null,
@@ -105,7 +111,7 @@ export async function generateMigrationError(runner, uuid, error) {
   for (const [key, value] of Object.entries(errorInfo)) {
     if (!value) continue;
     const label = value.label || value.name;
-    dataStr += `\n${key.capitalize()}: ${label} (${value.id})`;
+    dataStr += `\n${capitalizeLabel(key)}: ${label} (${value.id})`;
   }
 
   const Migration = runner.currentMigration;

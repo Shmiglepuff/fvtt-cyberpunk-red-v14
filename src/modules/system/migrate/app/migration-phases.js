@@ -138,7 +138,8 @@ export function setupHoldToConfirm(app) {
   };
   confirmButton.addEventListener("click", stopImmediatePropagation);
 
-  confirmButton.addEventListener("mousedown", () => {
+  confirmButton.addEventListener("mousedown", (event) => {
+    if (event.button !== 0) return;
     holdMeter.classList.add("mouse-down");
   });
 
@@ -152,7 +153,8 @@ export function setupHoldToConfirm(app) {
     window.removeEventListener("blur", releaseHold);
   };
 
-  holdMeter.addEventListener("transitionend", () => {
+  holdMeter.addEventListener("transitionend", (event) => {
+    if (event.propertyName && event.propertyName !== "transform") return;
     if (holdMeter.classList.contains("mouse-down")) {
       confirmButton.removeEventListener("click", stopImmediatePropagation);
       confirmButton.click();

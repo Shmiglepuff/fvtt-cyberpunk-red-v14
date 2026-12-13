@@ -4,7 +4,7 @@
          {{localize mod.source }}
          {{#if mod.key}}
            ({{cprGetChangeNameByKey ../actor mod.category mod.key }})
-         {{/if }}: {{numberFormat mod.value sign=true }}
+         {{/if }}: {{#if mod.changeType}}{{cprEffectModMode mod.changeType mod.value}}{{else}}{{numberFormat mod.value sign=true }}{{/if}}
          <br/>
        {{/each}}
        {{#if additionalMods }}

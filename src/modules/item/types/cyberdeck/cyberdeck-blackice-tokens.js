@@ -15,25 +15,35 @@ export async function rezBlackIceToken(cyberdeck, program, callingToken) {
   }
 
   if (!netrunnerToken && cyberdeck.actor) {
-    const matchingTokens = [];
-    for (const s of game.scenes) {
-      for (const t of s.tokens) {
-        if (t.actorId === cyberdeck.actor.id) {
-          matchingTokens.push(t);
+    // Prefer the active canvas scene first when the actor has tokens on multiple scenes.
+    const activeSceneTokens = canvas?.scene
+      ? Array.from(canvas.scene.tokens).filter(
+          (t) => t.actorId === cyberdeck.actor.id,
+        )
+      : [];
+    if (activeSceneTokens.length === 1) {
+      [netrunnerToken] = activeSceneTokens;
+    } else {
+      const matchingTokens = [];
+      for (const s of game.scenes) {
+        for (const t of s.tokens) {
+          if (t.actorId === cyberdeck.actor.id) {
+            matchingTokens.push(t);
+          }
         }
       }
-    }
-    if (matchingTokens.length === 1) {
-      [netrunnerToken] = matchingTokens;
-    } else {
-      LOGGER.error(
-        `Attempting to create a Black ICE Token failed because we were unable to find a unique Token associated with World Actor "${cyberdeck.actor.name}".`,
-      );
-      SystemUtils.DisplayMessage(
-        "error",
-        SystemUtils.Localize("CPR.messages.rezBlackIceWithoutToken"),
-      );
-      return;
+      if (matchingTokens.length === 1) {
+        [netrunnerToken] = matchingTokens;
+      } else {
+        LOGGER.error(
+          `Attempting to create a Black ICE Token failed because we were unable to find a unique Token associated with World Actor "${cyberdeck.actor.name}".`,
+        );
+        SystemUtils.DisplayMessage(
+          "error",
+          SystemUtils.Localize("CPR.messages.rezBlackIceWithoutToken"),
+        );
+        return false;
+      }
     }
   }
 
@@ -48,7 +58,7 @@ export async function rezBlackIceToken(cyberdeck, program, callingToken) {
       "error",
       SystemUtils.Localize("CPR.rezbiwithoutscene"),
     );
-    return;
+    return false;
   }
 
   const blackIceActors = game.actors.filter(
@@ -82,7 +92,7 @@ export async function rezBlackIceToken(cyberdeck, program, callingToken) {
       LOGGER.error(
         `_rezBlackIceToken | CPRItem | Attempting to create a Black ICE Actor failed. Error: ${error}`,
       );
-      return;
+      return false;
     }
   } else {
     [blackIce] = blackIceActors;
@@ -129,11 +139,14 @@ export async function rezBlackIceToken(cyberdeck, program, callingToken) {
         [`flags.${game.system.id}.biTokenId`]: biToken.id,
         [`flags.${game.system.id}.sceneId`]: scene.id,
       });
+      return true;
     }
+    return false;
   } catch (error) {
     LOGGER.error(
       `_rezBlackIceToken | CPRItem | Attempting to create a Black ICE Token failed. Error: ${error}`,
     );
+    return false;
   }
 }
 

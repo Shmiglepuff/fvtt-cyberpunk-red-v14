@@ -10,13 +10,13 @@
   {{~cyberware.name}}{{#unless @last}},{{/unless~}}
 </a>
 {{~#if (cprCompare cyberware.type "===" "cyberware")}}
-  {{~#if (cprCompare cyberware.system.hasInstalled)~}}
+  {{~#if cyberware.system.hasInstalled~}}
     (
   {{/if~}}
   {{~#each cyberware.system.installedItems.list as |id|~}}
     {{> "systems/cyberpunk-red-core/templates/actor/mook/cpr-mook-cyberware-optional.hbs" (cprMergeForPartialArg "actor,cyberware" ../actor (cprGetOwnedItem ../actor id))}}
   {{~/each}}
-  {{~#if (cprCompare cyberware.system.hasInstalled)~}}
+  {{~#if cyberware.system.hasInstalled~}}
     )
     {{~#unless @last}},{{~/unless}}
   {{~/if}}

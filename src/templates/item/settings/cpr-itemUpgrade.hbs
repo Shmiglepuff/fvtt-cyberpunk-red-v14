@@ -9,7 +9,7 @@
         {{selectOptions upgradableTypes selected=item.system.type localize=true}}
     </select>
   {{else}}
-    <span class="text-flex-end">{{localize (cprFindConfigValue "objectTypes" item.type)}}</span>
+    <span class="text-flex-end">{{localize (cprFindConfigValue "objectTypes" item.system.type)}}</span>
   {{/if}}
 </div>
 </li>

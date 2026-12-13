@@ -2,7 +2,6 @@ import CPRActorSheet from "./cpr-actor-sheet.js";
 import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import CPRChat from "../../chat/cpr-chat.js";
-import { updateContainerEurobucks } from "./blocks/container/container-pricing.js";
 import { purchaseContainerItem } from "./blocks/container/container-purchase.js";
 import {
   configureVendorSellTo,
@@ -48,34 +47,54 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
     if (game.user.character !== undefined && game.user.character !== null) {
       cprActorData.userCharacter = game.user.character.id;
       cprActorData.tradePartnerId =
-        this.tradePartnerId || game.user.character.id;
+        this.tradePartnerId ?? game.user.character.id;
     } else {
       cprActorData.userCharacter = "";
-      cprActorData.tradePartnerId = this.tradePartnerId;
+      cprActorData.tradePartnerId = this.tradePartnerId ?? "";
     }
     return { ...foundryData, ...cprActorData };
   }
 
-  _onRender(context, options) {
-    super._onRender(context, options);
+  _attachPartListeners(partId, htmlElement, options) {
+    super._attachPartListeners(partId, htmlElement, options);
+    const root = htmlElement;
+    if (!root) return;
 
-    this._on('select[name="trade-with-dropdown"]', "change", (event) =>
-      this._setTradePartner(event),
+    this._on(
+      'select[name="trade-with-dropdown"]',
+      "change",
+      (event) => this._setTradePartner(event),
+      root,
     );
-    this._on(".container-type-dropdown", "change", (event) =>
-      this._setContainerType(event),
+
+    if (this.isEditable) {
+      this._on(
+        ".eurobucks-open-ledger",
+        "click",
+        () => this.showLedger("wealth"),
+        root,
+      );
+    }
+
+    if (!game.user.isGM) return;
+
+    this._on(
+      ".container-type-dropdown",
+      "change",
+      (event) => this._setContainerType(event),
+      root,
     );
-    this._on(".checkbox-toggle", "click", (event) =>
-      this._checkboxToggle(event),
+    this._on(
+      ".checkbox-toggle",
+      "click",
+      (event) => this._checkboxToggle(event),
+      root,
     );
-    this._on(".eurobucks-input-button", "click", (event) =>
-      this._updateEurobucks(event),
-    );
-    this._on(".eurobucks-open-ledger", "click", () =>
-      this.showLedger("wealth"),
-    );
-    this._on(".vendor-configure-sell-to", "click", () =>
-      this._configureSellTo(),
+    this._on(
+      ".vendor-configure-sell-to",
+      "click",
+      () => this._configureSellTo(),
+      root,
     );
   }
 
@@ -86,9 +105,23 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
     if (!item) return;
 
     switch (actionType) {
-      case "delete":
+      case "delete": {
+        const playersCanDelete = Boolean(
+          foundry.utils.getProperty(
+            this.actor,
+            `flags.${game.system.id}.players-delete`,
+          ),
+        );
+        if (!game.user.isGM && !playersCanDelete) {
+          SystemUtils.DisplayMessage(
+            "warn",
+            SystemUtils.Localize("CPR.messages.insufficientPermissions"),
+          );
+          return;
+        }
         await this._deleteOwnedItem(item);
         break;
+      }
       case "purchase":
         await this._purchaseItem(item, true);
         break;
@@ -131,21 +164,24 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
   }
 
   async _checkboxToggle(event) {
+    if (!game.user.isGM) return;
     const flagName = SystemUtils.GetEventDatum(event, "data-flag-name");
     await this.actor.toggleFlag(flagName);
   }
 
   async _setContainerType(event) {
+    if (!game.user.isGM) return;
     const containerType = event.currentTarget.value;
     await this.actor.setContainerType(containerType);
   }
 
   async _onDrop(event) {
     const dragData = TextEditor.getDragEventData(event);
+    // Block self-drop for both world containers and unlinked synthetic token containers.
     if (
       dragData?.type === "Item" &&
       dragData.system?.actorId === this.actor.id &&
-      !dragData.system?.tokenId
+      (dragData.system?.tokenId ?? null) === (this.token?.id ?? null)
     ) {
       return undefined;
     }
@@ -154,7 +190,7 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
       this.actor,
       `flags.${game.system.id}.container-type`,
     );
-    if (!containerType) {
+    if (!containerType && game.user.isGM) {
       await this.actor.setContainerType("shop");
     }
 
@@ -181,6 +217,20 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
         if (dragData.type === "Item") {
           const item = await Item.implementation.fromDropData(dragData);
           if (!item) return undefined;
+          if (item.system?.core) {
+            SystemUtils.DisplayMessage(
+              "warn",
+              SystemUtils.Localize("CPR.messages.dontAddCoreItems"),
+            );
+            return undefined;
+          }
+          if (item.type === "cyberware" && item.system?.isInstalled) {
+            SystemUtils.DisplayMessage(
+              "warn",
+              SystemUtils.Localize("CPR.messages.cannotDropInstalledCyberware"),
+            );
+            return undefined;
+          }
           if (vendorData.itemTypes?.[item.type]?.isPurchasing) {
             await this._sellItemTo(tradePartnerId, item);
             return undefined;
@@ -203,10 +253,7 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
   }
 
   async _configureSellTo() {
+    if (!game.user.isGM) return undefined;
     return configureVendorSellTo(this);
-  }
-
-  async _updateEurobucks(event) {
-    return updateContainerEurobucks(this, event);
   }
 }

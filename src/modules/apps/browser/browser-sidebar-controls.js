@@ -107,7 +107,11 @@ function typeHasOnlyChild(filterState, type) {
   if (Object.values(filterState.booleans[type] ?? {}).includes("only")) {
     return true;
   }
-  return Object.values(filterState.toggles[type] ?? {}).includes("only");
+  if (Object.values(filterState.toggles[type] ?? {}).includes("only")) {
+    return true;
+  }
+  const ranges = Object.values(filterState.ranges[type] ?? {});
+  return ranges.some((r) => r && (r.min !== null || r.max !== null));
 }
 
 function promoteTypeToOnly(browser, child, type) {
@@ -193,21 +197,26 @@ export function activateSidebarListeners(browser) {
   const root = browser.element;
   if (!root) return;
 
+  const parseOptionalNumber = (raw) => {
+    const trimmed = String(raw ?? "").trim();
+    if (!trimmed) return null;
+    const parsed = Number(trimmed);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
+
   // Price min/max live inside `cpr-browser-sidebar.hbs`, so they must be wired
   // whenever the sidebar renders (including after Refresh Index).
   root
     .querySelector(".cpr-browser-price-min")
     ?.addEventListener("change", (event) => {
-      const { value } = event.target;
-      browser.filterState.price.min = value === "" ? null : Number(value);
+      browser.filterState.price.min = parseOptionalNumber(event.target.value);
       browser.render({ parts: ["results"] });
     });
 
   root
     .querySelector(".cpr-browser-price-max")
     ?.addEventListener("change", (event) => {
-      const { value } = event.target;
-      browser.filterState.price.max = value === "" ? null : Number(value);
+      browser.filterState.price.max = parseOptionalNumber(event.target.value);
       browser.render({ parts: ["results"] });
     });
 
@@ -233,10 +242,19 @@ export function activateSidebarListeners(browser) {
         const bound = event.target.classList.contains("cpr-browser-range-min")
           ? "min"
           : "max";
-        const { value } = event.target;
+        const parsed = parseOptionalNumber(event.target.value);
         const bucket = (browser.filterState.ranges[type] ??= {});
-        (bucket[filter] ??= { min: null, max: null })[bound] =
-          value === "" ? null : Number(value);
+        (bucket[filter] ??= { min: null, max: null })[bound] = parsed;
+        if (parsed !== null && type) {
+          promoteTypeToOnly(browser, event.target, type);
+        } else if (
+          parsed === null &&
+          type &&
+          browser.filterState.autoPromoted.has(type) &&
+          !typeHasOnlyChild(browser.filterState, type)
+        ) {
+          demoteTypeFromOnly(browser, event.target, type);
+        }
         browser.render({ parts: ["results"] });
       });
     });

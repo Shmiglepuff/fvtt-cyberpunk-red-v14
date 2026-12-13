@@ -1,299 +1,23 @@
-// Object imports
-import CPRActiveEffect from "./modules/cpr-active-effect.js";
-import CPRActiveEffectSheet from "./modules/cpr-active-effect-sheet.js";
-import { actorConstructor, itemConstructor } from "./modules/entity-factory.js";
-import CPRBlackIceActorSheet from "./modules/actor/sheet/cpr-black-ice-sheet.js";
-import CPRCharacterActorSheet from "./modules/actor/sheet/cpr-character-sheet.js";
-import CPRContainerActorSheet from "./modules/actor/sheet/cpr-container-sheet.js";
-import CPRDemonActorSheet from "./modules/actor/sheet/cpr-demon-sheet.js";
-import CPRMookActorSheet from "./modules/actor/sheet/cpr-mook-sheet.js";
-import CPRCombat from "./modules/combat/cpr-combat.js";
-import CPRCombatant from "./modules/combat/cpr-combatant.js";
-
-import CPRItemSheet from "./modules/item/sheet/cpr-item-sheet.js";
-import CPRDocumentBrowser from "./modules/apps/browser/cpr-document-browser.js";
 import LOGGER from "./modules/utils/cpr-logger.js";
-import CPRMacro from "./modules/utils/cpr-macros.js";
 import MigrationRunner from "./modules/system/migrate/migration.js";
 import MigrationApp from "./modules/system/migrate/migration-app.js";
+import MigrationError from "./modules/system/migrate/migration-error.js";
 
-// Function imports
+import registerDocumentsAndSheets from "./modules/system/register-documents.js";
+import registerFonts from "./modules/system/register-fonts.js";
 import registerHooks from "./modules/system/hooks.js";
 import preloadHandlebarsTemplates from "./modules/system/preload-templates.js";
 import registerHandlebarsHelpers from "./modules/system/register-helpers.js";
 import overrideRulerFunctions from "./modules/system/overrides.js";
-import initalizeAPI from "./modules/api/initialize.js";
-
-// System settings
 import registerSystemSettings from "./modules/system/settings.js";
-
-// Actor Data Models:
-import BlackIceDataModel from "./modules/datamodels/actor/blackIce-datamodel.js";
-import CharacterDataModel from "./modules/datamodels/actor/character-datamodel.js";
-import ContainerDataModel from "./modules/datamodels/actor/container-datamodel.js";
-import DemonDataModel from "./modules/datamodels/actor/demon-datamodel.js";
-import MookDataModel from "./modules/datamodels/actor/mook-datamodel.js";
-
-// Item Data Models:
-import AmmoDataModel from "./modules/datamodels/item/ammo-datamodel.js";
-import ArmorDataModel from "./modules/datamodels/item/armor-datamodel.js";
-import ClothingDataModel from "./modules/datamodels/item/clothing-datamodel.js";
-import CriticalInjuryDataModel from "./modules/datamodels/item/criticalInjury-datamodel.js";
-import CyberdeckDataModel from "./modules/datamodels/item/cyberdeck-datamodel.js";
-import CyberwareDataModel from "./modules/datamodels/item/cyberware-datamodel.js";
-import DrugDataModel from "./modules/datamodels/item/drug-datamodel.js";
-import GearDataModel from "./modules/datamodels/item/gear-datamodel.js";
-import ItemUpgradeDataModel from "./modules/datamodels/item/itemUpgrade-datamodel.js";
-import NetArchDataModel from "./modules/datamodels/item/netarch-datamodel.js";
-import ProgramDataModel from "./modules/datamodels/item/program-datamodel.js";
-import RoleDataModel from "./modules/datamodels/item/role-datamodel.js";
-import SkillDataModel from "./modules/datamodels/item/skill-datamodel.js";
-import VehicleDataModel from "./modules/datamodels/item/vehicle-datamodel.js";
-import WeaponDataModel from "./modules/datamodels/item/weapon-datamodel.js";
-import MigrationError from "./modules/system/migrate/migration-error.js";
-
-// Dice
-import CPRDie from "./modules/rolls/cpr-die-extended.js";
-import * as CPRRolls from "./modules/rolls/cpr-rolls.js";
-const { DocumentSheetConfig } = foundry.applications.apps;
-const { Actors, Items } = foundry.documents.collections;
+import { ensureDefaultBlackIceActor } from "./modules/hooks/setup/create-black-ice-actor.js";
 
 Hooks.once("init", () => {
   LOGGER.log("THANK YOU TO EVERYONE WHO HELPED!!!!");
   LOGGER.credits();
-  // Register Actor Sheet Application Classes using raw i18n keys so Foundry
-  // localizes them after language files finish loading.
-  Actors.registerSheet(game.system.id, CPRCharacterActorSheet, {
-    label: "CPR.sheets.characterSheet",
-    types: ["character"],
-    makeDefault: true,
-  });
-  Actors.registerSheet(game.system.id, CPRCharacterActorSheet, {
-    label: "CPR.sheets.characterSheet",
-    types: ["mook"],
-  });
-  Actors.registerSheet(game.system.id, CPRMookActorSheet, {
-    label: "CPR.sheets.mookSheet",
-    types: ["mook"],
-    makeDefault: true,
-  });
-  Actors.registerSheet(game.system.id, CPRMookActorSheet, {
-    label: "CPR.sheets.mookSheet",
-    types: ["character"],
-  });
-  Actors.registerSheet(game.system.id, CPRBlackIceActorSheet, {
-    label: "CPR.sheets.blackiceSheet",
-    types: ["blackIce"],
-    makeDefault: true,
-  });
-  Actors.registerSheet(game.system.id, CPRContainerActorSheet, {
-    label: "CPR.sheets.containerSheet",
-    types: ["container"],
-    makeDefault: true,
-  });
-  Actors.registerSheet(game.system.id, CPRDemonActorSheet, {
-    label: "CPR.sheets.demonSheet",
-    types: ["demon"],
-    makeDefault: true,
-  });
 
-  // Register Item Sheet Application Classes
-  Items.registerSheet(game.system.id, CPRItemSheet, {
-    label: "CPR.sheets.itemSheet",
-    types: [
-      "ammo",
-      "armor",
-      "clothing",
-      "criticalInjury",
-      "cyberdeck",
-      "cyberware",
-      "drug",
-      "gear",
-      "itemUpgrade",
-      "netarch",
-      "program",
-      "role",
-      "skill",
-      "vehicle",
-      "weapon",
-    ],
-    makeDefault: true,
-  });
-
-  game.cpr = {
-    apps: {
-      CPRActiveEffectSheet,
-      CPRBlackIceActorSheet,
-      CPRCharacterActorSheet,
-      CPRContainerActorSheet,
-      CPRDemonActorSheet,
-      CPRMookActorSheet,
-      CPRItemSheet,
-      CPRDocumentBrowser,
-    },
-    macro: CPRMacro,
-    api: initalizeAPI(),
-  };
-
-  // Assign the actor class to the CONFIG
-  CONFIG.ActiveEffect.documentClass = CPRActiveEffect;
-  DocumentSheetConfig.registerSheet(
-    CPRActiveEffect,
-    game.system.id,
-    CPRActiveEffectSheet,
-    { makeDefault: true },
-  );
-  CONFIG.Actor.documentClass = actorConstructor;
-  CONFIG.Combat.documentClass = CPRCombat;
-  CONFIG.Item.documentClass = itemConstructor;
-  CONFIG.Combatant.documentClass = CPRCombatant;
-
-  // Register Actor data models.
-  CONFIG.Actor.dataModels.blackIce = BlackIceDataModel;
-  CONFIG.Actor.dataModels.character = CharacterDataModel;
-  CONFIG.Actor.dataModels.container = ContainerDataModel;
-  CONFIG.Actor.dataModels.demon = DemonDataModel;
-  CONFIG.Actor.dataModels.mook = MookDataModel;
-
-  // Register Item data models.
-  CONFIG.Item.dataModels.ammo = AmmoDataModel;
-  CONFIG.Item.dataModels.armor = ArmorDataModel;
-  CONFIG.Item.dataModels.clothing = ClothingDataModel;
-  CONFIG.Item.dataModels.criticalInjury = CriticalInjuryDataModel;
-  CONFIG.Item.dataModels.cyberdeck = CyberdeckDataModel;
-  CONFIG.Item.dataModels.cyberware = CyberwareDataModel;
-  CONFIG.Item.dataModels.drug = DrugDataModel;
-  CONFIG.Item.dataModels.gear = GearDataModel;
-  CONFIG.Item.dataModels.itemUpgrade = ItemUpgradeDataModel;
-  CONFIG.Item.dataModels.netarch = NetArchDataModel;
-  CONFIG.Item.dataModels.program = ProgramDataModel;
-  CONFIG.Item.dataModels.role = RoleDataModel;
-  CONFIG.Item.dataModels.skill = SkillDataModel;
-  CONFIG.Item.dataModels.vehicle = VehicleDataModel;
-  CONFIG.Item.dataModels.weapon = WeaponDataModel;
-
-  // Register extended Die class that supports the 'red'/'dmg' modifiers (1d10red, 2d6dmg notation)
-  CONFIG.Dice.terms.d = CPRDie;
-
-  // Register the CPR Roll subclasses so rolls attached to chat messages serialize and reconstruct as
-  // the correct class on every client (Roll.fromData looks the class up by name in CONFIG.Dice.rolls).
-  CONFIG.Dice.rolls.push(
-    CPRRolls.CPRRoll,
-    CPRRolls.CPRInitiative,
-    CPRRolls.CPRStatRoll,
-    CPRRolls.CPRProgramStatRoll,
-    CPRRolls.CPRSkillRoll,
-    CPRRolls.CPRFacedownRoll,
-    CPRRolls.CPRAttackRoll,
-    CPRRolls.CPRAimedAttackRoll,
-    CPRRolls.CPRAutofireRoll,
-    CPRRolls.CPRSuppressiveFireRoll,
-    CPRRolls.CPRRoleRoll,
-    CPRRolls.CPRInterfaceRoll,
-    CPRRolls.CPRDeathSaveRoll,
-    CPRRolls.CPRLuckRoll,
-    CPRRolls.CPRDamageRoll,
-    CPRRolls.CPRHumanityLossRoll,
-    CPRRolls.CPRTableRoll,
-  );
-
-  // Make System fonts available to Foundry
-  CONFIG.fontDefinitions.Jost = {
-    editor: true,
-    fonts: [
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-100.ttf`],
-        weight: 100,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-200.ttf`],
-        weight: 200,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-300.ttf`],
-        weight: 300,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-400.ttf`],
-        weight: 400,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-500.ttf`],
-        weight: 500,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-600.ttf`],
-        weight: 600,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-700.ttf`],
-        weight: 700,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-800.ttf`],
-        weight: 800,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-900.ttf`],
-        weight: 900,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-100-italic.ttf`],
-        weight: 100,
-        style: `italic`,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-200-italic.ttf`],
-        weight: 200,
-        style: `italic`,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-300-italic.ttf`],
-        weight: 300,
-        style: `italic`,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-400-italic.ttf`],
-        weight: 400,
-        style: `italic`,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-500-italic.ttf`],
-        weight: 500,
-        style: `italic`,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-600-italic.ttf`],
-        weight: 600,
-        style: `italic`,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-700-italic.ttf`],
-        weight: 700,
-        style: `italic`,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-800-italic.ttf`],
-        weight: 800,
-        style: `italic`,
-      },
-      {
-        urls: [`systems/${game.system.id}/fonts/Jost-900-italic.ttf`],
-        weight: 900,
-        style: `italic`,
-      },
-    ],
-  };
-
-  CONFIG.fontDefinitions.Tektur = {
-    editor: true,
-    fonts: [
-      {
-        urls: [`systems/${game.system.id}/fonts/Tektur-Regular.ttf`],
-        weight: 400,
-      },
-    ],
-  };
+  registerDocumentsAndSheets(game.system.id);
+  registerFonts(game.system.id);
 
   game.cpr.templatesReady = preloadHandlebarsTemplates();
   registerHandlebarsHelpers();
@@ -307,12 +31,9 @@ Hooks.once("init", () => {
 });
 
 /**
- * Perform a system migration if we are using a newer data model.
- * We allow a hidden system setting to be set so that developers can pick any data model
- * version number to migrate from. This is for migration testing purposes.
- *
- * Our data model version scheme used to follow the system module version scheme (x.y.z),
- * but then we moved to integers for maintainability's sake.
+ * Perform system ready-phase initialization and migration checks sequentially
+ * on the single active GM so first-run actor creation can never race against
+ * new-world stamp classification.
  */
 Hooks.once("ready", async () => {
   overrideRulerFunctions();
@@ -322,31 +43,39 @@ Hooks.once("ready", async () => {
 
   await game.cpr?.templatesReady;
 
-  if (!game.user.isGM) return;
+  // Only the single active full GM should mutate world settings, run world migrations,
+  // or seed first-run world documents.
+  if (game.users.activeGM !== game.user) return;
   const { settings } = game;
 
-  // Only the single active GM should mutate world settings or run world migrations
-  // so multiple simultaneously connected GMs never collide.
-  if (game.users.activeGM && game.users.activeGM !== game.user) return;
-
-  // If the world was just migrated, i.e., a user has refreshed
-  // directly after a successful migration, pop up the relevant
-  // Changelog from the Compendium
+  // If the world was just migrated, pop up the relevant Changelog from the Compendium.
   if (settings.get(game.system.id, "justMigrated")) {
     await settings.set(game.system.id, "justMigrated", false);
     MigrationApp.showChangelog().catch((err) => LOGGER.error(err));
   }
 
-  // Handle Migration.
+  // Handle Migration BEFORE seeding any first-run world documents.
+  // Stamp brand-new worlds BEFORE updating systemVersion so nothing can insert
+  // actors in between and flip classification from "stamp-latest" to "assume-floor".
   const MR = game.cpr.MigrationRunner;
+  if (MR.stampClassification.action === "stamp-latest") {
+    await MR.recordLatestDataModelVersion();
+    if (game.system.version !== settings.get(game.system.id, "systemVersion")) {
+      await settings.set(game.system.id, "systemVersion", game.system.version);
+    }
+    await ensureDefaultBlackIceActor();
+    return;
+  }
+
   if (game.system.version !== settings.get(game.system.id, "systemVersion")) {
     await settings.set(game.system.id, "systemVersion", game.system.version);
   }
-  if (MR.stampClassification.action === "stamp-latest") {
-    await MR.recordLatestDataModelVersion();
+
+  if (!MR.needsMigration) {
+    await ensureDefaultBlackIceActor();
     return;
   }
-  if (!MR.needsMigration) return;
+
   try {
     await MR.migrateWorld();
   } catch (error) {

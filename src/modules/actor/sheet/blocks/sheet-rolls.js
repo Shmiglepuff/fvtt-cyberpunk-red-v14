@@ -178,20 +178,29 @@ export async function handleSheetRoll(sheet, event) {
   const keepRolling = await cprRoll.handleRollDialog(event, sheet.actor, item);
   if (!keepRolling) return;
 
-  if (item !== null) {
+  if (item !== null && sheet.actor.isOwner) {
     cprRoll = await item.confirmRoll(cprRoll);
   }
 
   await cprRoll.roll();
 
   if (cprRoll instanceof CPRRolls.CPRDeathSaveRoll) {
-    cprRoll.saveResult = sheet.actor.processDeathSave(cprRoll);
+    cprRoll.saveResult = sheet.actor.isOwner
+      ? await sheet.actor.processDeathSave(cprRoll)
+      : cprRoll.initialRoll !== 10 &&
+          cprRoll.resultTotal < sheet.actor.system.stats.body.value
+        ? SystemUtils.Localize("CPR.rolls.success")
+        : SystemUtils.Localize("CPR.rolls.failed");
   }
   if (cprRoll instanceof CPRRolls.CPRLuckRoll) {
     cprRoll.saveResult = cprRoll.computeSaveResult();
   }
 
-  if (Number.isInteger(cprRoll.luck) && cprRoll.luck > 0) {
+  if (
+    sheet.actor.isOwner &&
+    Number.isInteger(cprRoll.luck) &&
+    cprRoll.luck > 0
+  ) {
     const luckStat = sheet.actor.system.stats.luck.value;
     await sheet.actor.update({
       "system.stats.luck.value": Math.max(0, luckStat - cprRoll.luck),
@@ -211,7 +220,7 @@ export async function handleSheetRoll(sheet, event) {
   }
   await CPRChat.RenderRollCard(cprRoll);
 
-  if (cprRoll instanceof CPRRolls.CPRAimedAttackRoll) {
+  if (sheet.actor.isOwner && cprRoll instanceof CPRRolls.CPRAimedAttackRoll) {
     await sheet.actor.setFlag(game.system.id, "aimedLocation", cprRoll.location);
   }
 }

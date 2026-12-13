@@ -77,6 +77,22 @@ export default class MigrationRunner {
   }
 
   get stampClassification() {
+    const version = this.currentDataModelVersion;
+    // Fast-path: when a numeric stamp exists, `classifyMigration` never inspects
+    // world counts or packs — avoiding an O(packs) scan on every `DataModel.validate()`.
+    if (version !== null) {
+      return DataModelVersion.classifyMigration({
+        version,
+        actorCount: 0,
+        itemCount: 0,
+        sceneCount: 0,
+        worldPackCount: 0,
+        latestVersion: MigrationRunner.#LATEST_VERSION,
+        minimumVersion: MigrationRunner.#MINIMUM_VERSION.dataModel,
+        assumedFloorVersion: MigrationRunner.#ASSUMED_FLOOR_VERSION,
+      });
+    }
+
     const worldPackCount = game.packs
       ? Array.from(game.packs).filter(
           (p) =>
@@ -84,11 +100,17 @@ export default class MigrationRunner {
             ["Actor", "Item", "Scene"].includes(p.metadata?.type),
         ).length
       : 0;
+    const actorCount =
+      (game.actors?.size ?? 0) + (game.actors?.invalidDocumentIds?.size ?? 0);
+    const itemCount =
+      (game.items?.size ?? 0) + (game.items?.invalidDocumentIds?.size ?? 0);
+    const sceneCount =
+      (game.scenes?.size ?? 0) + (game.scenes?.invalidDocumentIds?.size ?? 0);
     return DataModelVersion.classifyMigration({
-      version: this.currentDataModelVersion,
-      actorCount: game.actors?.size ?? 0,
-      itemCount: game.items?.size ?? 0,
-      sceneCount: game.scenes?.size ?? 0,
+      version,
+      actorCount,
+      itemCount,
+      sceneCount,
       worldPackCount,
       latestVersion: MigrationRunner.#LATEST_VERSION,
       minimumVersion: MigrationRunner.#MINIMUM_VERSION.dataModel,

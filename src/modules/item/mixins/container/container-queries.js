@@ -88,13 +88,18 @@ export function canInstallItems(itemList) {
   }
 
   let result = this.system.installedItems.allowed;
+  const alreadyInstalledIds = new Set(this.system.installedItems.list ?? []);
   let totalInstallationSize = 0;
+  let incomingSlotBonus = 0;
+  let incomingSlotOverride = -100000;
 
   for (const item of itemList) {
     if (!item) {
       result = false;
       continue;
     }
+
+    if (alreadyInstalledIds.has(item.id)) continue;
 
     if (wouldCreateInstallCycle(this, item)) {
       SystemUtils.DisplayMessage(
@@ -108,11 +113,27 @@ export function canInstallItems(itemList) {
       continue;
     }
 
+    const upgradeTargetMismatch =
+      item.type === "itemUpgrade" &&
+      this.documentName === "Item" &&
+      this.type !== item.system.type;
+
     if (
+      !upgradeTargetMismatch &&
       this.system.installedItems.allowedTypes.includes(item.type) &&
       SystemUtils.getMixins(item.type).includes("installable")
     ) {
-      totalInstallationSize += item.system.size;
+      totalInstallationSize += item.system.size ?? 0;
+      if (item.type === "itemUpgrade") {
+        const slotMod = item.system.modifiers?.slots;
+        if (typeof slotMod?.value === "number" && slotMod.value !== 0) {
+          if (slotMod.type === "override") {
+            incomingSlotOverride = Math.max(incomingSlotOverride, slotMod.value);
+          } else {
+            incomingSlotBonus += slotMod.value;
+          }
+        }
+      }
     } else {
       SystemUtils.DisplayMessage(
         "error",
@@ -126,7 +147,17 @@ export function canInstallItems(itemList) {
   }
 
   if (this.documentName === "Item") {
-    const availableSlots = this.availableInstallSlots();
+    let availableSlots = this.availableInstallSlots();
+    if (incomingSlotOverride !== -100000) {
+      const baseSlots = this.system.installedItems.slots ?? 0;
+      const used = this.system.installedItems.usedSlots ?? 0;
+      availableSlots = Math.max(availableSlots, incomingSlotOverride - used);
+      if (incomingSlotOverride > baseSlots) {
+        availableSlots = incomingSlotOverride - used;
+      }
+    } else if (incomingSlotBonus !== 0) {
+      availableSlots += incomingSlotBonus;
+    }
     if (totalInstallationSize > availableSlots) {
       SystemUtils.DisplayMessage(
         "error",

@@ -19,14 +19,8 @@ const InitializeDragRulerIntegration = () => {
       getRanges(token) {
         const derived = token?.actor?.system?.derivedStats;
         if (!derived?.walk || !derived?.run) return [];
-        const walkSpeed = Math.max(
-          0,
-          derived.walk.value + (token.actor.bonuses?.walk ?? 0),
-        );
-        const runSpeed = Math.max(
-          0,
-          derived.run.value + (token.actor.bonuses?.run ?? 0),
-        );
+        const walkSpeed = Math.max(0, derived.walk.value);
+        const runSpeed = Math.max(0, derived.run.value);
         return [
           { range: walkSpeed, color: "walk" },
           { range: runSpeed, color: "run" },

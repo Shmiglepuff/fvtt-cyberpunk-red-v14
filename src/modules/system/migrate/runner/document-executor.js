@@ -86,16 +86,31 @@ export async function migrateDocumentsBatch(
     // changes instead of materializing the full base Actor snapshot into ActorDelta.
     // Keep `diff: false` for world/pack documents so default SchemaFields persist.
     if (!batch) {
-      await doc.update(update, { noHook: true, diff: Boolean(doc.isToken) });
+      try {
+        await doc.update(update, { noHook: true, diff: Boolean(doc.isToken) });
+      } catch (err) {
+        throw await runner.generateError(doc.uuid, err);
+      }
+      if (progress) progress.advance();
     }
-    if (progress) progress.advance();
   }
-  if (batch) {
-    await documentClass.updateDocuments(updates, {
-      noHook: true,
-      pack,
-      diff: false,
-    });
+  if (batch && updates.length > 0) {
+    try {
+      await documentClass.updateDocuments(updates, {
+        noHook: true,
+        pack,
+        diff: false,
+      });
+    } catch (err) {
+      const sampleUuid =
+        documents[0]?.uuid ?? (pack ? `Compendium.${pack}` : null);
+      throw await runner.generateError(sampleUuid, err);
+    }
+    if (progress) {
+      for (let i = 0; i < documents.length; i += 1) {
+        progress.advance();
+      }
+    }
   }
 }
 

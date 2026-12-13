@@ -27,10 +27,13 @@ function getParsedDvBands(table) {
 export default function overrideRulerFunctions() {
   // Patch the ruler class prototype directly rather than a live instance from
   // `canvas.controls.ruler` — the latter is null when no scene is active.
-  const proto = CONFIG.Canvas.rulerClass.prototype;
-  const originalContext = proto._getWaypointLabelContext;
+  const proto = CONFIG.Canvas?.rulerClass?.prototype;
+  const originalContext = proto?._getWaypointLabelContext;
+  if (typeof originalContext !== "function" || originalContext.__cprWrapped) {
+    return;
+  }
 
-  proto._getWaypointLabelContext = function (waypoint, state) {
+  const wrappedContext = function (waypoint, state) {
     const context = originalContext.call(this, waypoint, state);
     if (!context) return context;
 
@@ -41,9 +44,12 @@ export default function overrideRulerFunctions() {
         "cprDvTable",
       );
       if (dvTableFlag?.table) {
-        const rawDistance = Number(
-          waypoint?.measurement?.distance ?? context.distance?.total,
-        );
+        const rawTotal =
+          waypoint?.measurement?.distance ?? context.distance?.total;
+        const rawDistance =
+          typeof rawTotal === "string"
+            ? Number(rawTotal.replace(/[\s,\u00A0]/g, ""))
+            : Number(rawTotal);
         if (Number.isFinite(rawDistance)) {
           // Round fractional diagonal/gridless distances up to the nearest whole
           // unit so distances like 6.4m match band 7_12 instead of falling into
@@ -71,6 +77,8 @@ export default function overrideRulerFunctions() {
 
     return context;
   };
+  wrappedContext.__cprWrapped = true;
+  proto._getWaypointLabelContext = wrappedContext;
 }
 
 const foundryValidate = foundry.abstract.DataModel.prototype.validate;
@@ -83,6 +91,13 @@ const foundryValidate = foundry.abstract.DataModel.prototype.validate;
  * @returns {boolean}
  */
 export function validateOverride(options) {
-  if (game?.cpr?.MigrationRunner?.needsMigration) return true;
+  const runner = game?.cpr?.MigrationRunner;
+  if (runner) {
+    // During pre-ready collection hydration on a lost-stamp world, collections
+    // start empty so `needsMigration` would temporarily evaluate false and reject
+    // legacy documents into `invalidDocumentIds`. Bypass validation until `ready`.
+    if (runner.currentDataModelVersion === null && !game?.ready) return true;
+    if (runner.needsMigration) return true;
+  }
   return foundryValidate.call(this, options);
 }

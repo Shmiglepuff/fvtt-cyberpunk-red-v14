@@ -36,7 +36,7 @@ export default class CPRDemonActor extends Actor {
    */
   createStatRoll(statName) {
     const niceStatName = SystemUtils.Localize(CPR.demonStatList[statName]);
-    const statValue = parseInt(this.system.stats[statName], 10);
+    const statValue = parseInt(this.system.stats[statName], 10) || 0;
     const cprRoll = CPRRolls.CPRProgramStatRoll.create(niceStatName, statValue);
 
     if (!cprRoll.rollCardExtraArgs.program) {
@@ -78,7 +78,7 @@ export default class CPRDemonActor extends Actor {
   async _reverseDamage(rezReduction) {
     const currentRez = this.system.stats.rez.value;
     const updatedRez = Math.min(
-      currentRez + rezReduction,
+      currentRez + (rezReduction || 0),
       this.system.stats.rez.max,
     );
     await this.update({ "system.stats.rez.value": updatedRez });
@@ -93,8 +93,8 @@ export default class CPRDemonActor extends Actor {
   getStat(statName) {
     const statValue =
       statName === "rez"
-        ? this.system.stats[statName].value
+        ? this.system.stats[statName]?.value
         : this.system.stats[statName];
-    return parseInt(statValue, 10);
+    return parseInt(statValue, 10) || 0;
   }
 }

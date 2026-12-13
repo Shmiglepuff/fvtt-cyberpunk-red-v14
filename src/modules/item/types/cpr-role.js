@@ -28,7 +28,7 @@ export default class CPRRoleItem extends CPRItem {
     let skillValue = 0;
     if (rollInfo.rollSubType === "mainRoleAbility") {
       if (cprItemData.addRoleAbilityRank) {
-        roleValue = Number.parseInt(cprItemData.rank, 10);
+        roleValue = Number.parseInt(cprItemData.rank, 10) || 0;
       }
       if (cprItemData.stat !== "--") {
         statName = cprItemData.stat;

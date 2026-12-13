@@ -131,6 +131,8 @@ export async function handleRoleAbilityAction(sheet, event) {
     return;
   }
 
-  abilities.sort((a, b) => (a.name > b.name ? -1 : 1));
+  abilities.sort((a, b) =>
+    String(a?.name ?? "").localeCompare(String(b?.name ?? ""), game.i18n?.lang),
+  );
   await sheet.item.update({ "system.abilities": abilities });
 }

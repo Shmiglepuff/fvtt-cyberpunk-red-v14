@@ -44,17 +44,25 @@ export default class ReconfigureTechMakerAbilities extends BaseMigrationScript {
           );
         }
         const documents = await pack.getDocuments();
+        const docsByOriginalName = new Map();
+        for (const doc of documents) {
+          const origName = doc.flags?.babele?.originalName ?? doc.name;
+          if (!docsByOriginalName.has(origName)) {
+            docsByOriginalName.set(origName, doc);
+          }
+          if (!docsByOriginalName.has(doc.name)) {
+            docsByOriginalName.set(doc.name, doc);
+          }
+        }
         const missing = MAKER_SKILL_NAMES.filter(
-          (name) => !documents.some((doc) => doc.name === name),
+          (name) => !docsByOriginalName.has(name),
         );
         if (missing.length) {
           throw new Error(
             `Internal skills pack is missing expected skill(s): ${missing.join(", ")}`,
           );
         }
-        return MAKER_SKILL_NAMES.map((name) =>
-          documents.find((doc) => doc.name === name),
-        );
+        return MAKER_SKILL_NAMES.map((name) => docsByOriginalName.get(name));
       })().catch((error) => {
         this.#makerSkillsPromise = null;
         throw error;

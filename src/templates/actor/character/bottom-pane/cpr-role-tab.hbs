@@ -9,7 +9,7 @@
             <div class="collapsible">
               <li class="item items-header flexrow" data-item-id="{{role._id}}">
                 <span class="item-name role-name text-nowrap text-padding-left-smallest"
-                      id="roleTab-{{role.id}}">
+                      data-section-id="roleTab-{{role.id}}">
                   <a class="item-edit">
                     {{localize (cprGetLocalizedlNameKey role)}} {{localize "CPR.characterSheet.bottomPane.role.abilities"}}
                   </a>
@@ -53,8 +53,8 @@
                     {{/if }}
                     {{#if (cprGetSkillModInfo role.system.mainRoleAbility ../actor "modList" keepSituational=true) }}
                       data-tooltip="
-                        {{#each (cprGetSkillModInfo role.system.mainRoleAbility ../actor "modList" keepSituational=true) as |mod| }}
-                                 {{mod.source }} ({{cprGetChangeNameByKey ../actor mod.category mod.key }}): {{cprEffectModMode mod.changeMode mod.value }} {{~#if mod.isSituational }}*{{/if}}
+                        {{#each (cprGetSkillModInfo role.system.mainRoleAbility @root.actor "modList" keepSituational=true) as |mod| }}
+                                 {{mod.source }} ({{cprGetChangeNameByKey @root.actor mod.category mod.key }}): {{cprEffectModMode mod.changeMode mod.value }} {{~#if mod.isSituational }}*{{/if}}
                           {{#unless @last }}
                             <br/>
                           {{/unless}}
@@ -96,29 +96,29 @@
                       {{/if}}
                     </div>
                         <div class="item-detail ability-rank text-nowrap
-                              {{#if (cprCompare (cprGetSkillModInfo ability.name ../actor "modTotal") "===" 0) }}
-                                {{#unless (cprGetSkillModInfo ability.name ../actor "hasSituational")}}
+                              {{#if (cprCompare (cprGetSkillModInfo ability.name @root.actor "modTotal") "===" 0) }}
+                                {{#unless (cprGetSkillModInfo ability.name @root.actor "hasSituational")}}
                                   zero-not-visible
                                 {{/unless}}
                               {{/if }}">
                           <span
-                            {{#if (cprGetSkillModInfo ability.name ../actor "hasSituational") }}
+                            {{#if (cprGetSkillModInfo ability.name @root.actor "hasSituational") }}
                               class="text-italic"
                             {{/if }}
-                            {{#if (cprGetSkillModInfo ability.name ../actor "modList" keepSituational=true) }}
+                            {{#if (cprGetSkillModInfo ability.name @root.actor "modList" keepSituational=true) }}
                               data-tooltip="
-                                {{#each (cprGetSkillModInfo ability.name ../actor "modList" keepSituational=true) as |mod| }}
-                         {{mod.source }} ({{cprGetChangeNameByKey ../actor mod.category mod.key }}): {{cprEffectModMode mod.changeMode mod.value }} {{~#if mod.isSituational }}*{{/if}}
+                                {{#each (cprGetSkillModInfo ability.name @root.actor "modList" keepSituational=true) as |mod| }}
+                         {{mod.source }} ({{cprGetChangeNameByKey @root.actor mod.category mod.key }}): {{cprEffectModMode mod.changeMode mod.value }} {{~#if mod.isSituational }}*{{/if}}
                                   {{#unless @last }}
                                     <br/>
                                   {{/unless}}
                                 {{/each}}
-                                {{#if (cprGetSkillModInfo ability.name ../actor "hasSituational") }}
+                                {{#if (cprGetSkillModInfo ability.name @root.actor "hasSituational") }}
                                   <hr/>
                                   *{{localize "CPR.characterSheet.rightPane.skills.situationalModWarning"}}
                                 {{/if}}"
                             {{/if}}>
-                            {{cprGetSkillModInfo ability.name ../actor "modTotal"}}
+                            {{cprGetSkillModInfo ability.name @root.actor "modTotal"}}
                           </span>
                         </div>
                         <div class="item-detail ability-rank text-nowrap">

@@ -256,17 +256,18 @@
     height: 3rem;
   }
 
-  .effect-name {
+  .effect-name,
+  .effect-name-item {
     flex: 0 0 65%;
     margin: 0;
     overflow: hidden;
     text-align: left;
     align-items: center;
     text-overflow: ellipsis;
+  }
 
-    &item {
-      flex: 0 0 85%;
-    }
+  .effect-name-item {
+    flex: 0 0 85%;
   }
 
   .effect-source {
@@ -467,6 +468,6 @@
   .items-list .sub-list,
   .items-list .item-name .toggle-installed-visibility i,
   .zero-not-visible:not(:hover, :focus-within) {
-    transition: none;
+    transition-duration: 0.01ms !important;
   }
 }

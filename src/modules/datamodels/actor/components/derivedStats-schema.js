@@ -108,7 +108,9 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
       return { value: false, reasons: [] };
     }
     const cached = hardenedCache.get(actorData);
-    if (cached) return cached;
+    if (cached) {
+      return { value: cached.value, reasons: [...cached.reasons] };
+    }
 
     /**
      * Helper function to retrieve the skill name from a slugified version.
@@ -118,10 +120,9 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
      * @returns {string} - The skill name corresponding to the slugified version.
      */
     const getSkillName = (skillSlug) => {
-      const translatedSkill = SystemUtils.Localize(
-        `CPR.global.itemType.skill.${skillSlug}`,
-      );
-      if (SystemUtils.slugify(translatedSkill) !== skillSlug) {
+      const i18nKey = `CPR.global.itemType.skill.${skillSlug}`;
+      const translatedSkill = SystemUtils.Localize(i18nKey);
+      if (translatedSkill === i18nKey) {
         const skillPool = actorData.itemTypes?.skill ?? actorData.items ?? [];
         const skillItem = skillPool.find(
           (item) => SystemUtils.slugify(item.name) === skillSlug,
@@ -251,7 +252,7 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
     }
 
     // Solo rank >= 4
-    for (const role of actorData.itemTypes.role) {
+    for (const role of actorData.itemTypes?.role ?? []) {
       if (SystemUtils.slugify(role.name) === "solo" && role.system.rank >= 4) {
         const roleName = SystemUtils.Localize("CPR.global.role.solo.name");
         const reason = SystemUtils.Format(
@@ -265,6 +266,6 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
 
     hardenedCache.set(actorData, output);
     queueMicrotask(() => hardenedCache.delete(actorData));
-    return output;
+    return { value: output.value, reasons: [...output.reasons] };
   }
 }

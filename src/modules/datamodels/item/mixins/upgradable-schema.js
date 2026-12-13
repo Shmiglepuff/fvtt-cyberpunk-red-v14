@@ -12,7 +12,7 @@ export default class UpgradableSchema extends CPRSystemDataModel {
    * @returns {Boolean} - whether or not the item is upgraded.
    */
   get installedUpgrades() {
-    return this.parent.getInstalledItems("itemUpgrade");
+    return this.parent?.getInstalledItems?.("itemUpgrade") ?? [];
   }
 
   /**
@@ -20,9 +20,6 @@ export default class UpgradableSchema extends CPRSystemDataModel {
    * @returns {Boolean} - whether or not the item is upgraded.
    */
   get isUpgraded() {
-    if (this.parent.getInstalledItems("itemUpgrade").length > 0) {
-      return true;
-    }
-    return false;
+    return (this.parent?.getInstalledItems?.("itemUpgrade")?.length ?? 0) > 0;
   }
 }

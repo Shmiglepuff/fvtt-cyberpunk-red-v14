@@ -124,12 +124,16 @@ export async function renderItemCard(item) {
     MAX_ITEM_DESC_LEN,
   );
 
-  // Shallow prototype-delegating view so getters (img, type, system) remain
-  // readable by Handlebars while the live Item document is never mutated.
-  const renderContext = Object.assign(Object.create(item), {
+  // Pass a plain object to Handlebars so Foundry v14 Document private fields
+  // are never accessed across an Object.create() prototype wrapper.
+  const renderContext = {
+    img: item.img,
+    type: item.type,
+    name: item.name,
+    system: item.system,
     trimName,
     trimDesc,
-  });
+  };
 
   const html = await renderTemplate(itemTemplate, renderContext);
   const chatOptions = buildChatData(html);

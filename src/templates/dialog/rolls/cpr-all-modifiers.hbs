@@ -9,7 +9,7 @@
                        {{~#if mod.key }}
                          ({{cprGetChangeNameByKey ../actor mod.category mod.key }})
                        {{~/if }}:
-                       {{numberFormat mod.value sign=true}}
+                       {{#if mod.changeType}}{{cprEffectModMode mod.changeType mod.value}}{{else}}{{numberFormat mod.value sign=true}}{{/if}}
                        <br/>
                      {{/each}}
                      {{#if rollData.additionalMods }}

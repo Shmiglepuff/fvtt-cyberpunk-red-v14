@@ -182,6 +182,12 @@ export class CPRRoll extends Roll {
    */
   async roll() {
     if (!this._evaluated) {
+      if (this.ignoreCritFail) {
+        for (const term of this.dice) {
+          term.options ??= {};
+          term.options.cprIgnoreCritFail = true;
+        }
+      }
       if (!this.calculateCritical) {
         let stripped = false;
         for (const term of this.dice) {
@@ -239,6 +245,7 @@ export class CPRRoll extends Roll {
   }
 
   wasCritFail() {
+    if (this.ignoreCritFail) return false;
     return this.dice.some((term) => term.results.some((r) => r.cprFailure));
   }
 

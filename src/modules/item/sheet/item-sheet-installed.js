@@ -20,7 +20,7 @@ export async function selectInstallableItems(sheet, itemType = false) {
 
       if (
         i.system.isInstalled &&
-        i.system.installedIn[0] !== installTarget.id
+        !i.system.installedIn.includes(installTarget.id)
       ) {
         return false;
       }
@@ -141,7 +141,14 @@ export async function uninstallSingleItem(sheet, event) {
     ? actor.getOwnedItem(installedItemId)
     : game.items.get(installedItemId);
   if (!installedItem) return undefined;
-  return installedItem.uninstall();
+
+  const directParentId = SystemUtils.GetEventDatum(event, "data-direct-parent");
+  const container = directParentId
+    ? (actor ? actor.getOwnedItem(directParentId) : game.items.get(directParentId))
+    : sheet.item;
+  return container
+    ? installedItem.uninstall({ providedContainers: [container] })
+    : installedItem.uninstall();
 }
 
 export function renderReadOnlyItemCard(sheet, event) {

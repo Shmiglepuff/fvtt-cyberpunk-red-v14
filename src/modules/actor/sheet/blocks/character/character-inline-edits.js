@@ -63,11 +63,10 @@ export function updateCharacterItemAmount(sheet, event) {
 export async function updateCharacterRoleAbility(sheet, event) {
   const item = sheet.actor.getOwnedItem(getItemIdFromEvent(event));
   if (!item) return;
-  const cprItemData = foundry.utils.duplicate(item.system);
   const subskill = SystemUtils.GetEventDatum(event, "data-subskill-name");
-  const value = Number.parseInt(event.target.value, 10);
+  const parsed = Number.parseInt(event.target.value, 10);
 
-  if (Number.isNaN(value)) {
+  if (Number.isNaN(parsed)) {
     SystemUtils.DisplayMessage(
       "error",
       SystemUtils.Localize("CPR.messages.amountNotNumber"),
@@ -75,23 +74,23 @@ export async function updateCharacterRoleAbility(sheet, event) {
     return;
   }
 
-  if (foundry.utils.hasProperty(cprItemData, "rank")) {
-    if (subskill) {
-      const updateSubskill = cprItemData.abilities.filter(
-        (a) => a.name === subskill,
+  const value = Math.max(0, parsed);
+  if (!foundry.utils.hasProperty(item.system, "rank")) return;
+
+  if (subskill) {
+    const abilities = foundry.utils.duplicate(item.system.abilities ?? []);
+    const matching = abilities.filter((a) => a.name === subskill);
+    if (matching.length !== 1) {
+      SystemUtils.DisplayMessage(
+        "error",
+        SystemUtils.Localize("CPR.messages.multipleAbilitiesWithTheSameName"),
       );
-      if (updateSubskill.length === 1) {
-        updateSubskill[0].rank = value;
-      } else {
-        SystemUtils.DisplayMessage(
-          "error",
-          SystemUtils.Localize("CPR.messages.multipleAbilitiesWithTheSameName"),
-        );
-      }
-    } else {
-      cprItemData.rank = value;
+      return;
     }
-    await item.update({ system: cprItemData });
+    matching[0].rank = value;
+    await item.update({ "system.abilities": abilities });
+  } else {
+    await item.update({ "system.rank": value });
   }
 }
 

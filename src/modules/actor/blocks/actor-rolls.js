@@ -104,7 +104,7 @@ export function createActorRoll(actor, type, name) {
   }
 }
 
-export function processDeathSave(actor, cprRoll) {
+export async function processDeathSave(actor, cprRoll) {
   const success = SystemUtils.Localize("CPR.rolls.success");
   const failed = SystemUtils.Localize("CPR.rolls.failed");
   let saveResult =
@@ -114,7 +114,7 @@ export function processDeathSave(actor, cprRoll) {
   }
   if (saveResult === success) {
     const deathPenalty = actor.system.derivedStats.deathSave.penalty + 1;
-    actor.update({ "system.derivedStats.deathSave.penalty": deathPenalty });
+    await actor.update({ "system.derivedStats.deathSave.penalty": deathPenalty });
   }
   return saveResult;
 }

@@ -13,7 +13,7 @@
   color: var(--cpr-text-normal);
   display: grid;
   grid-template-columns: auto 20.7rem;
-  grid-template-rows: 5rem auto;
+  grid-template-rows: 5rem minmax(0, 1fr);
   grid-auto-columns: 1fr;
   grid-auto-rows: 1fr;
   gap: 0.313rem;
@@ -95,6 +95,8 @@
   grid-area: ledger-history;
   display: grid;
   align-content: flex-start;
+  min-height: 0;
+  overflow-y: auto;
   background-color: var(--cpr-background-box);
 
   li:nth-child(even) {
@@ -155,10 +157,5 @@
     justify-content: center;
     width: 1rem;
     padding: 0 0.2rem;
-  }
-
-  .ledger-content-scroll {
-    height: 15.625rem;
-    overflow-y: scroll;
   }
 }

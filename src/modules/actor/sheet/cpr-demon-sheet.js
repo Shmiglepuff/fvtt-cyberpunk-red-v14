@@ -17,7 +17,7 @@ export default class CPRDemonActorSheet extends CPRScrollableSheetMixin(
 ) {
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
-    classes: ["demon"],
+    classes: ["cpr", "demon"],
     position: {
       width: 600,
       height: "auto",

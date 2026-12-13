@@ -152,7 +152,38 @@ export class CPRRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       }
     }
 
-    // Clamp empty / negative luck inputs safely.
+    // Handle damage-roll Autofire checkbox toggling cleanly so unchecking restores
+    // the weapon's original single-shot formula rather than leaving "2d6".
+    if ("isAutofire" in fd) {
+      const nextAutofire = Boolean(fd.isAutofire);
+      if (nextAutofire !== Boolean(this.rollData.isAutofire)) {
+        if (nextAutofire && typeof this.rollData.setAutofire === "function") {
+          this.rollData.setAutofire();
+          if (!this.rollData.autofireMultiplier) {
+            fd.autofireMultiplier = 1;
+          }
+        } else if (
+          !nextAutofire &&
+          typeof this.rollData.unsetAutofire === "function"
+        ) {
+          this.rollData.unsetAutofire();
+        }
+      }
+    }
+
+    // Clamp autofire multiplier safely within [1, max].
+    if ("autofireMultiplier" in fd) {
+      const maxMult = Math.max(
+        1,
+        Number(this.rollData.autofireMultiplierMax) || 1,
+      );
+      const parsedMult = Number(fd.autofireMultiplier);
+      fd.autofireMultiplier = Number.isFinite(parsedMult)
+        ? Math.max(1, Math.min(Math.floor(parsedMult), maxMult))
+        : 1;
+    }
+
+    // Clamp empty / negative / decimal luck inputs safely.
     if ("luck" in fd) {
       const parsedLuck = Number(fd.luck);
       fd.luck =
@@ -177,7 +208,6 @@ export class CPRRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
         .map(Number);
     }
 
-    // Delegate varied-skill change if subclass implements it.
     if (typeof this._beforeFormMerge === "function") {
       this._beforeFormMerge(fd);
     }
@@ -213,11 +243,17 @@ export class CPRRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onConfirm() {
     const availableLuck = this.actor?.system?.stats?.luck?.value ?? 0;
     const luckInput = this.element?.querySelector('[name="luck"]');
-    const rawLuck = luckInput ? Number(luckInput.value) : Number(this.rollData.luck);
-    const requestedLuck = Number.isFinite(rawLuck) ? Math.max(0, rawLuck) : 0;
+    const rawLuck = luckInput
+      ? Number(luckInput.value)
+      : Number(this.rollData.luck);
+    // Floor to non-negative integer so fractional Luck never bypasses deduction,
+    // and only check against availableLuck when actually spending > 0 Luck.
+    const requestedLuck = Number.isFinite(rawLuck)
+      ? Math.floor(Math.max(0, rawLuck))
+      : 0;
     this.rollData.luck = requestedLuck;
 
-    if (requestedLuck > availableLuck) {
+    if (requestedLuck > 0 && requestedLuck > availableLuck) {
       SystemUtils.DisplayMessage("warn", "CPR.rolls.luckExceedsAvailable");
       return;
     }
@@ -236,89 +272,6 @@ export class CPRRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onClose(options);
     if (!this.#settled) {
       this.#resolve?.(undefined);
-    }
-  }
-}
-
-/**
- * Role ability roll dialog supporting selectable "varying" skills.
- */
-export class CPRRoleRollDialog extends CPRRollDialog {
-  async _prepareContext() {
-    const skillIsVarying =
-      this.item?.system?.skill === "varying" ||
-      this.item?.system?.abilities?.find(
-        (a) => a.name === this.rollData.roleName,
-      )?.skill === "varying";
-
-    // Resolve "varying" to the first sorted skill BEFORE calling super._prepareContext()
-    // so initial render computes filteredMods for the actual selected skill.
-    if (
-      skillIsVarying &&
-      this.rollData.skillName === "varying" &&
-      Array.isArray(this.rollData.skillList) &&
-      this.rollData.skillList.length > 0
-    ) {
-      const sortedSkills = [...this.rollData.skillList].sort((a, b) =>
-        a.name.localeCompare(b.name, game.i18n?.lang),
-      );
-      const firstSkill = sortedSkills[0];
-      this.rollData.skillName = firstSkill.name;
-      this.rollData.skillValue = firstSkill.system.level;
-      this.rollData.statName = firstSkill.system.stat;
-      this.rollData.statValue = this.actor.getStat(firstSkill.system.stat);
-      this._applySkillMods(firstSkill.name, null);
-    }
-
-    const data = await super._prepareContext();
-    if (skillIsVarying) {
-      data.isVarying = true;
-    }
-    return data;
-  }
-
-  _beforeFormMerge(fd) {
-    if (fd.skillName && fd.skillName !== this.rollData.skillName) {
-      const skill = this.rollData.skillList?.find(
-        (s) => s.name === fd.skillName,
-      );
-      if (skill) {
-        const previousSkillName = this.rollData.skillName;
-        this.rollData.skillValue = skill.system.level;
-        this.rollData.statName = skill.system.stat;
-        this.rollData.statValue = this.actor.getStat(skill.system.stat);
-        this._applySkillMods(skill.name, previousSkillName);
-      }
-    }
-  }
-
-  _applySkillMods(newSkillName, previousSkillName) {
-    const allMods = CPRMod.getAllModifiers(this._getActorEffects());
-    const newSlug = SystemUtils.slugify(newSkillName ?? "");
-    const newSkillMods = CPRMod.getRelevantMods(allMods, [
-      newSlug,
-      `${newSlug}Hearing`,
-      `${newSlug}Sight`,
-    ]);
-
-    for (const m of newSkillMods) {
-      if (!m.isSituational || m.onByDefault) {
-        this.rollData.addMod([m]);
-      }
-    }
-
-    if (previousSkillName) {
-      const prevSlug = SystemUtils.slugify(previousSkillName);
-      const previousSkillMods = CPRMod.getRelevantMods(allMods, [
-        prevSlug,
-        `${prevSlug}Hearing`,
-        `${prevSlug}Sight`,
-      ]);
-      for (const previousMod of previousSkillMods) {
-        if (this.rollData.mods.some((cur) => previousMod.id === cur.id)) {
-          this.rollData.removeMod(previousMod.id);
-        }
-      }
     }
   }
 }

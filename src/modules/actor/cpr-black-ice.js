@@ -2,6 +2,7 @@ import * as CPRRolls from "../rolls/cpr-rolls.js";
 import CPR from "../system/config.js";
 import CPRChat from "../chat/cpr-chat.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
+import { resolveLinkedProgram } from "./blocks/black-ice-program-link.js";
 
 /**
  * Black-ICE actors directly extend Actor from Foundry.
@@ -46,28 +47,7 @@ export default class CPRBlackIceActor extends Actor {
   }
 
   createDamageRoll(programUUID, netrunnerTokenId, sceneId) {
-    let program;
-    if (netrunnerTokenId) {
-      let netrunnerToken = null;
-      if (sceneId) {
-        netrunnerToken =
-          game.scenes.get(sceneId)?.tokens.get(netrunnerTokenId) ?? null;
-      } else {
-        for (const scene of game.scenes) {
-          const found = scene.tokens.get(netrunnerTokenId);
-          if (found) {
-            netrunnerToken = found;
-            break;
-          }
-        }
-      }
-      if (netrunnerToken?.actor) {
-        program = netrunnerToken.actor.getOwnedItem(programUUID);
-      }
-    }
-    if (!program && programUUID) {
-      program = game.items.find((i) => i.uuid === programUUID);
-    }
+    const program = resolveLinkedProgram(programUUID, netrunnerTokenId, sceneId);
 
     let damageFormula = "1d6";
     let programName = this.name;

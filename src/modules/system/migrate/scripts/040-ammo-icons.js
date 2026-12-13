@@ -1,7 +1,7 @@
 import BaseMigrationScript from "../base-migration-script.js";
 
 // Map of the image moves, old: new
-const IMG_MAP = {
+export const IMG_MAP = {
   "systems/cyberpunk-red-core/icons/compendium/ammo/bow_biotoxin.png":
     "systems/cyberpunk-red-core/icons/compendium/ammo/bow_biotoxin.svg",
   "systems/cyberpunk-red-core/icons/compendium/ammo/bow_expansive.png":

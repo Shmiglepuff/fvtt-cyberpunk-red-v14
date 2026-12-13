@@ -8,14 +8,8 @@ import SystemUtils from "../../../utils/cpr-systemUtils.js";
 const CONTENT_FILTER_DEBOUNCE_MS = 150;
 
 export function handleExpandButton(sheet, event) {
-  const collapsibleElement = event.currentTarget?.closest(".collapsible");
-  if (collapsibleElement) {
-    collapsibleElement
-      .querySelectorAll(".collapse-icon, .expand-icon")
-      .forEach((icon) => icon.classList.toggle("hide"));
-  }
-
-  const sectionId = event.currentTarget?.id;
+  const sectionId =
+    event.currentTarget?.dataset?.sectionId || event.currentTarget?.id;
   if (!sectionId) return;
 
   if (sheet.collapsedSections.includes(sectionId)) {
@@ -40,22 +34,48 @@ export async function handleToggleInstalledVisibility(sheet, event) {
     `div[data-items-wrapper-for-parent="${CSS.escape(itemId)}"]`,
   );
 
-  const persistFlag = async () => {
+  // Observers can expand/collapse the local DOM drawer without mutating actor flags.
+  const persistFlag = async (isExpanded) => {
+    if (!sheet.isEditable || !sheet.actor?.isOwner) return;
     const currentFlags =
       sheet.actor.getFlag(game.system.id, "showInstalled") ?? {};
+    if (Boolean(currentFlags[itemId]) === isExpanded) return;
     await sheet.actor.setFlag(game.system.id, "showInstalled", {
       ...currentFlags,
-      [itemId]: !currentFlags[itemId],
+      [itemId]: isExpanded,
     });
   };
 
   if (!installedRow) {
-    await persistFlag();
+    const currentFlags =
+      sheet.actor.getFlag(game.system.id, "showInstalled") ?? {};
+    await persistFlag(!currentFlags[itemId]);
     return;
   }
 
-  installedRow.classList.toggle("item-hidden");
-  installedRow.addEventListener("transitionend", persistFlag, { once: true });
+  const isNowHidden = installedRow.classList.toggle("item-hidden");
+  const isNowExpanded = !isNowHidden;
+  if (!sheet.isEditable || !sheet.actor?.isOwner) return;
+
+  // Under `prefers-reduced-motion: reduce`, transitions may be 0s and never fire
+  // `transitionend`. Persist immediately when duration is zero or use a fallback timer.
+  const duration =
+    typeof getComputedStyle === "function"
+      ? parseFloat(getComputedStyle(installedRow).transitionDuration) || 0
+      : 0;
+  if (duration <= 0) {
+    await persistFlag(isNowExpanded);
+    return;
+  }
+
+  let settled = false;
+  const finish = () => {
+    if (settled) return;
+    settled = true;
+    persistFlag(isNowExpanded);
+  };
+  installedRow.addEventListener("transitionend", finish, { once: true });
+  setTimeout(finish, Math.ceil(duration * 1000) + 50);
 }
 
 export function cancelContentFilterDebounce(sheet) {

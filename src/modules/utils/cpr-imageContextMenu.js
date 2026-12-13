@@ -23,6 +23,7 @@ export default function createImageContextMenu(
     {
       name: SystemUtils.Format("CPR.sheets.image.showPlayers"),
       icon: '<i class="fas fa-eye"></i>',
+      condition: () => game.user.isGM,
       callback: () => {
         const popout = new ImagePopout({
           src: data.img,

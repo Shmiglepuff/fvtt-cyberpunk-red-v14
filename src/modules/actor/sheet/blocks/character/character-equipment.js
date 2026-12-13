@@ -1,5 +1,6 @@
 import Rules from "../../../../utils/cpr-rules.js";
 import SystemUtils from "../../../../utils/cpr-systemUtils.js";
+import { getTrackedArmorMetrics } from "../../../blocks/actor-armor.js";
 import { getItemIdFromEvent } from "../sheet-rolls.js";
 
 /**
@@ -12,7 +13,8 @@ export function setCharacterMaxHp(sheet) {
   const { hp } = sheet.actor.system.derivedStats;
   return sheet.actor.update({
     "system.derivedStats.hp.max": maxHp,
-    "system.derivedStats.hp.value": hp.max === hp.value ? maxHp : hp.value,
+    "system.derivedStats.hp.value":
+      hp.max === hp.value ? maxHp : Math.min(hp.value, maxHp),
   });
 }
 
@@ -35,14 +37,20 @@ export async function cycleEquipState(sheet, event, getObjProp) {
         );
       }
       if (item.type === "armor") {
-        if (item.system.isHeadLocation) {
-          await sheet.actor.updateTrackedArmor("head", item.id);
-        }
-        if (item.system.isBodyLocation) {
-          await sheet.actor.updateTrackedArmor("body", item.id);
-        }
-        if (item.system.isShield) {
-          await sheet.actor.updateTrackedArmor("shield", item.id);
+        // Batch all applicable tracked armor slots into a single actor update.
+        const trackPayload = {};
+        const addSlot = (loc, extKey) => {
+          const { value, max } = getTrackedArmorMetrics(item, loc);
+          const base = `system.externalData.${extKey}`;
+          trackPayload[`${base}.id`] = item.id;
+          trackPayload[`${base}.value`] = value;
+          trackPayload[`${base}.max`] = max;
+        };
+        if (item.system.isHeadLocation) addSlot("head", "currentArmorHead");
+        if (item.system.isBodyLocation) addSlot("body", "currentArmorBody");
+        if (item.system.isShield) addSlot("shield", "currentArmorShield");
+        if (Object.keys(trackPayload).length > 0) {
+          await sheet.actor.update(trackPayload, { cprSkipArmorSync: true });
         }
       }
       newValue = "equipped";

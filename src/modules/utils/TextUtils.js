@@ -42,9 +42,21 @@ export default class CPRTextUtils {
    */
   static stripHTML(html) {
     const plain = htmlToPlainText(html);
-    return typeof Handlebars !== "undefined"
-      ? new Handlebars.SafeString(plain)
-      : plain;
+    // `DOMParser#textContent` decodes HTML entities (e.g. `&lt;img ...&gt;` -> `<img ...>`).
+    // Escape before wrapping in SafeString so stripped text can never inject raw HTML.
+    if (typeof Handlebars !== "undefined") {
+      const escaped =
+        typeof Handlebars.escapeExpression === "function"
+          ? Handlebars.escapeExpression(plain)
+          : plain
+              .replaceAll("&", "&amp;")
+              .replaceAll("<", "&lt;")
+              .replaceAll(">", "&gt;")
+              .replaceAll('"', "&quot;")
+              .replaceAll("'", "&#39;");
+      return new Handlebars.SafeString(escaped);
+    }
+    return plain;
   }
 
   /**

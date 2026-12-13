@@ -2,7 +2,7 @@
   {{!-- derived from DND5E's active-effects.html --}}
   {{#each filteredEffects as |section sid| }}
     <li class="effects-category flexrow item-header collapsible expand-button"
-        id="effectsTab-{{section.type}}"
+        data-section-id="effectsTab-{{section.type}}"
         data-effect-type="{{section.type}}"
         data-tooltip="{{localize "CPR.characterSheet.rightPane.effects.toggleSection"}}">
       <span class="effect-name">

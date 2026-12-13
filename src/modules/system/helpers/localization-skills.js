@@ -143,8 +143,12 @@ export default function registerLocalizationSkillHelpers() {
   );
 
   Handlebars.registerHelper("cprGetMookSkills", (array) =>
-    SystemUtils.SortItemListByName(array).filter(
-      (skill) => skill.system.level !== 0 || skill.system.skillmod > 0,
-    ),
+    SystemUtils.SortItemListByName(array).filter((skill) => {
+      if ((skill.system?.level ?? 0) !== 0) return true;
+      const actor = skill.parent;
+      if (!actor?.system?.skills) return false;
+      const slug = SystemUtils.slugify(skill.name);
+      return (actor.system.skills[slug]?.mods ?? 0) !== 0;
+    }),
   );
 }

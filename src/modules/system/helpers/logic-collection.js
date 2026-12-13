@@ -175,10 +175,16 @@ export default function registerLogicCollectionHelpers() {
   Handlebars.registerHelper("cprSort", (arr, property) => {
     if (!arr || typeof arr !== "object") return [];
     const array = Array.isArray(arr) ? [...arr] : Object.values(arr);
+    const hasProp = typeof property === "string" && property.length > 0;
+    const isDotted = hasProp && property.includes(".");
+    const readVal = (obj) => {
+      if (!hasProp) return obj;
+      return isDotted ? foundry.utils.getProperty(obj, property) : obj?.[property];
+    };
     const lang = game.i18n?.lang;
     return array.sort((a, b) => {
-      const av = a?.[property];
-      const bv = b?.[property];
+      const av = readVal(a);
+      const bv = readVal(b);
       if (typeof av === "string" && typeof bv === "string") {
         return av.localeCompare(bv, lang);
       }

@@ -49,9 +49,24 @@ export function FormatSources(sources) {
   return FormatSourceList(sources).join(", ");
 }
 
+function escapeHtml(str) {
+  if (typeof foundry?.utils?.escapeHTML === "function") {
+    return foundry.utils.escapeHTML(String(str ?? ""));
+  }
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 export function FormatSourceDisplay(sources) {
   const [source = "", ...rest] = FormatSourceList(sources);
-  return { source, sourceTooltip: rest.join("<br>") };
+  return {
+    source,
+    sourceTooltip: rest.map((entry) => escapeHtml(entry)).join("<br>"),
+  };
 }
 
 /**

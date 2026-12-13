@@ -27,7 +27,8 @@ export default class CPRContainerActor extends Actor {
   /** @override */
   static async create(data, options) {
     const createData = data;
-    if (typeof data.system === "undefined") {
+    const isFreshActor = typeof data.system === "undefined";
+    if (isFreshActor) {
       createData.prototypeToken = {
         disposition: 0,
       };
@@ -35,7 +36,12 @@ export default class CPRContainerActor extends Actor {
     }
     const newContainerActor = await super.create(createData, options);
     if (!newContainerActor) return newContainerActor;
-    await newContainerActor.setContainerType("shop");
+    if (
+      isFreshActor ||
+      !newContainerActor.getFlag(game.system.id, "container-type")
+    ) {
+      await newContainerActor.setContainerType("shop");
+    }
     return newContainerActor;
   }
 
@@ -193,7 +199,7 @@ export default class CPRContainerActor extends Actor {
     let transactionType;
 
     if (seller) {
-      transactionType = seller._id === this._id ? "add" : "subtract";
+      transactionType = seller.uuid === this.uuid ? "add" : "subtract";
     } else {
       transactionType = String(reason ?? "").split(" ")[2];
     }

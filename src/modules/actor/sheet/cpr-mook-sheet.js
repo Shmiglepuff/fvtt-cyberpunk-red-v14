@@ -1,24 +1,19 @@
 import CPRActorSheet from "./cpr-actor-sheet.js";
 import CPR from "../../system/config.js";
-import LOGGER from "../../utils/cpr-logger.js";
-import SystemUtils from "../../utils/cpr-systemUtils.js";
-import { cprConfirm, cprFormPrompt } from "../../dialog/cpr-dialog.js";
+import { runMookSkillWizard } from "./blocks/mook/mook-skill-wizard.js";
+import {
+  handleMookInstallAction,
+  handleMookKeyPress,
+  promptChangeMookName,
+} from "./blocks/mook/mook-item-interactions.js";
 
 /**
- * Extend the basic CPRActorSheet. A lot of code is common between mooks and characters.
- *
- * The point of a mook sheet is to provide a more "at-a-glance" view of a disposable NPC.
- * If the GM or players need a more indepth view of an actor's skills, inventories, and
- * cyberware, they should use the character sheet instead.
+ * Mook sheet shell delegating skill wizard and keyboard/shift-click item
+ * interactions to modular blocks under `src/modules/actor/sheet/blocks/mook/`.
  *
  * @extends {CPRActorSheet}
  */
 export default class CPRMookActorSheet extends CPRActorSheet {
-  /**
-   * getter that controls the sheet sizing
-   *
-   * @override
-   */
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     position: {
@@ -33,14 +28,7 @@ export default class CPRMookActorSheet extends CPRActorSheet {
     form: { template: "" },
   };
 
-  /**
-   * Mooks have a separate template when a user only has "limited" permission, so
-   * details are simply not rendered for those players.
-   *
-   * @override
-   * @param {object} options
-   * @returns {object}
-   */
+  /** @override */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
     parts.form.template =
@@ -50,13 +38,7 @@ export default class CPRMookActorSheet extends CPRActorSheet {
     return parts;
   }
 
-  /**
-   * The Mook sheet goes a little further than actor.getData by tracking whether any armor
-   * or weapons (including cyberware weapons) are equipped on the mook.
-   *
-   * @override
-   * @returns {Object} data - a curated structure of actorSheet data
-   */
+  /** @override */
   async _prepareContext(options) {
     const foundryData = await super._prepareContext(options);
     const baseSystem = foundryData.actor.system;
@@ -78,251 +60,46 @@ export default class CPRMookActorSheet extends CPRActorSheet {
     return foundryData;
   }
 
-  /**
-   * Activate listeners for the sheet. This has to call super at the end to get additional
-   * listners that are common between mooks and characters.
-   *
-   * @override
-   * @param {Object} html - the DOM object
-   */
-  _onRender(context, options) {
-    super._onRender(context, options);
-    if (!this.isEditable) return;
+  /** @override */
+  _attachPartListeners(partId, htmlElement, options) {
+    super._attachPartListeners(partId, htmlElement, options);
+    if (!this.isEditable || !htmlElement) return;
 
-    this._on(".mod-mook-skill", "click", () => this._modMookSkills());
-    this._on(".change-mook-name", "click", () => this._changeMookName());
-
-    // "changeable" elements focus on hover and handle key presses.
-    this._on(".changeable", "mouseenter", (event) =>
-      event.currentTarget.focus(),
+    this._on(".mod-mook-skill", "click", () => this._modMookSkills(), htmlElement);
+    this._on(".change-mook-name", "click", () => this._changeMookName(), htmlElement);
+    this._on(
+      ".changeable",
+      "mouseenter",
+      (event) => event.currentTarget.focus(),
+      htmlElement,
     );
-    this._on(".changeable", "keydown", (event) => this._handleKeyPress(event));
-
-    // "installable" elements process a click.
-    this._on(".installable", "click", (event) =>
-      this._handleInstallAction(event),
+    this._on(
+      ".changeable",
+      "keydown",
+      (event) => this._handleKeyPress(event),
+      htmlElement,
+    );
+    this._on(
+      ".installable",
+      "click",
+      (event) => this._handleInstallAction(event),
+      htmlElement,
     );
   }
 
-  /**
-   * Called when the edit-skills glyph (top right of the skills section on the sheet) is clicked. This
-   * pops up the wizard for modifying mook skills quickly. The form data is then parsed for values that
-   * are different from what is current on the mook's skill objects. Those are the updates we send
-   * along.
-   *
-   * @async
-   * @callback
-   * @private
-   * @returns null
-   */
   async _modMookSkills() {
-    const skillObj = {};
-
-    const sortedArray = SystemUtils.SortItemListByName(
-      this.actor.itemTypes.skill,
-    );
-    sortedArray.forEach((s) => {
-      const skillRef = {
-        id: s.id,
-        name: s.name,
-        level: s.system.level,
-        stat: this.actor.system.stats[s.system.stat].value,
-        mod: this.actor.bonuses[SystemUtils.slugify(s.name)],
-      };
-      skillObj[s.id] = skillRef;
-    });
-
-    // Group skills by category (in CPR.skillCategories order) for display.
-    const categoryOrder = Object.keys(CPR.skillCategories);
-    // Attach category to each skill ref.
-    for (const skill of this.actor.itemTypes.skill) {
-      if (skillObj[skill.id]) {
-        skillObj[skill.id]._category = skill.system.category;
-      }
-    }
-    // Build per-category arrays.
-    const grouped = {};
-    for (const cat of categoryOrder) {
-      const skillsInCat = Object.values(skillObj).filter(
-        (s) => s._category === cat,
-      );
-      if (skillsInCat.length > 0) {
-        grouped[cat] = skillsInCat;
-      }
-    }
-    // Split at a category boundary: find where the halfway point falls.
-    const totalSkills = Object.values(skillObj).length;
-    const half = Math.ceil(totalSkills / 2);
-    let cumulative = 0;
-    let splitIndex = 0;
-    for (let i = 0; i < categoryOrder.length; i++) {
-      const cat = categoryOrder[i];
-      const catCount = grouped[cat] ? grouped[cat].length : 0;
-      if (cumulative + catCount >= half) {
-        splitIndex = i;
-        break;
-      }
-      cumulative += catCount;
-    }
-    // Assign categories to left (before split) and right (from split onward).
-    const left = {};
-    const right = {};
-    for (let i = 0; i < splitIndex; i++) {
-      const cat = categoryOrder[i];
-      if (grouped[cat]) {
-        left[cat] = grouped[cat];
-      }
-    }
-    for (let i = splitIndex; i < categoryOrder.length; i++) {
-      const cat = categoryOrder[i];
-      if (grouped[cat]) {
-        right[cat] = grouped[cat];
-      }
-    }
-
-    // Pop up the form with embedded skill details.
-    const formData = await cprFormPrompt({
-      data: {
-        ...foundry.utils.duplicate(skillObj),
-        objectLeft: left,
-        objectRight: right,
-      },
-      title: SystemUtils.Localize("CPR.mookSheet.dialog.modSkillTitle"),
-      template: `systems/${game.system.id}/templates/dialog/cpr-mod-mook-skill-prompt.hbs`,
-    });
-    if (!formData) {
-      return;
-    }
-
-    // Batch all modified skill levels into a single embedded document update.
-    const updates = [];
-    for (const oldSkill of Object.values(skillObj)) {
-      const newSkill = formData[oldSkill.id];
-      if (newSkill === undefined) continue;
-      const newLevel = Math.max(0, Number(newSkill.level));
-      if (!Number.isFinite(newLevel) || oldSkill.level === newLevel) continue;
-      LOGGER.debug(
-        `you changed ${oldSkill.name} from ${oldSkill.level} to ${newLevel}`,
-      );
-      updates.push({ _id: oldSkill.id, "system.level": newLevel });
-    }
-    if (updates.length === 0) return;
-
-    await this.actor.updateEmbeddedDocuments("Item", updates);
-    SystemUtils.DisplayMessage(
-      "notify",
-      `${updates.length} ${SystemUtils.Localize("CPR.mookSheet.skills.updated")}`,
-    );
+    return runMookSkillWizard(this);
   }
 
-  /**
-   * Called when a user clicks on the mook name in the sheet. Pops up a dialog to edit the name.
-   *
-   * @async
-   * @callback
-   * @private
-   * @returns null
-   */
   async _changeMookName() {
-    // Show "Mook Name" dialog.
-    const dialogData = await cprFormPrompt({
-      data: { name: this.actor.name },
-      title: SystemUtils.Localize("CPR.mookSheet.dialog.modNameTitle"),
-      template: `systems/${game.system.id}/templates/dialog/cpr-mook-name-prompt.hbs`,
-    });
-    if (!dialogData) {
-      return;
-    }
-    if (!this.actor.isToken) {
-      await this.actor.update(dialogData);
-    } else {
-      await this.token.update(dialogData);
-      await this.actor.update(dialogData);
-    }
+    return promptChangeMookName(this);
   }
 
   async _handleKeyPress(event) {
-    if (event.key !== "Delete" && event.keyCode !== 46) return;
-
-    LOGGER.debug("DEL key was pressed");
-    const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
-    const item = this.actor.getOwnedItem(itemId);
-    if (!item) return;
-
-    switch (item.type) {
-      case "skill": {
-        await item.setSkillLevel(0);
-        break;
-      }
-      case "cyberware": {
-        if (item.system.core === true) {
-          SystemUtils.DisplayMessage(
-            "error",
-            SystemUtils.Localize("CPR.messages.cannotDeleteCoreCyberware"),
-          );
-        } else {
-          const foundationalId = SystemUtils.GetEventDatum(
-            event,
-            "data-foundational-id",
-          );
-          const dialogTitle = SystemUtils.Localize(
-            "CPR.dialog.removeCyberware.title",
-          );
-          const dialogMessage = `${SystemUtils.Localize(
-            "CPR.dialog.removeCyberware.text",
-          )} ${item.name}?`;
-
-          const confirmRemove = await cprConfirm(dialogMessage, {
-            title: dialogTitle,
-          });
-          if (!confirmRemove) return;
-
-          await this.actor.uninstallCyberware(itemId, foundationalId, true);
-          await this._deleteOwnedItem(item, true);
-        }
-        break;
-      }
-      default: {
-        await this._deleteOwnedItem(item);
-        break;
-      }
-    }
+    return handleMookKeyPress(this, event);
   }
 
   async _handleInstallAction(event) {
-    const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
-    const item = this.actor.getOwnedItem(itemId);
-    if (!item) return;
-    if (event.shiftKey) {
-      if (item.type === "cyberware") {
-        if (item.system.core === true) {
-          SystemUtils.DisplayMessage(
-            "error",
-            SystemUtils.Localize("CPR.messages.cannotDeleteCoreCyberware"),
-          );
-        } else if (item.system.isInstalled === false) {
-          await this.actor.installCyberware(itemId);
-        } else {
-          const foundationalId = SystemUtils.GetEventDatum(
-            event,
-            "data-foundational-id",
-          );
-          const dialogTitle = SystemUtils.Localize(
-            "CPR.dialog.removeCyberware.title",
-          );
-          const dialogMessage = `${SystemUtils.Localize(
-            "CPR.dialog.removeCyberware.text",
-          )} ${item.name}?`;
-
-          // Show confirmation dialog.
-          const confirmRemove = await cprConfirm(dialogMessage, {
-            title: dialogTitle,
-          });
-          if (!confirmRemove) return;
-
-          await this.actor.uninstallCyberware(itemId, foundationalId, true);
-        }
-      }
-    }
+    return handleMookInstallAction(this, event);
   }
 }

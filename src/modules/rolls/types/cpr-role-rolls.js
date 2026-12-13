@@ -1,11 +1,12 @@
-import * as CPRRollDialogs from "../../dialog/cpr-roll-dialog.js";
+import { CPRRollDialog } from "../../dialog/cpr-roll-dialog.js";
+import { CPRRoleRollDialog } from "../../dialog/cpr-role-roll-dialog.js";
 import { CPRRoll } from "../cpr-base-roll.js";
 
 /**
  * Role ability roll: Role + Skill + STAT + 1d10.
  */
 export class CPRRoleRoll extends CPRRoll {
-  static DIALOG_CLASS = CPRRollDialogs.CPRRoleRollDialog;
+  static DIALOG_CLASS = CPRRoleRollDialog;
 
   static create(
     roleName,
@@ -47,7 +48,7 @@ export class CPRRoleRoll extends CPRRoll {
  * Netrunner interface roll.
  */
 export class CPRInterfaceRoll extends CPRRoleRoll {
-  static DIALOG_CLASS = CPRRollDialogs.CPRRollDialog;
+  static DIALOG_CLASS = CPRRollDialog;
 
   static create(
     rollType,

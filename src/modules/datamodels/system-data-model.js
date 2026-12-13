@@ -45,11 +45,13 @@ export default class CPRSystemDataModel extends foundry.abstract.DataModel {
   static _immiscible = new Set([
     "length",
     "mixed",
+    "mixins",
     "name",
     "prototype",
     "migrateData",
     "defineSchema",
     "mixinName",
+    "_schemaTemplates",
   ]);
 
   /* -------------------------------------------- */
@@ -60,7 +62,7 @@ export default class CPRSystemDataModel extends foundry.abstract.DataModel {
     for (const template of this._schemaTemplates) {
       if (!template.defineSchema) {
         throw new Error(
-          `Invalid CPR template mixin ${template} defined on class ${this.constructor}`,
+          `Invalid CPR template mixin ${template} defined on class ${this.name}`,
         );
       }
       this.mergeSchema(schema, template.defineSchema(...args));
@@ -145,9 +147,11 @@ export default class CPRSystemDataModel extends foundry.abstract.DataModel {
       }
     }
 
-    // Define mixinNames on the base class.
+    // Define mixinNames on the base class, preserving inherited mixins on chained calls.
+    const existingMixins = Array.isArray(this.mixins) ? this.mixins : [];
+    const mergedMixins = [...new Set([...existingMixins, ...mixinNames])];
     Object.defineProperty(CombinedCPRModel, "mixins", {
-      value: Object.seal(mixinNames),
+      value: Object.seal(mergedMixins),
       writable: false,
       configurable: false,
     });

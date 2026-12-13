@@ -58,10 +58,24 @@ export async function uninstallCyberdeckPrograms(cyberdeck, programs) {
 
 export async function rezCyberdeckProgram(cyberdeck, program, callingToken) {
   const programClass = program.system.class;
-  await program.setRezzed();
   if (programClass === "blackice") {
-    await rezBlackIceToken(cyberdeck, program, callingToken);
+    // Prevent re-rezzing an already active Black ICE token (which would spawn a
+    // duplicate and orphan the previous token).
+    const cprFlags = program.flags?.[game.system.id];
+    const existingScene = cprFlags?.sceneId
+      ? game.scenes.get(cprFlags.sceneId)
+      : null;
+    if (
+      program.system.isRezzed &&
+      cprFlags?.biTokenId &&
+      existingScene?.tokens?.has(cprFlags.biTokenId)
+    ) {
+      return;
+    }
+    const spawned = await rezBlackIceToken(cyberdeck, program, callingToken);
+    if (!spawned) return;
   }
+  await program.setRezzed();
 }
 
 export async function derezCyberdeckProgram(program) {

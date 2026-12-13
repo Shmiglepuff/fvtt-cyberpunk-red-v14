@@ -13,6 +13,10 @@ import UpdateMedtechRole from "../../src/modules/system/migrate/scripts/038-upda
 import SplitPacks from "../../src/modules/system/migrate/scripts/039-split-packs.js";
 import { relinkDlcString } from "../../src/modules/system/migrate/scripts/046-relink-dlc-content.js";
 import { classifyMigration } from "../../src/modules/system/migrate/data-model-version.js";
+import { applyRedModifier } from "../../src/modules/rolls/die/die-red-modifier.js";
+import { FormatSourceDisplay } from "../../src/modules/utils/system/i18n-text-utils.js";
+import { canStackOnto } from "../../src/modules/actor/blocks/actor-stacking.js";
+import Effects from "../../src/modules/item/mixins/cpr-effects.js";
 
 describe("Audit & v14 Refactor Regression Guards", () => {
   beforeEach(() => {
@@ -268,37 +272,316 @@ describe("Audit & v14 Refactor Regression Guards", () => {
     expect(doc.system.abilities).toEqual(snapshot);
   });
 
-  it("updates Foundry v14 TableResult.documentUuid in 039-split-packs", async () => {
+  it("updates Foundry v14 TableResult.documentUuid in batched 039-split-packs", async () => {
     const script = new SplitPacks();
-    const update = vi.fn();
+    const updateEmbeddedDocuments = vi.fn();
     const table = {
       results: [
         {
+          id: "res1",
           documentUuid:
             "Compendium.cyberpunk-red-core.old_pack.Item.wIMBD44ZU3iJ6jNI",
           img: "systems/cyberpunk-red-core/icons/compendium/black-chrome/arasaka-fire.svg",
-          update,
         },
       ],
+      updateEmbeddedDocuments,
     };
 
     await script._updateTableResult(table);
-    expect(update).toHaveBeenCalledExactlyOnceWith({
-      documentUuid:
-        "Compendium.cyberpunk-red-core.black-chrome_ammo.Item.wIMBD44ZU3iJ6jNI",
-      img: "systems/cyberpunk-red-core/icons/black-chrome/ammo/arasaka-fire.svg",
-    });
+    expect(updateEmbeddedDocuments).toHaveBeenCalledExactlyOnceWith(
+      "TableResult",
+      [
+        {
+          _id: "res1",
+          documentUuid:
+            "Compendium.cyberpunk-red-core.black-chrome_ammo.Item.wIMBD44ZU3iJ6jNI",
+          img: "systems/cyberpunk-red-core/icons/black-chrome/ammo/arasaka_fire.svg",
+        },
+      ],
+      { noHook: true },
+    );
   });
 
-  it("relinks DLC icon paths in single-pass regex in 046-relink-dlc-content", () => {
+  it("relinks DLC icon paths (including post-040 SVG targets) in 046-relink-dlc-content", () => {
     const html =
       '<img src="systems/cyberpunk-red-core/icons/compendium/black-chrome/arasaka-fire.svg">' +
+      '<img src="systems/cyberpunk-red-core/icons/compendium/ammo/pistolheavy_armorpiercing.png">' +
       " @UUID[Compendium.cyberpunk-red-core.core_weapons-branded.Item.abc]";
     const out = relinkDlcString(html);
     expect(out).toContain(
-      "systems/cyberpunk-red-core/icons/black-chrome/ammo/arasaka-fire.svg",
+      "systems/cyberpunk-red-core/icons/black-chrome/ammo/arasaka_fire.svg",
+    );
+    expect(out).toContain(
+      "systems/cyberpunk-red-core/icons/compendium/ammo/pistolheavy_armorpiercing.svg",
     );
     expect(out).toContain("cyberpunk-red-core.dlc_weapons");
+  });
+
+  it("discards orphaned cprBonus dice in CPRDie#reroll when the parent die is rerolled", async () => {
+    const prevDice = globalThis.foundry.dice;
+    class FakeDie {
+      static MODIFIERS = {};
+
+      constructor(termData = {}) {
+        this.faces = termData.faces ?? 10;
+        this.modifiers = termData.modifiers ?? [];
+        this.results = termData.results ?? [];
+      }
+
+      async reroll() {
+        // Simulate rerolling the active natural-1 parent die (index 0)
+        this.results[0].active = false;
+        this.results[0].rerolled = true;
+        this.results.push({ result: 6, active: true });
+      }
+    }
+    globalThis.foundry.dice = { terms: { Die: FakeDie } };
+    try {
+      const { default: CPRDie } = await import(
+        "../../src/modules/rolls/cpr-die-extended.js"
+      );
+      const die = new CPRDie({
+        faces: 10,
+        modifiers: ["red"],
+        results: [
+          { result: 1, active: true, cprProcessed: true },
+          {
+            result: 8,
+            count: -8,
+            active: true,
+            cprBonus: true,
+            cprFailure: true,
+            cprParentIndex: 0,
+          },
+        ],
+      });
+      await die.reroll("r1");
+      expect(die.results[0].active).toBe(false);
+      // Child penalty die linked to rerolled parent must stay inactive & discarded
+      expect(die.results[1].active).toBe(false);
+      expect(die.results[1].discarded).toBe(true);
+      expect(die.results[2].active).toBe(true);
+    } finally {
+      globalThis.foundry.dice = prevDice;
+    }
+  });
+
+  it("preserves singleShotFormula across setAutofire/unsetAutofire and clamps autofireMultiplier", async () => {
+    const prevDice = globalThis.foundry.dice;
+    class FakeRoll {
+      constructor(formula, data = {}, options = {}) {
+        this._formula = formula;
+        this.data = data;
+        this.options = options;
+        this.terms = FakeRoll.parse(formula);
+        this._evaluated = false;
+      }
+
+      get formula() {
+        return this._formula;
+      }
+
+      static replaceFormulaData(formula) {
+        return formula;
+      }
+
+      static parse(formula) {
+        return [{ formula }];
+      }
+
+      static getFormula(terms) {
+        return terms.map((t) => t.formula).join("");
+      }
+    }
+    globalThis.foundry.dice = { Roll: FakeRoll };
+    globalThis.game.settings = { get: () => false };
+    globalThis.game.user = { targets: [] };
+    globalThis.canvas = { tokens: { controlled: [] } };
+    try {
+      const { CPRDamageRoll } = await import(
+        "../../src/modules/rolls/types/cpr-damage-roll.js"
+      );
+      const roll = CPRDamageRoll.create("Assault Rifle", "5d6", "assaultRifle");
+      expect(roll.singleShotFormula).toBe("5d6");
+      expect(roll.baseDamageFormula).toBe("5d6");
+
+      roll.setAutofire();
+      expect(roll.isAutofire).toBe(true);
+      expect(roll.baseDamageFormula).toBe("2d6");
+      expect(roll.singleShotFormula).toBe("5d6");
+
+      roll.configureAutofire(99, 4);
+      roll.initialRoll = 7;
+      expect(roll._computeBase()).toBe(28); // 7 * clamped(99 -> 4)
+      expect(roll.autofireMultiplier).toBe(4);
+
+      roll.unsetAutofire();
+      expect(roll.isAutofire).toBe(false);
+      expect(roll.baseDamageFormula).toBe("5d6");
+      expect(roll.formula).toBe("5d6dmg");
+    } finally {
+      globalThis.foundry.dice = prevDice;
+    }
+  });
+
+  it("defines lifepath.languages in template.json and localizes non-English skills in DerivedStatsSchema#isHardened", async () => {
+    const fs = await import("node:fs");
+    const templateJson = JSON.parse(
+      fs.readFileSync(
+        new URL("../../src/template.json", import.meta.url),
+        "utf8",
+      ),
+    );
+    expect(templateJson.Actor.htmlFields).toContain("lifepath.languages");
+
+    const prevAbstract = globalThis.foundry.abstract;
+    globalThis.foundry.abstract = {
+      TypeDataModel: class {},
+      DataModel: class {
+        // eslint-disable-next-line class-methods-use-this
+        validate() {}
+      },
+    };
+    globalThis.game.i18n = {
+      localize: (key) =>
+        key === "CPR.global.itemType.skill.handgun" ? "Пистолеты" : key,
+      format: (key, data = {}) =>
+        `${key}:${JSON.stringify(data)}`,
+    };
+    try {
+      const { default: DerivedStatsSchema } = await import(
+        "../../src/modules/datamodels/actor/components/derivedStats-schema.js"
+      );
+      const schema = Object.create(DerivedStatsSchema.prototype);
+      const handgunSkill = {
+        type: "skill",
+        name: "Handgun",
+        system: { skillType: "generic", category: "rangedweaponSkills" },
+      };
+      const actor = {
+        items: [handgunSkill],
+        itemTypes: { skill: [handgunSkill], weapon: [], role: [] },
+        system: {
+          stats: {
+            ref: { value: 6 },
+            will: { value: 5 },
+            body: { value: 5 },
+            dex: { value: 5 },
+            move: { value: 5 },
+          },
+          skills: {
+            evasion: { level: 2, stat: 5, mods: 0 },
+            handgun: { level: 9, stat: 6, mods: 0 },
+          },
+          weapons: { available: [] },
+        },
+      };
+      schema.parent = { parent: actor };
+      const hardened = schema.isHardened;
+      expect(hardened.value).toBe(true);
+      expect(hardened.reasons.some((r) => r.includes("Пистолеты"))).toBe(true);
+    } finally {
+      globalThis.foundry.abstract = prevAbstract;
+    }
+  });
+
+  it("suppresses natural-1 implosion in applyRedModifier when cprIgnoreCritFail is set (Solo Fumble Recovery)", async () => {
+    const makeDie = (ignoreCritFail) => {
+      const rollSpy = vi.fn(async () => {
+        const extra = { result: 7, active: true };
+        die.results.push(extra);
+        return extra;
+      });
+      const die = {
+        faces: 10,
+        options: { cprIgnoreCritFail: ignoreCritFail },
+        results: [{ result: 1, active: true }],
+        roll: rollSpy,
+      };
+      return die;
+    };
+
+    const normalDie = makeDie(false);
+    await applyRedModifier(normalDie, "red");
+    expect(normalDie.roll).toHaveBeenCalledTimes(1);
+    expect(normalDie.results).toHaveLength(2);
+    expect(normalDie.results[1].cprFailure).toBe(true);
+    expect(normalDie.results[1].count).toBe(-7);
+
+    const fumbleRecoveryDie = makeDie(true);
+    await applyRedModifier(fumbleRecoveryDie, "red");
+    expect(fumbleRecoveryDie.roll).not.toHaveBeenCalled();
+    expect(fumbleRecoveryDie.results).toHaveLength(1);
+  });
+
+  it("escapes HTML in FormatSourceDisplay tooltips and entity-decoded tags in TextUtils.stripHTML", () => {
+    globalThis.game.i18n.format = (_key, { book, page }) =>
+      `${book} pg. ${page}`;
+    const display = FormatSourceDisplay([
+      { book: "Core", page: 10 },
+      { book: '<img src=x onerror="alert(1)">', page: 42 },
+    ]);
+    expect(display.sourceTooltip).not.toContain("<img");
+    expect(display.sourceTooltip).toContain("&lt;img");
+
+    const stripped = TextUtils.stripHTML(
+      "&lt;script&gt;alert(1)&lt;/script&gt;Safe",
+    );
+    expect(stripped).not.toContain("<script>");
+    expect(stripped).toContain("&lt;script&gt;");
+  });
+
+  it("blocks stacking plain item data carrying installedItems.list or cprInstallTree", () => {
+    const plainBase = { name: "Ammo", system: { installedItems: { list: [] } } };
+    const withInstalledList = {
+      name: "Ammo",
+      system: { installedItems: { list: ["upg1"] } },
+    };
+    const withInstallTree = {
+      name: "Ammo",
+      system: {},
+      flags: { "cyberpunk-red-core": { cprInstallTree: [{ name: "Scope" }] } },
+    };
+
+    expect(canStackOnto(["stackable"], plainBase, plainBase)).toBe(true);
+    expect(
+      canStackOnto(["stackable", "upgradable"], plainBase, withInstalledList),
+    ).toBe(false);
+    expect(canStackOnto(["stackable"], plainBase, withInstallTree)).toBe(false);
+    expect(canStackOnto(["stackable"], withInstalledList, plainBase)).toBe(
+      false,
+    );
+  });
+
+  it("evaluates non-clothing itemUpgrade suppression against its host and allows installed usage", () => {
+    const host = {
+      id: "w1",
+      type: "weapon",
+      system: { equipped: "owned", installedItems: { list: ["u1"] } },
+    };
+    const item = {
+      id: "u1",
+      type: "itemUpgrade",
+      system: { type: "weapon", usage: "equipped", installedIn: ["w1"] },
+      actor: { items: [host], getOwnedItem: (id) => (id === "w1" ? host : null) },
+    };
+    Effects.call(item);
+
+    expect(item.getAllowedUsage()).toContain("installed");
+    expect(item.areEffectsSuppressed()).toBe(true);
+    host.system.equipped = "carried";
+    expect(item.areEffectsSuppressed()).toBe(true);
+    host.system.equipped = "equipped";
+    expect(item.areEffectsSuppressed()).toBe(false);
+
+    item.system.usage = "carried";
+    host.system.equipped = "carried";
+    expect(item.areEffectsSuppressed()).toBe(false);
+    host.system.equipped = "owned";
+    expect(item.areEffectsSuppressed()).toBe(true);
+
+    item.system.usage = "installed";
+    expect(item.areEffectsSuppressed()).toBe(false);
   });
 
   it("detects lost-stamp worlds with scenes or world packs as needing migration", () => {

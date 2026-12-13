@@ -62,7 +62,8 @@ export function createCyberdeckProgramRoll(cyberdeck, actor, extraData = {}) {
   const statName = SystemUtils.Localize(
     `CPR.global.blackIce.stats.${executionType}`,
   );
-  const damageFormula = program.system.damage.standard;
+  const damageFormula =
+    program.system.damage.standard || program.system.damage.blackIce || "1d6";
 
   let cprRoll;
   switch (executionType) {
@@ -132,6 +133,11 @@ export function createCyberdeckInterfaceRoll(cyberdeck, actor, rollInfo = {}) {
       break;
     case "defense":
       rollTitle = SystemUtils.Localize("CPR.global.generic.defense");
+      break;
+    case "perception_net":
+      rollTitle = SystemUtils.Localize(
+        CPR.interfaceAbilities.perception ?? "CPR.effectSheet.netrun.perception",
+      );
       break;
     default:
       rollTitle = SystemUtils.Localize(CPR.interfaceAbilities[interfaceAbility]);

@@ -28,46 +28,34 @@ export async function manageCharacterEffect(sheet, event) {
   }
 }
 
+/**
+ * Toggle "show favorites only" for a skill category by mutating
+ * `sheet.collapsedSections` directly and performing a single clean re-render.
+ *
+ * @param {CPRCharacterActorSheet} sheet
+ * @param {Event} event
+ */
 export function toggleCharacterSectionVisibility(sheet, event) {
-  const collapsibleElement = event.currentTarget?.closest(".collapsible");
-  if (!collapsibleElement) return;
-  const skillCategory = event.currentTarget.id.replace("-showFavorites", "");
-  const categoryTarget = collapsibleElement.querySelector(
-    `#${CSS.escape(skillCategory)}`,
-  );
+  const sectionKey =
+    event.currentTarget?.dataset?.sectionId || event.currentTarget?.id;
+  if (!sectionKey) return;
 
-  if (
-    collapsibleElement.querySelector(".collapse-icon")?.classList.contains("hide")
-  ) {
-    categoryTarget?.click();
-  }
-  collapsibleElement
-    .querySelectorAll(".show-favorites, .hide-favorites")
-    .forEach((el) => el.classList.toggle("hide"));
+  const categoryKey = sectionKey.replace(/-showFavorites$/, "");
+  const isShowingFavoritesOnly = sheet.collapsedSections.includes(sectionKey);
 
-  const itemOrderedList = collapsibleElement.querySelector(":scope > ol");
-  const itemList = itemOrderedList
-    ? Array.from(itemOrderedList.children).filter((c) => c.tagName === "LI")
-    : [];
-  for (const lineItem of itemList) {
-    if (
-      lineItem.classList.contains("item") &&
-      lineItem.classList.contains("favorite")
-    ) {
-      lineItem.classList.toggle("hide");
-    }
-  }
-
-  if (
-    collapsibleElement.querySelector(".show-favorites")?.classList.contains("hide")
-  ) {
-    if (!sheet.collapsedSections.includes(event.currentTarget.id)) {
-      sheet.collapsedSections.push(event.currentTarget.id);
-    }
-  } else {
+  if (isShowingFavoritesOnly) {
+    // Turning favorites-only off: remove the favorites key and expand the section cleanly.
     sheet.collapsedSections = sheet.collapsedSections.filter(
-      (sectionName) => sectionName !== event.currentTarget.id,
+      (name) => name !== sectionKey && name !== categoryKey,
     );
-    categoryTarget?.click();
+  } else {
+    // Turning favorites-only on: ensure the category is collapsed (hiding non-favorites)
+    // and mark the favorites key so favorite rows stay visible.
+    if (!sheet.collapsedSections.includes(categoryKey)) {
+      sheet.collapsedSections.push(categoryKey);
+    }
+    sheet.collapsedSections.push(sectionKey);
   }
+
+  sheet.render();
 }

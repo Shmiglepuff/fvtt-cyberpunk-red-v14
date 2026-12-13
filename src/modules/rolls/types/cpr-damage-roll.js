@@ -54,6 +54,7 @@ export class CPRDamageRoll extends CPRRoll {
     const cprState = {
       die,
       baseDamageFormula: resolvedFormula,
+      singleShotFormula: resolvedFormula,
       critConfig: { ...critConfig },
       mods: [],
       rollTitle,
@@ -105,14 +106,15 @@ export class CPRDamageRoll extends CPRRoll {
   }
 
   _computeBase() {
-    this.autofireMultiplier = Math.min(
-      this.autofireMultiplier,
-      this.autofireMultiplierMax,
-    );
-    const base = this.isAutofire
-      ? this.initialRoll * this.autofireMultiplier
-      : this._diceTotal();
-    return base + this.totalMods();
+    if (this.isAutofire) {
+      const maxMult = Math.max(1, Number(this.autofireMultiplierMax) || 1);
+      const rawMult = Number(this.autofireMultiplier);
+      this.autofireMultiplier = Number.isFinite(rawMult)
+        ? Math.max(1, Math.min(Math.floor(rawMult), maxMult))
+        : 1;
+      return this.initialRoll * this.autofireMultiplier + this.totalMods();
+    }
+    return this._diceTotal() + this.totalMods();
   }
 
   // eslint-disable-next-line class-methods-use-this
@@ -126,6 +128,9 @@ export class CPRDamageRoll extends CPRRoll {
   }
 
   setAutofire() {
+    if (!this.singleShotFormula) {
+      this.singleShotFormula = this.baseDamageFormula;
+    }
     this.isAutofire = true;
     const autofireFormula = CPRRoll.appendDieModifier(
       "2d6",
@@ -138,18 +143,37 @@ export class CPRDamageRoll extends CPRRoll {
     this._evaluated = false;
   }
 
+  unsetAutofire() {
+    this.isAutofire = false;
+    const restored = this.singleShotFormula || this.baseDamageFormula;
+    const die = CPRRoll.dieOf(restored);
+    const faces = Number.parseInt(die.replace(/d/i, ""), 10) || 6;
+    const evalFormula = CPRRoll.appendDieModifier(
+      restored,
+      CPRDamageRoll.dmgModifier(this.critConfig ?? {}, faces),
+    );
+    this.terms = this.constructor.parse(evalFormula, this.data);
+    this._formula = this.constructor.getFormula(this.terms);
+    this.baseDamageFormula = restored;
+    this.die = die;
+    this._evaluated = false;
+  }
+
   configureAutofire(
     autofireMultiplier,
     autofireMultiplierMax = 0,
     ammoOverride,
   ) {
-    this.autofireMultiplier = autofireMultiplier;
+    this.autofireMultiplier = Math.max(1, Number(autofireMultiplier) || 1);
     if (ammoOverride?.mode === "set") {
-      this.autofireMultiplierMax = ammoOverride.value;
+      this.autofireMultiplierMax = Math.max(1, Number(ammoOverride.value) || 1);
     } else if (ammoOverride?.mode === "modify") {
+      const minBound = Number.isFinite(Number(ammoOverride.minimum))
+        ? Number(ammoOverride.minimum)
+        : 1;
       this.autofireMultiplierMax = Math.max(
-        autofireMultiplierMax + ammoOverride.value,
-        ammoOverride.minimum,
+        (Number(autofireMultiplierMax) || 0) + (Number(ammoOverride.value) || 0),
+        minBound,
       );
     } else if (autofireMultiplierMax > this.autofireMultiplierMax) {
       this.autofireMultiplierMax = autofireMultiplierMax;

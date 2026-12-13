@@ -2,6 +2,7 @@ import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import CPRSheetUtils from "../../utils/SheetUtils.js";
 import renderInstalledTree from "../../utils/cpr-installed-tree.js";
+import { ContainerUtils } from "../../item/mixins/cpr-container.js";
 import { isShopMode, toResultRow } from "./browser-formatting.js";
 
 /**
@@ -156,11 +157,31 @@ function onDragStart(event) {
   );
 }
 
-function onInstalledNameClick(event) {
+async function onInstalledNameClick(event) {
   const name = event.target.closest(".cpr-browser-installed .item-view");
   if (!name) return;
   const { itemId } = name.closest("[data-item-id]")?.dataset ?? {};
-  if (itemId) game.items.get(itemId)?.sheet?.render({ force: true });
+  if (!itemId) return;
+
+  const worldItem = game.items.get(itemId);
+  if (worldItem) {
+    worldItem.sheet?.render({ force: true, editable: !isShopMode() });
+    return;
+  }
+
+  // Compendium containers store installed children in their `cprInstallTree` flag.
+  const parentRow = name.closest(".cpr-browser-row[data-uuid]");
+  const parentUuid = parentRow?.dataset?.uuid;
+  if (!parentUuid) return;
+  const parentDoc = await foundry.utils.fromUuid(parentUuid).catch(() => null);
+  if (!parentDoc || typeof parentDoc.flattenInstallTree !== "function") return;
+  const tree = ContainerUtils.getInstallTreeFlag(parentDoc);
+  const childData = parentDoc
+    .flattenInstallTree(tree)
+    .find((entry) => entry._id === itemId);
+  if (!childData) return;
+  const syntheticItem = new CONFIG.Item.documentClass(childData);
+  syntheticItem.sheet?.render({ force: true, editable: false });
 }
 
 function onGroupHeaderClick(browser, event) {
@@ -174,7 +195,11 @@ function onGroupHeaderClick(browser, event) {
   header.querySelector("i")?.classList.toggle("fa-flip-vertical", collapsed);
 
   let sibling = header.nextElementSibling;
-  while (sibling && !sibling.classList.contains("cpr-browser-group-header")) {
+  while (
+    sibling &&
+    !sibling.classList.contains("cpr-browser-group-header") &&
+    !sibling.classList.contains("cpr-browser-scroll-sentinel")
+  ) {
     sibling.classList.toggle("cpr-browser-hidden", collapsed);
     sibling = sibling.nextElementSibling;
   }

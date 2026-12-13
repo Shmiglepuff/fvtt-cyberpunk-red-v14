@@ -13,7 +13,7 @@ export default function registerActorItemHelpers() {
   Handlebars.registerHelper("cprGetOwnedItem", (actor, itemId) => {
     if (!itemId) return undefined;
     if (!actor) {
-      return game.items.get(itemId) ?? fromUuidSync(itemId);
+      return game.items.get(itemId) ?? foundry.utils.fromUuidSync(itemId);
     }
     return actor.getOwnedItem(itemId);
   });

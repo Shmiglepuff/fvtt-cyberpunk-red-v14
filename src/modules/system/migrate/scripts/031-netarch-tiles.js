@@ -9,13 +9,18 @@ export default class NetarchTilesMigration extends BaseMigrationScript {
     const scenes = game.scenes.contents;
 
     for (const scene of scenes) {
-      const tiles = scene.tiles.contents;
-      for (const tile of tiles) {
-        const { src } = tile.texture;
+      const updates = [];
+      for (const tile of scene.tiles.contents) {
+        const { src } = tile.texture ?? {};
         if (src?.includes(`systems/${game.system.id}/tiles/netarch`)) {
-          const newSrc = src.replace(/PNG/, "WebP").replace(/.png/, ".webp");
-          tile.update({ "texture.src": newSrc });
+          const newSrc = src.replace(/PNG/, "WebP").replace(/\.png$/i, ".webp");
+          if (newSrc !== src) {
+            updates.push({ _id: tile.id, "texture.src": newSrc });
+          }
         }
+      }
+      if (updates.length > 0) {
+        await scene.updateEmbeddedDocuments("Tile", updates, { noHook: true });
       }
     }
   }

@@ -12,12 +12,13 @@ const VALID_ROLL_TYPES = new Set([
 const FIRE_MODES = new Set(["aimed", "autofire", "suppressive"]);
 
 export default class CPRMacro {
-  static async rollItemMacro(
-    itemName,
-    extraRollArgs = { skipPrompt: false, rollType: "attack" },
-  ) {
+  static async rollItemMacro(itemName, extraRollArgs = {}) {
     const speaker = ChatMessage.getSpeaker();
-    const extraData = { ...extraRollArgs };
+    const extraData = {
+      skipPrompt: false,
+      rollType: "attack",
+      ...extraRollArgs,
+    };
     let actor = speaker.token ? game.actors.tokens[speaker.token] : null;
     if (!actor && speaker.actor) actor = game.actors.get(speaker.actor);
     if (!actor) {
@@ -66,6 +67,13 @@ export default class CPRMacro {
     }
 
     let cprRoll = item.createRoll(rollType, actor, extraData);
+    if (!cprRoll) {
+      SystemUtils.DisplayMessage(
+        "warn",
+        `[${actor.name}] ${SystemUtils.Localize("CPR.macro.invalidRollType")} ${rollType}`,
+      );
+      return;
+    }
     const event = { ctrlKey: false, type: "macro" };
 
     const isFireMode = FIRE_MODES.has(rollType);
@@ -92,8 +100,12 @@ export default class CPRMacro {
 
       cprRoll = await item.confirmRoll(cprRoll);
       await cprRoll.roll();
-      cprRoll.entityData = { ...speaker, item: item.id };
-      CPRChat.RenderRollCard(cprRoll);
+      cprRoll.entityData = {
+        ...speaker,
+        item: item.id,
+        tokens: SystemUtils.getUserTargetedOrSelected("targeted"),
+      };
+      await CPRChat.RenderRollCard(cprRoll);
     } finally {
       await restoreFlag();
     }

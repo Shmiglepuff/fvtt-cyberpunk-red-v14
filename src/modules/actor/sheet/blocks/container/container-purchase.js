@@ -17,17 +17,13 @@ export async function purchaseContainerItem(sheet, item, all) {
     return;
   }
 
-  let { tradePartnerId } = sheet;
-  if (tradePartnerId === undefined || tradePartnerId === "") {
-    if (!game.user.isGM && game.user.character) {
-      tradePartnerId = game.user.character._id;
-    } else {
-      SystemUtils.DisplayMessage(
-        "warn",
-        SystemUtils.Localize("CPR.messages.tradeWithWarn"),
-      );
-      return;
-    }
+  let tradePartnerId = sheet.tradePartnerId ?? game.user.character?.id ?? "";
+  if (!tradePartnerId) {
+    SystemUtils.DisplayMessage(
+      "warn",
+      SystemUtils.Localize("CPR.messages.tradeWithWarn"),
+    );
+    return;
   }
 
   if (!sheet.actor.isOwner) {
@@ -104,7 +100,17 @@ export async function purchaseContainerItem(sheet, item, all) {
     await item.uninstall({ skipDialog: true });
   }
 
-  const transferredItemData = foundry.utils.duplicate(item);
+  const transferredItemData = item.toObject();
+  delete transferredItemData._id;
+  if (SystemUtils.hasMixin(item.type, "equippable")) {
+    transferredItemData.system.equipped = "owned";
+  }
+  if ("isInstalled" in (transferredItemData.system ?? {})) {
+    transferredItemData.system.isInstalled = false;
+  }
+  if ("installedIn" in (transferredItemData.system ?? {})) {
+    transferredItemData.system.installedIn = [];
+  }
   if (!all) {
     transferredItemData.system.amount = purchaseAmount;
   }

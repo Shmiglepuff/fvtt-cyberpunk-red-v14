@@ -1,8 +1,8 @@
 <div class="collapsible">
   {{!-- Skill List Headers --}}
-  <li class="items-header flexrow collapsible">
+  <li class="items-header flexrow">
     <span class="item-name text-padding-left-smallest expand-button"
-          id="skillTab-{{category}}"
+          data-section-id="skillTab-{{category}}"
           data-tooltip="{{localize "CPR.actorSheets.commonActions.toggleCategoryPinned"}}">
       {{localize (cprFindConfigValue "skillCategories" category)}}
       {{#if (cprListContains sheet.options.collapsedSections (cprGeneratePartial "skillTab-VAR" category)) }}
@@ -23,17 +23,22 @@
       {{localize "CPR.characterSheet.rightPanke.skills.base"}}
     </span>
     <span class="item-detail skill-favorite text-nowrap text-center toggle-section-visibility"
-          id="skillTab-{{category}}-showFavorites"
+          data-section-id="skillTab-{{category}}-showFavorites"
           data-tooltip="{{localize "CPR.characterSheet.rightPane.skills.toggleCategoryAll"}}">
-      <i class="far fa-eye show-favorites"></i>
-      <i class="far fa-eye-slash hide-favorites hide"></i>
+      {{#if (cprListContains sheet.options.collapsedSections (cprGeneratePartial "skillTab-VAR-showFavorites" category)) }}
+        <i class="far fa-eye show-favorites hide"></i>
+        <i class="far fa-eye-slash hide-favorites"></i>
+      {{else}}
+        <i class="far fa-eye show-favorites"></i>
+        <i class="far fa-eye-slash hide-favorites hide"></i>
+      {{/if}}
     </span>
   </li>
   {{!-- Skill List --}}
   <ol class="items-list">
     {{#each (cprSortCoreSkills (cprFilter actor.itemTypes.skill "system.category" category) ) as |skill s| }}
       {{#if (cprSheetContentFilter ../this.sheet.options.cprContentFilter (localize (cprGetLocalizedlNameKey skill.name "skill"))) }}
-      <li class="item flexrow{{#if skill.system.favorite }} favorite{{else }}{{#if (cprListContains ../sheet.options.collapsedSections (cprGeneratePartial "skillTab-VAR" ../category)) }} hide{{/if }}{{/if }}"
+      <li class="item flexrow{{#if skill.system.favorite }} favorite{{#if (cprListContains ../sheet.options.collapsedSections (cprGeneratePartial "skillTab-VAR-showFavorites" ../category)) }} hide{{/if}}{{else}}{{#if (cprListContains ../sheet.options.collapsedSections (cprGeneratePartial "skillTab-VAR" ../category)) }} hide{{/if}}{{/if}}"
           data-item-id="{{skill._id}}"
           data-skill-category="{{skill.system.category}}"
           draggable="true">

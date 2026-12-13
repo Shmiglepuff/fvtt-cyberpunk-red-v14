@@ -21,7 +21,7 @@ export async function showChangelog() {
 }
 
 export function downloadReport() {
-  const { error } = game.cpr.MigrationRunner;
+  const error = game.cpr?.MigrationRunner?.error ?? {};
   const date = new Date();
   const monthString = String(date.getMonth() + 1).padStart(2, "0");
   const dayString = String(date.getDate()).padStart(2, "0");

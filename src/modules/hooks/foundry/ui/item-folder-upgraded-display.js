@@ -95,7 +95,7 @@ function _renderViewOnlyItemSheet(itemId) {
 }
 
 async function _toggleInstalledVisibility(button) {
-  const itemRow = button.closest("li.item");
+  const itemRow = button.closest("li[data-entry-id]");
   const itemId = itemRow?.dataset?.entryId;
   if (!itemId) return;
 
@@ -156,6 +156,13 @@ const renderItemDirHooks = () => {
             "beforeend",
             _prepareChevron(itemId, showInstallFlag),
           );
+        } else {
+          existingToggle
+            .querySelector("i")
+            ?.classList.toggle(
+              "fa-flip-vertical",
+              Boolean(showInstallFlag?.[itemId]),
+            );
         }
         const installedListHTML = _prepareSubList(element, showInstallFlag);
         existingSubList?.remove();

@@ -9,11 +9,13 @@ import SystemUtils from "../utils/cpr-systemUtils.js";
  * @extends Combat
  */
 export default class CPRCombat extends Combat {
-  static _getInitiativeFormula(combatant, knownBestInit = null) {
+  static _getInitiativeFormula(combatant, knownBestInit = undefined) {
     const actorType = combatant?.actor?.type;
     if (actorType === "blackIce" || actorType === "demon") {
+      // `undefined` means caller didn't pre-scan; `null` means scanned and no
+      // combatant has rolled initiative yet (avoiding duplicate GetBestInit toasts).
       const bestInit =
-        knownBestInit !== null
+        knownBestInit !== undefined
           ? knownBestInit
           : CombatUtils.GetBestInit(combatant.combat);
       if (bestInit === null || bestInit === undefined) return "30";
@@ -36,6 +38,7 @@ export default class CPRCombat extends Combat {
     { formula = null, updateTurn = true, messageOptions = {} } = {},
   ) {
     const combatantIds = typeof ids === "string" ? [ids] : [...ids];
+    const rollingSet = new Set(combatantIds);
     const currentId = this.combatant ? this.combatant.id : null;
 
     // Evaluate non-net combatants first so Black ICE / Demons see the true best initiative.
@@ -55,15 +58,20 @@ export default class CPRCombat extends Combat {
 
     const updates = [];
     const rollsToRender = [];
+    // Seed bestRolled only from combatants NOT being re-rolled (and not Black ICE/Demons
+    // themselves so multiple net entities don't cascade best+1, best+2, best+3).
     let bestRolled = null;
     for (const c of this.combatants) {
+      if (rollingSet.has(c.id)) continue;
+      const t = c.actor?.type;
+      if (t === "blackIce" || t === "demon") continue;
       if (typeof c.initiative === "number" && Number.isFinite(c.initiative)) {
         bestRolled =
           bestRolled === null ? c.initiative : Math.max(bestRolled, c.initiative);
       }
     }
 
-    const processCombatant = async (id, useKnownBest) => {
+    const processCombatant = async (id, isTopInit) => {
       const combatant = this.combatants.get(id);
       const actor = combatant?.actor;
       if (!combatant || !actor) return;
@@ -80,13 +88,17 @@ export default class CPRCombat extends Combat {
         formula ??
         CPRCombat._getInitiativeFormula(
           combatant,
-          useKnownBest ? bestRolled : null,
+          isTopInit ? bestRolled : undefined,
         );
       const cprRoll = await combatant.getInitiativeRoll(initFormula);
       if (!cprRoll) return; // User cancelled initiative dialog
 
       const total = cprRoll.resultTotal;
-      if (typeof total === "number" && Number.isFinite(total)) {
+      if (
+        !isTopInit &&
+        typeof total === "number" &&
+        Number.isFinite(total)
+      ) {
         bestRolled = bestRolled === null ? total : Math.max(bestRolled, total);
       }
 
@@ -110,13 +122,14 @@ export default class CPRCombat extends Combat {
     }
 
     for (const cprRoll of rollsToRender) {
-      CPRChat.RenderRollCard(cprRoll, messageOptions);
+      await CPRChat.RenderRollCard(cprRoll, messageOptions);
     }
 
-    if (updateTurn && currentId) {
-      await this.update({
-        turn: this.turns.findIndex((t) => t.id === currentId),
-      });
+    if (updates.length > 0 && updateTurn && currentId) {
+      const nextTurn = this.turns.findIndex((t) => t.id === currentId);
+      if (nextTurn >= 0 && nextTurn !== this.turn) {
+        await this.update({ turn: nextTurn });
+      }
     }
 
     return this;

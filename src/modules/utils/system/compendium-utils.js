@@ -205,7 +205,7 @@ export async function GetFolder(
   const folderList = game.folders.filter(
     (folder) => folder.name === name && folder.type === type,
   );
-  return folderList.length === 1 && !forceCreate
+  return folderList.length > 0 && !forceCreate
     ? folderList[0]
     : Folder.create({ name, type, folder: parent });
 }

@@ -43,10 +43,10 @@ export default class LoadableSchema extends CPRSystemDataModel {
   }
 
   get loadedAmmo() {
-    return this.parent.getInstalledItems("ammo")[0];
+    return this.parent?.getInstalledItems?.("ammo")?.[0];
   }
 
   get hasAmmoLoaded() {
-    return this.parent.getInstalledItems("ammo").length > 0;
+    return (this.parent?.getInstalledItems?.("ammo")?.length ?? 0) > 0;
   }
 }

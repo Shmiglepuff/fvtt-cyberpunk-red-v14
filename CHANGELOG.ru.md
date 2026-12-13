@@ -2,6 +2,24 @@
 
 # Журнал изменений
 
+## Version 0.97.0
+
+### Третья волна глубокого аудита, исправление багов/уязвимостей, полировка под Foundry v14 и завершение блочной архитектуры
+
+- **Завершение блочной декомпозиции**: Оставшиеся 18 средних и крупных файлов (`cpr.js`, `039-split-packs.js`, `actor-armor-damage.js`, `actor-embedded-items.js`, `cpr-black-ice.js`/`cpr-black-ice-sheet.js`, `cpr-actor-sheet.js`, `sheet-item-actions.js`, `cpr-mook-sheet.js`, `cpr-active-effect-sheet.js`, `cpr-die-extended.js`, `cpr-roll-dialog.js`, `cpr-modifiers.js`, `cpr-effects.js`, `container-operations.js`, `cpr-loadable.js`, `browser-filters.js`, `cpr-browser-index.js`, `browser-cart.js`, `cpr-netarch.js`, `item-sheet-netarch.js`, `item-chips.js`) разделены на ~42 специализированных модуля; все рабочие JS-модули в `src/modules/` имеют компактную блочную структуру.
+- **Критические и серьёзные исправления (броски, бой, актёры, предметы, браузер, миграции, безопасность)**:
+  - Починена способность Соло Fumble Recovery (`ignoreCritFail` передаётся в `CPRDie` через `cprIgnoreCritFail` и реально подавляет взрыв вниз на «1») и очистка осиротевших бонусных/штрафных кубов в `CPRDie#reroll()`.
+  - Исправлены переключение автоогня в `CPRDamageRoll` (сохранение `singleShotFormula` в `setAutofire()`/`unsetAutofire()`, ограничение `autofireMultiplier` диапазоном `[1, max]`), двойной учёт `bonuses.autofire` и одиночных модификаторов прицельного выстрела в `Attackable`, дробная/отрицательная Удача в `CPRRollDialog`, а также ролевые модификаторы и штрафы брони в `CPRRoleRollDialog`.
+  - Добавлено отсутствующее поле `lifepath.languages` в `CharacterDataModel` и `template.json` (ранее сохранённые языки в Жизненном пути тихо удалялись) и исправлена локализация навыков в `DerivedStatsSchema#isHardened` для неанглийских языков.
+  - Устранена гонка инициализации нового мира (`dataModelVersion` записывается до `systemVersion`, последовательный `ensureDefaultBlackIceActor()`, проверка `activeGM`), добавлен быстрый путь валидации `DataModel.validate()` без обхода `game.packs`, исправлены 11 битых SVG-путей и фильтрация модульных журналов/таблиц в `039-split-packs`, а `046-relink-dlc-content` скомпонован с `040-ammo-icons` (удалённые `.png`-пути патронов больше не возвращаются).
+  - Исправлены абляция/откат урона с учётом апгрейдов ОБ/Щита, абляция конкретного щита (`targetArmorId`), потеря апгрейдов при стакинге обычных объектов (`installedItems.list`/`cprInstallTree`), бонусы `walk`/`run` из Active Effects, ограничение человечности, расчёт инициативы в `CPRCombat`/`CPRCombatant`, сохранение `HpSchema` REZ для Чёрного Льда и подавление Active Effects у не-одежных `itemUpgrade`.
+  - Усилена безопасность и права доступа: закрыты XSS в тултипах `FormatSourceDisplay` и `TextUtils.stripHTML`, все мутирующие обработчики листов/ActiveEffect/контекстного меню портрета закрыты проверками `isEditable`/`isOwner`/`isGM`, листы актёров переведены на Foundry v14 `_attachPartListeners`, исправлены торговля и возврат предметов в контейнерах.
+  - Исправлены сворачивание групп над sentinel в Document Browser, просмотр установленных предметов в режиме магазина, валидация числовых диапазонов, O(1)-поиск компендиумов `game.packs.get()` и перехват клавиш в полях ввода.
+- **Шаблоны, локализация, CSS и сборка**:
+  - Исправлены 17 Handlebars-шаблонов (переключатель киберимплантов моба, избранные навыки, вкладки снаряжения/ролей/эффектов/травм, листы контейнера/демона/Чёрного Льда/апгрейдов и диалоги бросков).
+  - Достигнут 100% паритет ключей и плейсхолдеров EN/RU (по 1 452 ключа; исправлен плейсхолдер `{programType}` в `ru.json`, закрыт `<p>` в `en.json`, добавлены 7 отсутствовавших ключей `CPR.*`).
+  - Добавлена поддержка веб-компонента `prose-mirror` (Foundry v14) в `foundry-overrides.css`, переменная `--cpr-text-highlight` в светлой и тёмной темах, правки в 7 CSS-файлах и защита от неверного `GITHUB_REF_NAME` в `gulpfile.mjs` и `scripts/package-release.mjs`.
+
 ## Version 0.96.0
 
 ### Вторая волна глубокого аудита, исправление регрессий и завершение блочной архитектуры

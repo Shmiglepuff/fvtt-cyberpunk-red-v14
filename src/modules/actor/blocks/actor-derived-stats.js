@@ -69,8 +69,14 @@ export function calculateDerivedStats(actor) {
   const cprData = actor.system;
   const { derivedStats } = cprData;
 
-  derivedStats.walk.value = cprData.stats.move.value * 2;
-  derivedStats.run.value = cprData.stats.move.value * 4;
+  derivedStats.walk.value = Math.max(
+    0,
+    cprData.stats.move.value * 2 + (actor.bonuses?.walk ?? 0),
+  );
+  derivedStats.run.value = Math.max(
+    0,
+    cprData.stats.move.value * 4 + (actor.bonuses?.run ?? 0),
+  );
   derivedStats.seriouslyWounded = Math.ceil(derivedStats.hp.max / 2);
 
   let basePenalty = 0;
@@ -136,7 +142,7 @@ export async function setMaxHumanity(actor) {
     "system.derivedStats.humanity.max": maxHumanity,
     "system.stats.emp.value": empValue,
   };
-  if (humanity.max === humanity.value && maxHumanity < humanity.max) {
+  if (humanity.value > maxHumanity) {
     updateData["system.derivedStats.humanity.value"] = maxHumanity;
   }
   return actor.update(updateData);

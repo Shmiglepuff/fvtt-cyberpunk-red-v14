@@ -59,7 +59,7 @@ export async function applyChatDamage(event) {
     template: `systems/${game.system.id}/templates/dialog/cpr-damage-application-prompt.hbs`,
   };
 
-  let dialogData = {
+  const makeDialogData = () => ({
     damageReductionRole: true,
     damageReductionAE: true,
     useShield: true,
@@ -67,7 +67,7 @@ export async function applyChatDamage(event) {
     allowedTypesMessage,
     allowedActors: [],
     showBrainDamageReduction,
-  };
+  });
 
   if (scope === "local") {
     const actor = resolveChatActor({
@@ -83,6 +83,7 @@ export async function applyChatDamage(event) {
       return;
     }
 
+    let dialogData = makeDialogData();
     dialogData.allowedActors.push(actor);
     if (!(event.ctrlKey || event.metaKey)) {
       dialogData = await cprFormPrompt({
@@ -118,9 +119,14 @@ export async function applyChatDamage(event) {
 
   const allowedActors = [];
   const forbiddenActors = [];
+  let unownedCount = 0;
   for (const t of tokens) {
     const actor = t?.actor;
     if (!actor) continue;
+    if (!actor.isOwner) {
+      unownedCount += 1;
+      continue;
+    }
     if (ALLOWED_DAMAGE_ACTOR_TYPES.has(actor.type)) {
       allowedActors.push(actor);
     } else {
@@ -128,23 +134,34 @@ export async function applyChatDamage(event) {
     }
   }
 
+  if (allowedActors.length === 0) {
+    SystemUtils.DisplayMessage(
+      "warn",
+      unownedCount > 0 && forbiddenActors.length === 0
+        ? SystemUtils.Localize("CPR.messages.insufficientPermissions")
+        : allowedTypesMessage,
+    );
+    return;
+  }
+
   allowedActors.sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
   forbiddenActors.sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
 
   for (let count = 0; count < allowedActors.length; count += 1) {
-    if (!dialogData) return;
+    // Fresh per-token dialogData prevents checkbox overrides bleeding across tokens.
+    let tokenDialogData = makeDialogData();
     if (!(event.ctrlKey || event.metaKey)) {
-      dialogData.count = count;
-      dialogData.allowedActors = allowedActors;
-      dialogData.forbiddenActors = forbiddenActors;
+      tokenDialogData.count = count;
+      tokenDialogData.allowedActors = allowedActors;
+      tokenDialogData.forbiddenActors = forbiddenActors;
 
-      dialogData = await cprFormPrompt({
-        data: dialogData,
+      tokenDialogData = await cprFormPrompt({
+        data: tokenDialogData,
         title: dialogOptions.title,
         template: dialogOptions.template,
       });
     }
-    if (!dialogData) return;
+    if (!tokenDialogData) return;
 
     await allowedActors[count]._applyDamage(
       totalDamage,
@@ -155,7 +172,7 @@ export async function applyChatDamage(event) {
       ignoreArmorPercent,
       ignoreBelowSP,
       damageLethal,
-      dialogData,
+      tokenDialogData,
     );
   }
 }

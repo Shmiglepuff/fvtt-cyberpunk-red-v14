@@ -29,7 +29,11 @@ export function createAttackRoll(item, type, actor) {
   ) {
     targetSkillName = "Autofire";
     skillItem = findActorSkill(actor, "Autofire");
-    if (!cprWeaponData.fireModes.suppressiveFire) {
+    const supportsMode =
+      type === CPRRolls.rollTypes.AUTOFIRE
+        ? (cprWeaponData.fireModes.autoFire ?? 0) > 0
+        : Boolean(cprWeaponData.fireModes.suppressiveFire);
+    if (!supportsMode) {
       if (
         cprWeaponData.weaponType !== "smg" &&
         cprWeaponData.weaponType !== "heavySmg" &&
@@ -111,7 +115,12 @@ export function createAttackRoll(item, type, actor) {
         weaponType,
       );
       cprRoll.addMod(aimedShotMods);
-      cprRoll.addMod(cprWeaponData.isRanged ? rangedMods : meleeMods);
+      if (cprWeaponData.isRanged) {
+        cprRoll.addMod(singleShotMods);
+        cprRoll.addMod(rangedMods);
+      } else {
+        cprRoll.addMod(meleeMods);
+      }
       break;
     }
     case CPRRolls.rollTypes.AUTOFIRE: {
@@ -123,7 +132,10 @@ export function createAttackRoll(item, type, actor) {
         skillValue,
         weaponType,
       );
-      cprRoll.addMod(autofireMods);
+      // `skillMods` already carries `bonuses.autofire` when skillSlug === "autofire".
+      if (skillSlug !== "autofire") {
+        cprRoll.addMod(autofireMods);
+      }
       cprRoll.addMod(rangedMods);
       break;
     }
@@ -197,8 +209,8 @@ export function createAttackRoll(item, type, actor) {
     ]);
   }
 
-  if (fumbleRecovery >= 1) {
-    cprRoll.wasCritical = cprRoll.wasCritSuccess;
+  if (fumbleRecovery) {
+    cprRoll.ignoreCritFail = true;
   }
 
   if (cprRoll instanceof CPRRolls.CPRAttackRoll && cprWeaponData.isRanged) {

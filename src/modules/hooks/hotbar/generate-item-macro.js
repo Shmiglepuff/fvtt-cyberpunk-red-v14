@@ -1,3 +1,5 @@
+import LOGGER from "../../utils/cpr-logger.js";
+
 const hotbarHooks = () => {
   /**
    * Translate dropped Documents into Foundry v14 hotbar macros safely.
@@ -6,10 +8,12 @@ const hotbarHooks = () => {
     if (data?.type === "Macro") return true;
     if (!data?.uuid) return true;
 
-    const document = fromUuidSync(data.uuid);
-    // Compendium drops resolve to index objects without `.system`; let Foundry
-    // handle them or bail cleanly instead of crashing.
-    if (!document || !document.uuid) return true;
+    const document = foundry.utils.fromUuidSync(data.uuid);
+    // Compendium drops resolve to lightweight index objects without `.system`
+    // (or without a full Document instance); let Foundry handle them cleanly.
+    if (!document || !document.uuid || (data.type === "Item" && !document.system)) {
+      return true;
+    }
 
     const safeUuid = JSON.stringify(document.uuid);
     let command = `foundry.applications.ui.Hotbar.toggleDocumentSheet(${safeUuid});`;
@@ -86,11 +90,18 @@ const hotbarHooks = () => {
     );
 
     if (!existing) {
-      Macro.create(macroObject, { displaySheet: false }).then((newMacro) => {
-        if (newMacro) game.user.assignHotbarMacro(newMacro, slot);
-      });
+      Macro.create(macroObject, { displaySheet: false })
+        .then((newMacro) => {
+          if (newMacro) {
+            return game.user.assignHotbarMacro(newMacro, slot);
+          }
+          return undefined;
+        })
+        .catch((err) => LOGGER.error(err));
     } else {
-      game.user.assignHotbarMacro(existing, slot);
+      Promise.resolve(game.user.assignHotbarMacro(existing, slot)).catch(
+        (err) => LOGGER.error(err),
+      );
     }
 
     return false;

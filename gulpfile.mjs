@@ -70,7 +70,9 @@ function buildGithubManifest(done) {
   try {
     const srcManifestPath = path.join(config.root, "src", "system.json");
     const manifest = JSON.parse(fs.readFileSync(srcManifestPath, "utf8"));
-    const tag = process.env.RELEASE_TAG || process.env.GITHUB_REF_NAME || "";
+    const ghRefTag =
+      process.env.GITHUB_REF_TYPE === "tag" ? process.env.GITHUB_REF_NAME : "";
+    const tag = process.env.RELEASE_TAG || ghRefTag || "";
     const version =
       process.env.RELEASE_VERSION ||
       (tag ? tag.replace(/^v/, "") : manifest.version);
@@ -82,6 +84,12 @@ function buildGithubManifest(done) {
       manifest.url = `https://github.com/${ghRepo}`;
       manifest.manifest = `https://github.com/${ghRepo}/releases/latest/download/system.json`;
       manifest.download = `https://github.com/${ghRepo}/releases/download/${releaseTag}/${manifest.id}.zip`;
+    } else if ((tag || process.env.RELEASE_VERSION) && manifest.download) {
+      const releaseTag = tag || `v${version}`;
+      manifest.download = manifest.download.replace(
+        /\/releases\/download\/[^/]+\//,
+        `/releases/download/${releaseTag}/`,
+      );
     }
 
     fs.mkdirSync(config.buildDirPath, { recursive: true });

@@ -2,6 +2,24 @@
 
 # Changelog
 
+## Version 0.97.0
+
+### Wave 3 Deep Audit, Bug/Security Fixes, Foundry v14 Polish & Final Modular Block Refactor
+
+- **Final Modular Block Decomposition**: Split all 18 remaining medium/large monoliths (`cpr.js`, `039-split-packs.js`, `actor-armor-damage.js`, `actor-embedded-items.js`, `cpr-black-ice.js`/`cpr-black-ice-sheet.js`, `cpr-actor-sheet.js`, `sheet-item-actions.js`, `cpr-mook-sheet.js`, `cpr-active-effect-sheet.js`, `cpr-die-extended.js`, `cpr-roll-dialog.js`, `cpr-modifiers.js`, `cpr-effects.js`, `container-operations.js`, `cpr-loadable.js`, `browser-filters.js`, `cpr-browser-index.js`, `browser-cart.js`, `cpr-netarch.js`, `item-sheet-netarch.js`, `item-chips.js`) into ~42 focused blocks; every runtime JS module under `src/modules/` is now compact and single-responsibility.
+- **Critical & High Fixes (Combat, Rolls, Actors, Items, Browser, Migrations, Security)**:
+  - Fixed Solo Fumble Recovery (`ignoreCritFail` wired into `CPRDie` via `cprIgnoreCritFail` so natural-1 implosions are actually skipped) and `CPRDie#reroll()` orphaned bonus/penalty dice cleanup.
+  - Fixed `CPRDamageRoll` autofire toggle (`singleShotFormula` preserved across `setAutofire()`/`unsetAutofire()`, `autofireMultiplier` clamped to `[1, max]`, `ammoOverride.minimum ?? 1`), `Attackable` autofire double-counting (`bonuses.autofire`) & ranged Aimed Shot single-shot mods, `CPRRollDialog` decimal/negative Luck bugs, and `CPRRoleRollDialog` missing role/armor-penalty modifiers.
+  - Fixed `CharacterDataModel` & `template.json` missing `lifepath.languages` field (which caused Lifepath Languages edits to be silently stripped on save) and non-English `DerivedStatsSchema#isHardened` skill localization.
+  - Fixed brand-new world startup race (`dataModelVersion` stamped before `systemVersion`, sequential `ensureDefaultBlackIceActor()`, active GM guard), fast-pathed `DataModel.validate()` override when `currentDataModelVersion !== null`, and fixed `039-split-packs` (11 broken SVG targets verified against `src/icons/`, `app.modChoiceIds` filtering for module Journal/RollTable packs, batched embedded updates) + `046-relink-dlc-content` (composed through `040-ammo-icons` so deleted `.png` ammo paths are never reintroduced).
+  - Fixed armor/shield ablation & damage reversal with SP upgrades, single-shield ablation via `targetArmorId`, plain-object stacking data loss (`installedItems.list`/`cprInstallTree`), `walk`/`run` Active Effect bonuses, humanity clamping, `CPRCombat` net/rolling-set initiative seed & `CPRCombatant#_getInitiativeFormula`, `BlackIce` `HpSchema` REZ preservation, and non-clothing `itemUpgrade` Active Effect host suppression.
+  - Hardened security & permissions: escaped XSS vectors in `FormatSourceDisplay` tooltips and `TextUtils.stripHTML`, gated all mutating sheet/ActiveEffect/image-context-menu handlers behind `isEditable`/`isOwner`/`isGM`, migrated actor sheets to Foundry v14 `_attachPartListeners`, and fixed Container vendor trading (unlinked self-drop, core/installed cyberware guard, fractional ammo rounding, tracked-armor cleanup).
+  - Fixed Document Browser group toggle above scroll sentinel, read-only compendium install preview in Shop Mode, numeric range filter validation & auto-promote/demote, O(1) `game.packs.get()` lookup, and input keydown capture.
+- **Templates, Localization, CSS & Build Tooling**:
+  - Fixed 17 Handlebars templates (mook cyberware toggle, favorite skill visibility, gear/cyberware/effects/role/critical-injury/container/demon/black-ice/itemUpgrade/roll-dialog/modifiers/active-effect/announcement templates) and closed unescaped markup/placeholder bugs.
+  - Achieved 100% EN/RU localization key & placeholder parity (1,452 keys each; fixed `CPR.itemSheet.program.damageTo` in `ru.json`, closed `<p>` in `en.json`, added 7 missing `CPR.*` keys).
+  - Fixed Foundry v14 `prose-mirror` custom-element overrides, added `--cpr-text-highlight` to default and dark themes, fixed `lists.css`/`item-directory.css`/`item-browser.css`/`demon.css`/`character.css`/`ledger.css`/`main.css`, and hardened `gulpfile.mjs` (`GITHUB_REF_TYPE === "tag"`) and `scripts/package-release.mjs` (`import.meta.url` root resolution).
+
 ## Version 0.96.0
 
 ### Wave 2 Deep Audit, Bug/Regression Fixes & Complete Modular Decomposition

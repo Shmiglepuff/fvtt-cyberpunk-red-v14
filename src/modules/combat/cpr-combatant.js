@@ -1,6 +1,7 @@
 import SystemUtils from "../utils/cpr-systemUtils.js";
 import * as CPRRolls from "../rolls/cpr-rolls.js";
 import CPRMod from "../rolls/cpr-modifiers.js";
+import CPRCombat from "./cpr-combat.js";
 
 /**
  * Custom Combatant supporting tokenless actors, Role initiative bonuses,
@@ -9,16 +10,22 @@ import CPRMod from "../rolls/cpr-modifiers.js";
  * @extends Combatant
  */
 export default class CPRCombatant extends Combatant {
+  /** @override */
+  _getInitiativeFormula() {
+    return CPRCombat._getInitiativeFormula(this);
+  }
+
   /**
    * Create and evaluate a Cyberpunk RED initiative roll for this combatant.
    * Returns `null` if the user cancels the situational-modifiers roll dialog.
    *
-   * @param {string} formula
+   * @param {string} [formula]
    * @returns {Promise<CPRRolls.CPRInitiative|null>}
    */
   async getInitiativeRoll(formula) {
     const actor = this.token?.actor ?? this.actor;
     if (!actor) return null;
+    const resolvedFormula = formula ?? this._getInitiativeFormula();
 
     let statName = "";
     let statValue = 0;
@@ -44,7 +51,7 @@ export default class CPRCombatant extends Combatant {
 
     const cprInitiative = CPRRolls.CPRInitiative.create(
       actor.name,
-      formula,
+      resolvedFormula,
       statName,
       statValue,
     );

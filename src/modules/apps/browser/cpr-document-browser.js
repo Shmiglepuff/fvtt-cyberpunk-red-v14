@@ -227,6 +227,8 @@ export default class CPRDocumentBrowser extends HandlebarsApplicationMixin(
     super._onFirstRender(context, options);
     this.element.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
+      const tag = event.target?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
       const action = event.target.closest("[data-action]");
       if (!action || action.tagName === "BUTTON") return;
       event.preventDefault();

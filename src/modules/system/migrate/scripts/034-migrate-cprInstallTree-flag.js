@@ -43,6 +43,8 @@ export default class MoveCPRInstallTreeFlag extends BaseMigrationScript {
     // Inner helper that does recursive migration.
     function moveFlag(tree) {
       for (const itemData of tree) {
+        if (!itemData || typeof itemData !== "object") continue;
+        itemData.flags ??= {};
         // Update migration record for all item data in tree.
         itemData.flags[systemId] = {
           ...itemData.flags[systemId],

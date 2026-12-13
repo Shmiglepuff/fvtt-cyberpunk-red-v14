@@ -38,7 +38,13 @@ export async function installCyberware(actor, itemId) {
   for (const cyberware of baseCompatibleFoundationalCyberware) {
     if (!visited.has(cyberware.id)) {
       visited.add(cyberware.id);
-      compatibleTargetCyberware.push(cyberware);
+      if (
+        cyberware.system.installedItems?.allowed &&
+        cyberware.system.installedItems?.allowedTypes?.includes(item.type) &&
+        cyberware.availableInstallSlots() >= item.system.size
+      ) {
+        compatibleTargetCyberware.push(cyberware);
+      }
     }
     const queue = [...(cyberware.system.installedItems?.list ?? [])];
     while (queue.length > 0) {
@@ -167,6 +173,7 @@ export async function loseHumanityValue(actor, itemArray, humanityLossType) {
     value -= humRoll.resultTotal;
     humRoll.entityData = {
       actor: actor.id,
+      token: actor.token?.id ?? null,
       static: humanityLossType === "static",
     };
     await CPRChat.RenderRollCard(humRoll);

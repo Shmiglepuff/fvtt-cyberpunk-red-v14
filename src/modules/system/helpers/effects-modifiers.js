@@ -142,7 +142,7 @@ export default function registerEffectModifierHelpers() {
     let sourceDoc = doc instanceof CPRActiveEffect ? doc.parent : doc;
     if (!sourceDoc) return "???";
     if (!sourceDoc.documentName && sourceDoc.uuid) {
-      const effect = fromUuidSync(sourceDoc.uuid);
+      const effect = foundry.utils.fromUuidSync(sourceDoc.uuid);
       if (effect?.parent) sourceDoc = effect.parent;
     }
 
@@ -180,9 +180,15 @@ export default function registerEffectModifierHelpers() {
       if (infoType === "modTotal") {
         let modTotal = 0;
         for (const m of relevantMods) {
+          const isAdditive =
+            m.changeType === "add" ||
+            m.changeType === "subtract" ||
+            (m.changeType === undefined && m.changeMode === 2);
+          if (!isAdditive) continue;
           const parsed = Number.parseInt(m.value, 10);
           if (Number.isFinite(parsed)) {
-            modTotal += m.changeType === "subtract" ? -parsed : parsed;
+            modTotal +=
+              m.changeType === "subtract" ? -Math.abs(parsed) : parsed;
           }
         }
         return modTotal;

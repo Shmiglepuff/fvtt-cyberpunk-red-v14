@@ -1,6 +1,5 @@
 import LOGGER from "../../utils/cpr-logger.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
-import CPRSheetUtils from "../../utils/SheetUtils.js";
 import CPRScrollableSheetMixin from "../../utils/cpr-scrollable-sheet.js";
 import createImageContextMenu from "../../utils/cpr-imageContextMenu.js";
 import {
@@ -40,6 +39,7 @@ import {
   handleSheetDragStart,
   handleSheetDrop,
 } from "./blocks/sheet-drag-drop.js";
+import { attachActorSheetPartListeners } from "./blocks/sheet-listeners.js";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
 const DragDrop = foundry.applications.ux.DragDrop.implementation;
@@ -97,9 +97,9 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
     return prepareActiveEffectCategories(this.actor);
   }
 
-  _on(selector, eventName, handler) {
-    this.element
-      .querySelectorAll(selector)
+  _on(selector, eventName, handler, root = this.element) {
+    root
+      ?.querySelectorAll(selector)
       .forEach((el) => el.addEventListener(eventName, handler));
   }
 
@@ -111,92 +111,11 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
   }
 
   /** @override */
-  _onRender(context, options) {
-    super._onRender(context, options);
-    const root = this.element;
-    if (!root) return;
-
-    this.#dragDrop.forEach((d) => d.bind(root));
-
-    root.querySelectorAll(".item-thumb").forEach((thumbnail) => {
-      const itemId = thumbnail.closest("[data-item-id]")?.dataset.itemId;
-      const concealed = this.actor.items.get(itemId)?.system.concealable;
-      thumbnail.classList.toggle(
-        "item-concealed",
-        Boolean(concealed?.concealable && concealed.isConcealed),
-      );
-    });
-
-    window.requestAnimationFrame(() => {
-      if (!this.element) return;
-      CPRSheetUtils.setCssClassWidth(this.element, ".type-tag");
-      const nameInput = this.element.querySelector('input[name="name"]');
-      if (nameInput) CPRSheetUtils.adjustFontSizeToFit(nameInput);
-    });
-
-    this._on(".rollable", "click", (event) => this._onRoll(event));
-    this._on(".ablate", "click", (event) => this._ablateArmor(event));
-    this._on(".armor-current-untrack", "click", (event) =>
-      this._makeArmorCurrentTrack(event),
-    );
-    this._on(".armor-current-track", "click", (event) =>
-      this._makeArmorCurrentUntrack(event),
-    );
-    this._on(".item-action", "click", (event) => this._itemAction(event));
-    this._on(".item-view", "click", (event) =>
-      this._renderReadOnlyItemCard(event),
-    );
-    this._on(".item-create", "click", (event) =>
-      this._createInventoryItem(event),
-    );
-    this._on(".reset-deathsave-value", "click", () => this._resetDeathSave());
-    this._on(".increase-deathsave-value", "click", () =>
-      this._increaseDeathSave(),
-    );
-    this._on(".filter-contents", "keyup", (event) =>
-      this._applyContentFilter(event),
-    );
-    this._on(".reset-content-filter", "click", () =>
-      this._clearContentFilter(),
-    );
-    this._on(".expand-button", "click", (event) => this._expandButton(event));
-    this._on(".toggle-installed-visibility", "click", (event) =>
-      this._toggleInstalledVisibility(event),
-    );
-    this._on(".uninstall-single-item", "click", (event) =>
-      this._uninstallSingleItem(event),
-    );
-
-    const toggleRowControls = (row, show) => {
-      Array.from(row.children).forEach((child) =>
-        Array.from(child.children).forEach((gc) =>
-          gc.classList.toggle("show", show),
-        ),
-      );
-    };
-    root.querySelectorAll(".row.item").forEach((row) => {
-      row.addEventListener("mouseenter", () => toggleRowControls(row, true));
-      row.addEventListener("mouseleave", () => toggleRowControls(row, false));
-    });
-
-    if (!this.isEditable) return;
-
-    root
-      .querySelectorAll('input[type="text"]')
-      .forEach((input) =>
-        input.addEventListener("focusin", () => input.select()),
-      );
-
-    this._on(".item-edit", "click", (event) => this._renderItemCard(event));
-    this._on(".roll-critical-injury", "click", () =>
-      this._rollCriticalInjury(),
-    );
-    this._on(".fire-checkbox", "click", (event) =>
-      this._fireCheckboxToggle(event),
-    );
-    this._on(".reputation-open-ledger", "click", () =>
-      this.showLedger("reputation"),
-    );
+  _attachPartListeners(partId, htmlElement, options) {
+    super._attachPartListeners(partId, htmlElement, options);
+    if (!htmlElement) return;
+    this.#dragDrop.forEach((d) => d.bind(htmlElement));
+    attachActorSheetPartListeners(this, htmlElement);
   }
 
   /** @override */
@@ -335,18 +254,21 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
   }
 
   #createDragDropHandlers() {
-    return this.options.dragDrop.map((d) => {
-      d.permissions = {
-        dragstart: this._canDragStart.bind(this),
-        drop: this._canDragDrop.bind(this),
-      };
-      d.callbacks = {
-        dragstart: this._onDragStart.bind(this),
-        dragover: this._onDragOver.bind(this),
-        drop: this._onDrop.bind(this),
-      };
-      return new DragDrop(d);
-    });
+    return this.options.dragDrop.map(
+      (d) =>
+        new DragDrop({
+          ...d,
+          permissions: {
+            dragstart: this._canDragStart.bind(this),
+            drop: this._canDragDrop.bind(this),
+          },
+          callbacks: {
+            dragstart: this._onDragStart.bind(this),
+            dragover: this._onDragOver.bind(this),
+            drop: this._onDrop.bind(this),
+          },
+        }),
+    );
   }
 
   _canDragStart(_selector) {
@@ -375,7 +297,11 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
   }
 
   _createActorImageContextMenu(html) {
-    return createImageContextMenu(html, ".image-block", this.actor);
+    return createImageContextMenu(
+      html,
+      ".image-block, .actor-details-image, .mook-image-block, .mook-image-limited",
+      this.actor,
+    );
   }
 
   _applyContentFilter(event) {

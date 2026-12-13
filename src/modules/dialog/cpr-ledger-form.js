@@ -142,10 +142,10 @@ export default class CPRLedger extends HandlebarsApplicationMixin(
     }
 
     const entry = records[lineId];
-    // Parse integers including thousands separators (e.g. "1,000" -> 1000).
-    const match = String(entry[0] ?? "").match(/-?\d[\d,]*/);
+    // Parse integers including locale thousands separators (commas, periods, spaces/NBSP).
+    const match = String(entry[0] ?? "").match(/-?\d(?:[\d,.\s\u00A0]*\d)?/);
     const parsedNum = match
-      ? Number.parseInt(match[0].replaceAll(",", ""), 10)
+      ? Number.parseInt(match[0].replace(/[,.\s\u00A0]/g, ""), 10)
       : Number.NaN;
     const displayValue = Number.isFinite(parsedNum)
       ? String(Math.abs(parsedNum))

@@ -99,13 +99,17 @@ const Upgradable = function Upgradable() {
       // Get all installed upgrades.
       const { installedUpgrades } = this.system;
 
-      // Get all installed upgrades of type override.
-      const overrides = installedUpgrades.filter(
-        (u) => u.system.modifiers[dataPoint]?.type === "override",
-      );
+      // Only non-zero numeric overrides supersede modifier upgrades.
+      const overrides = installedUpgrades.filter((u) => {
+        const mod = u.system.modifiers[dataPoint];
+        return (
+          mod?.type === "override" &&
+          typeof mod.value === "number" &&
+          mod.value !== 0
+        );
+      });
 
       // Key and category are used to display what the bonus upgrades.
-      // Currently the only applicable category is combat, but conceivably there could be others.
       let key;
       let category;
       switch (dataPoint) {
@@ -121,40 +125,47 @@ const Upgradable = function Upgradable() {
           break;
       }
 
-      // If there is an override, create an CPRMod-like object out of the highest one.
-      // Because upgrades can provide situational bonuses, we must add all of the following
-      // information (id, source, key, category, changemode) for everything to look/function correctly in a roll dialog.
-      if (overrides.length > 0) {
-        overrides.sort(
+      const activeOverrides = overrides.filter((u) => {
+        const mod = u.system.modifiers[dataPoint];
+        return !mod.isSituational || mod.onByDefault;
+      });
+      const inactiveSituationalOverrides = overrides.filter((u) => {
+        const mod = u.system.modifiers[dataPoint];
+        return mod.isSituational && !mod.onByDefault;
+      });
+
+      const buildMod = (upgrade, index) => {
+        const mod = foundry.utils.duplicate(upgrade.system.modifiers[dataPoint]);
+        mod.id = `${upgrade.name}-${key}-${index}`;
+        mod.source = upgrade.name;
+        mod.key = key;
+        mod.category = category;
+        mod.changeType = "add";
+        mod.changeMode = 2;
+        return mod;
+      };
+
+      if (activeOverrides.length > 0) {
+        activeOverrides.sort(
           (a, b) =>
             b.system.modifiers[dataPoint].value -
             a.system.modifiers[dataPoint].value,
         );
-        const mod = foundry.utils.duplicate(
-          overrides[0].system.modifiers[dataPoint],
-        );
-        mod.id = `${overrides[0].name}-${key}-0`; // This should create a unique ID for the mod.
-        mod.source = overrides[0].name; // Where the upgrade comes from.
-        mod.key = key; // Datapoint being upgraded.
-        mod.category = category; // Category of above key.
-        mod.changeType = "add";
-        mod.changeMode = 2;
-        relevantUpgrades.push(mod);
+        relevantUpgrades.push(buildMod(activeOverrides[0], 0));
       } else {
+        // Inactive situational overrides do not discard regular modifier upgrades.
         installedUpgrades.forEach((u, index) => {
+          const modData = u.system.modifiers[dataPoint];
           if (
-            typeof u.system.modifiers[dataPoint]?.value === "number" &&
-            u.system.modifiers[dataPoint]?.value !== 0
+            modData?.type !== "override" &&
+            typeof modData?.value === "number" &&
+            modData.value !== 0
           ) {
-            const mod = foundry.utils.duplicate(u.system.modifiers[dataPoint]);
-            mod.id = `${u.name}-${key}-${index}`; // This should create a unique ID for the mod.
-            mod.source = u.name; // Where the upgrade comes from.
-            mod.key = key; // Datapoint being upgraded.
-            mod.category = category; // Category of above key.
-            mod.changeType = "add";
-        mod.changeMode = 2;
-            relevantUpgrades.push(mod);
+            relevantUpgrades.push(buildMod(u, index));
           }
+        });
+        inactiveSituationalOverrides.forEach((u, index) => {
+          relevantUpgrades.push(buildMod(u, installedUpgrades.length + index));
         });
       }
     }

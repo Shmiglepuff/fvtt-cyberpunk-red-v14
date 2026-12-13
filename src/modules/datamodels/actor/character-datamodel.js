@@ -30,6 +30,7 @@ export default class CharacterDataModel extends CPRSystemDataModel.mixin(
           familyCrisis: new fields.HTMLField({ initial: "" }),
           friends: new fields.HTMLField({ initial: "" }),
           hairStyle: new fields.HTMLField({ initial: "" }),
+          languages: new fields.HTMLField({ initial: "" }),
           lifeGoals: new fields.HTMLField({ initial: "" }),
           personality: new fields.HTMLField({ initial: "" }),
           roleLifepath: new fields.HTMLField({ initial: "" }),
@@ -74,6 +75,7 @@ export default class CharacterDataModel extends CPRSystemDataModel.mixin(
   }
 
   get seriouslyWounded() {
-    return Math.ceil(this.parent.system.derivedStats.hp.max / 2);
+    const maxHp = this.parent?.system?.derivedStats?.hp?.max ?? 0;
+    return Math.ceil(maxHp / 2);
   }
 }

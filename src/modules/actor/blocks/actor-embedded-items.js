@@ -3,46 +3,20 @@ import Rules from "../../utils/cpr-rules.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import { ContainerUtils } from "../../item/mixins/cpr-container.js";
 import { planInstalledItemDeletion } from "../../item/installed-item-deletion.js";
+import {
+  automaticallyStackItems,
+  canStackOnto,
+  stackIncomingItems,
+} from "./actor-stacking.js";
+
+export { automaticallyStackItems, canStackOnto };
 
 /**
- * Shared embedded-item lifecycle (stacking, install-tree expansion, safe
- * sequential uninstallation on delete, and mook drag auto-equip) used by both
- * CPRActor and CPRContainerActor.
+ * Shared embedded-item lifecycle (install-tree expansion, safe sequential
+ * uninstallation on delete, and mook drag auto-equip) used by both CPRActor
+ * and CPRContainerActor.
  */
 
-export function canStackOnto(itemTemplates, itemMatch, newItem) {
-  if (!itemTemplates.includes("upgradable")) return true;
-  return (
-    !itemMatch.system.installedUpgrades?.length &&
-    !newItem.system?.installedUpgrades?.length
-  );
-}
-
-export function automaticallyStackItems(actor, newItem) {
-  const itemTemplates = SystemUtils.getMixins(newItem.type);
-  if (!itemTemplates.includes("stackable")) return [];
-  const itemMatch = actor.items.find(
-    (i) => i.type === newItem.type && i.name === newItem.name,
-  );
-  if (!itemMatch || !canStackOnto(itemTemplates, itemMatch, newItem)) {
-    return [];
-  }
-  const toInt = (value) => {
-    const parsed = parseInt(value, 10);
-    return Number.isNaN(parsed) ? 1 : parsed;
-  };
-  const newAmount =
-    toInt(itemMatch.system.amount) + toInt(newItem.system.amount);
-  return actor.updateEmbeddedDocuments(
-    "Item",
-    [{ _id: itemMatch.id, "system.amount": newAmount }],
-    { diff: false },
-  );
-}
-
-/**
- * Shared createEmbeddedDocuments pipeline for Actors & Container Actors.
- */
 export async function createEmbeddedItemsPipeline(
   actor,
   embeddedName,
@@ -87,41 +61,12 @@ export async function createEmbeddedItemsPipeline(
     }
   }
 
-  const stackedItemReferences = [];
+  let stackedDocs = [];
   if (allowStacking && !ctx.CPRsplitStack) {
     LOGGER.debug("Attempting to stack items on an actor sheet");
-    const toInt = (value) => {
-      const parsed = parseInt(value, 10);
-      return Number.isNaN(parsed) ? 1 : parsed;
-    };
-    const dontCreate = new Set();
-    const stackedAmounts = new Map();
-    for (const doc of itemsToCreate) {
-      if (!doc.system) continue;
-      const itemTemplates = SystemUtils.getMixins(doc.type);
-      if (!itemTemplates.includes("stackable")) continue;
-      const itemMatch = actor.items.find(
-        (i) => i.type === doc.type && i.name === doc.name,
-      );
-      if (!itemMatch || !canStackOnto(itemTemplates, itemMatch, doc)) continue;
-      const baseAmount = stackedAmounts.has(itemMatch.id)
-        ? stackedAmounts.get(itemMatch.id)
-        : toInt(itemMatch.system.amount);
-      stackedAmounts.set(itemMatch.id, baseAmount + toInt(doc.system.amount));
-      dontCreate.add(doc);
-    }
-    if (stackedAmounts.size > 0) {
-      const updates = Array.from(stackedAmounts.entries()).map(
-        ([_id, amount]) => ({ _id, "system.amount": amount }),
-      );
-      const updatedDocs = await actor.updateEmbeddedDocuments("Item", updates, {
-        diff: false,
-      });
-      for (const updated of updatedDocs ?? []) {
-        stackedItemReferences.push({ id: updated._id, system: {} });
-      }
-    }
-    itemsToCreate = itemsToCreate.filter((i) => !dontCreate.has(i));
+    const stacked = await stackIncomingItems(actor, itemsToCreate);
+    itemsToCreate = stacked.remainingItems;
+    stackedDocs = stacked.stackedDocs;
   }
 
   const createdItems =
@@ -183,7 +128,7 @@ export async function createEmbeddedItemsPipeline(
     }
   }
 
-  return createdItems.concat(stackedItemReferences);
+  return createdItems.concat(stackedDocs);
 }
 
 /**

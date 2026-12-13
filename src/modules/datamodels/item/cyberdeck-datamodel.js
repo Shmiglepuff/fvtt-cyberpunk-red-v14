@@ -33,12 +33,12 @@ export default class CyberdeckDataModel extends CPRSystemDataModel.mixin(
   }
 
   get installedPrograms() {
-    return this.parent.getInstalledItems("program");
+    return this.parent?.getInstalledItems?.("program") ?? [];
   }
 
   get rezzedPrograms() {
-    return this.parent
-      .getInstalledItems("program")
-      .filter((p) => p.system.isRezzed);
+    return (this.parent?.getInstalledItems?.("program") ?? []).filter(
+      (p) => p.system?.isRezzed,
+    );
   }
 }

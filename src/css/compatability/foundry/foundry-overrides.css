@@ -161,7 +161,7 @@ html[data-cpr-theme="light"] :is(.cpr-migration-dialog, #compendia-config) a {
     .roll-table-sheet .window-content,
     .table-result-config
   )
-  :is(.prosemirror, .prosemirror.menu-dialog) {
+  :is(.prosemirror, prose-mirror, .prosemirror.menu-dialog) {
   form {
     color: var(--cpr-text-normal);
     background: var(--cpr-background-box);
@@ -228,7 +228,7 @@ html[data-cpr-theme="light"] :is(.cpr-migration-dialog, #compendia-config) a {
     .roll-table-sheet .window-content,
     .table-result-config
   )
-  .editor.prosemirror {
+  :is(.editor.prosemirror, prose-mirror) {
   min-height: 10rem;
 }
 
@@ -268,7 +268,7 @@ html[data-cpr-theme="light"] :is(.cpr-migration-dialog, #compendia-config) a {
     .mook-sheet,
     .cpr-migration-dialog
   )
-  :is(.prosemirror, .editor-content) {
+  :is(.prosemirror, prose-mirror, .editor-content) {
   font-family: var(--cpr-font-primary);
   color: var(--cpr-text-normal) !important;
   background: var(--cpr-background-window);
@@ -449,7 +449,7 @@ html[data-cpr-theme="light"] :is(.cpr-migration-dialog, #compendia-config) a {
     .mook-sheet,
     .cpr-migration-dialog
   )
-  :is(.prosemirror, .editor-content) {
+  :is(.prosemirror, prose-mirror, .editor-content) {
   /*
   Roll table sheets make heavy use of <table> elements but otherwise don't give them their own class.
   We'll separate out this block and address Rolltable tables on the own terms further down.
@@ -515,7 +515,8 @@ html[data-cpr-theme="light"] :is(.cpr-migration-dialog, #compendia-config) a {
       min-height: 0;
 
       .form-fields,
-      .editor.prosemirror {
+      .editor.prosemirror,
+      prose-mirror {
         height: 100%;
       }
     }

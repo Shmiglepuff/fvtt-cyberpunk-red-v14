@@ -229,8 +229,14 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
   }
 
   static async confirmMigration() {
-    await this.confirmPackSelection();
-    this.confirmMigration();
+    if (this._confirmingMigration) return;
+    this._confirmingMigration = true;
+    try {
+      await this.confirmPackSelection();
+      this.confirmMigration?.();
+    } finally {
+      this._confirmingMigration = false;
+    }
   }
 
   static returnToSetup() {
@@ -267,7 +273,8 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
 
   async onPhaseChange() {
     const phase = this.#currentPhase;
-    const functionName = `on${phase.capitalize()}`;
+    const capitalized = phase ? phase[0].toUpperCase() + phase.slice(1) : "";
+    const functionName = `on${capitalized}`;
     this.changeStatus();
     await this.addMessage();
     await this.addButtons();

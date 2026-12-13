@@ -1,6 +1,7 @@
 import BaseMigrationScript from "../base-migration-script.js";
 import CPRSystemUtils from "../../../utils/cpr-systemUtils.js";
-import { IMG_MAP as SPLIT_PACK_IMG_MAP } from "./039-split-packs.js";
+import { IMG_MAP as SPLIT_PACK_IMG_MAP } from "./data/split-packs-maps.js";
+import { IMG_MAP as AMMO_ICON_IMG_MAP } from "./040-ammo-icons.js";
 
 const OLD_BRANDED_WEAPONS_PACK = "cyberpunk-red-core.core_weapons-branded";
 const NEW_BRANDED_WEAPONS_PACK = "cyberpunk-red-core.dlc_weapons";
@@ -9,8 +10,18 @@ const OLD_READIED_ACTION_IMG =
 const NEW_TIMEWARP_IMG =
   "systems/cyberpunk-red-core/icons/dlc/status/timewarp.svg";
 
+// Compose 039's legacy icon map through 040's ammo `.png -> .svg` map so
+// relinking in 046 never re-introduces deleted `.png` ammo paths.
+const RESOLVED_SPLIT_PACK_IMG_MAP = Object.fromEntries(
+  Object.entries(SPLIT_PACK_IMG_MAP).map(([oldPath, targetPath]) => [
+    oldPath,
+    AMMO_ICON_IMG_MAP[targetPath] ?? targetPath,
+  ]),
+);
+
 const IMG_MAP = {
-  ...SPLIT_PACK_IMG_MAP,
+  ...RESOLVED_SPLIT_PACK_IMG_MAP,
+  ...AMMO_ICON_IMG_MAP,
   "systems/cyberpunk-red-core/icons/compendium/spinning_your_wheels/bulletproof_glass.svg":
     "systems/cyberpunk-red-core/icons/compendium/upgrades/bulletproof_glass.svg",
   "systems/cyberpunk-red-core/icons/compendium/spinning_your_wheels/smuggling_upgrade.svg":
@@ -39,6 +50,8 @@ const IMG_MAP = {
 };
 
 const COMPENDIUM_ICON_PREFIX = "systems/cyberpunk-red-core/icons/compendium/";
+const DLC_ICON_PREFIX = "modules/cyberpunk-red-dlc/icons/";
+const SYSTEM_AMMO_PREFIX = "systems/cyberpunk-red-core/icons/";
 
 // Compile a single matcher across all legacy icon paths so rich HTML/journal
 // strings are rewritten in one O(len) pass instead of 400+ replaceAll scans.
@@ -56,12 +69,18 @@ export function relinkDlcString(value) {
   );
 
   if (IMG_MAP[result]) return IMG_MAP[result];
-  if (!result.includes(COMPENDIUM_ICON_PREFIX)) {
+  if (
+    !result.includes(COMPENDIUM_ICON_PREFIX) &&
+    !result.includes(DLC_ICON_PREFIX) &&
+    !result.includes(SYSTEM_AMMO_PREFIX)
+  ) {
     return result;
   }
   // Fast-path standalone icon paths that didn't match IMG_MAP directly.
   if (
-    result.startsWith(COMPENDIUM_ICON_PREFIX) &&
+    (result.startsWith(COMPENDIUM_ICON_PREFIX) ||
+      result.startsWith(DLC_ICON_PREFIX) ||
+      result.startsWith(SYSTEM_AMMO_PREFIX)) &&
     !/[\s<"']/.test(result)
   ) {
     return result;
@@ -70,10 +89,10 @@ export function relinkDlcString(value) {
   return result.replace(IMG_REGEX, (match) => IMG_MAP[match] ?? match);
 }
 
-export function relinkDlcContent(data) {
+export function relinkDlcContent(data, { skipActorItems = false } = {}) {
   let changed = false;
 
-  function visit(value, isEffect = false) {
+  function visit(value, isEffect = false, isRoot = false) {
     if (typeof value === "string") {
       const result = relinkDlcString(value);
       if (result !== value) changed = true;
@@ -100,12 +119,13 @@ export function relinkDlcContent(data) {
     }
 
     for (const [key, child] of Object.entries(value)) {
+      if (skipActorItems && isRoot && key === "items") continue;
       value[key] = visit(child, key === "effects");
     }
     return value;
   }
 
-  visit(data);
+  visit(data, false, true);
   return changed;
 }
 
@@ -124,30 +144,46 @@ export default class RelinkDlcContent extends BaseMigrationScript {
   }
 
   async updateActor(actorData) {
-    relinkDlcContent(actorData);
+    // Embedded items are migrated separately by migrateActorData -> updateItem.
+    relinkDlcContent(actorData, { skipActorItems: true });
   }
 
-  async _relinkDocuments(documents) {
-    for (const document of documents) {
+  async _relinkEmbedded(parentDoc, embeddedName, collection) {
+    const updates = [];
+    for (const document of collection ?? []) {
       const data = document.toObject();
       if (relinkDlcContent(data)) {
-        await document.update(data, { noHook: true });
+        updates.push(data);
       }
+    }
+    if (updates.length > 0) {
+      await parentDoc.updateEmbeddedDocuments(embeddedName, updates, {
+        noHook: true,
+      });
     }
   }
 
-  async _relinkWorldCompendiumDocuments(documentType, embeddedCollection) {
+  async _relinkWorldCompendiumDocuments(
+    documentType,
+    embeddedCollection,
+    embeddedName,
+  ) {
     const compendia = CPRSystemUtils.GetCompendiaByType("world", documentType);
 
     for (const compendium of compendia) {
       const pack = game.packs.get(compendium.metadata.id);
+      if (!pack) continue;
       const wasLocked = pack.locked;
 
       if (wasLocked) await pack.configure({ locked: false });
       try {
         const documents = await pack.getDocuments();
         for (const document of documents) {
-          await this._relinkDocuments(document[embeddedCollection]);
+          await this._relinkEmbedded(
+            document,
+            embeddedName,
+            document[embeddedCollection],
+          );
         }
       } finally {
         if (wasLocked) await pack.configure({ locked: true });
@@ -157,20 +193,37 @@ export default class RelinkDlcContent extends BaseMigrationScript {
 
   async migrateMisc() {
     for (const journal of game.journal) {
-      await this._relinkDocuments(journal.pages);
+      await this._relinkEmbedded(journal, "JournalEntryPage", journal.pages);
     }
-    await this._relinkWorldCompendiumDocuments("JournalEntry", "pages");
+    await this._relinkWorldCompendiumDocuments(
+      "JournalEntry",
+      "pages",
+      "JournalEntryPage",
+    );
 
     for (const table of game.tables) {
-      await this._relinkDocuments(table.results);
+      await this._relinkEmbedded(table, "TableResult", table.results);
     }
-    await this._relinkWorldCompendiumDocuments("RollTable", "results");
+    await this._relinkWorldCompendiumDocuments(
+      "RollTable",
+      "results",
+      "TableResult",
+    );
 
     for (const scene of game.scenes) {
-      await this._relinkDocuments(scene.tiles);
+      await this._relinkEmbedded(scene, "Tile", scene.tiles);
     }
-    await this._relinkWorldCompendiumDocuments("Scene", "tiles");
+    await this._relinkWorldCompendiumDocuments("Scene", "tiles", "Tile");
 
-    await this._relinkDocuments(game.macros);
+    const macroUpdates = [];
+    for (const macro of game.macros ?? []) {
+      const data = macro.toObject();
+      if (relinkDlcContent(data)) {
+        macroUpdates.push(data);
+      }
+    }
+    if (macroUpdates.length > 0) {
+      await Macro.updateDocuments(macroUpdates, { noHook: true });
+    }
   }
 }
