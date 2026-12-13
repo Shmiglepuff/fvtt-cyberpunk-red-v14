@@ -1,46 +1,4 @@
-/* Quick-launch buttons (top-bar #ui-top dock & sidebar directories) for the
-   Night City Interactive Map companion module. */
-.cpr-ncm-launch-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  inline-size: 100%;
-  min-block-size: 2rem;
-  margin-block-start: 0.35rem;
-  padding: 0.35rem 0.65rem;
-  border: 0.0625rem solid var(--cpr-background-border);
-  background: var(--cpr-background-header);
-  color: var(--cpr-text-header);
-  font-family: var(--cpr-font-pause), sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  clip-path: polygon(
-    0 0,
-    calc(100% - 0.5rem) 0,
-    100% 0.5rem,
-    100% 100%,
-    0.5rem 100%,
-    0 calc(100% - 0.5rem)
-  );
-  transition:
-    border-color 140ms ease,
-    background-color 140ms ease,
-    color 140ms ease;
-
-  i {
-    color: var(--cpr-pause-highlight1);
-  }
-
-  &:focus-visible {
-    outline: 0.125rem solid var(--cpr-pause-highlight1);
-    outline-offset: 0.125rem;
-  }
-}
-
+/* Minimal top-bar (#ui-top) button for the Night City Interactive Map module. */
 .cpr-ncm-topbar-dock {
   pointer-events: auto;
   display: inline-flex;
@@ -55,7 +13,7 @@
   align-items: center;
   gap: 0.45rem;
   min-block-size: 2rem;
-  padding: 0.3rem 0.9rem;
+  padding: 0.3rem 0.85rem;
   border: 0.0625rem solid var(--cpr-background-border);
   border-top-width: 0.125rem;
   background: var(--cpr-background-header);
@@ -69,10 +27,10 @@
   clip-path: polygon(
     0 0,
     100% 0,
-    100% calc(100% - 0.5rem),
-    calc(100% - 0.5rem) 100%,
-    0.5rem 100%,
-    0 calc(100% - 0.5rem)
+    100% calc(100% - 0.45rem),
+    calc(100% - 0.45rem) 100%,
+    0.45rem 100%,
+    0 calc(100% - 0.45rem)
   );
   transition:
     border-color 140ms ease,
@@ -90,7 +48,6 @@
 }
 
 @media (hover: hover) {
-  .cpr-ncm-launch-btn:hover,
   .cpr-ncm-topbar-btn:hover {
     border-color: var(--cpr-pause-highlight1);
     background: var(--cpr-background-tab-active);

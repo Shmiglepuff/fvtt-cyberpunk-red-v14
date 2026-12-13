@@ -1,20 +1,18 @@
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 const NIGHT_CITY_MAP_MODULE_ID = "cpr-night-city-map";
-const LAUNCH_SELECTOR = "[data-cpr-ncm-launch]";
 const TOP_BAR_SELECTOR = "[data-cpr-ncm-topbar]";
 
 /**
- * Open the companion Night City Interactive Map module when active, or notify
- * the user clearly how to enable it in Foundry Module Management.
+ * Open or toggle the companion Night City Interactive Map scene when active,
+ * or notify the user clearly how to enable it in Foundry Module Management.
  *
- * @param {object} [options] - Optional view options forwarded to the module API
  * @returns {Promise<object|null>}
  */
-export async function openNightCityMap(options = {}) {
+export async function openNightCityMap() {
   const mod = game.modules.get(NIGHT_CITY_MAP_MODULE_ID);
-  if (mod?.active && typeof mod.api?.open === "function") {
-    return mod.api.open(options);
+  if (mod?.active && typeof mod.api?.toggle === "function") {
+    return mod.api.toggle();
   }
   ui.notifications?.info(
     SystemUtils.Localize("CPR.module.nightCityMap.notActive"),
@@ -23,8 +21,8 @@ export async function openNightCityMap(options = {}) {
 }
 
 /**
- * Mount a fallback top-bar Night City Map launcher inside `#ui-top` when the
- * companion module has not already mounted its own enhanced button.
+ * Mount a single minimal top-bar Night City Map button inside `#ui-top` when
+ * the companion module is not yet active.
  */
 function injectTopBarButton() {
   const uiTop = document.getElementById("ui-top");
@@ -54,38 +52,6 @@ function injectTopBarButton() {
 
   wrapper.append(button);
   uiTop.prepend(wrapper);
-}
-
-/**
- * Inject a deduplicated Night City Map quick-launch button into a Foundry
- * sidebar directory footer. Shares `[data-cpr-ncm-launch]` with the standalone
- * module so only a single button is ever rendered.
- *
- * @param {HTMLElement|jQuery} html
- */
-function injectNightCityMapButton(html) {
-  const root = html instanceof HTMLElement ? html : html?.[0];
-  if (!root || root.querySelector(LAUNCH_SELECTOR)) return;
-
-  const container = root.querySelector(".directory-footer") ?? root;
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "cpr-ncm-launch-btn";
-  button.dataset.cprNcmLaunch = "true";
-
-  const icon = document.createElement("i");
-  icon.className = "fa-solid fa-map-location-dot";
-  icon.setAttribute("aria-hidden", "true");
-
-  const label = document.createElement("span");
-  label.textContent = SystemUtils.Localize("CPR.module.nightCityMap.launch");
-
-  button.append(icon, label);
-  button.addEventListener("click", () => {
-    openNightCityMap();
-  });
-
-  container.append(button);
 }
 
 /**
@@ -121,14 +87,6 @@ const nightCityMapSupport = () => {
         },
       };
     }
-  });
-
-  Hooks.on("renderSceneDirectory", (_app, html) => {
-    injectNightCityMapButton(html);
-  });
-
-  Hooks.on("renderJournalDirectory", (_app, html) => {
-    injectNightCityMapButton(html);
   });
 };
 
