@@ -1,7 +1,7 @@
 import CPRCharacterActorSheet from "./sheet/cpr-character-sheet.js";
 import CPRMookActorSheet from "./sheet/cpr-mook-sheet.js";
-import SystemUtils from "../utils/cpr-systemUtils.js";
 import Container from "../item/mixins/cpr-container.js";
+import { createBootstrappedActor } from "./blocks/actor-creation.js";
 import {
   buildActorRollData,
   canHoldWeapon,
@@ -77,49 +77,9 @@ import {
 export default class CPRActor extends Actor {
   /** @override */
   static async create(data, options) {
-    const createData = data;
-    const newActor = typeof data.system === "undefined";
-    if (!newActor) {
-      return super.create(data, options);
-    }
-
-    // Preserve caller-supplied items intact (including effects/flags/install slots)
-    // and only normalize core skills/cyberware injected for newly created actors.
-    const existingItems = Array.isArray(data.items)
-      ? data.items.map((item) => foundry.utils.duplicate(item))
-      : [];
-    const [coreSkills, coreCyberware] = await Promise.all([
-      SystemUtils.GetCoreSkills(),
-      SystemUtils.GetCoreCyberware(),
-    ]);
-    const containerTypes = SystemUtils.getDocTypesFromMixin("container");
-    const preparedCoreItems = [...coreSkills, ...coreCyberware].map((item) => {
-      const updatedSystem = foundry.utils.duplicate(item.system);
-      if (containerTypes.includes(item.type)) {
-        updatedSystem.installedItems.slots = 7;
-        updatedSystem.installedItems.allowedTypes = [
-          "itemUpgrade",
-          "cyberware",
-        ];
-      }
-      return {
-        name: item.name,
-        img: item.img,
-        type: item.type,
-        system: updatedSystem,
-      };
-    });
-
-    createData.items = existingItems.concat(preparedCoreItems);
-
-    const actor = await super.create(createData, options);
-    if (!actor) return actor;
-
-    const installedItems = actor.itemTypes.cyberware
-      .filter((cw) => cw.system?.core)
-      .map((cw) => cw.id);
-    await actor.update({ "system.installedItems.list": installedItems });
-    return actor;
+    return createBootstrappedActor(data, options, (d, o) =>
+      super.create(d, o),
+    );
   }
 
   /**

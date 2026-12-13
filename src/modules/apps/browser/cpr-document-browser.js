@@ -2,13 +2,8 @@ import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import CPRBrowserIndex from "./cpr-browser-index.js";
 import CPRBrowserCompendiaSettings from "../settings/cpr-browser-compendia-settings.js";
-import { formatMoney, isShopMode } from "./browser-formatting.js";
-import {
-  applyBrowserFilters,
-  buildFilterContext,
-  buildTypeBoxes,
-  createEmptyFilterState,
-} from "./browser-filters.js";
+import { createEmptyFilterState } from "./browser-filters.js";
+import { prepareBrowserContext } from "./browser-context.js";
 import {
   activateGlobalsListeners,
   activateSidebarListeners,
@@ -23,7 +18,6 @@ import {
   addItemToCart,
   adjustCartQuantity,
   executeCartPurchase,
-  getOwnedCharacterActors,
   PURCHASE_LOG_WINDOW,
   removeCartLine,
   resolveCartActor,
@@ -32,8 +26,8 @@ import {
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
- * Document Browser (Items & GM-only Actors) with modular filter, sidebar,
- * scroll-paginated results, and player shopping-cart blocks.
+ * Document Browser (Items & GM-only Actors) with modular context, filter,
+ * sidebar, scroll-paginated results, and player shopping-cart blocks.
  *
  * @extends {ApplicationV2}
  */
@@ -151,75 +145,12 @@ export default class CPRDocumentBrowser extends HandlebarsApplicationMixin(
   /** @inheritDoc */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
-    const isItemContext = this.#isItemContext();
-    context.isGM = game.user.isGM;
-    context.mode = this.mode;
-    context.name = this.filterState.name;
-    context.isItemContext = isItemContext;
-    context.priceMin = this.filterState.price.min;
-    context.priceMax = this.filterState.price.max;
-    context.priceCategoryOp = this.filterState.priceCategory.op;
-    context.priceCategoryValue = this.filterState.priceCategory.value;
-    context.priceCategoryOps = {
-      any: "CPR.browser.compare.any",
-      lte: "CPR.browser.compare.atMost",
-      eq: "CPR.browser.compare.equals",
-      gte: "CPR.browser.compare.atLeast",
-    };
-    context.priceCategories = CPR.itemPriceCategory;
-    context.quality = this.filterState.quality;
-    context.sourceScope = this.filterState.sourceScope;
-    context.sourceScopeOptions = {
-      any: "CPR.browser.compare.any",
-      world: "CPR.browser.source.world",
-      compendium: "CPR.browser.source.compendium",
-    };
-    context.itemQuality = CPR.itemQuality;
-
-    context.isShop = isShopMode();
-    context.cart = this.cart.map((item) => ({
-      ...item,
-      categoryLabel: CPR.itemPriceCategory[item.priceCategory] ?? "",
-      lineTotalLabel: formatMoney(item.price * item.quantity),
-    }));
-    const cartTotal = this.cart.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0,
-    );
-    context.cartTotalLabel = formatMoney(cartTotal);
-    context.cartActors = getOwnedCharacterActors();
-    context.hasCartActors = Object.keys(context.cartActors).length > 0;
-    context.cartActorId = this.cartActor?.id ?? "";
-
     const parts = options.parts ?? Object.keys(CPRDocumentBrowser.PARTS);
-    const needsEntries = parts.includes("sidebar") || parts.includes("results");
-    const entries = needsEntries ? await this.#getModeEntries() : [];
-
-    context.typeBoxes = parts.includes("sidebar")
-      ? buildTypeBoxes(this.mode, this.filterState, this.expandedGroups)
-      : [];
-
-    if (parts.includes("sidebar")) {
-      context.filters = buildFilterContext(
-        isItemContext,
-        this.filterState,
-        this.expandedGroups,
-        entries,
-      );
-    }
-    if (parts.includes("results")) {
-      const results = applyBrowserFilters(
-        entries,
-        this.filterState,
-        isItemContext,
-      );
-      this._results = results;
-      this._rendered = 0;
-      context.resultTotal = results.length;
-      context.shown = 0;
-      context.loading = results.length > 0;
-    }
-    return context;
+    return prepareBrowserContext(this, context, {
+      parts,
+      isItemContext: this.#isItemContext(),
+      getEntries: () => this.#getModeEntries(),
+    });
   }
 
   /** @inheritDoc */
@@ -296,30 +227,30 @@ export default class CPRDocumentBrowser extends HandlebarsApplicationMixin(
   }
 
   /** @this {CPRDocumentBrowser} */
-  static async openDocument(event, target) {
+  static async openDocument(_event, target) {
     const row = target.closest("[data-uuid]");
     if (!row) return;
-    const document = await fromUuid(row.dataset.uuid);
+    const document = await foundry.utils.fromUuid(row.dataset.uuid);
     document?.sheet?.render({ force: true });
   }
 
   /** @this {CPRDocumentBrowser} */
-  static async toggleInstalled(event, target) {
+  static async toggleInstalled(_event, target) {
     await toggleInstalledRow(this, target);
   }
 
   /** @this {CPRDocumentBrowser} */
-  static addToCart(event, target) {
+  static addToCart(_event, target) {
     addItemToCart(this, target);
   }
 
   /** @this {CPRDocumentBrowser} */
-  static adjustCartItem(event, target) {
+  static adjustCartItem(_event, target) {
     adjustCartQuantity(this, target);
   }
 
   /** @this {CPRDocumentBrowser} */
-  static removeFromCart(event, target) {
+  static removeFromCart(_event, target) {
     removeCartLine(this, target);
   }
 

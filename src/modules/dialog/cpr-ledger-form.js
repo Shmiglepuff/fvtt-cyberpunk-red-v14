@@ -1,8 +1,12 @@
 import CPR from "../system/config.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
+import {
+  formatLedgerRows,
+  parseLedgerEntryValue,
+  promptLedgerLineDeletion,
+} from "./ledger-deletion.js";
 
-const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } =
-  foundry.applications.api;
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 const LEDGER_NAMES = {
   wealth: "CPR.ledger.wealth",
@@ -11,22 +15,9 @@ const LEDGER_NAMES = {
 };
 
 /**
- * Format ledger rows for display without ever mutating the actor's live
- * transactions array.
- */
-function formatLedgerRows(rawRecords, propName) {
-  return (rawRecords ?? []).map((entry) => {
-    const first = String(entry?.[0] ?? "");
-    const second = entry?.[1] ?? "";
-    const tmp = first.replace(propName, "").trim();
-    const readable = tmp ? tmp[0].toUpperCase() + tmp.slice(1) : first;
-    return [readable, second];
-  });
-}
-
-/**
  * Persistent ApplicationV2 window displaying and modifying an actor's ledger
- * property (wealth / improvementPoints / reputation).
+ * property (wealth / improvementPoints / reputation). Row formatting and
+ * deletion prompts live in `src/modules/dialog/ledger-deletion.js`.
  */
 export default class CPRLedger extends HandlebarsApplicationMixin(
   ApplicationV2,
@@ -142,59 +133,8 @@ export default class CPRLedger extends HandlebarsApplicationMixin(
     }
 
     const entry = records[lineId];
-    // Parse integers including locale thousands separators (commas, periods, spaces/NBSP).
-    const match = String(entry[0] ?? "").match(/-?\d(?:[\d,.\s\u00A0]*\d)?/);
-    const parsedNum = match
-      ? Number.parseInt(match[0].replace(/[,.\s\u00A0]/g, ""), 10)
-      : Number.NaN;
-    const displayValue = Number.isFinite(parsedNum)
-      ? String(Math.abs(parsedNum))
-      : "NaN";
-
-    const content = await foundry.applications.handlebars.renderTemplate(
-      `systems/${CPR.systemId}/templates/dialog/cpr-ledger-deletion-prompt.hbs`,
-      {
-        transaction: entry[0],
-        reason: entry[1],
-        value: displayValue,
-      },
-    );
-
-    const rawChoice = await DialogV2.wait({
-      window: {
-        title: SystemUtils.Localize("CPR.dialog.ledgerDeletion.title"),
-      },
-      classes: ["cpr", "cpr-dialog"],
-      content,
-      buttons: [
-        {
-          action: "yesAdd",
-          icon: "fas fa-check",
-          label: SystemUtils.Localize("CPR.dialog.ledgerDeletion.yesAdd"),
-          callback: () => ({ action: true, sign: 1 }),
-        },
-        {
-          action: "yesSubtract",
-          icon: "fas fa-check",
-          label: SystemUtils.Localize("CPR.dialog.ledgerDeletion.yesSubtract"),
-          callback: () => ({ action: true, sign: -1 }),
-        },
-        {
-          action: "no",
-          icon: "fas fa-xmark",
-          label: SystemUtils.Localize("CPR.dialog.common.no"),
-          callback: () => ({ action: false }),
-        },
-        {
-          action: "cancel",
-          icon: "fas fa-xmark",
-          label: SystemUtils.Localize("CPR.dialog.common.cancel"),
-        },
-      ],
-      rejectClose: false,
-    });
-
-    const choice = rawChoice === "cancel" ? null : (rawChoice ?? null);
+    const parsedNum = parseLedgerEntryValue(entry[0]);
+    const choice = await promptLedgerLineDeletion(entry, parsedNum);
     if (!choice) return;
 
     records.splice(lineId, 1);

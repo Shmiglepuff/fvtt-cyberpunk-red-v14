@@ -1,23 +1,17 @@
 import LOGGER from "../utils/cpr-logger.js";
-import SystemUtils from "../utils/cpr-systemUtils.js";
 import * as CPRRollDialogs from "../dialog/cpr-roll-dialog.js";
-import { formulaHasRedAndDmg } from "./red-dmg-guard.js";
+import {
+  appendDieModifierToFormula,
+  assertRedDmgExclusive,
+  extractDieDenomination,
+  stripRedModifiersFromDice,
+} from "./roll-formula-utils.js";
 
 const { Roll } = foundry.dice;
 
-const FLAVOR_TAG_RE = /\[[^\]]*\]/g;
-const DIE_TERM_RE = /(\d*[dD]\d+)([^\s(){}[\]+\-*/]*)/;
-
-/**
- * Strip bracketed flavor tags while preserving string length via spaces so
- * regex match indices map 1:1 back to the original formula string.
- */
-function maskFlavorTags(formula) {
-  return formula.replace(FLAVOR_TAG_RE, (m) => " ".repeat(m.length));
-}
-
 /**
  * Base Cyberpunk RED Roll extending Foundry's native Roll.
+ * Formula utilities live in `src/modules/rolls/roll-formula-utils.js`.
  *
  * Subclasses override `static DIALOG_CLASS` if they require a specialized roll
  * verification dialog (eliminating circular imports with CPRRoleRoll).
@@ -55,51 +49,16 @@ export class CPRRoll extends Roll {
     // formulas (e.g. CPRDamageRoll) override this setter.
   }
 
-  /**
-   * Extract the "dXX" denomination from the first die term (ignoring flavor tags).
-   *
-   * @param {string} formula
-   * @returns {string}
-   */
   static dieOf(formula) {
-    const masked = maskFlavorTags(String(formula));
-    const match = masked.match(/\d*d([0-9]+)/i);
-    return match ? `d${match[1]}` : "d10";
+    return extractDieDenomination(formula);
   }
 
-  /**
-   * Append a CPR die modifier (`red`, `dmg`, ...) to the first real die term,
-   * ignoring bracketed flavor tags and avoiding duplicate `dmg`/`red` appends.
-   *
-   * @param {string} formula
-   * @param {string} modifier
-   * @returns {string}
-   */
   static appendDieModifier(formula, modifier) {
-    const str = String(formula);
-    if (!modifier) return str;
-
-    const masked = maskFlavorTags(str);
-    const match = DIE_TERM_RE.exec(masked);
-    if (!match) return str;
-
-    const existingMods = match[2] ?? "";
-    if (/^dmg/i.test(modifier) && /dmg/i.test(existingMods)) return str;
-    if (/^red/i.test(modifier) && /red/i.test(existingMods)) return str;
-
-    const insertAt = match.index + match[0].length;
-    return str.slice(0, insertAt) + modifier + str.slice(insertAt);
+    return appendDieModifierToFormula(formula, modifier);
   }
 
   static assertRedDmgExclusive(formula) {
-    if (formulaHasRedAndDmg(formula)) {
-      globalThis.ui?.notifications?.warn(
-        SystemUtils.Localize("CPR.rolls.modifiers.redDmgExclusive"),
-      );
-      throw new Error(
-        `CPRRoll: red and dmg are mutually exclusive in one formula ("${formula}").`,
-      );
-    }
+    return assertRedDmgExclusive(formula);
   }
 
   static buildState(formula, modifier, state = {}) {
@@ -120,12 +79,7 @@ export class CPRRoll extends Roll {
     return new CPRRoll(evalFormula, {}, { cprState });
   }
 
-  /**
-   * Drop CPR-specific state from serialized options while preserving any
-   * standard Roll options.
-   *
-   * @override
-   */
+  /** @override */
   toJSON() {
     const json = super.toJSON();
     if (json.options && "cprState" in json.options) {
@@ -188,23 +142,8 @@ export class CPRRoll extends Roll {
           term.options.cprIgnoreCritFail = true;
         }
       }
-      if (!this.calculateCritical) {
-        let stripped = false;
-        for (const term of this.dice) {
-          if (Array.isArray(term.modifiers) && term.modifiers.length > 0) {
-            const nextMods = term.modifiers
-              .map((m) => m.replace(/red[0-9]*/gi, ""))
-              .filter(Boolean);
-            if (nextMods.length !== term.modifiers.length || term._cprHasRed) {
-              term.modifiers = nextMods;
-              term._cprHasRed = false;
-              stripped = true;
-            }
-          }
-        }
-        if (stripped) {
-          this._formula = this.constructor.getFormula(this.terms);
-        }
+      if (!this.calculateCritical && stripRedModifiersFromDice(this.dice)) {
+        this._formula = this.constructor.getFormula(this.terms);
       }
       await this.evaluate();
     }

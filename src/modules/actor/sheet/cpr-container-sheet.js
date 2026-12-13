@@ -7,12 +7,15 @@ import {
   configureVendorSellTo,
   sellItemToContainer,
 } from "./blocks/container/container-vendor.js";
-
-const TextEditor = foundry.applications.ux.TextEditor.implementation;
+import {
+  handleContainerDrop,
+  handleContainerItemAction,
+} from "./blocks/container/container-drop-actions.js";
 
 /**
- * Sheet for containers and shopkeepers. Purchase, vendor sell-to, and pricing
- * workflows live in modular blocks under `src/modules/actor/sheet/blocks/container/`.
+ * Sheet for containers and shopkeepers. Purchase, vendor sell-to, pricing,
+ * drop, and item-action workflows live in modular blocks under
+ * `src/modules/actor/sheet/blocks/container/`.
  *
  * @extends {CPRActorSheet}
  */
@@ -99,38 +102,7 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
   }
 
   async _itemAction(event) {
-    const itemId = SystemUtils.GetEventDatum(event, "data-item-id");
-    const item = this.actor.getOwnedItem(itemId);
-    const actionType = SystemUtils.GetEventDatum(event, "data-action-type");
-    if (!item) return;
-
-    switch (actionType) {
-      case "delete": {
-        const playersCanDelete = Boolean(
-          foundry.utils.getProperty(
-            this.actor,
-            `flags.${game.system.id}.players-delete`,
-          ),
-        );
-        if (!game.user.isGM && !playersCanDelete) {
-          SystemUtils.DisplayMessage(
-            "warn",
-            SystemUtils.Localize("CPR.messages.insufficientPermissions"),
-          );
-          return;
-        }
-        await this._deleteOwnedItem(item);
-        break;
-      }
-      case "purchase":
-        await this._purchaseItem(item, true);
-        break;
-      case "purchaseFraction":
-        await this._purchaseItem(item, false);
-        break;
-      default:
-        await item.doAction(this.actor, event.currentTarget.attributes);
-    }
+    return handleContainerItemAction(this, event);
   }
 
   _renderItemCard(event) {
@@ -176,80 +148,7 @@ export default class CPRContainerActorSheet extends CPRActorSheet {
   }
 
   async _onDrop(event) {
-    const dragData = TextEditor.getDragEventData(event);
-    // Block self-drop for both world containers and unlinked synthetic token containers.
-    if (
-      dragData?.type === "Item" &&
-      dragData.system?.actorId === this.actor.id &&
-      (dragData.system?.tokenId ?? null) === (this.token?.id ?? null)
-    ) {
-      return undefined;
-    }
-
-    const containerType = foundry.utils.getProperty(
-      this.actor,
-      `flags.${game.system.id}.container-type`,
-    );
-    if (!containerType && game.user.isGM) {
-      await this.actor.setContainerType("shop");
-    }
-
-    const playersCanCreate = foundry.utils.getProperty(
-      this.actor,
-      `flags.${game.system.id}.players-create`,
-    );
-    const playersCanSell = foundry.utils.getProperty(
-      this.actor,
-      `flags.${game.system.id}.players-sell`,
-    );
-
-    if (game.user.isGM || playersCanCreate || playersCanSell) {
-      if (!game.user.isGM && !playersCanCreate) {
-        const tradePartnerId = dragData?.system?.actorId;
-        if (!tradePartnerId) {
-          SystemUtils.DisplayMessage(
-            "warn",
-            SystemUtils.Localize("CPR.messages.tradeDragInWarn"),
-          );
-          return undefined;
-        }
-        const vendorData = this.actor.system.vendor;
-        if (dragData.type === "Item") {
-          const item = await Item.implementation.fromDropData(dragData);
-          if (!item) return undefined;
-          if (item.system?.core) {
-            SystemUtils.DisplayMessage(
-              "warn",
-              SystemUtils.Localize("CPR.messages.dontAddCoreItems"),
-            );
-            return undefined;
-          }
-          if (item.type === "cyberware" && item.system?.isInstalled) {
-            SystemUtils.DisplayMessage(
-              "warn",
-              SystemUtils.Localize("CPR.messages.cannotDropInstalledCyberware"),
-            );
-            return undefined;
-          }
-          if (vendorData.itemTypes?.[item.type]?.isPurchasing) {
-            await this._sellItemTo(tradePartnerId, item);
-            return undefined;
-          }
-          SystemUtils.DisplayMessage(
-            "warn",
-            SystemUtils.Localize("CPR.messages.tradeDragNotBuying"),
-          );
-          return undefined;
-        }
-      }
-      return super._onDrop(event);
-    }
-
-    SystemUtils.DisplayMessage(
-      "warn",
-      SystemUtils.Localize("CPR.messages.tradeDragInWarn"),
-    );
-    return undefined;
+    return handleContainerDrop(this, event, (evt) => super._onDrop(evt));
   }
 
   async _configureSellTo() {

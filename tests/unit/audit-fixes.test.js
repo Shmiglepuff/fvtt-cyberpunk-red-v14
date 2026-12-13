@@ -17,6 +17,13 @@ import { applyRedModifier } from "../../src/modules/rolls/die/die-red-modifier.j
 import { FormatSourceDisplay } from "../../src/modules/utils/system/i18n-text-utils.js";
 import { canStackOnto } from "../../src/modules/actor/blocks/actor-stacking.js";
 import Effects from "../../src/modules/item/mixins/cpr-effects.js";
+import {
+  appendDieModifierToFormula,
+  extractDieDenomination,
+  stripRedModifiersFromDice,
+} from "../../src/modules/rolls/roll-formula-utils.js";
+import { normalizeRollDialogFormData } from "../../src/modules/dialog/roll-dialog-form.js";
+import { collectRoleMods } from "../../src/modules/item/types/role/role-modifiers.js";
 
 describe("Audit & v14 Refactor Regression Guards", () => {
   beforeEach(() => {
@@ -610,5 +617,88 @@ describe("Audit & v14 Refactor Regression Guards", () => {
         assumedFloorVersion: 38,
       }),
     ).toEqual({ action: "assume-floor", fromVersion: 38 });
+  });
+
+  it("handles flavor tags and red-stripping cleanly in roll-formula-utils", () => {
+    expect(extractDieDenomination("2d6[1d10 laser] + 3")).toBe("d6");
+    expect(appendDieModifierToFormula("1d10[red] + 2", "red")).toBe(
+      "1d10red[red] + 2",
+    );
+    expect(appendDieModifierToFormula("3d6dmg + 1", "dmg")).toBe("3d6dmg + 1");
+
+    const dice = [{ modifiers: ["red10", "kh1"], _cprHasRed: true }];
+    expect(stripRedModifiersFromDice(dice)).toBe(true);
+    expect(dice[0].modifiers).toEqual(["kh1"]);
+    expect(dice[0]._cprHasRed).toBe(false);
+  });
+
+  it("normalizes luck, autofire multiplier, and aimed location in normalizeRollDialogFormData", () => {
+    const rollData = {
+      isAimed: false,
+      isAutofire: false,
+      autofireMultiplier: 0,
+      autofireMultiplierMax: 4,
+      setAutofire: vi.fn(() => {
+        rollData.isAutofire = true;
+      }),
+      unsetAutofire: vi.fn(() => {
+        rollData.isAutofire = false;
+      }),
+    };
+    const fd = normalizeRollDialogFormData(rollData, {
+      isAimed: true,
+      isAutofire: true,
+      autofireMultiplier: 9.7,
+      luck: 2.9,
+      additionalMods: "2 -1, 3",
+    });
+    expect(rollData.setAutofire).toHaveBeenCalledTimes(1);
+    expect(fd.location).toBe("head");
+    expect(fd.autofireMultiplier).toBe(4);
+    expect(fd.luck).toBe(2);
+    expect(fd.additionalMods).toEqual([2, -1, 3]);
+  });
+
+  it("collects main and sub-ability role modifiers cleanly in collectRoleMods", () => {
+    const roleItem = {
+      id: "role1",
+      name: "Solo",
+      system: {
+        mainRoleAbility: "Combat Awareness",
+        rank: 6,
+        bonusRatio: 2,
+        isSituational: false,
+        onByDefault: true,
+        bonuses: ["Perception"],
+        universalBonuses: ["initiative"],
+        abilities: [
+          {
+            name: "Precision Attack",
+            rank: 4,
+            bonusRatio: 2,
+            isSituational: true,
+            onByDefault: false,
+            bonuses: [],
+            universalBonuses: ["attack"],
+          },
+        ],
+      },
+    };
+    const skillMods = collectRoleMods(roleItem, "Perception", false);
+    expect(skillMods).toHaveLength(1);
+    expect(skillMods[0]).toMatchObject({
+      key: "bonuses.perception",
+      category: "skill",
+      value: 3,
+    });
+
+    const attackMods = collectRoleMods(roleItem, "attack", true);
+    expect(attackMods).toHaveLength(1);
+    expect(attackMods[0]).toMatchObject({
+      key: "bonuses.universalAttack",
+      category: "combat",
+      value: 2,
+      isSituational: true,
+    });
   });
 });

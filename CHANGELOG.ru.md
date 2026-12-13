@@ -2,6 +2,22 @@
 
 # Журнал изменений
 
+## Version 0.98.0
+
+### Четвёртая волна блочной декомпозиции кодовой базы
+
+- **Базовые документы и роли**:
+  - Модуль `CPRItem` (`src/modules/item/cpr-item.js`) разделён на `item/blocks/` (`item-mixins.js`, `item-lifecycle.js`, `item-actions-rolls.js`).
+  - Из `CPRActor` вынесена инициализация базовых навыков и киберимплантов (`actor/blocks/actor-creation.js`), из `CPRContainerActor` — пресеты, сброс установленных предметов и журнал транзакций (`actor/blocks/container-actor-ops.js`).
+  - `CPRRoleItem` разделён на `role/role-roll-builder.js` и `role/role-modifiers.js` с устранением дублирования логики основной и дополнительных способностей роли.
+- **Листы, Document Browser, броски и диалоги**:
+  - Из `CPRItemSheet` и `item-sheet-context.js` вынесены `item/sheet/blocks/` (`item-sheet-listeners.js`, `item-sheet-form-actions.js`, `item-sheet-options.js`), а из `CPRContainerActorSheet` — `container/container-drop-actions.js`.
+  - В Document Browser выделены `browser-context.js`, `results/results-pagination.js`, `results/results-interactions.js`, `sidebar/tristate-controls.js` и `filters/predicate-primitives.js`; оставшиеся вызовы `fromUuid` переведены на `foundry.utils.fromUuid`.
+  - Из `CPRRoll`, `CPRRollDialog` и `CPRLedger` вынесены чистые блоки `rolls/roll-formula-utils.js`, `dialog/roll-dialog-form.js` и `dialog/ledger-deletion.js`.
+- **Миграции, DataModel-схемы, миксины, хелперы и хуки**:
+  - Из `MigrationRunner` вынесен оркестратор `migrate/runner/migration-orchestrator.js`; статические словари миграций отделены от логики (`data/split-packs-img-map.js`, `data/split-packs-pack-map.js`, `data/ammo-icons-map.js`, `data/relink-dlc-transformer.js`).
+  - Из `DerivedStatsSchema` вынесен `hardened-evaluator.js`, `logic-collection.js` разделён на `comparison-math-helpers.js` и `collection-helpers.js`, из `container-mutations.js` выделен `container-reset.js`, а из `item-folder-upgraded-display.js` — `item-directory-tree-html.js`.
+
 ## Version 0.97.0
 
 ### Третья волна глубокого аудита, исправление багов/уязвимостей, полировка под Foundry v14 и завершение блочной архитектуры

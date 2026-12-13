@@ -1,100 +1,21 @@
 import LOGGER from "../../../utils/cpr-logger.js";
-import SystemUtils from "../../../utils/cpr-systemUtils.js";
+import {
+  buildItemDirectoryChevronHtml,
+  buildItemDirectorySubListHtml,
+} from "./item-directory-tree-html.js";
 
-function escapeHtml(value) {
-  const str = String(value ?? "");
-  return typeof foundry?.utils?.escapeHTML === "function"
-    ? foundry.utils.escapeHTML(str)
-    : str
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-}
+/**
+ * Inject install-tree toggles and sub-lists into the Item Directory using
+ * idempotent native DOM operations and delegated listeners. HTML rendering
+ * lives in `item-directory-tree-html.js`.
+ */
 
-function recursiveHTML(parentItem, topLevelId, level = 0, visited = new Set()) {
-  const parentId = parentItem._id ?? parentItem.id;
-  if (parentId) visited.add(parentId);
-
-  const installedItems = [...parentItem.getInstalledItems()]
-    .filter(Boolean)
-    .sort((a, b) => {
-      if (a.type === b.type) {
-        return (a.name ?? "").localeCompare(b.name ?? "", game.i18n?.lang);
-      }
-      let sortOrder = [];
-      switch (parentItem.type) {
-        case "weapon":
-        case "itemUpgrade":
-          sortOrder = ["ammo"];
-          break;
-        case "cyberdeck":
-          sortOrder = ["program"];
-          break;
-        case "cyberware":
-          sortOrder = ["cyberware"];
-          break;
-        default:
-          break;
-      }
-      const orderA = sortOrder.indexOf(a.type);
-      const orderB = sortOrder.indexOf(b.type);
-      const rankA = orderA === -1 ? sortOrder.length : orderA;
-      const rankB = orderB === -1 ? sortOrder.length : orderB;
-      if (rankA !== rankB) return rankA - rankB;
-      return (a.type ?? "").localeCompare(b.type ?? "", game.i18n?.lang);
-    });
-
-  let listItem = "";
-  for (const childItem of installedItems) {
-    const childId = childItem._id ?? childItem.id;
-    if (childId && visited.has(childId)) continue;
-    if (childId) visited.add(childId);
-
-    const safeId = escapeHtml(childId);
-    const safeTopId = escapeHtml(topLevelId);
-    const safeName = escapeHtml(childItem.name);
-
-    listItem += `<li class="item flexrow" data-row-level="${level}" data-top-level-parent="${safeTopId}" data-item-id="${safeId}">`;
-    listItem += `  <a class="name item-view flex-center">${safeName}</a>`;
-    listItem += `</li>`;
-    if (childItem.system?.hasInstalled) {
-      listItem += recursiveHTML(childItem, topLevelId, level + 1, visited);
-    }
-  }
-  return listItem;
-}
-
-function _prepareSubList(element, showInstallFlag) {
-  const item = game.items.get(element.dataset.entryId);
-  if (!item?.system?.hasInstalled || item.system.isInstalled) return "";
-
-  const showNested = showInstallFlag?.[item.id];
-  const display = showNested ? "" : "item-hidden";
-  const listItems = recursiveHTML(item, item.id);
-  const safeHeader = escapeHtml(
-    SystemUtils.Localize("CPR.global.generic.installedItems"),
-  );
-  const safeId = escapeHtml(item.id);
-
-  return (
-    `<div class="sub-list ${display}" data-items-wrapper-for-parent="${safeId}">` +
-    `<ol><li class="sub-list-header flexrow">${safeHeader}</li>${listItems}</ol>` +
-    `</div>`
-  );
-}
-
-function _prepareChevron(itemId, showInstallFlag) {
-  const display = showInstallFlag?.[itemId] ? "fa-flip-vertical" : "";
-  return `<a class="toggle-install-list-button"><i class="fas fa-chevron-down ${display}"></i></a>`;
-}
-
-function _renderViewOnlyItemSheet(itemId) {
+function renderViewOnlyItemSheet(itemId) {
   const item = game.items.get(itemId);
   item?.sheet?.render({ force: true, editable: false });
 }
 
-async function _toggleInstalledVisibility(button) {
+async function toggleInstalledVisibility(button) {
   const itemRow = button.closest("li[data-entry-id]");
   const itemId = itemRow?.dataset?.entryId;
   if (!itemId) return;
@@ -114,10 +35,6 @@ async function _toggleInstalledVisibility(button) {
   });
 }
 
-/**
- * Inject install-tree toggles and sub-lists into the Item Directory using
- * idempotent native DOM operations and delegated listeners.
- */
 const renderItemDirHooks = () => {
   Hooks.on("renderItemDirectory", (_, html) => {
     const root = html instanceof HTMLElement ? html : html?.[0];
@@ -134,7 +51,9 @@ const renderItemDirHooks = () => {
       const item = itemId ? game.items.get(itemId) : null;
       if (!item) continue;
 
-      const existingToggle = element.querySelector(".toggle-install-list-button");
+      const existingToggle = element.querySelector(
+        ".toggle-install-list-button",
+      );
       const existingSubList =
         element.nextElementSibling?.matches?.(".sub-list") &&
         element.nextElementSibling.dataset.itemsWrapperForParent === itemId
@@ -154,7 +73,7 @@ const renderItemDirHooks = () => {
         if (!existingToggle) {
           element.insertAdjacentHTML(
             "beforeend",
-            _prepareChevron(itemId, showInstallFlag),
+            buildItemDirectoryChevronHtml(itemId, showInstallFlag),
           );
         } else {
           existingToggle
@@ -164,7 +83,10 @@ const renderItemDirHooks = () => {
               Boolean(showInstallFlag?.[itemId]),
             );
         }
-        const installedListHTML = _prepareSubList(element, showInstallFlag);
+        const installedListHTML = buildItemDirectorySubListHtml(
+          item,
+          showInstallFlag,
+        );
         existingSubList?.remove();
         if (installedListHTML) {
           element.insertAdjacentHTML("afterend", installedListHTML);
@@ -185,7 +107,7 @@ const renderItemDirHooks = () => {
         if (toggleBtn) {
           event.preventDefault();
           event.stopPropagation();
-          _toggleInstalledVisibility(toggleBtn).catch((err) =>
+          toggleInstalledVisibility(toggleBtn).catch((err) =>
             LOGGER.error(err),
           );
           return;
@@ -195,7 +117,7 @@ const renderItemDirHooks = () => {
           event.preventDefault();
           const row = viewLink.closest("li[data-item-id]");
           if (row?.dataset?.itemId) {
-            _renderViewOnlyItemSheet(row.dataset.itemId);
+            renderViewOnlyItemSheet(row.dataset.itemId);
           }
         }
       });

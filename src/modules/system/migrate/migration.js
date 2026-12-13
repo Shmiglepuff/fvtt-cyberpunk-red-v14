@@ -1,8 +1,4 @@
 import * as Migrations from "./scripts/index.js";
-import LOGGER from "../../utils/cpr-logger.js";
-import MigrationApp from "./migration-app.js";
-import DEV_MODE from "../devMode.js";
-import MigrationError from "./migration-error.js";
 import * as DataModelVersion from "./data-model-version.js";
 import {
   computeTotalDocs,
@@ -28,11 +24,16 @@ import {
   isAlreadyMigrated,
   updateMigrationRecord,
 } from "./runner/migration-diagnostics.js";
+import {
+  classifyWorldStamp,
+  executeMigrationPhases,
+  orchestrateWorldMigration,
+} from "./runner/migration-orchestrator.js";
 
 /**
  * Orchestrates discovery and execution of all needed data model migrations.
- * Collection, execution, and diagnostics live in modular blocks under
- * `src/modules/system/migrate/runner/`.
+ * Stamp classification, orchestration, collection, execution, and diagnostics
+ * live in modular blocks under `src/modules/system/migrate/runner/`.
  */
 export default class MigrationRunner {
   /** The latest data model version we want to migrate to. */
@@ -63,13 +64,13 @@ export default class MigrationRunner {
     game.cpr.MigrationRunner = MR;
   }
 
-  /** @type {MigrationError} */
+  /** @type {import("./migration-error.js").default} */
   error;
 
-  /** @type {Array<typeof BaseMigrationScript>} */
+  /** @type {Array<typeof import("./base-migration-script.js").default>} */
   #migrationClasses;
 
-  /** @type {BaseMigrationScript|null} */
+  /** @type {import("./base-migration-script.js").default|null} */
   #currentMigration = null;
 
   get currentMigration() {
@@ -77,41 +78,7 @@ export default class MigrationRunner {
   }
 
   get stampClassification() {
-    const version = this.currentDataModelVersion;
-    // Fast-path: when a numeric stamp exists, `classifyMigration` never inspects
-    // world counts or packs — avoiding an O(packs) scan on every `DataModel.validate()`.
-    if (version !== null) {
-      return DataModelVersion.classifyMigration({
-        version,
-        actorCount: 0,
-        itemCount: 0,
-        sceneCount: 0,
-        worldPackCount: 0,
-        latestVersion: MigrationRunner.#LATEST_VERSION,
-        minimumVersion: MigrationRunner.#MINIMUM_VERSION.dataModel,
-        assumedFloorVersion: MigrationRunner.#ASSUMED_FLOOR_VERSION,
-      });
-    }
-
-    const worldPackCount = game.packs
-      ? Array.from(game.packs).filter(
-          (p) =>
-            p.metadata?.packageType === "world" &&
-            ["Actor", "Item", "Scene"].includes(p.metadata?.type),
-        ).length
-      : 0;
-    const actorCount =
-      (game.actors?.size ?? 0) + (game.actors?.invalidDocumentIds?.size ?? 0);
-    const itemCount =
-      (game.items?.size ?? 0) + (game.items?.invalidDocumentIds?.size ?? 0);
-    const sceneCount =
-      (game.scenes?.size ?? 0) + (game.scenes?.invalidDocumentIds?.size ?? 0);
-    return DataModelVersion.classifyMigration({
-      version,
-      actorCount,
-      itemCount,
-      sceneCount,
-      worldPackCount,
+    return classifyWorldStamp(this.currentDataModelVersion, {
       latestVersion: MigrationRunner.#LATEST_VERSION,
       minimumVersion: MigrationRunner.#MINIMUM_VERSION.dataModel,
       assumedFloorVersion: MigrationRunner.#ASSUMED_FLOOR_VERSION,
@@ -172,57 +139,7 @@ export default class MigrationRunner {
   }
 
   async migrateWorld() {
-    const migrationApp = new MigrationApp({ migrationRunner: this });
-    await migrationApp.render({ force: true });
-
-    if (DEV_MODE.migrations.simulateMigrationError) {
-      throw new Error("Simulated migration error");
-    }
-
-    const currentDataModelVersion = this.effectiveFromVersion;
-    const MINIMUM_VERSION = MigrationRunner.#MINIMUM_VERSION;
-    const belowMinimumVersion =
-      currentDataModelVersion < MINIMUM_VERSION.dataModel;
-    const { enforceMinimumVersion } = DEV_MODE.migrations;
-    if (belowMinimumVersion && enforceMinimumVersion) {
-      await migrationApp.setCurrentPhase("userPrevented", {
-        messageData: {
-          currentVersion: currentDataModelVersion,
-          minimumVersion: MINIMUM_VERSION.system,
-        },
-      });
-      await migrationApp.setCurrentPhase("end");
-      return false;
-    }
-
-    await migrationApp.setCurrentPhase("userConfirm");
-    const userConfirm = await migrationApp.userConfirm();
-    if (!userConfirm) {
-      await migrationApp.setCurrentPhase("end");
-      return false;
-    }
-
-    await migrationApp.setCurrentPhase("prepareDocuments");
-    this.migrationInstances = this.migrationClasses.map(
-      (Migration) => new Migration(),
-    );
-    this.allowedDocTypes = this.getAllowedDocTypes();
-    this.documents = await this.prepareDocumentsForMigration();
-    await migrationApp.setCurrentPhase("documentsReady");
-
-    this.migrationSuccessful = await this.runMigrations();
-
-    if (this.migrationSuccessful) {
-      await game.settings.set(game.system.id, "justMigrated", true);
-      await game.settings.set(
-        game.system.id,
-        "dataModelVersion",
-        String(this.newDataModelVersion),
-      );
-    }
-
-    await migrationApp.setCurrentPhase("end");
-    return this.migrationSuccessful;
+    return orchestrateWorldMigration(this, MigrationRunner.#MINIMUM_VERSION);
   }
 
   syncDataModelVersion(rawVersion) {
@@ -242,34 +159,7 @@ export default class MigrationRunner {
   }
 
   async runMigrations() {
-    const { app } = this;
-    try {
-      await app.setCurrentPhase("migrateMisc");
-      await this.migrateMisc();
-      await app.setCurrentPhase("migrateItems");
-      await this.migrateDocuments(this.documents.worldItems);
-      await app.setCurrentPhase("migrateActors");
-      await this.waitForCanvasReady();
-      await this.migrateDocuments(this.documents.worldActors);
-      await app.setCurrentPhase("migrateScenes");
-      await this.migrateScenes();
-      await app.setCurrentPhase("migrateCompendia");
-      await this.migrateCompendia();
-    } catch (error) {
-      if (!this.error) {
-        this.error = new MigrationError(
-          {},
-          `Unknown Migration Error: '${error.message}'`,
-          { cause: error },
-        );
-      }
-      await app.setCurrentPhase("error");
-      LOGGER.error(error);
-      return false;
-    }
-
-    await app.setCurrentPhase("migrationComplete");
-    return true;
+    return executeMigrationPhases(this);
   }
 
   // eslint-disable-next-line class-methods-use-this

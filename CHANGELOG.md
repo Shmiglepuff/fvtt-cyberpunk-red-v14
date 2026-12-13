@@ -2,6 +2,23 @@
 
 # Changelog
 
+## Version 0.98.0
+
+### Wave 4 Complete Modular Block Decomposition
+
+- **Core Documents & Roles**:
+  - Split `CPRItem` (`src/modules/item/cpr-item.js`) into `item/blocks/` (`item-mixins.js`, `item-lifecycle.js`, `item-actions-rolls.js`).
+  - Extracted fresh-actor core-item bootstrapping (`actor/blocks/actor-creation.js`) from `CPRActor`, and container presets/installed-reset/ledger transactions (`actor/blocks/container-actor-ops.js`) from `CPRContainerActor`.
+  - Split `CPRRoleItem` (`src/modules/item/types/cpr-role.js`) into `role/role-roll-builder.js` and `role/role-modifiers.js`, deduplicating main/sub-ability skill lookup and bonus construction.
+- **Sheets, Browser, Rolls & Dialogs**:
+  - Split `CPRItemSheet` and `item-sheet-context.js` into `item/sheet/blocks/` (`item-sheet-listeners.js`, `item-sheet-form-actions.js`, `item-sheet-options.js`), and extracted `CPRContainerActorSheet` drop/item-action routing into `container/container-drop-actions.js`.
+  - Split `CPRDocumentBrowser` context (`browser-context.js`), results pagination & row interactions (`results/results-pagination.js`, `results/results-interactions.js`), sidebar tri-state state machine (`sidebar/tristate-controls.js`), and low-level filter predicates (`filters/predicate-primitives.js`); migrated remaining `fromUuid` calls to `foundry.utils.fromUuid`.
+  - Extracted pure roll-formula helpers (`rolls/roll-formula-utils.js`), roll-dialog form normalization (`dialog/roll-dialog-form.js`), and ledger formatting/deletion prompts (`dialog/ledger-deletion.js`).
+- **Migrations, Schemas, Mixins, Helpers & Hooks**:
+  - Extracted `MigrationRunner` stamp classification and phase orchestration into `migrate/runner/migration-orchestrator.js`.
+  - Separated static migration tables from logic (`data/split-packs-img-map.js`, `data/split-packs-pack-map.js`, `data/ammo-icons-map.js`, `data/relink-dlc-transformer.js`).
+  - Extracted `DerivedStatsSchema#isHardened` into `components/hardened-evaluator.js`, split `logic-collection.js` into `comparison-math-helpers.js` + `collection-helpers.js`, extracted `container-reset.js` from `container-mutations.js`, and extracted `item-directory-tree-html.js` from `item-folder-upgraded-display.js`.
+
 ## Version 0.97.0
 
 ### Wave 3 Deep Audit, Bug/Security Fixes, Foundry v14 Polish & Final Modular Block Refactor
