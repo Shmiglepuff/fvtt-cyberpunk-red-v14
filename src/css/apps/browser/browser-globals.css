@@ -1,0 +1,68 @@
+.cpr-document-browser .window-content {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "globals globals"
+    "sidebar results";
+  column-gap: 0.5rem;
+  row-gap: 0;
+  overflow: hidden;
+  background: var(--cpr-background-window);
+  color: var(--cpr-text-normal);
+}
+
+/* Global filters across the top. The grid mirrors the sidebar/results
+   columns below (same tracks + gap), so the search sits exactly over the
+   sidebar and the filters over the results list. */
+.cpr-browser-globals {
+  grid-area: globals;
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  column-gap: 0.5rem;
+  align-items: start;
+  padding-bottom: 0.5rem;
+}
+
+/* Inset the search to the sidebar's content edge: reserve the same scrollbar
+   gutter the sidebar groups reserve, plus the sidebar's own right padding. */
+.cpr-browser-globals .cpr-browser-global-search {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding-right: 0.4rem;
+}
+
+.cpr-browser-globals .cpr-browser-name-input {
+  width: 100%;
+}
+
+/* The item-only filters sit over the results list. They still wrap when the
+   browser narrows, but only the compact top-bar controls remain here. */
+.cpr-browser-global-filters {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.5rem 0.75rem;
+  padding-right: 0.4rem;
+}
+
+/* Keep the established label-beside-input layout, but let each field shrink or
+   move to the next row instead of forcing the whole bar to overflow. */
+.cpr-browser-global-filters .cpr-browser-field {
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cpr-browser-globals .cpr-browser-field > label {
+  white-space: nowrap;
+}
+
+.cpr-browser-globals .cpr-browser-source-scope,
+.cpr-browser-globals .cpr-browser-quality {
+  width: 7rem;
+}

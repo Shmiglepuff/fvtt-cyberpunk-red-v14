@@ -2,6 +2,23 @@
 
 # Changelog
 
+## Version 0.99.0
+
+### Wave 5 Full-Stack Modular Block Architecture (JS + CSS)
+
+- **Actor, Sheet & Chat JS Blocks (+8 blocks)**:
+  - Split `actor-damage.js` (`actor-damage-helpers.js`), `actor-embedded-items.js` (`actor-embedded-create.js`, `actor-embedded-delete.js`), `actor-armor.js` (`actor-armor-queries.js`), `actor-cyberware.js` (`actor-humanity-loss.js`), `sheet-rolls.js` (`sheet-firemode.js`), `container-vendor.js` (`container-vendor-config.js`), and `chat-actions.js` (`chat-roll-damage.js`).
+- **Items, Browser, System & Migration JS Blocks (+9 blocks)**:
+  - Split `compendium-utils.js` into `compendium-cache.js` + `compendium-dv-tables.js` (cycle-free), `effects-modifiers.js` (`effects-mod-index.js`), `register-documents.js` (`register-datamodels.js`), `migration-phases.js` (`migration-phase-defs.js`), `document-executor.js` (`collection-executor.js`), `cart-checkout.js` (`cart-validation.js`), `item-sheet-installed.js` (`item-sheet-install-dialog.js`), and `cyberdeck-blackice-tokens.js` (`blackice-token-spawn.js`, deduplicating Black ICE system payload).
+- **Modular CSS Block Architecture (+21 CSS blocks, 100% identical compiled CSS output)**:
+  - Decomposed the 6 largest monolithic stylesheets into 21 focused `@import` CSS blocks:
+    - `apps/item-browser.css` (829L) → 5 blocks under `apps/browser/`
+    - `sheets/actor/character.css` (791L) → 3 blocks under `sheets/actor/character/`
+    - `compatability/foundry/foundry-overrides.css` (574L) → 4 blocks under `compatability/foundry/overrides/`
+    - `layout/lists.css` (473L) → 3 blocks under `layout/lists/`
+    - `sheets/item/item.css` (401L) → 3 blocks under `sheets/item/blocks/`
+    - `chat/chat.css` (339L) → 3 blocks under `chat/blocks/`
+
 ## Version 0.98.0
 
 ### Wave 4 Complete Modular Block Decomposition

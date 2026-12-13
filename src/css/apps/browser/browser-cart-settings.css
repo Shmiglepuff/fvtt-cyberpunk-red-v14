@@ -1,0 +1,243 @@
+/* Sidebar launch button */
+.cpr-browser-launch {
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Browser compendia settings: cap the scrollable list so the window fits a
+   1080p screen and scrolls (the Save footer is a separate, pinned part). */
+.cpr-browser-compendia-settings {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Browser compendia settings: grouped list with a header per source (carrying a
+   checkbox that toggles/collapses the whole group) and tight single-line rows
+   (label + checkbox) so long names don't wrap mid-way. */
+.cpr-browser-compendia-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0.1rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 0.063rem solid var(--cpr-background-border);
+}
+
+.cpr-browser-compendia-group-toggle {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: var(--checkbox-size);
+}
+
+.cpr-browser-compendia-group-name {
+  flex: 1;
+}
+
+.cpr-browser-compendia-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.5rem;
+  line-height: 1.4;
+}
+
+.cpr-browser-compendia-row label {
+  flex: 1;
+  margin: 0;
+}
+
+.cpr-browser-compendia-row input {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+/* A fully-disabled group hides its pack rows. */
+.cpr-browser-compendia-collapsed .cpr-browser-compendia-row {
+  display: none;
+}
+
+/* Shopping cart — appears only once items are added, widening the window. */
+.cpr-document-browser.cpr-browser-has-cart .window-content {
+  grid-template-columns: 16rem 1fr 15rem;
+  grid-template-areas:
+    "globals globals cart"
+    "sidebar results cart";
+}
+
+.cpr-document-browser:not(.cpr-browser-has-cart) .cpr-browser-cart {
+  display: none;
+}
+
+.cpr-browser-cart {
+  grid-area: cart;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-left: 0.4rem;
+  border-left: 0.063rem solid var(--cpr-background-border);
+}
+
+/* Cart panel title. It's an <h3>, so Foundry's AppV2 heading styling tints it
+   cream and competes with the .text-hero utility class; re-assert the hero font
+   and a white text colour (scoped to outweigh `.application` headings) so it
+   matches the actor-name hero text. */
+.cpr-document-browser .cpr-browser-cart-header {
+  flex: 0 0 auto;
+  margin: 0 0 0.25rem;
+  text-align: center;
+  font-family: var(--cpr-font-hero);
+  font-weight: 800;
+  font-variant: small-caps;
+  color: var(--cpr-text-normal);
+}
+
+.cpr-browser-cart-list {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.cpr-browser-cart-item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto 1rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0;
+}
+
+.cpr-browser-cart-img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
+.cpr-browser-cart-name {
+  align-self: stretch;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Quantity stepper beneath the cart item's name. */
+.cpr-browser-cart-qty {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--cpr-font-small);
+}
+
+.cpr-browser-cart-step {
+  cursor: pointer;
+  width: 1rem;
+  text-align: center;
+}
+
+.cpr-browser-cart-qty-value {
+  min-width: 0.9rem;
+  text-align: center;
+}
+
+.cpr-browser-cart-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--cpr-font-smaller);
+}
+
+.cpr-browser-cart-category {
+  color: var(--cpr-text-hint);
+}
+
+.cpr-browser-cart-remove {
+  cursor: pointer;
+}
+
+.cpr-browser-cart-empty {
+  flex: 1;
+  padding: 1rem 0;
+  text-align: center;
+  color: var(--cpr-text-hint);
+}
+
+.cpr-browser-cart-footer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 0.063rem solid var(--cpr-background-border);
+}
+
+/* Buying-for field: label beside the select, styled exactly like the top-bar
+   `Quality` filter (.cpr-browser-global-filters .cpr-browser-field), overriding
+   .cpr-browser-field's stacked column layout. */
+.cpr-browser-cart-actor {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.cpr-browser-cart-actor > label {
+  white-space: nowrap;
+}
+
+.cpr-browser-cart-actor select {
+  flex: 1;
+  min-width: 0;
+}
+
+.cpr-browser-cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+/* Purchase-log chat message */
+.cpr-purchase-log-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cpr-purchase-log-line {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cpr-purchase-log-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: cover;
+}
+
+.cpr-purchase-log-cost {
+  margin-left: auto;
+}
+
+.cpr-purchase-log-total {
+  text-align: right;
+}
+
+.cpr-browser-scroll-sentinel {
+  list-style: none;
+  height: 0.063rem;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpr-document-browser *,
+  .cpr-document-browser *::before,
+  .cpr-document-browser *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

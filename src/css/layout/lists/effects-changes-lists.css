@@ -1,0 +1,151 @@
+.effects-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  .effects-category {
+    padding: 0;
+    color: var(--cpr-text-header) !important;
+    background-color: var(--cpr-background-header) !important;
+
+    span {
+      padding: 0.125rem;
+    }
+
+    &.expand-button {
+      cursor: pointer;
+    }
+  }
+
+  .item-header {
+    background-color: var(--cpr-background-header) !important;
+    color: var(--cpr-text-header);
+  }
+
+  .hide {
+    display: none;
+  }
+
+  li:nth-child(even) {
+    background-color: var(--cpr-background-row-even);
+  }
+
+  li:nth-child(odd) {
+    background-color: var(--cpr-background-row-odd);
+  }
+
+  .item.effect {
+    div {
+      padding: 0.188rem;
+    }
+  }
+
+  .effect-image {
+    flex: 0 0 1.875rem;
+    border: none;
+    margin-right: 0.313rem;
+    margin-left: 0;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .effect-name,
+  .effect-name-item {
+    flex: 0 0 65%;
+    margin: 0;
+    overflow: hidden;
+    text-align: left;
+    align-items: center;
+    text-overflow: ellipsis;
+  }
+
+  .effect-name-item {
+    flex: 0 0 85%;
+  }
+
+  .effect-source {
+    flex: 0 0 20%;
+    text-align: left;
+    overflow-wrap: break-word;
+    white-space: nowrap;
+    overflow: hidden;
+    align-self: center;
+    text-overflow: ellipsis;
+  }
+
+  .effect-actions {
+    flex: 0 0 15%;
+    text-align: center;
+    align-self: center;
+    padding-right: 0.313rem;
+  }
+}
+
+.changes-list {
+  list-style: none;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  div {
+    padding: 0.125rem;
+  }
+
+  li:nth-child(even) {
+    background-color: var(--cpr-background-row-odd);
+  }
+
+  li:nth-child(odd) {
+    background-color: var(--cpr-background-row-even);
+  }
+
+  .change-header {
+    padding: 0;
+
+    div {
+      padding: 0.125rem;
+    }
+  }
+
+  .change-key {
+    flex: 0 0 40%;
+
+    .key-input {
+      width: 68%;
+    }
+
+    .key-cat {
+      width: 30%;
+    }
+
+    .key-key {
+      width: 68%;
+    }
+  }
+
+  .change-value {
+    flex: 0 0 12%;
+  }
+
+  .change-mode {
+    flex: 0 0 16%;
+    align-self: center;
+  }
+
+  .situational {
+    flex: 0 0 12%;
+  }
+
+  .on-by-default {
+    flex: 0 0 12%;
+  }
+
+  .change-actions {
+    text-align: right;
+    padding-right: 0.313rem;
+    flex: 0 0 8%;
+    align-self: center;
+  }
+}

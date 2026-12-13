@@ -24,6 +24,11 @@ import {
 } from "../../src/modules/rolls/roll-formula-utils.js";
 import { normalizeRollDialogFormData } from "../../src/modules/dialog/roll-dialog-form.js";
 import { collectRoleMods } from "../../src/modules/item/types/role/role-modifiers.js";
+import {
+  getEffectiveArmorMax,
+  getTrackedArmorMetrics,
+} from "../../src/modules/actor/blocks/actor-armor-queries.js";
+import { reconcilePurchasedLines } from "../../src/modules/apps/browser/cart/cart-validation.js";
 
 describe("Audit & v14 Refactor Regression Guards", () => {
   beforeEach(() => {
@@ -700,5 +705,117 @@ describe("Audit & v14 Refactor Regression Guards", () => {
       value: 2,
       isSituational: true,
     });
+  });
+
+  it("clamps lethal/non-lethal HP and aggregates role/AE DR in actor-damage-helpers", async () => {
+    const prevDice = globalThis.foundry.dice;
+    globalThis.foundry.dice = { Roll: class {} };
+    try {
+      const { calculateDamageReduction, resolveClampedHp } = await import(
+        "../../src/modules/actor/blocks/actor-damage-helpers.js"
+      );
+      expect(resolveClampedHp(10, 25, true)).toEqual({
+        newHp: 0,
+        hpReduction: 10,
+      });
+      expect(resolveClampedHp(10, 25, false)).toEqual({
+        newHp: 1,
+        hpReduction: 9,
+      });
+      expect(resolveClampedHp(1, 10, false)).toEqual({
+        newHp: 1,
+        hpReduction: 0,
+      });
+
+      const actor = {
+        bonuses: { universalDamageReduction: 2 },
+        itemTypes: {
+          role: [
+            {
+              system: {
+                rank: 6,
+                bonusRatio: 2,
+                universalBonuses: ["damageReduction"],
+                abilities: [
+                  {
+                    rank: 4,
+                    bonusRatio: 2,
+                    universalBonuses: ["damageReduction"],
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      };
+      expect(
+        calculateDamageReduction(actor, {
+          damageReductionRole: true,
+          damageReductionAE: true,
+        }),
+      ).toBe(7);
+    } finally {
+      globalThis.foundry.dice = prevDice;
+    }
+  });
+
+  it("factors armor SP and shield HP upgrades in actor-armor-queries", () => {
+    const armor = {
+      system: {
+        bodyLocation: { sp: 11, ablation: 3 },
+        shieldHitPoints: { value: 12, max: 10 },
+      },
+      getTotalUpgradeValues: (key) => {
+        if (key === "bodySp") return { type: "modifier", value: 2 };
+        if (key === "shieldHp") return { type: "override", value: 15 };
+        return null;
+      },
+    };
+    expect(getEffectiveArmorMax(armor, "body")).toBe(13);
+    expect(getTrackedArmorMetrics(armor, "body")).toEqual({
+      value: 10,
+      max: 13,
+    });
+    expect(getEffectiveArmorMax(armor, "shield")).toBe(15);
+    expect(getTrackedArmorMetrics(armor, "shield")).toEqual({
+      value: 12,
+      max: 15,
+    });
+  });
+
+  it("reconciles partial cart creation accurately in cart-validation", () => {
+    const lineMeta = [
+      {
+        line: { price: 100, quantity: 2 },
+        doc: { uuid: "u1", type: "gear", name: "Agent", img: "a.svg" },
+        startIndex: 0,
+      },
+      {
+        line: { price: 500, quantity: 1 },
+        doc: { uuid: "u2", type: "weapon", name: "Pistol", img: "p.svg" },
+        startIndex: 2,
+      },
+    ];
+    const newlyCreated = [
+      { uuid: "actor.Item.1", type: "gear", name: "Agent" },
+      { uuid: "actor.Item.2", type: "weapon", name: "Pistol" },
+    ];
+    const purchased = reconcilePurchasedLines(lineMeta, newlyCreated, 3);
+    expect(purchased).toEqual([
+      {
+        uuid: "actor.Item.1",
+        name: "Agent",
+        img: "a.svg",
+        price: 100,
+        quantity: 1,
+      },
+      {
+        uuid: "actor.Item.2",
+        name: "Pistol",
+        img: "p.svg",
+        price: 500,
+        quantity: 1,
+      },
+    ]);
   });
 });

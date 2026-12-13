@@ -1,0 +1,111 @@
+.image-block {
+  height: 11.875rem;
+  width: 11.875rem;
+
+  .profile-img {
+    clip-path: polygon(20.313rem 0, 100% 0, 100% 100%, 0 100%, 0 1.563rem);
+  }
+
+  overflow: hidden;
+}
+
+.block-label {
+  text-align: center;
+}
+
+.block-data {
+  text-align: center;
+}
+
+.tab-label {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  min-width: 9.375rem;
+  background-color: var(--cpr-background-tab-inactive);
+  color: var(--cpr-text-tab-normal);
+
+  &.tab-indent {
+    clip-path: polygon(2.063rem 0, 100% 0%, 100% 100%, 0.688rem 100%);
+  }
+
+  &.active {
+    background-color: var(--cpr-background-tab-active);
+  }
+
+  &:hover {
+    text-shadow: none;
+  }
+
+  .tab-highlight {
+    color: var(--cpr-text-tab-highlight);
+  }
+}
+
+.tab-pink-underlay {
+  background-color: var(--cpr-background-tab-underlay);
+  margin-left: 1.25rem;
+  clip-path: polygon(1.375rem 0, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.cpr-tabs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+}
+
+.cpr-tabs > * {
+  flex: 1;
+}
+
+.cpr-tabs > .flex0 {
+  display: block;
+  flex: 0;
+}
+
+.cpr-tabs > .flex1 {
+  flex: 1;
+}
+
+.cpr-tabs > .flex2 {
+  flex: 2;
+}
+
+.cpr-tabs > .flex3 {
+  flex: 3;
+}
+
+.cpr-tabs .item {
+  text-align: center;
+}
+
+.cpr-tabs .item.active {
+  text-shadow: 0 0 0.625rem var(--cpr-color-red);
+}
+
+.collapse-icon,
+.expand-icon {
+  font-size: xx-small;
+}
+
+.button-active {
+  color: var(--cpr-text-icon-highlight);
+}
+
+.button-disabled {
+  color: var(--cpr-color-dark-grey);
+  cursor: default;
+
+  &:hover {
+    text-shadow: none !important;
+  }
+}
+
+.pinned {
+  color: var(--cpr-text-icon-normal);
+}
+
+.unpinned {
+  color: var(--cpr-text-icon-dimmed);
+}

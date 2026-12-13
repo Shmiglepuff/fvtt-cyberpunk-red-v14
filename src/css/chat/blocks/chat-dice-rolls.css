@@ -1,0 +1,177 @@
+.rollcard {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+}
+
+.generic-rollcard-data,
+.d10-rollcard-data {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "d10-dice d10-number"
+    "d10-data d10-data";
+}
+
+.generic-dice-div {
+  grid-area: d10-dice;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 0.313rem;
+}
+
+.d10-dice-div {
+  grid-area: d10-dice;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.generic-number-div,
+.d10-number-div {
+  grid-area: d10-number;
+  min-height: 4.375rem;
+  text-align: right;
+  padding-right: 0.313rem;
+  font-size: var(--cpr-font-massive);
+}
+
+.roll-success {
+  color: var(--cpr-text-chat-success);
+}
+
+.roll-failure {
+  color: var(--cpr-text-chat-failure);
+}
+
+/* CPR Dice Critical Styling */
+.cpr-crit-success {
+  color: var(--cpr-text-chat-success);
+  font-weight: bold;
+}
+
+.cpr-crit-failure {
+  color: var(--cpr-text-chat-failure);
+  font-weight: bold;
+}
+
+/* Apply-damage affordance injected onto native `dmg`-marked rolls (add-damage-application hook) */
+.cpr-native-damage {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5em;
+  margin-top: 0.25em;
+}
+
+.cpr-native-damage .fa-bolt {
+  margin-right: 0.25em;
+}
+
+.cpr-native-damage-crit {
+  color: var(--cpr-text-chat-success);
+  font-weight: bold;
+}
+
+.generic-data-div,
+.d10-data-div {
+  grid-area: d10-data;
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  justify-content: flex-end;
+  padding-right: 0.313rem;
+}
+
+.d6-rollcard-data {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "d6-dice d6-number"
+    "d6-data d6-data";
+}
+
+.d6-dice-div {
+  grid-area: d6-dice;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.d6-number-div {
+  grid-area: d6-number;
+  min-height: 4.375rem;
+  text-align: right;
+  padding-right: 0.313rem;
+  font-size: var(--cpr-font-massive);
+}
+
+.d6-data-div {
+  grid-area: d6-data;
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  justify-content: flex-end;
+  padding-right: 0.313rem;
+}
+
+.humanity-static-div {
+  grid-area: d6-dice;
+  text-align: center;
+  align-self: center;
+  font-size: var(--cpr-font-larger);
+  font-style: italic;
+}
+
+.bottom-div {
+  grid-area: rc-bottom;
+}
+
+.hide {
+  display: none;
+}
+
+.d10 {
+  height: 4.375rem;
+  width: 4.375rem;
+  display: block;
+  border: none;
+  align-self: center;
+
+  &-20 {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+
+  &-30 {
+    height: 1.875rem;
+    width: 1.875rem;
+  }
+}
+
+.d6 {
+  display: block;
+  border: none;
+  align-self: center;
+
+  &-20 {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+
+  &-30 {
+    height: 1.875rem;
+    width: 1.875rem;
+  }
+
+  &-40 {
+    height: 2.5rem;
+    width: 2.5rem;
+  }
+}

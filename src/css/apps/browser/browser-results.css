@@ -1,0 +1,203 @@
+/* Results list */
+.cpr-browser-results {
+  grid-area: results;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cpr-browser-results-list {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+/* Type group header, styled like the gear tab section headers; click to
+   collapse/expand the group. */
+.cpr-browser-group-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: var(--cpr-font-small);
+  background: var(--cpr-background-header);
+  color: var(--cpr-text-header);
+  cursor: pointer;
+}
+
+/* Rows hidden because their group is collapsed (outweighs the entry/installed
+   display rules at equal specificity). */
+.cpr-browser-entry.cpr-browser-hidden,
+.cpr-browser-installed.cpr-browser-hidden {
+  display: none;
+}
+
+/* Each entry is a card: the clickable thumb+body opens the item, an action
+   column (expand/buy) sits at the right edge. */
+.cpr-browser-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+}
+
+/* The whole card opens the item; the action-column controls keep their own
+   actions. It wraps the shared `.item-header-body` (which owns the internal
+   icon + text layout), so it just needs to fill its grid cell. */
+.cpr-browser-entry-open {
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* The shared header icon is 3.875rem on the sheet; browser rows are denser, so
+   shrink it (still square, no border, no clip — those come from the shared
+   `.item-header-body .item-image` rules). */
+.cpr-browser-entry .item-image {
+  width: 3rem;
+  height: 3rem;
+}
+
+.cpr-browser-cart-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+/* Zebra striping by an explicit parity class set per result (in #appendBatch),
+   not :nth-child — the list interleaves group headers and installed-item rows as
+   siblings, which would throw nth-child's alternation off. */
+.cpr-browser-entry-odd {
+  background: var(--cpr-background-row-odd);
+}
+
+.cpr-browser-entry-even {
+  background: var(--cpr-background-row-even);
+}
+
+.cpr-browser-chip {
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.15rem;
+  font-size: var(--cpr-font-smaller);
+  white-space: nowrap;
+  color: var(--cpr-text-header);
+  background: var(--cpr-background-header);
+}
+
+.cpr-browser-expand {
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Action column (expand + buy), stacked at the card's right edge. */
+.cpr-browser-entry-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.cpr-browser-buy {
+  cursor: pointer;
+}
+
+/* Installed-items tree under an expanded row. The shared renderer emits the
+   sheets' markup (which is only styled inside .items-list), so it is restyled
+   here to read cleanly in the browser's read-only view. */
+.cpr-browser-installed {
+  list-style: none;
+  padding: 0 0.4rem 0.2rem 2.75rem;
+  background: var(--cpr-background-row-even);
+}
+
+.cpr-browser-installed .sub-list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cpr-browser-installed li.item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0;
+  font-size: var(--cpr-font-small);
+}
+
+.cpr-browser-installed li.item + li.item {
+  border-top: 0.063rem solid var(--cpr-background-border);
+}
+
+.cpr-browser-installed .name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+/* Type chip in front of each installed item's name. */
+.cpr-browser-installed .type-tag {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0.05rem 0.15rem;
+  border-radius: 0.1rem;
+  font-size: var(--cpr-font-smallest);
+  font-weight: 500;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+  color: var(--cpr-color-white);
+  background-color: var(--cpr-background-border);
+}
+
+/* Indent nested install levels (more specific than the base li.item rule). */
+.cpr-browser-installed li.item[data-row-level="1"] {
+  padding-left: 1rem;
+}
+
+.cpr-browser-installed li.item[data-row-level="2"] {
+  padding-left: 2rem;
+}
+
+.cpr-browser-installed li.item[data-row-level="3"] {
+  padding-left: 3rem;
+}
+
+/* Footer + loading indicator */
+.cpr-browser-results-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.4rem;
+  font-size: var(--cpr-font-small);
+  color: var(--cpr-text-hint);
+}
+
+.cpr-browser-spinner {
+  display: none;
+}
+
+/* The footer only matters while results are still loading. */
+.cpr-browser-results-footer:not(.cpr-browser-loading) {
+  display: none;
+}
+
+.cpr-browser-results-footer.cpr-browser-loading .cpr-browser-spinner {
+  display: inline-block;
+}
+
+.cpr-browser-empty {
+  padding: 1rem;
+  text-align: center;
+  color: var(--cpr-text-hint);
+}

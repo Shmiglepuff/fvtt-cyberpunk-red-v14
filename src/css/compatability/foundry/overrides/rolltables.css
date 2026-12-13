@@ -1,0 +1,75 @@
+/*
+ * Rolltables don't follow the same class construction as Journals, but we want to carry over the same styling for rolltables too.
+ * The .sheet-header contains unclassed img, h1, h3, and button elements
+ * The table description is just dropped into the `section.window-contnet` as is instead of being wrapped in a div or assigned a class,
+ */
+.roll-table-sheet {
+  &.edit-mode section[data-tab="summary"] {
+    flex: 1;
+    height: 0;
+
+    .form-group:first-child {
+      align-items: stretch;
+      display: grid;
+      flex: 1;
+      grid-template-rows: auto minmax(0, 1fr);
+      min-height: 0;
+
+      .form-fields,
+      .editor.prosemirror,
+      prose-mirror {
+        height: 100%;
+      }
+    }
+  }
+
+  .sheet-header {
+    img {
+      max-width: 5rem;
+    }
+
+    h4 {
+      text-align: center;
+
+      &::before {
+        content: "🎲 ";
+      }
+    }
+
+    input {
+      color: var(--cpr-text-chat-normal) !important;
+      font-family: var(--cpr-font-journal-header);
+      font-weight: 800;
+      font-variant: small-caps;
+    }
+  }
+
+  /* CPR's prose mirror styles take a shortcut and apply all header-like styling to the first row of any table
+   * since foundry's rolltables use thead elements, we need to follow foundry's lead here and undo our shortcut
+  */
+  table thead {
+    color: var(--cpr-text-journal-table-header);
+    background: var(--cpr-background-dialog-border);
+    font-weight: 550;
+    text-align: left;
+    text-shadow: none;
+  }
+
+  table tbody tr:nth-of-type(even),
+  table thead + tbody tr:nth-of-type(2n) {
+    color: var(--cpr-text-normal);
+    background: var(--cpr-background-row-even);
+  }
+
+  table tbody tr:nth-of-type(odd),
+  table thead + tbody tr:nth-of-type(2n + 1) {
+    color: var(--cpr-text-normal);
+    background: var(--cpr-background-row-odd);
+    font-weight: 400;
+  }
+
+  /* Provide enhanced visual clarity between drawn & undrawn result entries */
+  tr.drawn {
+    font-family: var(--cpr-font-pause);
+  }
+}

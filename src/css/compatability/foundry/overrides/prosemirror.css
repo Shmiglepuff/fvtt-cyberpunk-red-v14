@@ -1,0 +1,96 @@
+/*
+ * Prosemirror Overrides
+ *
+ * .prosemirror gets a lot of styling from the Journals section below as well
+ * the rules here are specific to the editor that don't have styles in the
+ * Journal section itself. Scoped to our own windows and journal page content so
+ * Foundry's and other modules' editors are left alone.
+ */
+
+:is(
+    .active-effect-sheet,
+    .actor-sheet,
+    .blackice-sheet,
+    .container-sheet,
+    .demon-sheet,
+    .dialog-sheet,
+    .item-sheet,
+    .mook-sheet,
+    .cpr-migration-dialog,
+    .releasenotes,
+    .journal-entry-content,
+    .journal-page-content,
+    .journal-sheet-container,
+    .roll-table-sheet .window-content,
+    .table-result-config
+  )
+  :is(.prosemirror, prose-mirror, .prosemirror.menu-dialog) {
+  form {
+    color: var(--cpr-text-normal);
+    background: var(--cpr-background-box);
+  }
+
+  menu {
+    button,
+    ul,
+    .pm-dropdown {
+      color: var(--cpr-text-foundry-input) !important;
+      background: var(--cpr-background-editor-button) !important;
+
+      /* Set the color of the icons in the dropdowns */
+      i,
+      i:hover {
+        color: var(--cpr-text-foundry-input) !important;
+      }
+
+      li {
+        &:hover {
+          color: var(--cpr-text-foundry-input) !important;
+          background: var(--cpr-background-editor-button-hover) !important;
+        }
+      }
+    }
+
+    button {
+      &:active {
+        color: var(--cpr-text-foundry-input) !important;
+        background: var(--cpr-background-editor-button-active) !important;
+      }
+
+      &:hover {
+        color: var(--cpr-text-foundry-input) !important;
+        background: var(--cpr-background-editor-button-hover) !important;
+      }
+    }
+  }
+
+  .editor-container {
+    height: 100%;
+  }
+
+  .editor-content {
+    height: 100%;
+    padding: 0;
+  }
+}
+
+:is(
+    .active-effect-sheet,
+    .actor-sheet,
+    .blackice-sheet,
+    .container-sheet,
+    .demon-sheet,
+    .dialog-sheet,
+    .item-sheet,
+    .mook-sheet,
+    .cpr-migration-dialog,
+    .releasenotes,
+    .journal-entry-content,
+    .journal-page-content,
+    .journal-sheet-container,
+    .roll-table-sheet .window-content,
+    .table-result-config
+  )
+  :is(.editor.prosemirror, prose-mirror) {
+  min-height: 10rem;
+}

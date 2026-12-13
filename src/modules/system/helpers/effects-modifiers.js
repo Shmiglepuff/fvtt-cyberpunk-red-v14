@@ -2,78 +2,15 @@ import LOGGER from "../../utils/cpr-logger.js";
 import CPR from "../config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import CPRActiveEffect from "../../cpr-active-effect.js";
-import CPRMod from "../../rolls/cpr-modifiers.js";
+import {
+  getActorModifierIndex,
+  getCustomSkillMap,
+} from "./effects-mod-index.js";
 
 /**
- * Synchronous microtask-scoped index of an Actor's active-effect modifiers,
- * keyed by normalized bonus key (e.g. `"handgun"`, `"perceptionSight"`).
- *
- * Handlebars renders synchronously, so ~600 `cprGetSkillModInfo` calls during a
- * single character sheet render share ONE `allApplicableEffects()` pass and are
- * automatically evicted on the next microtask — zero stale-cache risk.
- *
- * @type {WeakMap<object, Map<string, Array<CPRMod>>>}
+ * Handlebars helpers for Active Effect display and skill modifier queries.
+ * Microtask-scoped caches live in `effects-mod-index.js`.
  */
-const renderModIndexCache = new WeakMap();
-
-/**
- * Microtask-scoped custom skill name map keyed by source document.
- *
- * @type {WeakMap<object, Map<string, string>>}
- */
-const renderCustomSkillMapCache = new WeakMap();
-
-function getActorModifierIndex(actor) {
-  let index = renderModIndexCache.get(actor);
-  if (index) return index;
-
-  index = new Map();
-  const effects = Array.from(actor.allApplicableEffects());
-  const allMods = CPRMod.getAllModifiers(effects);
-
-  for (const mod of allMods) {
-    if (typeof mod.key !== "string") continue;
-    const normalizedKey = mod.key.startsWith("bonuses.")
-      ? mod.key.slice("bonuses.".length)
-      : mod.key;
-    let bucket = index.get(normalizedKey);
-    if (!bucket) {
-      bucket = [];
-      index.set(normalizedKey, bucket);
-    }
-    bucket.push(mod);
-  }
-
-  renderModIndexCache.set(actor, index);
-  queueMicrotask(() => renderModIndexCache.delete(actor));
-  return index;
-}
-
-function getCustomSkillMap(sourceDoc) {
-  let skillMap = renderCustomSkillMapCache.get(sourceDoc);
-  if (skillMap) return skillMap;
-
-  skillMap = new Map();
-  const addSkills = (items) => {
-    for (const item of items) {
-      if (item.type === "skill") {
-        skillMap.set(`bonuses.${SystemUtils.slugify(item.name)}`, item.name);
-      }
-    }
-  };
-
-  if (game.items) addSkills(game.items);
-  if (sourceDoc.documentName === "Item" && sourceDoc.isOwned && sourceDoc.parent) {
-    addSkills(sourceDoc.parent.items);
-  } else if (sourceDoc.documentName === "Actor" && sourceDoc.items) {
-    addSkills(sourceDoc.items);
-  }
-
-  renderCustomSkillMapCache.set(sourceDoc, skillMap);
-  queueMicrotask(() => renderCustomSkillMapCache.delete(sourceDoc));
-  return skillMap;
-}
-
 export default function registerEffectModifierHelpers() {
   Handlebars.registerHelper("cprEffectModMode", (mode, value) => {
     switch (mode) {

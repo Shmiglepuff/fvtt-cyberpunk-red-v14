@@ -1,0 +1,136 @@
+/*
+ * These rules used to apply globally and, because our stylesheet outranked
+ * Foundry's, they re-themed core and other modules' windows too. Everything
+ * here is now scoped to CPR's own windows (sheets, dialogs, apps) and — for the
+ * deliberate journal exception — journal page content. Our stylesheet sits on
+ * the @system cascade layer (see src/system.json).
+ *
+ * Rolltables also require their own set of exceptions.
+ */
+
+/****************
+ * CPR windows  *
+ ****************/
+
+/* Keep Foundry's own header controls on the Active Effect sheet unchanged. */
+.active-effect-sheet .window-content,
+.actor-sheet,
+.blackice-sheet,
+.container-sheet,
+.demon-sheet,
+.dialog-sheet,
+.item-sheet,
+.mook-sheet,
+.roll-table-sheet .window-content {
+  font-family: var(--cpr-font-primary);
+  color: var(--cpr-text-normal);
+  background: var(--cpr-background-window);
+
+  button {
+    color: var(--cpr-text-foundry-input);
+    background-color: var(--cpr-background-foundry-input);
+  }
+
+  select,
+  option,
+  optgroup {
+    color: var(--cpr-text-normal);
+    background: var(--cpr-background-window);
+  }
+
+  .entry-name,
+  .directory-list {
+    color: var(--cpr-text-dir-list);
+  }
+
+  /* Undo Foundry Base Style settings for elements */
+  img {
+    border: none;
+  }
+
+  ol li,
+  ul li {
+    margin-bottom: 0;
+  }
+
+  a:hover {
+    text-shadow: 0 0 0.5rem var(--cpr-background-foundry-hover);
+  }
+
+  /* Inline code in our own windows (Foundry styles its own code elsewhere). */
+  code {
+    background-color: var(--cpr-background-code);
+    padding: 0.125rem;
+  }
+}
+
+/*
+ * CPR input field styling obfuscates user editable fields on Foundry forms.
+ * Rolltable and Active Effect inputs keep Foundry's visible field treatment.
+ */
+.actor-sheet,
+.blackice-sheet,
+.container-sheet,
+.demon-sheet,
+.dialog-sheet,
+.item-sheet,
+.mook-sheet {
+  input[type="text"],
+  input[type="number"],
+  input[type="password"],
+  input[type="date"],
+  input[type="time"] {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    min-width: unset;
+    margin: 0;
+    padding: 0;
+    text-align: inherit;
+    line-height: inherit;
+    user-select: text;
+    height: 100%;
+    background: none;
+
+    /*
+     * Our sheets are always Foundry "theme-light", so Foundry colours these
+     * inputs with its light-theme (dark) text colour. Drive them from our own
+     * theme variable instead, so input values (name, role, HP/Humanity, stats,
+     * skill levels, …) follow the CPR theme — light in dark mode, dark in light.
+     */
+    color: var(--cpr-text-normal);
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--cpr-text-highlight, currentcolor);
+      outline-offset: -0.063rem;
+    }
+  }
+
+  input::placeholder {
+    color: var(--cpr-text-normal);
+    opacity: 0.6;
+  }
+}
+
+/* Inline code in journal page content (journal exception). */
+.journal-entry-content code,
+.journal-page-content code,
+.journal-sheet-container code,
+.roll-table-sheet code {
+  background-color: var(--cpr-background-code);
+  padding: 0.125rem;
+}
+
+/****************************
+ * Application V2 Overrides *
+ ****************************/
+
+/*
+ * These target our own ApplicationV2 windows only (the migration dialog and the
+ * compendia settings app). CPR sheets and dialogs are ApplicationV1
+ * (.window-app) and style their own links/inputs, so they must NOT be included
+ * here — doing so turns every rollable <a> header (stats, box labels, tabs) red.
+ */
+html[data-cpr-theme="light"] :is(.cpr-migration-dialog, #compendia-config) a {
+  color: var(--cpr-color-red);
+}

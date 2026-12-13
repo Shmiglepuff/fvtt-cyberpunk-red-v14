@@ -1,0 +1,164 @@
+/* Left filter sidebar */
+.cpr-browser-sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 0.4rem;
+  overflow: hidden;
+}
+
+.cpr-browser-sidebar-price {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 0 0 auto;
+}
+
+.cpr-browser-sidebar-price legend {
+  font-size: var(--cpr-font-small);
+  color: var(--cpr-text-hint);
+}
+
+.cpr-browser-sidebar-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+
+  /* Always reserve the scrollbar gutter so the boxes' right edge is stable
+     (and matches the top search bar) whether or not the sidebar is scrolling. */
+  scrollbar-gutter: stable;
+}
+
+.cpr-browser-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cpr-browser-field > label,
+.cpr-browser-filter-boolean-wrap > label {
+  font-size: var(--cpr-font-small);
+  color: var(--cpr-text-hint);
+}
+
+.cpr-browser-field-row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.cpr-browser-field-row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Give every filter control the same input background and the system's default
+   text colour: the top-bar search and price inputs, the quality/price-category
+   selects, and the cart's buying-for select. Without the colour, form controls
+   inherit Foundry's cream AppV2 tint instead of the window text. The
+   `.window-content input`/`select` qualifier outweighs main.css's generic
+   `.application .window-content …` rules that would otherwise win. */
+.cpr-document-browser .window-content input.cpr-browser-name-input,
+.cpr-document-browser .window-content input.cpr-browser-price-min,
+.cpr-document-browser .window-content input.cpr-browser-price-max,
+.cpr-document-browser .window-content select.cpr-browser-price-category-op,
+.cpr-document-browser .window-content select.cpr-browser-price-category-value,
+.cpr-document-browser .window-content select.cpr-browser-source-scope,
+.cpr-document-browser .window-content select.cpr-browser-quality,
+.cpr-document-browser .window-content select.cpr-browser-cart-actor-select {
+  background: var(--cpr-background-foundry-input);
+  color: var(--cpr-text-normal);
+}
+
+/* Placeholder text uses the hint colour in the sidebar inputs and the top-bar
+   search/price inputs alike; without the top-bar rule they inherit Foundry's
+   cream placeholder tint while their neighbouring selects show themed text. */
+.cpr-document-browser .cpr-browser-sidebar input::placeholder,
+.cpr-document-browser .window-content input.cpr-browser-name-input::placeholder,
+.cpr-document-browser .window-content input.cpr-browser-price-min::placeholder,
+.cpr-document-browser .window-content input.cpr-browser-price-max::placeholder {
+  color: var(--cpr-text-hint);
+}
+
+.cpr-browser-sidebar-actions {
+  flex: 0 0 auto;
+}
+
+/* Collapsible filter groups: hide the fieldset box (but keep the legend) when
+   collapsed, and hide the body. */
+.cpr-browser-collapse-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+.cpr-browser-collapse-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.25rem;
+}
+
+.cpr-browser-filter.cpr-browser-collapsed {
+  border-color: transparent;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.cpr-browser-collapsed .cpr-browser-collapse-body {
+  display: none;
+}
+
+/* Match the sidebar action buttons and the cart's Purchase button to the top
+   mode buttons (the generic Foundry button border/background would otherwise
+   make them look different). The `.window-content button` qualifier outweighs
+   main.css's generic rule. */
+.cpr-document-browser .window-content button.cpr-browser-icon-button,
+.cpr-document-browser .window-content button.cpr-browser-cart-purchase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.5rem;
+  border: none;
+  cursor: pointer;
+  background: var(--cpr-button-inactive);
+  color: var(--cpr-text-normal);
+}
+
+.cpr-document-browser .window-content button.cpr-browser-icon-button:hover,
+.cpr-document-browser .window-content button.cpr-browser-cart-purchase:hover {
+  background: var(--cpr-background-foundry-hover);
+  color: var(--cpr-text-header);
+}
+
+/* Filters */
+.cpr-browser-filter {
+  /* Fieldsets default to min-width:min-content, which would let the number-range
+     inputs force the sidebar wider (horizontal scroll); allow them to shrink. */
+  min-width: 0;
+  padding: 0.25rem 0.5rem;
+  border: 0.063rem solid var(--cpr-background-border);
+}
+
+.cpr-browser-filter legend {
+  font-size: var(--cpr-font-small);
+  color: var(--cpr-text-hint);
+}
+
+.cpr-browser-filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  /* Indent the option rows under their sub-label so they read as a tree. */
+  padding-left: 0.75rem;
+}
+
+.cpr-browser-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}

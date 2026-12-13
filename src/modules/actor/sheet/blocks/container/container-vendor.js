@@ -1,12 +1,19 @@
 import SystemUtils from "../../../../utils/cpr-systemUtils.js";
-import { cprConfirm, cprFormPrompt } from "../../../../dialog/cpr-dialog.js";
+import { cprConfirm } from "../../../../dialog/cpr-dialog.js";
 import { ContainerUtils } from "../../../../item/mixins/cpr-container.js";
 import { getItemQuantity, getUnitMarketCost } from "./container-pricing.js";
+import {
+  clearTrackedArmorForSoldItem,
+  configureVendorSellTo,
+} from "./container-vendor-config.js";
 
 /**
- * Vendor sell-to-container workflow and sell-to configuration dialog for
- * CPRContainerActorSheet.
+ * Vendor sell-to-container transaction workflow for CPRContainerActorSheet.
+ * Vendor configuration dialog and tracked-armor cleanup live in
+ * `container-vendor-config.js`.
  */
+
+export { configureVendorSellTo };
 
 export async function sellItemToContainer(sheet, tradePartnerId, item) {
   if (!sheet.actor.isOwner) {
@@ -138,33 +145,7 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
 
   if (!saleSucceeded) return;
 
-  // Clear tracked armor references on the seller before deleting sold armor.
-  if (
-    item.type === "armor" &&
-    tradePartnerActor.type !== "container" &&
-    item.system?.isTracked
-  ) {
-    const ext = tradePartnerActor.system.externalData;
-    const clearPayload = {};
-    if (ext?.currentArmorHead?.id === item.id) {
-      clearPayload["system.externalData.currentArmorHead.id"] = null;
-      clearPayload["system.externalData.currentArmorHead.value"] = 0;
-      clearPayload["system.externalData.currentArmorHead.max"] = 0;
-    }
-    if (ext?.currentArmorBody?.id === item.id) {
-      clearPayload["system.externalData.currentArmorBody.id"] = null;
-      clearPayload["system.externalData.currentArmorBody.value"] = 0;
-      clearPayload["system.externalData.currentArmorBody.max"] = 0;
-    }
-    if (ext?.currentArmorShield?.id === item.id) {
-      clearPayload["system.externalData.currentArmorShield.id"] = null;
-      clearPayload["system.externalData.currentArmorShield.value"] = 0;
-      clearPayload["system.externalData.currentArmorShield.max"] = 0;
-    }
-    if (Object.keys(clearPayload).length > 0) {
-      await tradePartnerActor.update(clearPayload, { cprSkipArmorSync: true });
-    }
-  }
+  await clearTrackedArmorForSoldItem(tradePartnerActor, item);
 
   await tradePartnerActor.deleteEmbeddedDocuments("Item", deleteItems, {
     deleteInstalled: true,
@@ -200,36 +181,4 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
     vendorReason,
     tradePartnerActor,
   );
-}
-
-export async function configureVendorSellTo(sheet) {
-  const cprActorData = foundry.utils.duplicate(sheet.actor.system);
-  const promptData = {
-    itemTypes: SystemUtils.getDocTypesFromMixin("physical"),
-    currentConfig: cprActorData.vendor,
-  };
-
-  promptData.itemTypes.forEach((itemType) => {
-    if (typeof promptData.currentConfig.itemTypes[itemType] === "undefined") {
-      promptData.currentConfig.itemTypes[itemType] = {
-        isPurchasing: true,
-        purchasePercentage: 100,
-      };
-    }
-  });
-
-  const formData = await cprFormPrompt({
-    data: promptData,
-    title: SystemUtils.Localize("CPR.dialog.container.vendor.sellToTitle"),
-    template: `systems/${game.system.id}/templates/dialog/cpr-container-configure-sell-to-prompt.hbs`,
-  });
-
-  if (formData) {
-    const newConfig = foundry.utils.mergeObject(
-      promptData.currentConfig,
-      formData.currentConfig,
-      { recursive: true },
-    );
-    await sheet.actor.update({ "system.vendor": newConfig });
-  }
 }

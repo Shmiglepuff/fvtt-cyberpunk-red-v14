@@ -1,0 +1,100 @@
+/*
+ * Theme the full chat-message surface with CPR typography and palette so every
+ * chat card path shares the same look, from native Foundry output to CPR's own
+ * bespoke cards.
+ */
+.chat-message,
+.chat-message.whisper,
+.chat-message.emote {
+  font-family: var(--cpr-font-primary);
+  background: var(--cpr-background-chat-card);
+  color: var(--cpr-text-chat-normal);
+
+  .message-content,
+  .message-content .chat-card,
+  .message-content .dice-roll,
+  .message-content .table-draw {
+    color: inherit;
+    font-family: inherit;
+  }
+
+  .message-header {
+    color: var(--cpr-text-chat-normal) !important;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: inherit;
+  }
+
+  img {
+    border: none;
+  }
+
+  footer {
+    color: var(--cpr-text-foundry-hint);
+  }
+
+  .table-description {
+    color: var(--cpr-text-foundry-hint) !important;
+  }
+
+  .table-results,
+  .table-result,
+  .table-results > li {
+    border-color: var(--cpr-background-chat-border);
+  }
+}
+
+.rollcard-top {
+  padding-bottom: 0.313rem;
+}
+
+.rollcard-critinjury-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.rollcard-critinjury-data {
+  grid-area: d6-data;
+  display: flex;
+  padding-left: 0.313rem;
+  align-items: center;
+}
+
+.rollcard-subtitle {
+  display: grid;
+  grid-template-columns: 1.25rem auto 1.25rem;
+  grid-template-rows: auto;
+  grid-template-areas:
+    "subtitle-left subtitle-center subtitle-right"
+    "subtitle-2-left subtitle-2-center subtitle-2-right";
+}
+
+.rollcard-subtitle-left {
+  grid-area: subtitle-left;
+}
+
+.rollcard-subtitle-center {
+  grid-area: subtitle-center;
+  justify-self: center;
+}
+
+.rollcard-subtitle-right {
+  grid-area: subtitle-right;
+}
+
+.rollcard-subtitle-2-left {
+  grid-area: subtitle-2-left;
+}
+
+.rollcard-subtitle-2-center {
+  grid-area: subtitle-2-center;
+  justify-self: center;
+}
+
+.rollcard-subtitle-2-right {
+  grid-area: subtitle-2-right;
+}

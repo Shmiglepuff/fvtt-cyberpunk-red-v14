@@ -1,0 +1,409 @@
+/* Overall Sheet Layout */
+.actor-sheet {
+  background-color: var(--cpr-background-window);
+  display: grid;
+  gap: 0.313rem;
+  grid-template-columns: 17.3rem auto;
+  grid-template-rows: 34rem auto;
+  grid-template-areas:
+    "pane-left pane-right"
+    "pane-bottom pane-bottom";
+  height: 100%;
+
+  /* Pane for main and stats */
+  .left-pane {
+    display: grid;
+    grid-template-columns: 13rem 4rem;
+    grid-template-rows: 1fr;
+    grid-auto-columns: 1fr;
+    grid-auto-rows: 1fr;
+    gap: 0 0.313rem;
+    grid-auto-flow: row;
+    grid-template-areas: "actor-details actor-stats";
+    width: 100%;
+    height: 100%;
+
+    .actor-details {
+      background-color: var(--cpr-background-border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 12.4rem 2.8rem 1.5rem 3.2em 3.2rem 3.2rem 3.2rem auto;
+      gap: 0.313rem;
+      grid-auto-flow: row;
+      grid-template-areas:
+        "actor-details-image actor-details-image"
+        "actor-details-handle actor-details-handle"
+        "actor-details-role actor-details-role"
+        "actor-details-hp actor-details-humanity"
+        "actor-details-wound-state actor-details-death-save"
+        "actor-details-improvement-points actor-details-reputation"
+        "actor-details-eurobucks actor-details-eurobucks"
+        "actor-details-filter actor-details-filter";
+      grid-area: actor-details;
+      padding: 0.313rem;
+    }
+
+    .actor-details div {
+      background-color: var(--cpr-background-box);
+      display: grid;
+    }
+
+    .actor-details-image {
+      position: relative;
+      display: inline-block;
+      background-color: var(--cpr-background-border);
+      clip-path: polygon(1.563rem 0, 100% 0, 100% 100%, 0 100%, 0 1.563rem);
+      grid-area: actor-details-image;
+
+      .overlay {
+        background-color: unset;
+        position: absolute;
+        bottom: 0.625rem;
+        left: 0.625rem;
+        color: var(--cpr-color-white);
+        font-size: 1.5rem;
+        -webkit-text-stroke-width: 0.125rem;
+        -webkit-text-fill-color: var(--cpr-icon-actor-image-overlay);
+        -webkit-text-stroke-color: var(--cpr-icon-actor-image-overlay-border);
+      }
+    }
+
+    .actor-details-handle {
+      grid-area: actor-details-handle;
+    }
+
+    .actor-details-role {
+      grid-area: actor-details-role;
+      overflow: hidden;
+
+      input {
+        height: 100%;
+      }
+    }
+
+    .actor-details-hp {
+      grid-area: actor-details-hp;
+      grid-template-columns: 1fr 0fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+      grid-template-areas:
+        "actor-details-hp-title actor-details-hp-title actor-details-hp-title"
+        "actor-details-hp-current actor-details-hp-of actor-details-hp-max";
+      width: 100%;
+    }
+
+    .actor-details-hp-title {
+      grid-area: actor-details-hp-title;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+
+    .actor-details-hp-current {
+      grid-area: actor-details-hp-current;
+      align-items: center;
+    }
+
+    .actor-details-hp-of {
+      grid-area: actor-details-hp-of;
+      align-items: center;
+    }
+
+    .actor-details-hp-max {
+      grid-area: actor-details-hp-max;
+      align-items: center;
+    }
+
+    .actor-details-humanity {
+      grid-area: actor-details-humanity;
+      grid-template-columns: 1fr 0fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+      grid-template-areas:
+        "actor-details-humanity-title actor-details-humanity-title actor-details-humanity-title"
+        "actor-details-humanity-current actor-details-humanity-of actor-details-humanity-max";
+    }
+
+    .actor-details-humanity-title {
+      grid-area: actor-details-humanity-title;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+
+    .actor-details-humanity-current {
+      grid-area: actor-details-humanity-current;
+      align-items: center;
+    }
+
+    .actor-details-humanity-of {
+      grid-area: actor-details-humanity-of;
+      align-items: center;
+    }
+
+    .actor-details-humanity-max {
+      grid-area: actor-details-humanity-max;
+      align-items: center;
+    }
+
+    .actor-details-death-save {
+      grid-area: actor-details-death-save;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+      grid-template-areas:
+        "actor-details-death-save-title actor-details-death-save-title actor-details-death-save-title"
+        "actor-details-death-save-reset actor-details-death-save-value actor-details-death-save-actions";
+    }
+
+    .actor-details-death-save-reset {
+      grid-area: actor-details-death-save-reset;
+      padding-top: 0.188rem;
+    }
+
+    .actor-details-death-save-title {
+      grid-area: actor-details-death-save-title;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+
+    .actor-details-death-save-value {
+      grid-area: actor-details-death-save-value;
+    }
+
+    .actor-details-death-save-actions {
+      grid-area: actor-details-death-save-actions;
+      padding-top: 0.188rem;
+    }
+
+    .actor-details-wound-state {
+      grid-area: actor-details-wound-state;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+      grid-template-areas:
+        "actor-details-wound-state-title"
+        "actor-details-wound-state-value";
+    }
+
+    .actor-details-wound-state-title {
+      grid-area: actor-details-wound-state-title;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+
+    .actor-details-wound-state-value {
+      grid-area: actor-details-wound-state-value;
+      justify-content: center;
+    }
+
+    .actor-details-improvement-points {
+      grid-area: actor-details-improvement-points;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+      grid-template-areas:
+        "actor-details-improvement-points-title actor-details-improvement-points-title actor-details-improvement-points-title"
+        "actor-details-wound-state-blank        actor-details-improvement-points-value actor-details-improvement-points-actions";
+    }
+
+    .actor-details-improvement-points-title {
+      grid-area: actor-details-improvement-points-title;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+
+    .actor-details-improvement-points-value {
+      grid-area: actor-details-improvement-points-value;
+    }
+
+    .actor-details-improvement-points-actions {
+      grid-area: actor-details-improvement-points-actions;
+      padding-top: 0.188rem;
+    }
+
+    .actor-details-wound-state-blank {
+      grid-area: actor-details-wound-state-blank;
+    }
+
+    .actor-details-reputation {
+      grid-area: actor-details-reputation;
+      grid-auto-columns: 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+      grid-template-areas:
+        "actor-details-reputation-title actor-details-reputation-title actor-details-reputation-title"
+        "actor-details-reputation-facedown actor-details-reputation-value actor-details-reputation-actions";
+    }
+
+    .actor-details-reputation-title {
+      grid-area: actor-details-reputation-title;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+
+    .actor-details-reputation-value {
+      grid-area: actor-details-reputation-value;
+    }
+
+    .actor-details-reputation-actions {
+      grid-area: actor-details-reputation-actions;
+      padding-top: 0.188rem;
+    }
+
+    .actor-details-reputation-facedown {
+      grid-area: actor-details-reputation-facedown;
+      padding-top: 0.188rem;
+    }
+
+    .actor-details-eurobucks {
+      grid-area: actor-details-eurobucks;
+      grid-template-columns: 2rem 1fr 2rem;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+      grid-template-areas:
+        "actor-details-eurobucks-title actor-details-eurobucks-title actor-details-eurobucks-title"
+        "actor-details-eurobucks-blank actor-details-eurobucks-value actor-details-eurobucks-ledger";
+    }
+
+    .actor-details-eurobucks-title {
+      grid-area: actor-details-eurobucks-title;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+
+    .actor-details-eurobucks-value {
+      grid-area: actor-details-eurobucks-value;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .actor-details-eurobucks-ledger {
+      grid-area: actor-details-eurobucks-ledger;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .actor-details-filter {
+      grid-area: actor-details-filter;
+      grid-template-columns: 5fr 1fr;
+      grid-template-rows: 1fr;
+      gap: 0.313rem 0;
+      grid-auto-flow: row;
+      grid-template-areas: "actor-details-filter-box actor-details-filter-actions";
+    }
+
+    .actor-details-filter-box {
+      grid-area: actor-details-filter-box;
+
+      .filter-contents {
+        &::placeholder {
+          color: var(--cpr-text-normal);
+          opacity: 0.6;
+        }
+      }
+    }
+
+    .actor-details-filter-actions {
+      grid-area: actor-details-filter-actions;
+      align-items: center;
+      color: var(--cpr-text-icon-highlight);
+    }
+
+    .actor-stats {
+      display: grid;
+      gap: 0.313rem 0;
+      padding: 0.313rem;
+      background-color: var(--cpr-background-border);
+
+      * {
+        background-color: var(--cpr-background-box);
+      }
+
+      .actor-stats-stat {
+        display: grid;
+        align-content: center;
+      }
+
+      .actor-stats-of {
+        input {
+          width: 100%;
+          padding: 0;
+          text-align: center;
+        }
+
+        .actor-stats-of-min {
+          padding: 0;
+        }
+
+        .actor-stats-of-max {
+          padding: 0;
+        }
+
+        .actor-stats-of-sep {
+          flex: 0;
+        }
+      }
+    }
+  }
+
+  .right-pane {
+    grid-area: pane-right;
+    width: auto;
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: 1.44rem auto;
+    grid-template-areas:
+      "tabs-right"
+      "content-right";
+
+    .right-tabs-section {
+      grid-area: tabs-right;
+      width: 100%;
+      display: grid;
+      align-content: end;
+    }
+
+    .right-content-section {
+      grid-area: content-right;
+      display: flex;
+      width: 100%;
+      height: auto;
+      border-style: solid;
+      border-width: 0.313rem;
+      border-color: var(--cpr-background-border);
+      overflow-y: scroll;
+      background-color: var(--cpr-background-box);
+    }
+  }
+
+  .bottom-pane {
+    grid-area: pane-bottom;
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "tabs-bottom"
+      "content-bottom";
+    overflow-y: hidden;
+
+    .bottom-tabs-section {
+      grid-area: tabs-bottom;
+      width: 100%;
+      height: 1.438rem;
+      display: grid;
+      align-content: end;
+    }
+
+    .bottom-content-section {
+      grid-area: content-bottom;
+      width: 100%;
+      border-style: solid;
+      border-width: 0.313rem;
+      overflow-y: auto;
+      background-color: var(--cpr-background-box);
+      border-color: var(--cpr-background-border);
+    }
+  }
+}

@@ -1,0 +1,116 @@
+.skills-tab {
+  li:nth-child(even) {
+    background-color: var(--cpr-background-row-odd);
+  }
+
+  li:nth-child(odd) {
+    background-color: var(--cpr-background-row-even);
+  }
+
+  .skill-level,
+  .skill-base,
+  .skill-mod-value {
+    flex: 0 0 2.375rem;
+  }
+
+  .skill-favorite {
+    flex: 0 0 2.313rem;
+    text-align: center;
+  }
+
+  .skill-custom {
+    flex: none;
+  }
+}
+
+.gear-tab {
+  li:nth-child(even) {
+    background-color: var(--cpr-background-row-odd);
+  }
+
+  li:nth-child(odd) {
+    background-color: var(--cpr-background-row-even);
+  }
+
+  .gear-section-header {
+    padding: 0.313rem;
+  }
+
+  .gear-name {
+    text-overflow: ellipsis;
+    flex: 0 0 33%;
+  }
+
+  .name.item-edit > sup {
+    margin-left: 0.313rem;
+  }
+
+  .gear-amount {
+    max-width: 3.75rem;
+    margin: 0;
+
+    .gear-amount-value {
+      max-width: 100%;
+      padding: 0.188rem;
+
+      .gear-amount-input {
+        width: 1.875rem;
+      }
+    }
+  }
+
+  .gear-data {
+    text-align: left;
+    flex: 0 0 40%;
+    padding-left: 0.125rem;
+  }
+
+  .gear-actions {
+    text-align: end;
+    min-width: 7.188rem;
+    padding-right: 0.438rem !important;
+
+    .fa-trash-can {
+      color: var(--cpr-text-icon-highlight);
+    }
+  }
+}
+
+.role-tab {
+  width: 100%;
+
+  .role-tab-content {
+    .role-item {
+      .fa-trash-can {
+        color: var(--cpr-text-icon-highlight);
+      }
+
+      .role-name,
+      .ability-name {
+        flex: 1 1 12.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .role-rank,
+      .ability-rank {
+        flex: 0 0 5.625rem;
+        text-align: center;
+        padding-right: 0.313rem;
+      }
+    }
+  }
+}
+
+.zero-not-visible:not(:hover, :focus-within) {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .items-list .sub-list,
+  .items-list .item-name .toggle-installed-visibility i,
+  .zero-not-visible:not(:hover, :focus-within) {
+    transition-duration: 0.01ms !important;
+  }
+}

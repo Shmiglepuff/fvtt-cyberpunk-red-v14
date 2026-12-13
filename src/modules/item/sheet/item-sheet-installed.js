@@ -1,119 +1,15 @@
-import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import { cprFormPrompt } from "../../dialog/cpr-dialog.js";
 import { ContainerUtils } from "../mixins/cpr-container.js";
-import { wouldCreateInstallCycle } from "../mixins/container/container-utils.js";
+import { selectInstallableItems } from "./item-sheet-install-dialog.js";
 
 /**
- * Installed-items management, installable-types configuration, and read-only
- * installed item preview helpers for CPRItemSheet.
+ * Installed-items management, uninstallation, installable-types configuration,
+ * and read-only preview helpers for CPRItemSheet. Candidate selection dialog
+ * lives in `item-sheet-install-dialog.js`.
  */
 
-export async function selectInstallableItems(sheet, itemType = false) {
-  const installTarget = sheet.item;
-  const actor = installTarget.isOwned ? installTarget.actor : false;
-
-  const installableItems = installTarget
-    .getInstallableItems(itemType)
-    .filter((i) => {
-      if (wouldCreateInstallCycle(installTarget, i)) return false;
-
-      if (
-        i.system.isInstalled &&
-        !i.system.installedIn.includes(installTarget.id)
-      ) {
-        return false;
-      }
-
-      switch (i.type) {
-        case "ammo":
-          if (installTarget.system.loadedAmmo?.id !== i.id) return false;
-          break;
-        case "cyberware":
-          if (
-            installTarget.system.type !== i.system.type ||
-            i.system.isFoundational
-          ) {
-            return false;
-          }
-          break;
-        default:
-          break;
-      }
-
-      return true;
-    });
-
-  const installedItems = installTarget.getInstalledItems(itemType);
-  const installedIdSet = new Set(installedItems.map((i) => i.id));
-  const availableSlots = installTarget.availableInstallSlots();
-  const totalSlots =
-    availableSlots + installTarget.system.installedItems.usedSlots;
-
-  const typeList = [];
-  for (const item of installableItems) {
-    if (!typeList.includes(item.type)) typeList.push(item.type);
-  }
-
-  const dialogItemType = itemType
-    ? SystemUtils.Localize(CPR.objectTypes[itemType])
-    : SystemUtils.Localize("CPR.global.generic.item");
-
-  const dialogPromptTitle = `${SystemUtils.Format(
-    "CPR.dialog.selectInstallableItems.title",
-    { type: dialogItemType },
-  )} | ${SystemUtils.Localize("CPR.global.generic.item")} ${SystemUtils.Localize(
-    "CPR.global.generic.slots",
-  )}: ${totalSlots}`;
-
-  const dialogPromptText =
-    installableItems.length > 0
-      ? SystemUtils.Format("CPR.dialog.selectInstallableItems.text", {
-          type: dialogItemType,
-          target: installTarget.name,
-        })
-      : `${SystemUtils.Format("CPR.dialog.selectInstallableItems.noOptions", {
-          target: installTarget.name,
-        })}`;
-
-  const formData = await cprFormPrompt({
-    data: {
-      target: installTarget,
-      header: dialogPromptText,
-      typeList,
-      itemsList: installableItems,
-      selectedItems: [...installedIdSet],
-      itemType: dialogItemType,
-    },
-    title: dialogPromptTitle,
-    template: `systems/${game.system.id}/templates/dialog/cpr-select-install-items-prompt.hbs`,
-  });
-  if (!formData) return {};
-
-  let filteredSelectedItems = [];
-  if (typeof formData.selectedItems === "string") {
-    filteredSelectedItems = [formData.selectedItems];
-  } else if (Array.isArray(formData.selectedItems)) {
-    filteredSelectedItems = formData.selectedItems.filter(Boolean);
-  }
-  const selectedIdSet = new Set(filteredSelectedItems);
-
-  const uninstallItemList = installedItems.filter(
-    (item) => !selectedIdSet.has(item.id),
-  );
-
-  const installItemList = [];
-  for (const itemId of filteredSelectedItems) {
-    if (!installedIdSet.has(itemId)) {
-      const installedItem = actor
-        ? actor.getOwnedItem(itemId)
-        : game.items.get(itemId);
-      if (installedItem) installItemList.push(installedItem);
-    }
-  }
-
-  return { uninstallItemList, installItemList };
-}
+export { selectInstallableItems };
 
 export async function manageInstalledItems(sheet, itemType) {
   const { item } = sheet;
@@ -144,7 +40,9 @@ export async function uninstallSingleItem(sheet, event) {
 
   const directParentId = SystemUtils.GetEventDatum(event, "data-direct-parent");
   const container = directParentId
-    ? (actor ? actor.getOwnedItem(directParentId) : game.items.get(directParentId))
+    ? actor
+      ? actor.getOwnedItem(directParentId)
+      : game.items.get(directParentId)
     : sheet.item;
   return container
     ? installedItem.uninstall({ providedContainers: [container] })
@@ -193,7 +91,10 @@ export async function manageInstallableTypes(sheet) {
   const hasOrphanedType = installedItems.some(
     (installed) => !allowedTypes.includes(installed.type),
   );
-  if (hasOrphanedType || (allowedTypes.length === 0 && sheet.item.system.hasInstalled)) {
+  if (
+    hasOrphanedType ||
+    (allowedTypes.length === 0 && sheet.item.system.hasInstalled)
+  ) {
     SystemUtils.DisplayMessage(
       "error",
       "CPR.messages.hasInstalledItemsOfRemovedType",

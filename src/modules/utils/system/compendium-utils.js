@@ -1,56 +1,29 @@
 import LOGGER from "../cpr-logger.js";
 import { DisplayMessage, Localize } from "./i18n-text-utils.js";
-
-/** @type {Map<string, Promise<Document[]>>} */
-const packDocsCache = new Map();
-
-/**
- * Invalidate cached compendium document lists.
- *
- * @param {string} [packId] - Specific pack id to evict, or omit to clear all.
- */
-export function invalidateCompendiumCache(packId) {
-  if (packId) {
-    packDocsCache.delete(packId);
-  } else {
-    packDocsCache.clear();
-  }
-}
+import {
+  GetCompendiumDocs,
+  invalidateCompendiumCache,
+} from "./compendium-cache.js";
+import {
+  GetDvTables,
+  GetFolder,
+  GetRollTables,
+  SetDvTable,
+} from "./compendium-dv-tables.js";
 
 /**
- * Register Foundry hooks once to keep the compendium cache consistent when
- * compendium documents or compendium-pointer settings change.
+ * Compendium lookup facade. Caching lives in `compendium-cache.js`; DV table
+ * and folder helpers live in `compendium-dv-tables.js`.
  */
-let cacheHooksRegistered = false;
-function ensureCacheHooks() {
-  if (cacheHooksRegistered || typeof Hooks === "undefined") return;
-  cacheHooksRegistered = true;
 
-  const evictDocPack = (doc) => {
-    if (doc?.pack && packDocsCache.has(doc.pack)) {
-      packDocsCache.delete(doc.pack);
-    }
-  };
-  for (const hook of [
-    "createActor",
-    "updateActor",
-    "deleteActor",
-    "createItem",
-    "updateItem",
-    "deleteItem",
-    "createRollTable",
-    "updateRollTable",
-    "deleteRollTable",
-    "createJournalEntry",
-    "updateJournalEntry",
-    "deleteJournalEntry",
-    "createScene",
-    "updateScene",
-    "deleteScene",
-  ]) {
-    Hooks.on(hook, evictDocPack);
-  }
-}
+export {
+  GetCompendiumDocs,
+  GetDvTables,
+  GetFolder,
+  GetRollTables,
+  SetDvTable,
+  invalidateCompendiumCache,
+};
 
 export function GetCompendiaByType(ptype, ctype = null) {
   if (!game.packs) return [];
@@ -61,13 +34,6 @@ export function GetCompendiaByType(ptype, ctype = null) {
   return packs;
 }
 
-/**
- * Retrieve a specific document in a compendium by name.
- *
- * @param {string} cname - Compendium id (e.g. "cyberpunk-red-core.other_scenes")
- * @param {string} dname - Document name to look for
- * @returns {Promise<Document|null>}
- */
 export async function GetCompendiumDoc(cname, dname) {
   const comp = game.packs?.get(cname);
   if (!comp) {
@@ -87,38 +53,6 @@ export async function GetCompendiumDoc(cname, dname) {
   return comp.getDocument(entry._id);
 }
 
-/**
- * Retrieve all documents in a compendium (cached per pack ID; returns a shallow
- * copy so callers sorting or mutating the returned array never corrupt the cache).
- *
- * @param {string} cname - Compendium pack ID
- * @returns {Promise<Array<Document>>}
- */
-export async function GetCompendiumDocs(cname) {
-  const comp = game.packs?.get(cname);
-  if (!comp) {
-    LOGGER.warn(`GetCompendiumDocs: Compendium "${cname}" not found.`);
-    return [];
-  }
-  ensureCacheHooks();
-  let promise = packDocsCache.get(cname);
-  if (!promise) {
-    promise = comp.getDocuments().catch((err) => {
-      packDocsCache.delete(cname);
-      throw err;
-    });
-    packDocsCache.set(cname, promise);
-  }
-  const docs = await promise;
-  return [...docs];
-}
-
-/**
- * Given a compendium label, return its ID.
- *
- * @param {string} label - Compendium label to look up
- * @returns {string|null}
- */
 export function GetCompendiumIdByLabel(label) {
   if (!game.packs) return null;
   const comps = game.packs.filter((p) => p.metadata.label === label);
@@ -143,69 +77,4 @@ export async function GetCoreSkills() {
 
 export async function GetCoreCyberware() {
   return GetCompendiumDocs(`${game.system.id}.internal_cyberware-core`);
-}
-
-export async function GetDvTables() {
-  const packId = game.settings.get(game.system.id, "dvRollTableCompendium");
-  const tableList = await GetCompendiumDocs(packId);
-  tableList.sort((a, b) => a.name.localeCompare(b.name, game.i18n?.lang));
-  return tableList;
-}
-
-/**
- * Persist the selected DV range table on a TokenDocument in a single atomic update.
- *
- * @param {Token|TokenDocument} token - Target token or token document
- * @param {string|null} tableName - DV RollTable name, or null/empty to clear
- */
-export async function SetDvTable(token, tableName) {
-  const tokenDoc = token?.document ?? token;
-  if (!tokenDoc) return;
-
-  const dvTables = tableName ? await GetDvTables() : [];
-  const selectedTable = tableName
-    ? dvTables.find((table) => table.name === tableName)
-    : null;
-
-  if (!selectedTable) {
-    await tokenDoc.update({ [`flags.${game.system.id}.-=cprDvTable`]: null });
-    return;
-  }
-
-  const dvSetting = { name: selectedTable.name, table: {} };
-  for (const result of selectedTable.results) {
-    if (result.type === "text") {
-      const [start, end] = result.range;
-      dvSetting.table[`${start}_${end}`] =
-        result.description || result.name || "";
-    }
-  }
-
-  // Use Foundry's forced-replacement `==` operator so object replacement is atomic
-  // in a single database update instead of unsetFlag + setFlag.
-  await tokenDoc.update({
-    [`flags.${game.system.id}.==cprDvTable`]: dvSetting,
-  });
-}
-
-export function GetRollTables(tableName, useRegExp) {
-  if (!game.tables) return [];
-  if (useRegExp) {
-    const searchString = new RegExp(tableName);
-    return game.tables.filter((t) => searchString.test(t.name));
-  }
-  return game.tables.filter((t) => t.name === tableName);
-}
-
-export async function GetFolder(
-  type,
-  name,
-  { parent = null, forceCreate = false } = {},
-) {
-  const folderList = game.folders.filter(
-    (folder) => folder.name === name && folder.type === type,
-  );
-  return folderList.length > 0 && !forceCreate
-    ? folderList[0]
-    : Folder.create({ name, type, folder: parent });
 }

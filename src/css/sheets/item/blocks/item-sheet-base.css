@@ -1,0 +1,103 @@
+.item-sheet {
+  font-family: var(--cpr-font-primary);
+  height: 100%;
+  display: grid;
+
+  /* Constrain the single column to the window width (not the content's
+     max-content) so long names/breadcrumbs shrink or wrap instead of
+     overflowing the sheet. */
+  grid-template-columns: minmax(0, 1fr);
+
+  /* Header row is `auto` so it can GROW as chips wrap onto extra lines. */
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "item-top-pane"
+    "item-bottom-pane";
+  gap: 0.313rem;
+
+  /* The sheet header pane: a framed dark panel wrapping the shared
+     `.item-header-body` (whose layout lives at top level so the browser rows can
+     reuse it). Only the panel chrome — border, background, padding — is
+     sheet-specific. */
+  .item-top-pane {
+    grid-area: item-top-pane;
+
+    /* One unified dark panel, framed to match the lower content section
+       (same 0.313rem border in --cpr-background-border). */
+    padding: 0.313rem;
+    background-color: var(--cpr-background-box);
+    border: 0.313rem solid var(--cpr-background-border);
+  }
+
+  .tab-label {
+    height: 1.125rem;
+  }
+
+  .item-bottom-pane {
+    display: grid;
+    grid-area: item-bottom-pane;
+    grid-template-columns: auto;
+    grid-template-rows: 1.125rem minmax(0, 1fr);
+    grid-template-areas:
+      "item-bottom-tabs"
+      "item-bottom-content";
+    height: 100%;
+    overflow-y: hidden;
+
+    .item-bottom-tabs-section {
+      grid-area: item-bottom-tabs;
+      background-color: var(--cpr-background-window);
+    }
+
+    .item-bottom-content-section {
+      grid-area: item-bottom-content;
+      border-style: solid;
+      border-width: 0.313rem;
+      min-height: 0;
+      overflow-y: auto;
+      border-color: var(--cpr-background-border);
+
+      :is(.items-list, .effects-list) {
+        overflow-y: visible;
+      }
+    }
+  }
+
+  .fa-trash-can {
+    color: var(--cpr-text-icon-highlight);
+  }
+}
+
+.item-description-grid.active,
+.item-settings-grid.active,
+.item-effects-grid.active {
+  width: inherit;
+  height: 100%;
+
+  .setting-value {
+    justify-content: right;
+  }
+}
+
+.item-description-tab {
+  /* The stat sidebar now lives in the header, so the description is full-width. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  gap: 0.313rem;
+  background-color: var(--cpr-background-border);
+  flex: 1 0 auto;
+  height: 100%;
+  width: inherit;
+
+  .item-description-section {
+    display: flex;
+    flex: 1 0 auto;
+    flex-wrap: wrap;
+    height: unset;
+
+    /* Comfortable internal padding so prose isn't flush against the edges. */
+    padding: 0.5rem 0.625rem;
+    background-color: var(--cpr-background-box);
+  }
+}

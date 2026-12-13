@@ -2,6 +2,23 @@
 
 # Журнал изменений
 
+## Version 0.99.0
+
+### Пятая волна блочной архитектуры (полное покрытие JS + CSS)
+
+- **JS-блоки актёров, листов и чата (+8 блоков)**:
+  - Разделены `actor-damage.js` (`actor-damage-helpers.js`), `actor-embedded-items.js` (`actor-embedded-create.js`, `actor-embedded-delete.js`), `actor-armor.js` (`actor-armor-queries.js`), `actor-cyberware.js` (`actor-humanity-loss.js`), `sheet-rolls.js` (`sheet-firemode.js`), `container-vendor.js` (`container-vendor-config.js`) и `chat-actions.js` (`chat-roll-damage.js`).
+- **JS-блоки предметов, браузера, системы и миграций (+9 блоков)**:
+  - Разделены `compendium-utils.js` (`compendium-cache.js` + `compendium-dv-tables.js` без циклов импорта), `effects-modifiers.js` (`effects-mod-index.js`), `register-documents.js` (`register-datamodels.js`), `migration-phases.js` (`migration-phase-defs.js`), `document-executor.js` (`collection-executor.js`), `cart-checkout.js` (`cart-validation.js`), `item-sheet-installed.js` (`item-sheet-install-dialog.js`) и `cyberdeck-blackice-tokens.js` (`blackice-token-spawn.js`, убрано дублирование структуры Black ICE).
+- **Модульная блочная архитектура CSS (+21 CSS-блок, 100% идентичный скомпилированный CSS)**:
+  - 6 крупнейших монолитных таблиц стилей разделены на 21 тематический блок через `@import`:
+    - `apps/item-browser.css` (829 строк) → 5 блоков в `apps/browser/`
+    - `sheets/actor/character.css` (791 строка) → 3 блока в `sheets/actor/character/`
+    - `compatability/foundry/foundry-overrides.css` (574 строки) → 4 блока в `compatability/foundry/overrides/`
+    - `layout/lists.css` (473 строки) → 3 блока в `layout/lists/`
+    - `sheets/item/item.css` (401 строка) → 3 блока в `sheets/item/blocks/`
+    - `chat/chat.css` (339 строк) → 3 блока в `chat/blocks/`
+
 ## Version 0.98.0
 
 ### Четвёртая волна блочной декомпозиции кодовой базы

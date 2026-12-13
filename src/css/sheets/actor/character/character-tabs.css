@@ -1,0 +1,269 @@
+.skills-tab {
+  background-color: var(--cpr-background-box);
+  min-width: 100%;
+
+  .skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "skills-left skills-right";
+    width: inherit;
+    gap: 0.313rem;
+    padding-bottom: 0.313rem;
+    background-color: var(--cpr-background-border);
+
+    .left-pane-skills {
+      grid-area: skills-left;
+      background-color: var(--cpr-background-box);
+    }
+
+    .right-pane-skills {
+      grid-area: skills-right;
+      background-color: var(--cpr-background-box);
+    }
+
+    .text-pill {
+      flex-grow: 0;
+      flex-shrink: 0;
+      flex-basis: 2.5rem;
+      display: inline-flex;
+      justify-content: center;
+      align-content: center;
+      background-color: var(--cpr-background-pill);
+      color: var(--cpr-text-pill);
+    }
+  }
+}
+
+.cyberware-tab.active {
+  display: grid;
+  grid-template-columns: auto;
+  grid-template-rows: auto;
+  width: inherit;
+
+  .icon-button {
+    color: var(--cpr-text-icon-highlight);
+  }
+}
+
+.effects-tab.active,
+.gear-tab.active {
+  display: grid;
+  grid-template-columns: auto;
+  grid-template-rows: auto;
+  width: inherit;
+}
+
+.lifepath-tab.active {
+  .lifepath-tab-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-rows: auto;
+    grid-template-areas: "notes-pane lifepath-pane";
+  }
+
+  .section-name {
+    background-color: var(--cpr-background-header);
+    color: var(--cpr-text-header);
+  }
+
+  .lifepath-section {
+    grid-area: lifepath-pane;
+    margin: 0.313rem;
+  }
+
+  .notes-section {
+    grid-area: notes-pane;
+    margin: 0.313rem;
+    height: 100%;
+
+    .notes-details {
+      height: 100%;
+    }
+
+    .note-pad {
+      display: flex;
+      min-height: 26.563rem;
+      height: 100%;
+    }
+  }
+}
+
+.fight-tab.active {
+  width: inherit;
+  background-color: var(--cpr-background-border);
+  height: 100%;
+
+  .fight-tab-grid {
+    display: grid;
+    grid-template-columns: 25% 25% auto;
+    grid-template-rows: auto;
+    grid-template-areas: "injuries armor weapon";
+    gap: 0.313rem;
+    height: 100%;
+
+    .fight-tab > div {
+      background-color: var(--cpr-background-box);
+    }
+
+    .section-name {
+      background-color: var(--cpr-background-header);
+      color: var(--cpr-text-header);
+    }
+
+    .injuries-section {
+      grid-area: injuries;
+      min-height: 2.188rem;
+      background-color: var(--cpr-background-box);
+
+      .fa-trash-can {
+        color: var(--cpr-text-icon-highlight);
+      }
+    }
+
+    .armor-section {
+      grid-area: armor;
+      min-height: 2.188rem;
+      background-color: var(--cpr-background-box);
+    }
+
+    .weapon-section {
+      grid-area: weapon;
+      min-height: 2.188rem;
+      background-color: var(--cpr-background-box);
+
+      .items-header {
+        background-color: var(--cpr-background-header);
+        color: var(--cpr-text-header);
+      }
+    }
+
+    .interface-abilities-section {
+      grid-area: injuries;
+      min-height: 2.188rem;
+      background-color: var(--cpr-background-box);
+
+      .items-header {
+        height: 1.25rem;
+      }
+    }
+
+    .select-net-role {
+      height: 1.25rem;
+      max-width: 50%;
+      background-color: var(--cpr-background-box);
+    }
+
+    .cyberdeck-installed-section {
+      grid-area: armor;
+      min-height: 2.188rem;
+      background-color: var(--cpr-background-box);
+
+      .items-header {
+        background-color: var(--cpr-background-cyberdeck-section-header);
+      }
+
+      .cyberdeck-installed-software-list {
+        display: grid;
+        grid-template-columns: 1fr 1.875rem 1.875rem;
+        grid-template-areas: "program-name program-attack-and-damage program-actions";
+
+        .installed-program-name {
+          grid-area: program-name;
+        }
+
+        .installed-program-attack-and-damage {
+          grid-area: program-attack-and-damage;
+          display: grid;
+          grid-template-columns: 0.938rem 0.938rem;
+
+          /* Both row types share this container: attacker programs fill the
+             first row, defender/booster/blackice rows the second. Unused
+             auto rows collapse to zero height. */
+          grid-template-areas:
+            "program-attack program-damage"
+            "program-defense program-rez";
+
+          .installed-program-attack {
+            grid-area: program-attack;
+          }
+
+          .installed-program-defense {
+            grid-area: program-defense;
+          }
+
+          .installed-program-damage {
+            grid-area: program-damage;
+          }
+
+          .program-rez-toggle {
+            grid-area: program-rez;
+          }
+        }
+
+        .installed-program-actions {
+          grid-area: program-actions;
+
+          .fa-folder-minus {
+            color: var(--cpr-text-icon-highlight);
+          }
+        }
+      }
+    }
+
+    .cyberdeck-rezzed-section {
+      grid-area: weapon;
+      min-height: 2.188rem;
+      background-color: var(--cpr-background-box);
+
+      .items-header {
+        background-color: var(--cpr-background-cyberdeck-section-header);
+      }
+
+      .cyberdeck-rezzed-software-list {
+        display: grid;
+        grid-template-columns: 1fr 1.875rem 1.875rem 1.875rem 1.875rem 1.875rem 4.375rem;
+        grid-template-areas: "program-name program-per  program-spd program-atk program-def program-rez-and-decrement program-reset";
+
+        .rezzed-program-name {
+          grid-area: program-name;
+        }
+
+        .rezzed-program-per {
+          grid-area: program-per;
+        }
+
+        .rezzed-program-spd {
+          grid-area: program-spd;
+        }
+
+        .rezzed-program-atk {
+          grid-area: program-atk;
+        }
+
+        .rezzed-program-def {
+          grid-area: program-def;
+        }
+
+        .rezzed-program-rez-and-decrement {
+          grid-area: program-rez-and-decrement;
+          display: grid;
+          grid-template-columns: 0.938rem 0.938rem;
+          grid-template-areas: "program-rez program-rez-decrement";
+
+          .rezzed-program-rez {
+            grid-area: program-rez;
+          }
+
+          .rezzed-program-rez-decrement {
+            grid-area: program-rez-decrement;
+          }
+        }
+
+        .rezzed-program-reset {
+          grid-area: program-reset;
+        }
+      }
+    }
+  }
+}
