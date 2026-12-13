@@ -13,20 +13,35 @@
  */
 export function planInstalledItemDeletion(actor, ids) {
   const requestedIds = new Set(ids);
+  const parentsByChild = new Map();
+
+  for (const parent of actor.items ?? []) {
+    const list = parent.system?.installedItems?.list;
+    if (!Array.isArray(list) || list.length === 0) continue;
+    for (const childId of list) {
+      let parents = parentsByChild.get(childId);
+      if (!parents) {
+        parents = [];
+        parentsByChild.set(childId, parents);
+      }
+      parents.push(parent.id);
+    }
+  }
+
+  const seen = new Set();
   const deleteIds = [];
 
   for (const id of ids) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+
     const item = actor.getOwnedItem(id);
     if (!item) {
       deleteIds.push(id);
       continue;
     }
 
-    const referencingParentIds = actor.items
-      .filter((parent) =>
-        parent.system?.installedItems?.list?.includes(item.id),
-      )
-      .map((parent) => parent.id);
+    const referencingParentIds = parentsByChild.get(item.id) ?? [];
     const deletingParent = referencingParentIds.some((parentId) =>
       requestedIds.has(parentId),
     );

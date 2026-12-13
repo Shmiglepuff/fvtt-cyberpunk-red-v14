@@ -38,6 +38,17 @@ const IMG_MAP = {
   ),
 };
 
+const COMPENDIUM_ICON_PREFIX = "systems/cyberpunk-red-core/icons/compendium/";
+
+// Compile a single matcher across all legacy icon paths so rich HTML/journal
+// strings are rewritten in one O(len) pass instead of 400+ replaceAll scans.
+const IMG_REGEX = new RegExp(
+  Object.keys(IMG_MAP)
+    .map((key) => key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|"),
+  "g",
+);
+
 export function relinkDlcString(value) {
   let result = value.replaceAll(
     OLD_BRANDED_WEAPONS_PACK,
@@ -45,14 +56,18 @@ export function relinkDlcString(value) {
   );
 
   if (IMG_MAP[result]) return IMG_MAP[result];
-  if (!result.includes("systems/cyberpunk-red-core/icons/compendium/")) {
+  if (!result.includes(COMPENDIUM_ICON_PREFIX)) {
+    return result;
+  }
+  // Fast-path standalone icon paths that didn't match IMG_MAP directly.
+  if (
+    result.startsWith(COMPENDIUM_ICON_PREFIX) &&
+    !/[\s<"']/.test(result)
+  ) {
     return result;
   }
 
-  for (const [oldPath, newPath] of Object.entries(IMG_MAP)) {
-    result = result.replaceAll(oldPath, newPath);
-  }
-  return result;
+  return result.replace(IMG_REGEX, (match) => IMG_MAP[match] ?? match);
 }
 
 export function relinkDlcContent(data) {

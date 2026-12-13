@@ -462,3 +462,11 @@
   opacity: 0;
   transition: opacity 0.2s ease;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .items-list .sub-list,
+  .items-list .item-name .toggle-installed-visibility i,
+  .zero-not-visible:not(:hover, :focus-within) {
+    transition: none;
+  }
+}

@@ -11,7 +11,6 @@ export default class SourceToSources extends BaseMigrationScript {
 
   static documentFilters = {
     Item: { types: [], mixins: ["common"] },
-    Actor: { types: [], mixins: [] },
   };
 
   /** @inheritdoc */

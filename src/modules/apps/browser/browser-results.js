@@ -21,6 +21,10 @@ export function cancelResultsRendering(browser) {
     browser._scrollObserver.disconnect();
     browser._scrollObserver = null;
   }
+  if (browser._scrollSentinel) {
+    browser._scrollSentinel.remove();
+    browser._scrollSentinel = null;
+  }
   browser._isLoadingBatch = false;
 }
 
@@ -97,8 +101,19 @@ async function appendNextBatch(browser, generation) {
       chunks.push(renderedEntries[i]);
     }
 
-    currentList.insertAdjacentHTML("beforeend", chunks.join(""));
+    const sentinel = browser._scrollSentinel;
+    if (sentinel && sentinel.parentElement === currentList) {
+      sentinel.insertAdjacentHTML("beforebegin", chunks.join(""));
+    } else {
+      currentList.insertAdjacentHTML("beforeend", chunks.join(""));
+    }
     browser._rendered += next.length;
+    if (browser._rendered >= browser._results.length) {
+      browser._scrollObserver?.disconnect();
+      browser._scrollObserver = null;
+      browser._scrollSentinel?.remove();
+      browser._scrollSentinel = null;
+    }
   } finally {
     if (generation === browser._renderGeneration) {
       browser._isLoadingBatch = false;
@@ -185,13 +200,17 @@ export function activateResultsListeners(browser) {
   list.addEventListener("click", (event) => onGroupHeaderClick(browser, event));
 
   const generation = browser._renderGeneration;
-  const footer = browser.element?.querySelector(".cpr-browser-results-footer");
 
   if (
     typeof IntersectionObserver !== "undefined" &&
-    footer &&
     browser._results.length > 0
   ) {
+    const sentinel = document.createElement("li");
+    sentinel.className = "cpr-browser-scroll-sentinel";
+    sentinel.setAttribute("aria-hidden", "true");
+    list.append(sentinel);
+    browser._scrollSentinel = sentinel;
+
     browser._scrollObserver = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -199,11 +218,11 @@ export function activateResultsListeners(browser) {
         }
       },
       {
-        root: list.parentElement,
+        root: list,
         rootMargin: "400px 0px",
       },
     );
-    browser._scrollObserver.observe(footer);
+    browser._scrollObserver.observe(sentinel);
   }
 
   if (browser._rendered < browser._results.length) {

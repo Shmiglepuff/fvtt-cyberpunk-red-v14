@@ -4,7 +4,7 @@
     {{localize "CPR.global.itemTypes.criticalInjury"}} {{localize "CPR.rolls.location"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.location" data-dtype="{{item.system.location}}">
+    <select name="system.location" data-dtype="String">
       {{selectOptions (cprFindConfigObj "criticalInjuryLocation") selected=item.system.location localize=true}}
     </select>
   </div>
@@ -15,7 +15,7 @@
     {{localize "CPR.global.criticalInjury.quickfix"}} {{localize "CPR.global.generic.type"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.quickFix.type" data-dtype="{{item.system.quickFix.type}}">
+    <select name="system.quickFix.type" data-dtype="String">
       {{selectOptions (cprFindConfigObj "criticalInjuryQuickFix") selected=item.system.quickFix.type localize=true}}
     </select>
   </div>
@@ -63,7 +63,7 @@
     {{localize "CPR.itemSheet.criticalInjury.treatment"}} {{localize "CPR.global.generic.type"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.treatment.type" data-dtype="{{item.system.treatment.type}}">
+    <select name="system.treatment.type" data-dtype="String">
       {{selectOptions (cprFindConfigObj "criticalInjuryTreatment") selected=item.system.treatment.type localize=true}}
     </select>
   </div>

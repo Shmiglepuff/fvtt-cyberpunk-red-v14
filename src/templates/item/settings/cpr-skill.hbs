@@ -4,7 +4,7 @@
     {{localize "CPR.itemSheet.skills.skillType"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.skillType" data-dtype="{{item.system.skillType}}">
+    <select name="system.skillType" data-dtype="String">
       {{selectOptions (cprFindConfigObj "skillTypes") selected=item.system.skillType localize=true}}
     </select>
   </div>
@@ -15,7 +15,7 @@
     {{localize "CPR.itemSheet.skills.category"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.category" data-dtype="{{item.system.category}}">
+    <select name="system.category" data-dtype="String">
       {{selectOptions (cprFindConfigObj "skillCategories") selected=item.system.category localize=true}}
     </select>
   </div>
@@ -26,7 +26,7 @@
     {{localize "CPR.itemSheet.skills.difficulty"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.difficulty" data-dtype="{{item.system.difficulty}}">\
+    <select name="system.difficulty" data-dtype="String">
       {{selectOptions (cprFindConfigObj "skillDifficulties") selected=item.system.difficulty localize=true}}
     </select>
   </div>
@@ -62,7 +62,7 @@
     {{localize "CPR.global.generic.stat"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.stat" data-dtype="{{item.system.stat}}">
+    <select name="system.stat" data-dtype="String">
       {{selectOptions (cprFindConfigObj "statList") selected=item.system.stat localize=true}}
     </select>
   </div>

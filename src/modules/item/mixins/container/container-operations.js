@@ -130,9 +130,6 @@ export async function uninstallItems(
   const uninstalledMagUpgrade = validList.find(
     (i) => i.type === "itemUpgrade" && i.system.modifiers?.magazine?.value,
   );
-  if (loadableTypes.includes(this.type) && uninstalledMagUpgrade) {
-    await this.syncMagazine();
-  }
 
   const uninstalledAmmo = validList.filter((i) => i.type === "ammo");
   if (
@@ -157,6 +154,12 @@ export async function uninstallItems(
     "system.installedItems.list": installedIds,
     "system.installedItems.usedSlots": usedSlots,
   });
+
+  // Sync magazine AFTER installedItems.list is updated so getMagazineCapacity()
+  // reflects only remaining magazine upgrades.
+  if (loadableTypes.includes(this.type) && uninstalledMagUpgrade) {
+    await this.syncMagazine();
+  }
 
   if (!this.isEmbedded) ui.items?.render();
   return updates;
@@ -195,7 +198,11 @@ export async function resetInstalled(all = false) {
     updateList.push(updateData);
   }
 
-  await this.update({ "system.installedItems.list": keepInstalledList });
+  const resetPayload = { "system.installedItems.list": keepInstalledList };
+  if (this.documentName === "Item") {
+    resetPayload["system.installedItems.usedSlots"] = 0;
+  }
+  await this.update(resetPayload);
   if (updateList.length === 0) return [];
   if (actor) {
     return actor.updateEmbeddedDocuments("Item", updateList);

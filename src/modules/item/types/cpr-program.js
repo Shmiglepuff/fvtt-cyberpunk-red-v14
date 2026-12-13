@@ -17,10 +17,11 @@ export default class CPRProgramItem extends CPRItem {
    * @public
    */
   async setRezzed(instanceId = null) {
+    const updateData = { "system.isRezzed": true };
     if (instanceId) {
-      await this.setFlag(game.system.id, "rezInstanceId", instanceId);
+      updateData[`flags.${game.system.id}.rezInstanceId`] = instanceId;
     }
-    await this.update({ "system.isRezzed": true });
+    return this.update(updateData);
   }
 
   /**

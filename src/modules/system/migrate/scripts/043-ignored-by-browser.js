@@ -12,7 +12,6 @@ export default class IgnoredByBrowserLootBoxes extends BaseMigrationScript {
 
   static documentFilters = {
     Item: { types: ["gear"], mixins: [] },
-    Actor: { types: [], mixins: [] },
   };
 
   /** The Achievements & Loot Boxes gear items to hide from the browser. */

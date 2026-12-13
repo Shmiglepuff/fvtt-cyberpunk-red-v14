@@ -48,12 +48,16 @@ export function classifyMigration({
   version,
   actorCount,
   itemCount,
+  sceneCount = 0,
+  worldPackCount = 0,
   latestVersion,
   minimumVersion,
   assumedFloorVersion,
 }) {
   if (version === null) {
-    if (actorCount + itemCount === 0) return { action: "stamp-latest" };
+    if (actorCount + itemCount + sceneCount + worldPackCount === 0) {
+      return { action: "stamp-latest" };
+    }
     return { action: "assume-floor", fromVersion: assumedFloorVersion };
   }
 

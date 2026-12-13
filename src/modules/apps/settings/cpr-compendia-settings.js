@@ -61,34 +61,35 @@ export default class CPRCompendiaSettings extends HandlebarsApplicationMixin(
    */
   // eslint-disable-next-line class-methods-use-this
   async _prepareContext() {
-    const critCurr = await game.settings.get(
+    const critCurr = game.settings.get(
       game.system.id,
       "criticalInjuryRollTableCompendium",
     );
-    const netCurr = await game.settings.get(
+    const netCurr = game.settings.get(
       game.system.id,
       "netArchRollTableCompendium",
     );
-    const dvCurr = await game.settings.get(
-      game.system.id,
-      "dvRollTableCompendium",
-    );
+    const dvCurr = game.settings.get(game.system.id, "dvRollTableCompendium");
     const choicesCrit = {
-      [CPR.defaultCriticalInjuryTable]:
+      [CPR.defaultCriticalInjuryTable]: SystemUtils.Localize(
         "CPR.settings.criticalInjuryRollTableCompendium.default",
+      ),
     };
     const choicesNet = {
-      [CPR.defaultNetArchTable]:
+      [CPR.defaultNetArchTable]: SystemUtils.Localize(
         "CPR.settings.netArchRollTableCompendium.default",
+      ),
     };
     const choicesDv = {
-      [CPR.defaultDvTable]: "CPR.settings.dvRollTableCompendium.default",
+      [CPR.defaultDvTable]: SystemUtils.Localize(
+        "CPR.settings.dvRollTableCompendium.default",
+      ),
     };
     const comps = SystemUtils.GetCompendiaByType("world", "RollTable");
     for (const comp of comps) {
-      choicesCrit[`world.${comp.metadata.name}`] = comp.metadata.label;
-      choicesNet[`world.${comp.metadata.name}`] = comp.metadata.label;
-      choicesDv[`world.${comp.metadata.name}`] = comp.metadata.label;
+      choicesCrit[comp.metadata.id] = comp.metadata.label;
+      choicesNet[comp.metadata.id] = comp.metadata.label;
+      choicesDv[comp.metadata.id] = comp.metadata.label;
     }
     return {
       choicesCrit,

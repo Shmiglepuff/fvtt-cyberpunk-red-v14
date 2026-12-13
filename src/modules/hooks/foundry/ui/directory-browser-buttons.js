@@ -35,9 +35,19 @@ function injectBrowserButton(html, mode) {
   const icon = document.createElement("i");
   icon.className = "fa-solid fa-magnifying-glass";
   button.append(icon, ` ${SystemUtils.Localize(LAUNCH_LABEL[mode])}`);
-  button.addEventListener("click", () =>
-    new CPRDocumentBrowser({ mode }).render({ force: true }),
-  );
+  button.addEventListener("click", async () => {
+    const existing = foundry.applications.instances.get(
+      CPRDocumentBrowser.DEFAULT_OPTIONS.id,
+    );
+    if (existing) {
+      if (existing.mode === mode) {
+        existing.bringToFront();
+        return;
+      }
+      await existing.close();
+    }
+    new CPRDocumentBrowser({ mode }).render({ force: true });
+  });
 
   container.append(button);
 }

@@ -1,0 +1,187 @@
+import * as CPRRolls from "../../../rolls/cpr-rolls.js";
+import CPRMod from "../../../rolls/cpr-modifiers.js";
+import SystemUtils from "../../../utils/cpr-systemUtils.js";
+
+/**
+ * Damage roll construction and weapon/unarmed/ammo-override damage calculation
+ * for the Attackable mixin.
+ */
+
+export function computeWeaponDamage(item) {
+  let { damage } = item.system;
+  const { weaponType } = item.system;
+  const actorBodyStat = item.actor?.system?.stats?.body?.value;
+
+  if (
+    (weaponType === "unarmed" || weaponType === "martialArts") &&
+    item.system.unarmedAutomaticCalculation &&
+    Number.isFinite(actorBodyStat)
+  ) {
+    if (actorBodyStat <= 4) {
+      if (
+        weaponType === "unarmed" &&
+        (item.actor.itemTypes?.cyberware ?? []).some(
+          (c) =>
+            c.system.type === "cyberArm" &&
+            c.system.isInstalled === true &&
+            c.system.isFoundational === true,
+        )
+      ) {
+        damage = "2d6";
+      } else {
+        damage = "1d6";
+      }
+    } else if (actorBodyStat <= 6) {
+      damage = "2d6";
+    } else if (actorBodyStat <= 10) {
+      damage = "3d6";
+    } else {
+      damage = "4d6";
+    }
+  }
+
+  const damageOverride = item._getLoadedAmmoProp("overrides")?.damage;
+  if (damageOverride?.mode === "set") {
+    damage = damageOverride.value;
+  } else if (damageOverride?.mode === "modify") {
+    const overrideVal = String(damageOverride.value ?? "");
+    const overrideDiceMod = overrideVal.match(/([+-]?\d+)/);
+    const overrideResultMod = overrideVal.match(/d6\s*([+-]\d+)/i);
+    if (!overrideDiceMod) {
+      SystemUtils.DisplayMessage(
+        "warn",
+        `This ammo's damage override has an invalid value (${damageOverride.value}). Check the ammo's settings.`,
+      );
+      return damage;
+    }
+    const currentDamageStr = String(damage ?? "");
+    const currentDamageDie = currentDamageStr.match(/\d+/);
+    if (!currentDamageDie) {
+      return damage;
+    }
+    const currentDamageResultMod = currentDamageStr.match(/d6\s*([+-]\d+)/i);
+    const newDamage =
+      Number.parseInt(currentDamageDie[0], 10) +
+      Number.parseInt(overrideDiceMod[0], 10);
+    const minMatch = String(damageOverride.minimum ?? "").match(/\d+/);
+    const minimumDamage = minMatch ? Number.parseInt(minMatch[0], 10) : 1;
+
+    if (newDamage <= minimumDamage) {
+      damage = damageOverride.minimum || `${minimumDamage}d6`;
+    } else {
+      damage = `${newDamage}d6`;
+    }
+    if (overrideResultMod) {
+      damage += overrideResultMod[1];
+    }
+    if (currentDamageResultMod) {
+      damage += currentDamageResultMod[1];
+    }
+  }
+
+  return damage;
+}
+
+export function createDamageRoll(item, type, actor) {
+  const cprWeaponData = item.system;
+  const rollName = item.name;
+  const { weaponType } = cprWeaponData;
+  let damage = item.getWeaponDamage();
+
+  let relevantUpgradeMods = [];
+  if (SystemUtils.hasMixin(item.type, "upgradable")) {
+    relevantUpgradeMods = item
+      .getAllUpgradeMods("damage")
+      .filter((m) => (m.isSituational && m.onByDefault) || !m.isSituational);
+    const overrideMod = relevantUpgradeMods.find((m) => m.type === "override");
+    if (overrideMod?.value) {
+      damage = `${overrideMod.value}`;
+    }
+  }
+
+  const weaponCrit = cprWeaponData.damageCrit ?? {};
+  const ammoCrit = item._getLoadedAmmoProp("overrides")?.crit;
+  const critConfig =
+    ammoCrit?.override === true
+      ? {
+          threshold: ammoCrit.threshold,
+          count: ammoCrit.count,
+          bonus: ammoCrit.bonus,
+        }
+      : {
+          threshold: weaponCrit.threshold ?? 0,
+          count: weaponCrit.count ?? 2,
+          bonus: weaponCrit.bonus ?? 5,
+        };
+  Hooks.callAll("cprDamageCrit", { item, actor, config: critConfig });
+
+  const cprRoll = CPRRolls.CPRDamageRoll.create(
+    rollName,
+    damage,
+    weaponType,
+    critConfig,
+    item.getRollData(),
+  );
+
+  let autoFireMax = cprWeaponData.fireModes.autoFire;
+  if (
+    autoFireMax === 0 &&
+    (cprWeaponData.weaponType === "smg" ||
+      cprWeaponData.weaponType === "heavySmg" ||
+      cprWeaponData.weaponType === "assaultRifle")
+  ) {
+    autoFireMax = cprWeaponData.weaponType === "assaultRifle" ? 4 : 3;
+  }
+
+  const autofireOverride = item._getLoadedAmmoProp("overrides")?.autofire;
+  cprRoll.configureAutofire(1, autoFireMax, autofireOverride);
+
+  switch (type) {
+    case CPRRolls.rollTypes.AIMED:
+      cprRoll.isAimed = true;
+      cprRoll.location = "head";
+      break;
+    case CPRRolls.rollTypes.AUTOFIRE:
+      cprRoll.setAutofire();
+      break;
+    default:
+      break;
+  }
+
+  cprRoll.rollCardExtraArgs.ablationValue = 1;
+  if (cprWeaponData.isRanged) {
+    const ammoType = item._getLoadedAmmoProp("type");
+    const ammoVariety = item._getLoadedAmmoProp("variety");
+    const ablationValue = item._getLoadedAmmoProp("ablationValue");
+    if (ammoType !== undefined) {
+      cprRoll.rollCardExtraArgs.ammoType = ammoType;
+    }
+    if (ammoVariety !== undefined) {
+      cprRoll.rollCardExtraArgs.ammoVariety = ammoVariety;
+    }
+    if (ablationValue !== undefined) {
+      cprRoll.rollCardExtraArgs.ablationValue = ablationValue;
+    }
+  }
+
+  cprRoll.rollCardExtraArgs.ignoreArmorPercent =
+    cprWeaponData.ignoreArmorPercent;
+  cprRoll.rollCardExtraArgs.ignoreBelowSP = cprWeaponData.ignoreBelowSP;
+
+  let roleMods = [];
+  for (const r of actor.itemTypes.role ?? []) {
+    roleMods = roleMods.concat(r.getRoleMods("damage", true));
+  }
+  roleMods = roleMods.filter(
+    (m) => !m.isSituational || (m.isSituational && m.onByDefault),
+  );
+  cprRoll.addMod(roleMods);
+  cprRoll.addMod(relevantUpgradeMods.filter((m) => m.type !== "override"));
+
+  const effects = Array.from(actor.allApplicableEffects());
+  const filteredMods = CPRMod.getAllModifiers(effects).filter(
+    (m) => !m.isSituational || (m.isSituational && m.onByDefault),
+  );
+  cprRoll.addMod(CPRMod.getRelevantMods(filteredMods, "universalDamage"));
+  return cprRoll;
+}

@@ -14,27 +14,20 @@ export default class ReplaceProgramsWithProgram extends BaseMigrationScript {
     Actor: { types: [], mixins: ["container"] },
   };
 
-  async updateActor(doc) {
-    if (doc.system?.installedItems?.allowedTypes.includes("programs")) {
-      const newAllowedTypes = [
-        "program",
-        ...doc.system.installedItems.allowedTypes.filter(
-          (t) => t !== "programs",
-        ),
-      ];
-      doc.system.installedItems.allowedTypes = newAllowedTypes;
+  static _normalizeAllowedTypes(doc) {
+    const types = doc.system?.installedItems?.allowedTypes;
+    if (Array.isArray(types) && types.includes("programs")) {
+      doc.system.installedItems.allowedTypes = Array.from(
+        new Set(["program", ...types.filter((t) => t !== "programs")]),
+      );
     }
   }
 
+  async updateActor(doc) {
+    ReplaceProgramsWithProgram._normalizeAllowedTypes(doc);
+  }
+
   async updateItem(doc) {
-    if (doc.system?.installedItems?.allowedTypes.includes("programs")) {
-      const newAllowedTypes = [
-        "program",
-        ...doc.system.installedItems.allowedTypes.filter(
-          (t) => t !== "programs",
-        ),
-      ];
-      doc.system.installedItems.allowedTypes = newAllowedTypes;
-    }
+    ReplaceProgramsWithProgram._normalizeAllowedTypes(doc);
   }
 }

@@ -63,19 +63,31 @@ export default class CyberwareDataModel extends CPRSystemDataModel.mixin(
    * @returns {Boolean} - whether or not the top-level parent is installed in an actor.
    */
   get isInstalledInActor() {
-    function getTopLevelParentItem(childItem) {
-      const { actor } = childItem;
-      const parentItem = actor.items.get(childItem.system.installedIn[0]);
-      if (!parentItem) return childItem;
-      return getTopLevelParentItem(parentItem);
-    }
-
     const item = this.parent;
-    if (!item.isEmbedded)
-      return LOGGER.debug(
+    if (!item?.isEmbedded) {
+      LOGGER.debug(
         "Don't call this for world items. This getter should only be called on actor items.",
       );
-    const topLevelItem = getTopLevelParentItem(item);
-    return topLevelItem.system.isInstalled;
+      return false;
+    }
+
+    const { actor } = item;
+    if (!actor?.items) return false;
+
+    // Iterative ancestor walk with cycle guard and null safety for non-installable parents.
+    const visited = new Set([item.id]);
+    let current = item;
+    while (current) {
+      const parentId = current.system?.installedIn?.[0];
+      if (!parentId) break;
+      if (parentId === actor.id) return true;
+      const parentItem = actor.items.get(parentId);
+      if (!parentItem) break;
+      if (visited.has(parentItem.id)) return false;
+      visited.add(parentItem.id);
+      current = parentItem;
+    }
+
+    return Boolean(current?.system?.isInstalled);
   }
 }

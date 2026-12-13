@@ -6,6 +6,8 @@ const InitializeDragRulerIntegration = () => {
    * https://github.com/manuelVo/foundryvtt-drag-ruler/
    */
   Hooks.once("dragRuler.ready", (SpeedProvider) => {
+    if (typeof globalThis.dragRuler?.registerSystem !== "function") return;
+
     class cprSpeedProvider extends SpeedProvider {
       get colors() {
         return [
@@ -17,8 +19,14 @@ const InitializeDragRulerIntegration = () => {
       getRanges(token) {
         const derived = token?.actor?.system?.derivedStats;
         if (!derived?.walk || !derived?.run) return [];
-        const walkSpeed = derived.walk.value + (token.actor.bonuses?.walk ?? 0);
-        const runSpeed = derived.run.value + (token.actor.bonuses?.run ?? 0);
+        const walkSpeed = Math.max(
+          0,
+          derived.walk.value + (token.actor.bonuses?.walk ?? 0),
+        );
+        const runSpeed = Math.max(
+          0,
+          derived.run.value + (token.actor.bonuses?.run ?? 0),
+        );
         return [
           { range: walkSpeed, color: "walk" },
           { range: runSpeed, color: "run" },
@@ -26,7 +34,7 @@ const InitializeDragRulerIntegration = () => {
       }
     }
 
-    dragRuler.registerSystem(game.system.id, cprSpeedProvider);
+    globalThis.dragRuler.registerSystem(game.system.id, cprSpeedProvider);
   });
 };
 

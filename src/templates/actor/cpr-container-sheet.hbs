@@ -39,8 +39,8 @@
             {{#if (cprCompare actor.flags.cyberpunk-red-core.container-type "!==" "loot")}}
               {{cprNumberFormat actor.system.wealth.value}}
             {{else}}
-              <span data-tooltip="Eurobucks not supported for 'loot' containers">
-                N/A
+              <span data-tooltip="{{localize "CPR.containerSheet.settings.eurobucks.lootNotSupported"}}">
+                {{localize "CPR.global.generic.notApplicable"}}
               </span>
             {{/if}}
           </div>

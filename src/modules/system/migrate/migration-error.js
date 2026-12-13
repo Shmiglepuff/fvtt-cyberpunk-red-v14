@@ -8,30 +8,35 @@ export default class MigrationError extends Error {
    * @param {Object} options - additional options
    * @override
    */
-  constructor(data, message, options) {
+  constructor(data = {}, message = "", options = {}) {
     super(message, options);
+    const safeOptions = options && typeof options === "object" ? options : {};
     this.name = "MigrationError";
-    this.type = options.type || "MigrationScriptError";
-    const { DataModelValidationError } = foundry.data.validation;
-    if (options.cause instanceof DataModelValidationError) {
+    this.type = safeOptions.type || "MigrationScriptError";
+    const DataModelValidationError =
+      foundry?.data?.validation?.DataModelValidationError;
+    if (
+      DataModelValidationError &&
+      safeOptions.cause instanceof DataModelValidationError
+    ) {
       this.type = "DataModelValidationError";
     }
 
-    this.data = data;
+    this.data = data && typeof data === "object" ? data : {};
 
-    // Set migration data.
-    const runner = game.cpr.MigrationRunner;
+    // Set migration data safely even if MigrationRunner wasn't initialized yet.
+    const runner = game.cpr?.MigrationRunner;
     this.data.migrationData = {
-      MigrationScript: runner.currentMigration,
-      currentVersion: runner.currentDataModelVersion,
-      newVersion: runner.newDataModelVersion,
+      MigrationScript: runner?.currentMigration ?? null,
+      currentVersion: runner?.currentDataModelVersion ?? null,
+      newVersion: runner?.newDataModelVersion ?? null,
       errorPhase: null, // This is applied in the migration app.
     };
 
     this.data.message = this.message;
     this.data.originError = {
-      message: options.cause?.message,
-      stack: this.sanitizeStackTrace(options.cause?.stack || ""),
+      message: safeOptions.cause?.message,
+      stack: this.sanitizeStackTrace(safeOptions.cause?.stack || ""),
     };
     this.data.stack = this.sanitizeStackTrace(this.stack || "");
   }

@@ -70,3 +70,9 @@
     padding: 0;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .directory-list .sub-list {
+    transition: none;
+  }
+}

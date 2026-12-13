@@ -29,12 +29,10 @@ export default class CPRAmmoItem extends CPRItem {
    * @returns - null or the updated actor data if this ammo is owned
    */
   async _ammoDecrement(changeAmount) {
-    const currentValue = this.system.amount;
-    const newValue = Math.max(0, Number(currentValue) - Number(changeAmount));
-    // Persist a targeted key rather than mutating `this.system` in place and
-    // re-sending the whole object: the latter diffs empty against the already
-    // mutated source and never reaches the DB, so the change is silently lost on
-    // the next re-prepare. Mirrors `unload()`'s `currentAmmo.update(...)`.
+    const currentValue = Number(this.system.amount);
+    const delta = Number(changeAmount);
+    if (!Number.isFinite(currentValue) || !Number.isFinite(delta)) return null;
+    const newValue = Math.max(0, Math.trunc(currentValue - delta));
     return this.update({ "system.amount": newValue });
   }
 
@@ -45,10 +43,10 @@ export default class CPRAmmoItem extends CPRItem {
    * @returns -null or the updated actor data if this ammo is owned
    */
   async _ammoIncrement(changeAmount) {
-    const currentValue = this.system.amount;
-    const newValue = Number(currentValue) + Number(changeAmount);
-    // See `_ammoDecrement`: persist a targeted key so the update is diffable and
-    // actually written, instead of mutating `this.system` in place.
+    const currentValue = Number(this.system.amount);
+    const delta = Number(changeAmount);
+    if (!Number.isFinite(currentValue) || !Number.isFinite(delta)) return null;
+    const newValue = Math.max(0, Math.trunc(currentValue + delta));
     return this.update({ "system.amount": newValue });
   }
 }

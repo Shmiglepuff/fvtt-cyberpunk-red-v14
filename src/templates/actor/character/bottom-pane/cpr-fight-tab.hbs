@@ -10,9 +10,8 @@
       {{> "systems/cyberpunk-red-core/templates/actor/mixin/fight/cpr-armor-list.hbs" }}
     </div>
     <div class="weapon-section">
-      {{! If we have 0 Weapons equipped, show "Weapons" as a <header>
-        this is then changes to "Ranged"/"Melee" if we have weapons equipped}}
-      </header>
+      {{! If we have 0 Weapons equipped, show "Weapons" as a header;
+        this changes to "Ranged"/"Melee" when weapons are equipped }}
       {{#if (cprIsEmpty actor.system.weapons.equipped) }}
         <li class="items-header flexrow">
           <span class="text-padding-left-smallest">

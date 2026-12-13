@@ -12,7 +12,8 @@ const WarnOnMovingLockedContainer = () => {
     if (
       data.x !== undefined ||
       data.y !== undefined ||
-      data.elevation !== undefined
+      data.elevation !== undefined ||
+      data.level !== undefined
     ) {
       if (!tokenDocument.actor.getFlag(game.system.id, "players-move")) {
         SystemUtils.DisplayMessage(

@@ -6,7 +6,7 @@
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
     {{#if this.editable }}
-      <select name="system.type" data-dtype="{{item.system.type}}">
+      <select name="system.type" data-dtype="String">
         {{selectOptions (cprFindConfigObj "cyberwareTypes") selected=item.system.type localize=true}}
       </select>
     {{else}}
@@ -21,7 +21,7 @@
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
     {{#if this.editable }}
-      <select name="system.installLocation" data-dtype="{{item.system.installLocation}}">
+      <select name="system.installLocation" data-dtype="String">
         {{selectOptions (cprFindConfigObj "cyberwareInstallList") selected=item.system.installLocation localize=true}}
       </select>
     {{else}}

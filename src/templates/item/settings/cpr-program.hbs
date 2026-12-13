@@ -21,7 +21,7 @@
     {{localize "CPR.global.generic.class"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.class" data-dtype="{{item.system.class}}">
+    <select name="system.class" data-dtype="String">
       {{selectOptions (cprFindConfigObj "programClassList") selected=item.system.class localize=true}}
     </select>
   </div>
@@ -33,7 +33,7 @@
       {{localize "CPR.global.programClass.blackice"}} {{localize "CPR.global.generic.type"}}
     </div>
     <div class="item flexrow setting-value text-nowrap item-end">
-      <select name="system.blackIceType" data-dtype="{{item.system.blackIceType}}">
+      <select name="system.blackIceType" data-dtype="String">
         {{selectOptions (cprFindConfigObj "blackIceType") selected=item.system.blackIceType localize=true}}
       </select>
     </div>

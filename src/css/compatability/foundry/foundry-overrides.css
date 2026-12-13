@@ -99,6 +99,11 @@
      * skill levels, …) follow the CPR theme — light in dark mode, dark in light.
      */
     color: var(--cpr-text-normal);
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--cpr-text-highlight, currentcolor);
+      outline-offset: -0.063rem;
+    }
   }
 
   input::placeholder {
@@ -467,10 +472,6 @@ html[data-cpr-theme="light"] :is(.cpr-migration-dialog, #compendia-config) a {
     font-weight: 550;
     text-align: left;
     text-shadow: none;
-  }
-
-  table thead + tbody tr:first-of-type {
-    background-color: var(--cpr-background-progress);
   }
 
   table tbody tr:nth-of-type(even):not(:first-of-type),

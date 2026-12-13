@@ -1,4 +1,5 @@
 import SystemUtils from "../../utils/cpr-systemUtils.js";
+import Rules from "../../utils/cpr-rules.js";
 import LOGGER from "../../utils/cpr-logger.js";
 import {
   formatBrowserNumber,
@@ -219,13 +220,30 @@ export async function executeCartPurchase(browser) {
 
     const allCopies = [];
     const lineMeta = [];
+    const existingRoleNames = new Set(
+      character.items
+        .filter((i) => i.type === "role")
+        .map((i) => i.name),
+    );
     for (const { line, doc } of resolvedDocs) {
       if (!doc) continue;
+      if (doc.system?.core) {
+        Rules.lawyer(false, "CPR.messages.dontAddCoreItems");
+        continue;
+      }
+      if (doc.type === "role") {
+        if (existingRoleNames.has(doc.name)) {
+          Rules.lawyer(false, "CPR.messages.roleDuplicates");
+          continue;
+        }
+        existingRoleNames.add(doc.name);
+      }
+      const copyCount = doc.type === "role" ? 1 : line.quantity;
       const startIndex = allCopies.length;
-      for (let i = 0; i < line.quantity; i += 1) {
+      for (let i = 0; i < copyCount; i += 1) {
         allCopies.push(doc.toObject());
       }
-      lineMeta.push({ line, doc, startIndex });
+      lineMeta.push({ line: { ...line, quantity: copyCount }, doc, startIndex });
     }
 
     if (!allCopies.length) {
@@ -234,18 +252,60 @@ export async function executeCartPurchase(browser) {
       return;
     }
 
+    const preExistingIds = new Set(character.items.map((i) => i.id));
     const createdDocs = await character.createEmbeddedDocuments(
       "Item",
       allCopies,
+      { CPRsplitStack: true },
     );
 
-    const purchased = lineMeta.map(({ line, doc, startIndex }) => ({
-      uuid: createdDocs[startIndex]?.uuid ?? doc.uuid,
-      name: doc.name,
-      img: doc.img,
-      price: line.price,
-      quantity: line.quantity,
-    }));
+    const newlyCreatedDocs = (createdDocs ?? []).filter(
+      (d) => d?.id && !preExistingIds.has(d.id),
+    );
+
+    // Reconcile created docs with line metadata so filtered/cancelled items are never charged.
+    let purchased;
+    if (newlyCreatedDocs.length === allCopies.length) {
+      purchased = lineMeta.map(({ line, doc, startIndex }) => ({
+        uuid: newlyCreatedDocs[startIndex]?.uuid ?? doc.uuid,
+        name: doc.name,
+        img: doc.img,
+        price: line.price,
+        quantity: line.quantity,
+      }));
+    } else {
+      const pool = [...newlyCreatedDocs];
+      purchased = [];
+      for (const { line, doc } of lineMeta) {
+        let matched = 0;
+        let firstUuid = null;
+        for (let i = 0; i < line.quantity; i += 1) {
+          const idx = pool.findIndex(
+            (created) =>
+              created.type === doc.type && created.name === doc.name,
+          );
+          if (idx === -1) break;
+          const [taken] = pool.splice(idx, 1);
+          if (!firstUuid) firstUuid = taken.uuid;
+          matched += 1;
+        }
+        if (matched > 0) {
+          purchased.push({
+            uuid: firstUuid ?? doc.uuid,
+            name: doc.name,
+            img: doc.img,
+            price: line.price,
+            quantity: matched,
+          });
+        }
+      }
+    }
+
+    if (!purchased.length) {
+      browser.cart = [];
+      browser.render({ parts: ["cart"] });
+      return;
+    }
 
     const spent = purchased.reduce(
       (sum, line) => sum + line.price * line.quantity,
@@ -267,11 +327,13 @@ export async function executeCartPurchase(browser) {
       await character.deltaLedgerProperty("wealth", -spent, reason);
     } catch (error) {
       LOGGER.error(
-        `Purchase ledger update failed; rolling back ${createdDocs.length} created items: ${error}`,
+        `Purchase ledger update failed; rolling back ${newlyCreatedDocs.length} created items: ${error}`,
       );
-      const createdIds = createdDocs.map((d) => d.id).filter(Boolean);
+      const createdIds = newlyCreatedDocs.map((d) => d.id).filter(Boolean);
       if (createdIds.length) {
-        await character.deleteEmbeddedDocuments("Item", createdIds);
+        await character.deleteEmbeddedDocuments("Item", createdIds, {
+          deleteInstalled: true,
+        });
       }
       throw error;
     }

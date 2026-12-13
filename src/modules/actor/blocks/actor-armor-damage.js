@@ -163,7 +163,9 @@ export async function ablateArmor(actor, location, ablation) {
   }
 
   if (updateList.length > 0) {
-    await actor.updateEmbeddedDocuments("Item", updateList);
+    await actor.updateEmbeddedDocuments("Item", updateList, {
+      cprSkipArmorSync: true,
+    });
   }
 
   const currentArmorValue =

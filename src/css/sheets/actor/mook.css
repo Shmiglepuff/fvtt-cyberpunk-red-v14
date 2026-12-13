@@ -1,8 +1,13 @@
 /* Cyberpunk Red Core Mook Sheet Styling */
 
 /* Overall Sheet Layout */
-.mook-sheet *:focus {
+.mook-sheet *:focus:not(:focus-visible) {
   outline: none;
+}
+
+.mook-sheet *:focus-visible {
+  outline: 0.125rem solid var(--cpr-text-highlight, currentcolor);
+  outline-offset: 0.063rem;
 }
 
 .mook-sheet .side-banner {

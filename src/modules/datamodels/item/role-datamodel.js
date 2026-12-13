@@ -53,8 +53,10 @@ export default class RoleDataModel extends CPRSystemDataModel.mixin(
    * @returns {RoleDataModel} - the migrated role data model
    */
   static migrateData(source) {
-    if (source.abilities) {
-      source.abilities.sort((a, b) => (a.name > b.name ? 1 : -1));
+    if (Array.isArray(source.abilities)) {
+      source.abilities.sort((a, b) =>
+        String(a?.name ?? "").localeCompare(String(b?.name ?? "")),
+      );
     }
     return super.migrateData(source);
   }

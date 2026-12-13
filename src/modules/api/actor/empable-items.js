@@ -10,9 +10,12 @@ function getEMPableItems(actorData) {
   if (!actorData?.items) return [];
 
   // Build O(N) child -> parent lookup across ALL items (not just electronic ones)
-  // so electronic items inside non-electronic parents still detect sibling/parent hardening.
+  // so electronic items inside non-electronic parents still detect ancestor/sibling hardening.
   const parentByChildId = new Map();
-  const electronicItems = [];
+  const actorRootInstalled = new Set(
+    actorData.system?.installedItems?.list ?? [],
+  );
+  const allElectronic = [];
 
   for (const item of actorData.items) {
     const installedList = item.system?.installedItems?.list;
@@ -23,19 +26,47 @@ function getEMPableItems(actorData) {
         }
       }
     }
-
-    if (
-      item.system?.isElectronic &&
-      (item.system.equipped === "carried" ||
-        item.system.equipped === "equipped" ||
-        item.system.isInstalledInActor)
-    ) {
-      electronicItems.push(item);
+    if (item.system?.isElectronic) {
+      allElectronic.push(item);
     }
   }
 
+  const getItemId = (doc) => doc.id ?? doc._id;
+
+  const isActiveOnActor = (item) => {
+    const equipped = item.system?.equipped;
+    if (
+      equipped === "carried" ||
+      equipped === "equipped" ||
+      item.system?.isInstalledInActor
+    ) {
+      return true;
+    }
+    const visited = new Set([getItemId(item)]);
+    let cur = item;
+    while (cur) {
+      const curId = getItemId(cur);
+      if (actorRootInstalled.has(curId)) return true;
+      const parent = parentByChildId.get(curId);
+      if (!parent) return false;
+      const parentId = getItemId(parent);
+      if (visited.has(parentId)) return false;
+      visited.add(parentId);
+      if (
+        parent.system?.equipped === "carried" ||
+        parent.system?.equipped === "equipped" ||
+        parent.system?.isInstalledInActor
+      ) {
+        return true;
+      }
+      cur = parent;
+    }
+    return false;
+  };
+
   const empableItems = [];
-  for (const item of electronicItems) {
+  for (const item of allElectronic) {
+    if (!isActiveOnActor(item)) continue;
     if (item.system.providesHardening) continue;
 
     // Check installed children
@@ -45,17 +76,34 @@ function getEMPableItems(actorData) {
     );
     if (childProvidesHardening) continue;
 
-    // Check parent container and siblings installed in the same parent
-    const parent = parentByChildId.get(item._id);
-    if (parent) {
-      if (parent.system?.providesHardening) continue;
+    // Walk full ancestor chain (with cycle guard) checking ancestors & siblings.
+    let hardenedByAncestorOrSibling = false;
+    const visited = new Set([getItemId(item)]);
+    let curId = getItemId(item);
+    let parent = parentByChildId.get(curId);
+    while (parent) {
+      const parentId = getItemId(parent);
+      if (visited.has(parentId)) break;
+      visited.add(parentId);
+
+      if (parent.system?.providesHardening) {
+        hardenedByAncestorOrSibling = true;
+        break;
+      }
       const siblingList = parent.system?.installedItems?.list ?? [];
-      const siblingProvidesHardening = siblingList.some((id) => {
-        if (id === item._id) return false;
-        return actorData.items.get(id)?.system?.providesHardening;
-      });
-      if (siblingProvidesHardening) continue;
+      if (
+        siblingList.some((id) => {
+          if (id === curId) return false;
+          return actorData.items.get(id)?.system?.providesHardening;
+        })
+      ) {
+        hardenedByAncestorOrSibling = true;
+        break;
+      }
+      curId = parentId;
+      parent = parentByChildId.get(curId);
     }
+    if (hardenedByAncestorOrSibling) continue;
 
     empableItems.push(item.name);
   }

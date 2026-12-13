@@ -42,7 +42,7 @@ export default class CPRMod {
       changeFlags?.situational?.[index]?.isSituational,
     );
     this.onByDefault = Boolean(changeFlags?.situational?.[index]?.onByDefault);
-    this.id = `${change.key}-${effect.id}`;
+    this.id = `${change.key}-${effect.id}-${index}`;
     this.source = effect.name;
     const parsedVal = Number.parseInt(change.value, 10);
     this.value = Number.isFinite(parsedVal) ? parsedVal : 0;

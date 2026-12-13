@@ -1,4 +1,5 @@
 import BaseMigrationScript from "../base-migration-script.js";
+import CPR from "../../config.js";
 import CPRSystemUtils from "../../../utils/cpr-systemUtils.js";
 
 // Map of the image moves, old: new
@@ -928,15 +929,26 @@ export default class SplitPacks extends BaseMigrationScript {
   async _updateTableResult(doc) {
     const { results } = doc;
     for (const result of results) {
-      const id = result.documentId;
-      const { img } = result;
-      const newComp = PACK_MAP[id];
       const update = {};
-
-      if (newComp) {
-        update.documentCollection = `cyberpunk-red-core.${newComp}`;
+      const uuid = result.documentUuid;
+      if (
+        typeof uuid === "string" &&
+        uuid.startsWith("Compendium.cyberpunk-red-core.")
+      ) {
+        // Foundry v14 TableResult stores references in `documentUuid`:
+        // Compendium.<pkg>.<pack>.<DocumentType>.<id>
+        const parts = uuid.split(".");
+        const itemId = parts[parts.length - 1];
+        const newComp = PACK_MAP[itemId];
+        if (newComp && parts.length >= 5) {
+          parts[2] = newComp;
+          update.documentUuid = parts.join(".");
+        }
+      } else if (result.documentId && PACK_MAP[result.documentId]) {
+        update.documentCollection = `cyberpunk-red-core.${PACK_MAP[result.documentId]}`;
       }
 
+      const { img } = result;
       if (IMG_MAP[img]) {
         update.img = IMG_MAP[img];
       }
@@ -947,46 +959,85 @@ export default class SplitPacks extends BaseMigrationScript {
     }
   }
 
+  static _filterEligibleModuleComps(moduleComps) {
+    const allowedModPackIds = new Set(
+      game.cpr?.MigrationRunner?.app?.modPackChoiceIds ?? [],
+    );
+    const ignoredModules = new Set(CPR.migrationIgnoredModules ?? []);
+    return moduleComps.filter(
+      (comp) =>
+        !ignoredModules.has(comp.metadata.packageName) &&
+        allowedModPackIds.has(comp.metadata.id),
+    );
+  }
+
   /*
    * Migrations
    */
 
   async updateItem(doc) {
     const { img } = doc;
-    const desc = doc.system.description.value;
     if (IMG_MAP[img]) {
       doc.img = IMG_MAP[img];
     }
-    doc.system.description.value = this._processString(desc);
+    if (doc.system?.description?.value) {
+      doc.system.description.value = this._processString(
+        doc.system.description.value,
+      );
+    }
   }
 
   async updateActor(doc) {
     if (["character", "mook"].includes(doc.type)) {
-      const { notes } = doc.system.information;
-      const { lifepath } = doc.system;
-      const { lifestyle } = doc.system;
+      if (doc.system?.information?.notes) {
+        doc.system.information.notes = this._processString(
+          doc.system.information.notes,
+        );
+      }
 
-      doc.system.information.notes = this._processString(notes);
-
-      if ("lifepath" in doc.system) {
+      const lifepath = doc.system?.lifepath;
+      if (lifepath && typeof lifepath === "object") {
         for (const lp of Object.keys(lifepath)) {
           lifepath[lp] = this._processString(lifepath[lp]);
         }
       }
 
-      if ("lifestyle" in doc.system) {
+      const lifestyle = doc.system?.lifestyle;
+      if (lifestyle && typeof lifestyle === "object") {
         for (const ls of Object.keys(lifestyle)) {
-          lifestyle[ls].description = this._processString(
-            lifestyle[ls].description,
-          );
+          const entry = lifestyle[ls];
+          if (!entry || typeof entry !== "object") continue;
+          if ("description" in entry) {
+            entry.description = this._processString(entry.description);
+          }
+          if ("desription" in entry) {
+            entry.desription = this._processString(entry.desription);
+          }
         }
       }
     }
 
-    if (["demon", "blackIce"].includes(doc.type)) {
-      const { notes } = doc.system;
+    if (["demon", "blackIce"].includes(doc.type) && doc.system?.notes) {
+      doc.system.notes = this._processString(doc.system.notes);
+    }
+  }
 
-      doc.system.notes = this._processString(notes);
+  async _withUnlockedPack(packId, handler) {
+    const pack = game.packs.get(packId);
+    if (!pack) return;
+    const wasLocked = pack.locked;
+    if (wasLocked) {
+      await pack.configure({ locked: false });
+    }
+    try {
+      const docs = await pack.getDocuments();
+      for (const doc of docs) {
+        await handler(doc);
+      }
+    } finally {
+      if (wasLocked) {
+        await pack.configure({ locked: true });
+      }
     }
   }
 
@@ -994,121 +1045,65 @@ export default class SplitPacks extends BaseMigrationScript {
     /*
      * Journals
      */
-    const journalsWorld = game.journal;
     const journalsWorldComp = CPRSystemUtils.GetCompendiaByType(
       "world",
       "JournalEntry",
     );
-    const journalsModuleComp = CPRSystemUtils.GetCompendiaByType(
-      "module",
-      "JournalEntry",
+    const journalsModuleComp = SplitPacks._filterEligibleModuleComps(
+      CPRSystemUtils.GetCompendiaByType("module", "JournalEntry"),
     );
 
-    const journalComps = [...journalsWorldComp, ...journalsModuleComp];
-
-    for await (const journal of journalsWorld) {
+    for (const journal of game.journal) {
       await this._updatePageContent(journal);
     }
-
-    for await (const comp of journalComps) {
-      const pack = await game.packs.get(comp.metadata.id);
-      const docs = await pack.getDocuments();
-      const wasLocked = await pack.locked;
-
-      if (wasLocked) {
-        await pack.configure({ locked: false });
-      }
-
-      for (const doc of docs) {
-        await this._updatePageContent(doc);
-      }
-
-      if (wasLocked) {
-        await pack.configure({ locked: true });
-      }
+    for (const comp of [...journalsWorldComp, ...journalsModuleComp]) {
+      await this._withUnlockedPack(comp.metadata.id, (doc) =>
+        this._updatePageContent(doc),
+      );
     }
 
     /*
      * RollTables
      */
-    const tablesWorld = game.tables;
     const tablesWorldComp = CPRSystemUtils.GetCompendiaByType(
       "world",
       "RollTable",
     );
-    const tablesModuleComp = CPRSystemUtils.GetCompendiaByType(
-      "module",
-      "RollTable",
+    const tablesModuleComp = SplitPacks._filterEligibleModuleComps(
+      CPRSystemUtils.GetCompendiaByType("module", "RollTable"),
     );
 
-    const tablesComps = [...tablesWorldComp, ...tablesModuleComp];
-
-    for await (const table of tablesWorld) {
+    for (const table of game.tables) {
       await this._updateTableResult(table);
     }
-
-    for await (const table of tablesComps) {
-      const pack = await game.packs.get(table.metadata.id);
-      const docs = await pack.getDocuments();
-      const wasLocked = await pack.locked;
-
-      if (wasLocked) {
-        await pack.configure({ locked: false });
-      }
-
-      for (const doc of docs) {
-        await this._updateTableResult(doc);
-      }
-
-      if (wasLocked) {
-        await pack.configure({ locked: true });
-      }
+    for (const comp of [...tablesWorldComp, ...tablesModuleComp]) {
+      await this._withUnlockedPack(comp.metadata.id, (doc) =>
+        this._updateTableResult(doc),
+      );
     }
 
     /*
      * Scenes
      */
-    const scenesWorld = game.scenes;
     const scenesWorldComp = CPRSystemUtils.GetCompendiaByType("world", "Scene");
-    const scenesModuleComp = CPRSystemUtils.GetCompendiaByType(
-      "module",
-      "Scene",
+    const scenesModuleComp = SplitPacks._filterEligibleModuleComps(
+      CPRSystemUtils.GetCompendiaByType("module", "Scene"),
     );
 
-    const scenesComps = [...scenesWorldComp, ...scenesModuleComp];
-
-    for await (const scene of scenesWorld) {
-      const { tiles } = scene;
-
-      for await (const tile of tiles) {
-        const img = tile.texture.src;
+    const migrateSceneTiles = async (scene) => {
+      for (const tile of scene.tiles ?? []) {
+        const img = tile.texture?.src;
         if (IMG_MAP[img]) {
           await tile.update({ "texture.src": IMG_MAP[img] });
         }
       }
+    };
+
+    for (const scene of game.scenes) {
+      await migrateSceneTiles(scene);
     }
-
-    for await (const s of scenesComps) {
-      const pack = await game.packs.get(s.metadata.id);
-      const docs = await pack.getDocuments();
-      const wasLocked = await pack.locked;
-
-      if (wasLocked) {
-        await pack.configure({ locked: false });
-      }
-
-      for (const doc of docs) {
-        for (const tile of doc.tiles) {
-          const img = tile.texture.src;
-          if (IMG_MAP[img]) {
-            await tile.update({ "texture.src": IMG_MAP[img] });
-          }
-        }
-      }
-
-      if (wasLocked) {
-        await pack.configure({ locked: true });
-      }
+    for (const comp of [...scenesWorldComp, ...scenesModuleComp]) {
+      await this._withUnlockedPack(comp.metadata.id, migrateSceneTiles);
     }
   }
 }

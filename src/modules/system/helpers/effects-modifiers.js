@@ -113,10 +113,13 @@ export default function registerEffectModifierHelpers() {
       let returnString = "(updating)";
       const flag =
         typeof doc?.getFlag === "function"
-          ? (doc.getFlag(game.system.id, "changes") ?? [])
-          : (doc?.flags?.[game.system.id]?.changes ?? []);
+          ? (doc.getFlag(game.system.id, "changes") ?? {})
+          : (doc?.flags?.[game.system.id]?.changes ?? {});
+      const flagCount = Array.isArray(flag)
+        ? flag.length
+        : Object.keys(flag?.cats ?? {}).length;
       const changeCount = (doc?.system?.changes ?? doc?.changes ?? []).length;
-      if (changeCount === flag.length) {
+      if (changeCount === flagCount) {
         returnString = "???";
         LOGGER.error(
           "Undefined change category! No idea what this effect changes!",

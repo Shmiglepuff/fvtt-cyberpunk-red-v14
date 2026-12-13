@@ -93,7 +93,7 @@
           </div>
           <div class="item flexrow set-usage setting-value text-nowrap item-end">
             {{#if this.editable }}
-              <select name="system.usage" data-dtype="{{item.system.usage}}">
+              <select name="system.usage" data-dtype="String">
                 {{selectOptions allowedUsages selected=item.system.usage localize=true}}
               </select>
             {{else}}
@@ -108,7 +108,7 @@
             </div>
             <div class="item flexrow setting-value text-nowrap item-end">
               {{#if this.editable }}
-                <select name="system.consumed" data-dtype="{{item.system.consumed}}">
+                <select name="system.consumed" data-dtype="String">
                   {{selectOptions effectNames selected=item.system.consumed}}
                 </select>
               {{else}}

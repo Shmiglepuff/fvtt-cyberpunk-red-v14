@@ -1,64 +1,82 @@
+import checkEmpAndLuck from "../hooks/actor/check-emp-and-luck.js";
+import setActorDefaultImage from "../hooks/actor/set-default-image.js";
+import updateTrackedArmor from "../hooks/actor/sheet/update-tracked-armor.js";
+import syncBlackIceWithProgram from "../hooks/actor/sync-black-ice-with-program.js";
+import syncTrackedArmor from "../hooks/actor/sync-tracked-armor.js";
+import updateRoleFromItem from "../hooks/actor/update-role-from-item.js";
+import updateRoleOnItemDelete from "../hooks/actor/update-role-on-item-delete.js";
+import addDamageApplication from "../hooks/chat/add-damage-application.js";
+import addChatGlyphs from "../hooks/chat/add-glyphs.js";
+import enforceRedDmgExclusive from "../hooks/chat/enforce-red-dmg-exclusive.js";
+import hideBlindRolls from "../hooks/chat/hide-blind-rolls.js";
+import initializeBabele from "../hooks/external/babele.js";
+import diceSoNicePreset from "../hooks/external/dice-so-nice-preset.js";
+import initializeDragRuler from "../hooks/external/drag-ruler.js";
+import popoutSupport from "../hooks/external/popout.js";
+import preDeleteFolder from "../hooks/foundry/delete-folder.js";
+import compendiumSourceLabel from "../hooks/foundry/ui/compendium-source-label.js";
+import directoryBrowserButtons from "../hooks/foundry/ui/directory-browser-buttons.js";
+import itemFolderUpgradedDisplay from "../hooks/foundry/ui/item-folder-upgraded-display.js";
+import pauseAnimation from "../hooks/foundry/ui/pause-animation.js";
+import scrollToEditNumbers from "../hooks/foundry/ui/scroll-to-edit-numbers.js";
+import uiTheme from "../hooks/foundry/ui/theme.js";
+import generateItemMacro from "../hooks/hotbar/generate-item-macro.js";
+import updateSubRoles from "../hooks/item/role/update-sub-roles.js";
+import sanitizeItemDamage from "../hooks/item/sanitize-item-damage.js";
+import setItemDefaultImage from "../hooks/item/set-default-image.js";
+import createBlackIceActor from "../hooks/setup/create-black-ice-actor.js";
+import addDvTokenHud from "../hooks/token/add-dv-token-hud.js";
+import closeUnlinkedSheetOnDelete from "../hooks/token/close-unlinked-sheet-on-delete.js";
+import warnOnMovingLockedContainer from "../hooks/token/warn-on-moving-locked-container.js";
 import LOGGER from "../utils/cpr-logger.js";
 
-/**
- * Writing imports then exports is tedious, just add them to an array and loop
- * over them.
- *
- * NOTE: This does limit us to using default exports but that was the pattern
- * before this change anyway
- */
-const hooksImports = [
-  "actor/check-emp-and-luck.js",
-  "actor/set-default-image.js",
-  "actor/sheet/persist-section-views.js",
-  "actor/sheet/update-tracked-armor.js",
-  "actor/sync-black-ice-with-program.js",
-  "actor/sync-tracked-armor.js",
-  "actor/update-role-from-item.js",
-  "actor/update-role-on-item-delete.js",
-  "chat/add-damage-application.js",
-  "chat/add-glyphs.js",
-  "chat/enforce-red-dmg-exclusive.js",
-  "chat/hide-blind-rolls.js",
-  "external/babele.js",
-  "external/dice-so-nice-preset.js",
-  "external/drag-ruler.js",
-  "external/popout.js",
-  "foundry/delete-folder.js",
-  "foundry/ui/compendium-source-label.js",
-  "foundry/ui/directory-browser-buttons.js",
-  "foundry/ui/item-folder-upgraded-display.js",
-  "foundry/ui/pause-animation.js",
-  "foundry/ui/scroll-to-edit-numbers.js",
-  "foundry/ui/theme.js",
-  "hotbar/generate-item-macro.js",
-  "item/role/update-sub-roles.js",
-  "item/sanitize-item-damage.js",
-  "item/set-default-image.js",
-  "setup/create-black-ice-actor.js",
-  "token/add-dv-token-hud.js",
-  "token/close-unlinked-sheet-on-delete.js",
-  "token/warn-on-moving-locked-container.js",
+const HOOK_REGISTRARS = [
+  checkEmpAndLuck,
+  setActorDefaultImage,
+  updateTrackedArmor,
+  syncBlackIceWithProgram,
+  syncTrackedArmor,
+  updateRoleFromItem,
+  updateRoleOnItemDelete,
+  addDamageApplication,
+  addChatGlyphs,
+  enforceRedDmgExclusive,
+  hideBlindRolls,
+  initializeBabele,
+  diceSoNicePreset,
+  initializeDragRuler,
+  popoutSupport,
+  preDeleteFolder,
+  compendiumSourceLabel,
+  directoryBrowserButtons,
+  itemFolderUpgradedDisplay,
+  pauseAnimation,
+  scrollToEditNumbers,
+  uiTheme,
+  generateItemMacro,
+  updateSubRoles,
+  sanitizeItemDamage,
+  setItemDefaultImage,
+  createBlackIceActor,
+  addDvTokenHud,
+  closeUnlinkedSheetOnDelete,
+  warnOnMovingLockedContainer,
 ];
 
-export default async function registerHooks() {
-  const basePath = "../hooks/";
-  const importPromises = hooksImports.map(async (relativePath) => {
-    const fullPath = basePath + relativePath;
+/**
+ * Register all system hooks synchronously at module evaluation time so every
+ * `"init"`, `"setup"`, `"ready"`, and external-module hook is guaranteed to be
+ * attached before Foundry begins firing lifecycle events.
+ */
+export default function registerHooks() {
+  for (const register of HOOK_REGISTRARS) {
     try {
-      const module = await import(fullPath);
-      return module;
+      register();
     } catch (error) {
-      LOGGER.error(`Error importing module from ${fullPath}:`, error);
-      return null;
+      LOGGER.error(
+        `Error registering hook "${register?.name ?? "anonymous"}":`,
+        error,
+      );
     }
-  });
-
-  const importedModules = await Promise.all(importPromises);
-
-  importedModules.forEach((module) => {
-    if (module && module.default) {
-      module.default(); // Execute the default export function
-    }
-  });
+  }
 }

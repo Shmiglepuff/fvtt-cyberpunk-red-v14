@@ -1,4 +1,4 @@
-<li class="item flexrow{{#if item.system.favorite }} favorite{{else }}{{#if (cprListContains sheet.options.collapsedSections " gearTab-cyberware") }} hide{{/if }}{{/if }}"
+<li class="item flexrow{{#if item.system.favorite }} favorite{{else }}{{#if (cprListContains sheet.options.collapsedSections "gearTab-drug") }} hide{{/if }}{{/if }}"
     data-item-id="{{item._id}}"
     data-item-category="{{item.type}}"
     draggable="true">
@@ -24,7 +24,7 @@
     </div>
   </div>
   <div class="item-detail gear-data text-nowrap"
-       data-tooltip="{{item.system.description.value}}">
+       data-tooltip="{{cprSanitizeText item.system.description.value}}">
     {{cprSanitizeText item.system.description.value}}
   </div>
   <div class="item-detail gear-actions text-nowrap">

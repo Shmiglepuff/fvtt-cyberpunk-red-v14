@@ -46,6 +46,7 @@ export default class RemoveUnusedInstallFlag extends BaseMigrationScript {
     // Inner helper that does recursive migration.
     function deleteFlag(tree) {
       for (const itemData of tree) {
+        if (!itemData || typeof itemData !== "object") continue;
         // Update migration record for all item data in tree.
         itemData.flags ??= {};
         itemData.flags[systemId] = {

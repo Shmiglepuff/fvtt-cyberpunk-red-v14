@@ -1,5 +1,18 @@
 import BaseMigrationScript from "../base-migration-script.js";
 
+const ROLE_ICON_MAP = Object.freeze({
+  Exec: "systems/cyberpunk-red-core/icons/compendium/roles/exec.svg",
+  Fixer: "systems/cyberpunk-red-core/icons/compendium/roles/fixer.svg",
+  Lawman: "systems/cyberpunk-red-core/icons/compendium/roles/lawman.svg",
+  Media: "systems/cyberpunk-red-core/icons/compendium/roles/media.svg",
+  Medtech: "systems/cyberpunk-red-core/icons/compendium/roles/medtech.svg",
+  Netrunner: "systems/cyberpunk-red-core/icons/compendium/roles/netrunner.svg",
+  Nomad: "systems/cyberpunk-red-core/icons/compendium/roles/nomad.svg",
+  Rockerboy: "systems/cyberpunk-red-core/icons/compendium/roles/rockerboy.svg",
+  Solo: "systems/cyberpunk-red-core/icons/compendium/roles/solo.svg",
+  Tech: "systems/cyberpunk-red-core/icons/compendium/roles/tech.svg",
+});
+
 /**
  * Applies new unique role icons to existing role items.
  */
@@ -10,37 +23,15 @@ export default class UpdateRoleIcons extends BaseMigrationScript {
 
   static documentFilters = {
     Item: { types: ["role"], mixins: [] },
-    Actor: { types: [], mixins: [] },
   };
 
   async updateItem(doc) {
     const oldImage =
       "systems/cyberpunk-red-core/icons/compendium/default/Default_Role.svg";
     if (doc.type === "role" && doc.img === oldImage) {
-      if (doc.name === "Exec") {
-        doc.img = "systems/cyberpunk-red-core/icons/compendium/roles/exec.svg";
-      } else if (doc.name === "Fixer") {
-        doc.img = "systems/cyberpunk-red-core/icons/compendium/roles/fixer.svg";
-      } else if (doc.name === "Lawman") {
-        doc.img =
-          "systems/cyberpunk-red-core/icons/compendium/roles/lawman.svg";
-      } else if (doc.name === "Media") {
-        doc.img = "systems/cyberpunk-red-core/icons/compendium/roles/media.svg";
-      } else if (doc.name === "Medtech") {
-        doc.img =
-          "systems/cyberpunk-red-core/icons/compendium/roles/medtech.svg";
-      } else if (doc.name === "Netrunner") {
-        doc.img =
-          "systems/cyberpunk-red-core/icons/compendium/roles/netrunner.svg";
-      } else if (doc.name === "Nomad") {
-        doc.img = "systems/cyberpunk-red-core/icons/compendium/roles/nomad.svg";
-      } else if (doc.name === "Rockerboy") {
-        doc.img =
-          "systems/cyberpunk-red-core/icons/compendium/roles/rockerboy.svg";
-      } else if (doc.name === "Solo") {
-        doc.img = "systems/cyberpunk-red-core/icons/compendium/roles/solo.svg";
-      } else if (doc.name === "Tech") {
-        doc.img = "systems/cyberpunk-red-core/icons/compendium/roles/tech.svg";
+      const roleName = doc.flags?.babele?.originalName ?? doc.name;
+      if (ROLE_ICON_MAP[roleName]) {
+        doc.img = ROLE_ICON_MAP[roleName];
       }
     }
   }

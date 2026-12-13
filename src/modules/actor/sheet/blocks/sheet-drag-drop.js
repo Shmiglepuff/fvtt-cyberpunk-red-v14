@@ -1,4 +1,5 @@
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
+import { ContainerUtils } from "../../../item/mixins/cpr-container.js";
 
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
 
@@ -62,7 +63,10 @@ export async function handleSheetDrop(sheet, event, superDrop) {
   );
   if (transferItem) {
     const { tokenId, actorId } = dragData.system;
+    // Prefer sourceItem.parent so unlinked tokens on non-active scenes never fall
+    // back to deleting from the base World Actor.
     sourceActor =
+      (sourceItem.parent?.documentName === "Actor" ? sourceItem.parent : null) ||
       (tokenId && game.actors.tokens?.[tokenId]) ||
       (actorId && game.actors.get(actorId)) ||
       null;
@@ -102,10 +106,21 @@ export async function handleSheetDrop(sheet, event, superDrop) {
   if (!sheet.actor.isOwner || sheet.actor.uuid === sourceItem.parent?.uuid) {
     newItem = await superDrop(event);
   } else {
+    const itemData = sourceItem.toObject();
+    if (
+      containerTypes.includes(sourceItem.type) &&
+      sourceItem.system.hasInstalled &&
+      !ContainerUtils.getInstallTreeFlag(itemData)
+    ) {
+      const installTree = sourceItem.createInstalledObjectData();
+      if (installTree) {
+        ContainerUtils.setInstallTreeFlag(itemData, installTree);
+      }
+    }
     const keepId = !sheet.actor.items.has(sourceItem.id);
     const created = await sheet.actor.createEmbeddedDocuments(
       "Item",
-      [sourceItem.toObject()],
+      [itemData],
       { keepId },
     );
     newItem = created?.[0] ?? null;

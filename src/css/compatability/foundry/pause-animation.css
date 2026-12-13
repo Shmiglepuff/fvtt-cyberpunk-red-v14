@@ -323,28 +323,23 @@
 
 @keyframes movement {
   0% {
-    top: 0;
-    left: -20px;
+    transform: translate(-20px, 0);
   }
 
   15% {
-    top: 10px;
-    left: 10px;
+    transform: translate(10px, 10px);
   }
 
   60% {
-    top: 5px;
-    left: -10px;
+    transform: translate(-10px, 5px);
   }
 
   75% {
-    top: -5px;
-    left: 20px;
+    transform: translate(20px, -5px);
   }
 
   100% {
-    top: 10px;
-    left: 5px;
+    transform: translate(5px, 10px);
   }
 }
 
@@ -385,40 +380,40 @@
 
 @keyframes font {
   0% {
-    font-weight: 100;
     color: var(--cpr-pause-highlight2);
     filter: blur(3px);
   }
 
   20% {
-    font-weight: 500;
     color: var(--cpr-pause-text);
     filter: blur(0);
   }
 
   50% {
-    font-weight: 300;
     color: var(--cpr-pause-highlight1);
     filter: blur(2px);
   }
 
   60% {
-    font-weight: 700;
     color: var(--cpr-pause-text);
     filter: blur(0);
   }
 
   90% {
-    font-weight: 500;
     color: var(--cpr-pause-highlight2);
     filter: blur(6px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #pause .pause-glitch,
+  #pause .pause-glitch {
+    animation: none !important;
+    filter: none !important;
+  }
+
   #pause .pause-glitch::before,
   #pause .pause-glitch::after {
+    display: none !important;
     animation: none !important;
     filter: none !important;
   }

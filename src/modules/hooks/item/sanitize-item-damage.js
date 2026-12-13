@@ -27,6 +27,27 @@ function damageFieldFor(item) {
 }
 
 const SanitizeItemDamage = () => {
+  Hooks.on("preCreateItem", (item, data) => {
+    const field = damageFieldFor(item);
+    if (!field) return;
+
+    const entered =
+      foundry.utils.getProperty(data, field) ??
+      foundry.utils.getProperty(item, field);
+    if (typeof entered !== "string") return;
+
+    const { cleaned, removed } = sanitizeDamageFormula(entered);
+    if (cleaned === entered) return;
+
+    item.updateSource({ [field]: cleaned });
+    globalThis.ui?.notifications?.warn(
+      game.i18n.format("CPR.rolls.modifiers.damageMarkersStripped", {
+        removed: removed.join("/"),
+        cleaned,
+      }),
+    );
+  });
+
   Hooks.on("preUpdateItem", (item, changes, options) => {
     const field = damageFieldFor(item);
     if (!field) return;

@@ -82,6 +82,8 @@ export default function registerActorItemHelpers() {
       if (!actor || !Array.isArray(itemList) || itemList.length === 0) {
         return "";
       }
+      // Handlebars passes its options hash object as the last argument when omitted.
+      const sep = typeof delimiter === "string" ? delimiter : " ";
       let returnString = "";
       for (const itemId of itemList) {
         const installedItem = actor.getOwnedItem(itemId);
@@ -89,7 +91,7 @@ export default function registerActorItemHelpers() {
           const itemType = SystemUtils.Localize(
             CPR.objectTypes[installedItem.type],
           );
-          returnString += `${installedItem.name} (${itemType})${delimiter}`;
+          returnString += `${installedItem.name} (${itemType})${sep}`;
         }
       }
       return returnString;

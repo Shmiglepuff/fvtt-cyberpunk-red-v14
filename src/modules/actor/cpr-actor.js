@@ -83,16 +83,17 @@ export default class CPRActor extends Actor {
       return super.create(data, options);
     }
 
-    // Preserve any caller-supplied items instead of wiping them before concat.
-    const existingItems = Array.isArray(data.items) ? [...data.items] : [];
+    // Preserve caller-supplied items intact (including effects/flags/install slots)
+    // and only normalize core skills/cyberware injected for newly created actors.
+    const existingItems = Array.isArray(data.items)
+      ? data.items.map((item) => foundry.utils.duplicate(item))
+      : [];
     const [coreSkills, coreCyberware] = await Promise.all([
       SystemUtils.GetCoreSkills(),
       SystemUtils.GetCoreCyberware(),
     ]);
-    const tmpItems = existingItems.concat(coreSkills, coreCyberware);
     const containerTypes = SystemUtils.getDocTypesFromMixin("container");
-
-    createData.items = tmpItems.map((item) => {
+    const preparedCoreItems = [...coreSkills, ...coreCyberware].map((item) => {
       const updatedSystem = foundry.utils.duplicate(item.system);
       if (containerTypes.includes(item.type)) {
         updatedSystem.installedItems.slots = 7;
@@ -109,10 +110,14 @@ export default class CPRActor extends Actor {
       };
     });
 
+    createData.items = existingItems.concat(preparedCoreItems);
+
     const actor = await super.create(createData, options);
     if (!actor) return actor;
 
-    const installedItems = actor.itemTypes.cyberware.map((cw) => cw.id);
+    const installedItems = actor.itemTypes.cyberware
+      .filter((cw) => cw.system?.core)
+      .map((cw) => cw.id);
     await actor.update({ "system.installedItems.list": installedItems });
     return actor;
   }

@@ -11,7 +11,6 @@ export default class SetActorSheetCreatedWeaponSkill extends BaseMigrationScript
 
   static documentFilters = {
     Item: { types: [], mixins: ["attackable"] },
-    Actor: { types: [], mixins: [] },
   };
 
   async updateItem(doc) {

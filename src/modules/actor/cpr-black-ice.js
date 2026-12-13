@@ -64,13 +64,14 @@ export default class CPRBlackIceActor extends Actor {
       if (netrunnerToken?.actor) {
         program = netrunnerToken.actor.getOwnedItem(programUUID);
       }
-    } else if (programUUID) {
+    }
+    if (!program && programUUID) {
       program = game.items.find((i) => i.uuid === programUUID);
     }
 
     let damageFormula = "1d6";
     let programName = this.name;
-    let programData = {};
+    let programData = null;
     if (program) {
       damageFormula =
         (this.system.class === "antiprogram"
@@ -85,7 +86,9 @@ export default class CPRBlackIceActor extends Actor {
       damageFormula,
       "program",
     );
-    cprRoll.rollCardExtraArgs.program = programData;
+    if (programData) {
+      cprRoll.rollCardExtraArgs.program = programData;
+    }
     return cprRoll;
   }
 

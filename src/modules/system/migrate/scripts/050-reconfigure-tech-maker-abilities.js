@@ -30,7 +30,6 @@ export default class ReconfigureTechMakerAbilities extends BaseMigrationScript {
 
   static documentFilters = {
     Item: { types: ["role"], mixins: [] },
-    Actor: { types: [], mixins: [] },
   };
 
   static #makerSkillsPromise = null;
@@ -56,13 +55,17 @@ export default class ReconfigureTechMakerAbilities extends BaseMigrationScript {
         return MAKER_SKILL_NAMES.map((name) =>
           documents.find((doc) => doc.name === name),
         );
-      })();
+      })().catch((error) => {
+        this.#makerSkillsPromise = null;
+        throw error;
+      });
     }
     return this.#makerSkillsPromise;
   }
 
   async updateItem(doc) {
-    if (doc.type !== "role" || doc.name !== "Tech") return;
+    const roleName = doc.flags?.babele?.originalName ?? doc.name;
+    if (doc.type !== "role" || roleName !== "Tech") return;
 
     const makerSkills =
       await ReconfigureTechMakerAbilities.getMakerSkillDocuments();

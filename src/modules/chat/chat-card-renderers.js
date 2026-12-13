@@ -21,20 +21,20 @@ function truncateHtmlSafely(rawHtml, maxLen) {
   if (!rawHtml || rawHtml.length === 0) {
     return "(No description)";
   }
-  if (rawHtml.length <= maxLen) {
-    return rawHtml;
-  }
-  // Cut at maxLen - 1, drop any partial opening/closing tag at the boundary,
-  // then sanitize/balance tags via Foundry's cleanHTML or DOMParser.
-  const sliced = `${rawHtml.slice(0, maxLen - 1).replace(/<[^>]*$/, "")}…`;
+  // Cut at maxLen - 1 when overflowing, drop any partial tag at the boundary,
+  // and always sanitize HTML (even when not truncated) before unescaped `{{{trimDesc}}}` output.
+  const candidate =
+    rawHtml.length <= maxLen
+      ? rawHtml
+      : `${rawHtml.slice(0, maxLen - 1).replace(/<[^>]*$/, "")}…`;
   if (typeof foundry?.utils?.cleanHTML === "function") {
-    return foundry.utils.cleanHTML(sliced);
+    return foundry.utils.cleanHTML(candidate);
   }
   if (typeof DOMParser !== "undefined") {
-    const doc = new DOMParser().parseFromString(sliced, "text/html");
+    const doc = new DOMParser().parseFromString(candidate, "text/html");
     return doc.body.innerHTML;
   }
-  return sliced;
+  return candidate;
 }
 
 /**

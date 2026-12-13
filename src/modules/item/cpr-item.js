@@ -134,7 +134,9 @@ export default class CPRItem extends Item {
 
   /** @override */
   async delete(context) {
-    if (!this.system.hasInstalled || this.pack) return super.delete(context);
+    if (!this.system.hasInstalled || this.pack || this.isEmbedded) {
+      return super.delete(context);
+    }
 
     const formData = await ContainerUtils.confirmContainerDelete(this);
     if (!formData) {
@@ -223,13 +225,13 @@ export default class CPRItem extends Item {
       return item;
     }
 
+    // Clone in-memory so we attach `cprInstallTree` without mutating the source document in DB.
     const cprInstallTree = item.createInstalledObjectData();
     if (cprInstallTree) {
-      const flags = foundry.utils.duplicate(item.flags ?? {});
-      ContainerUtils.setInstallTreeFlag({ flags }, cprInstallTree);
-      await item.update({
-        [`flags.${game.system.id}.cprInstallTree`]: cprInstallTree,
-      });
+      return item.clone(
+        { [`flags.${game.system.id}.cprInstallTree`]: cprInstallTree },
+        { keepId: true },
+      );
     }
 
     return item;
@@ -271,7 +273,7 @@ export default class CPRItem extends Item {
     return null;
   }
 
-  confirmRoll(cprRoll) {
+  async confirmRoll(cprRoll) {
     const itemType = this.type;
     const cprItemData = this.system;
     const localCprRoll = cprRoll;
@@ -279,7 +281,7 @@ export default class CPRItem extends Item {
     if (SystemUtils.hasMixin(itemType, "loadable")) {
       if (localCprRoll instanceof CPRRolls.CPRAttackRoll) {
         if (cprItemData.isRanged) {
-          this.dischargeItem(localCprRoll);
+          await this.dischargeItem(localCprRoll);
           const ammoType = this._getLoadedAmmoProp("type");
           if (ammoType !== undefined && ammoType !== "undefined") {
             localCprRoll.rollCardExtraArgs.ammoType = ammoType;

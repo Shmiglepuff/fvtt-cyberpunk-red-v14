@@ -90,13 +90,35 @@ export async function createEmbeddedItemsPipeline(
   const stackedItemReferences = [];
   if (allowStacking && !ctx.CPRsplitStack) {
     LOGGER.debug("Attempting to stack items on an actor sheet");
+    const toInt = (value) => {
+      const parsed = parseInt(value, 10);
+      return Number.isNaN(parsed) ? 1 : parsed;
+    };
     const dontCreate = new Set();
+    const stackedAmounts = new Map();
     for (const doc of itemsToCreate) {
       if (!doc.system) continue;
-      const [returnValue] = await actor.automaticallyStackItems(doc);
-      if (returnValue) {
-        dontCreate.add(doc);
-        stackedItemReferences.push({ id: returnValue._id, system: {} });
+      const itemTemplates = SystemUtils.getMixins(doc.type);
+      if (!itemTemplates.includes("stackable")) continue;
+      const itemMatch = actor.items.find(
+        (i) => i.type === doc.type && i.name === doc.name,
+      );
+      if (!itemMatch || !canStackOnto(itemTemplates, itemMatch, doc)) continue;
+      const baseAmount = stackedAmounts.has(itemMatch.id)
+        ? stackedAmounts.get(itemMatch.id)
+        : toInt(itemMatch.system.amount);
+      stackedAmounts.set(itemMatch.id, baseAmount + toInt(doc.system.amount));
+      dontCreate.add(doc);
+    }
+    if (stackedAmounts.size > 0) {
+      const updates = Array.from(stackedAmounts.entries()).map(
+        ([_id, amount]) => ({ _id, "system.amount": amount }),
+      );
+      const updatedDocs = await actor.updateEmbeddedDocuments("Item", updates, {
+        diff: false,
+      });
+      for (const updated of updatedDocs ?? []) {
+        stackedItemReferences.push({ id: updated._id, system: {} });
       }
     }
     itemsToCreate = itemsToCreate.filter((i) => !dontCreate.has(i));
@@ -117,42 +139,42 @@ export async function createEmbeddedItemsPipeline(
       const imported = Boolean(ContainerUtils.getInstallTreeFlag(item));
       await item.createInstalledItemsOnActor(imported);
     }
-  }
 
-  const upgradableTypes = SystemUtils.getDocTypesFromMixin("upgradable");
-  for (const item of createdItems) {
-    if (handledInstalledItems.has(item.id)) continue;
-    if (!upgradableTypes.includes(item.type)) continue;
-    const installedUpgradeIds = item.system.installedItems?.list ?? [];
-    if (installedUpgradeIds.length === 0) continue;
+    const upgradableTypes = SystemUtils.getDocTypesFromMixin("upgradable");
+    for (const item of createdItems) {
+      if (handledInstalledItems.has(item.id)) continue;
+      if (!upgradableTypes.includes(item.type)) continue;
+      const installedUpgradeIds = item.system.installedItems?.list ?? [];
+      if (installedUpgradeIds.length === 0) continue;
 
-    const sourceUpgrades = [];
-    const installTree = ContainerUtils.getInstallTreeFlag(item);
-    if (installTree && installTree.length > 0) {
-      for (const upgrade of installTree) {
-        sourceUpgrades.push(foundry.utils.duplicate(upgrade));
+      const sourceUpgrades = [];
+      const installTree = ContainerUtils.getInstallTreeFlag(item);
+      if (installTree && installTree.length > 0) {
+        for (const upgrade of installTree) {
+          sourceUpgrades.push(foundry.utils.duplicate(upgrade));
+        }
+      } else {
+        for (const upgradeId of installedUpgradeIds) {
+          const sourceUpgrade =
+            game.items.get(upgradeId) ?? item.actor?.getOwnedItem(upgradeId);
+          if (sourceUpgrade) sourceUpgrades.push(sourceUpgrade);
+        }
       }
-    } else {
-      for (const upgradeId of installedUpgradeIds) {
-        const sourceUpgrade =
-          game.items.get(upgradeId) ?? item.actor?.getOwnedItem(upgradeId);
-        if (sourceUpgrade) sourceUpgrades.push(sourceUpgrade);
-      }
+
+      if (sourceUpgrades.length === 0) continue;
+      const upgradeData = sourceUpgrades.map((u) =>
+        typeof u.toObject === "function"
+          ? u.toObject()
+          : foundry.utils.duplicate(u),
+      );
+      const newUpgrades = await item.actor.createEmbeddedDocuments(
+        "Item",
+        upgradeData,
+        { keepId: false, createInstalled: false, cprSkipMookAutoInstall: true },
+      );
+      const newUpgradeIds = newUpgrades.map((u) => u.id);
+      await item.update({ "system.installedItems": { list: newUpgradeIds } });
     }
-
-    if (sourceUpgrades.length === 0) continue;
-    const upgradeData = sourceUpgrades.map((u) =>
-      typeof u.toObject === "function"
-        ? u.toObject()
-        : foundry.utils.duplicate(u),
-    );
-    const newUpgrades = await item.actor.createEmbeddedDocuments(
-      "Item",
-      upgradeData,
-      { keepId: false, cprSkipMookAutoInstall: true },
-    );
-    const newUpgradeIds = newUpgrades.map((u) => u.id);
-    await item.update({ "system.installedItems": { list: newUpgradeIds } });
   }
 
   if (isMookSheet && !ctx.cprSkipMookAutoInstall) {

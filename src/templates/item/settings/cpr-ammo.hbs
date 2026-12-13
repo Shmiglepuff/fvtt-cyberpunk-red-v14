@@ -5,7 +5,7 @@
     {{localize "CPR.itemSheet.ammo.variety"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.variety" data-dtype="{{item.system.variety}}">
+    <select name="system.variety" data-dtype="String">
       {{selectOptions (cprFindConfigObj "ammoVarieties") selected=item.system.variety localize=true}}
     </select>
   </div>
@@ -16,7 +16,7 @@
     {{localize "CPR.global.generic.type"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.type" data-dtype="{{item.system.type}}">
+    <select name="system.type" data-dtype="String">
       {{selectOptions (cprFindConfigObj "ammoTypes") selected=item.system.type localize=true}}
     </select>
   </div>
@@ -37,7 +37,7 @@
     {{localize "CPR.itemSheet.ammo.modifyDamage"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.overrides.damage.mode" data-dtype="{{item.system.overrides.damage.mode}}">
+    <select name="system.overrides.damage.mode" data-dtype="String">
       {{selectOptions (cprFindConfigObj "ammoDamageOverrideModes") selected=item.system.overrides.damage.mode localize=true}}
     </select>
   </div>
@@ -69,7 +69,7 @@
     {{localize "CPR.itemSheet.ammo.modifyAutofire"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.overrides.autofire.mode" data-dtype="{{item.system.overrides.autofire.mode}}">
+    <select name="system.overrides.autofire.mode" data-dtype="String">
       {{selectOptions (cprFindConfigObj "ammoAutofireOverrideModes") selected=item.system.overrides.autofire.mode localize=true}}
     </select>
   </div>

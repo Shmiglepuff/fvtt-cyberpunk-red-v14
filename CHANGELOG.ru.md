@@ -2,6 +2,23 @@
 
 # Журнал изменений
 
+## Version 0.96.0
+
+### Вторая волна глубокого аудита, исправление регрессий и завершение блочной архитектуры
+
+- **Полная блочная архитектура**: Разделены оставшиеся 8 крупных файлов (`migration.js`, `migration-app.js`, `settings.js`, `dice-so-nice-preset.js`, `cpr-container-sheet.js`, `cpr-character-sheet.js`, `cpr-cyberdeck.js`, `cpr-attackable.js`) на 25 специализированных блоков за обратно совместимыми фасадами; `src/modules/system/hooks.js` переведён с 31 асинхронного `import()` на синхронную статическую регистрацию до события `init`.
+- **Исправление критических и серьёзных багов**:
+  - Починена прокрутка и пагинация Document Browser (внутренний sentinel `IntersectionObserver` внутри `.cpr-browser-results-list`), устранён рост ширины окна при переоткрытии, добавлено переиспользование единственного экземпляра браузера, а откат корзины защищён от удаления существующих стопок предметов и зарядки за отклонённые позиции.
+  - Исправлен краш диалога урона у автономного Чёрного ЛЬДА и очистка флагов `netrunnerTokenId`/`sceneId` при отвязке/перепривязке программы.
+  - Устранено дублирование вложенных апгрейдов при создании предметов на актёре (`createInstalled: false`), убрана запись в БД внутри `CPRItem.fromDropData` (заменена на in-memory `clone`), защищены переданные предметы в `CPRActor.create`, исправлено определение актёра-продавца для несвязанных токенов и порядок сохранения `installedItems.list` перед `syncMagazine()`.
+  - Исправлены переходы в режиме «только чтение» в `CPRItemSheet` (`.item-view`, `.netarch-item-link`), повторный бросок `CPRRoll` при генерации веток NET Architecture, инвертированная проверка `attackmod` override в `Attackable`, перепутанные аргументы `Math.clamp` в `CPRSkillItem#setSkillLevel` и пропуск `NaN` при дробной покупке в контейнере.
+  - Исправлены баги и O(N²)-лаги в DataModel: итеративный `CyberwareDataModel#isInstalledInActor` с защитой от циклов, двузонный `ArmorDataModel#isTracked`, микротаск-индекс O(1) для `InstallableSchema` (`isInstalled`/`installedIn`), кэширование `ActorWeaponsSchema` и `DerivedStatsSchema#isHardened`, а также полная проверка предков в `getEMPableItems`.
+  - Исправлены хуки и миграции под Foundry v14: `TokenHUD#close()` в выборе DV-таблицы, хук Babele `babele.init`, обновление `TableResult.documentUuid` и `try/finally` в `039-split-packs`, идемпотентность и целочисленный ранг в `038-update-medtech-role`, повторная выборка документов пака после `pack.migrate()` и `diff: true` для токенов в `MigrationRunner`, прямое чтение чекбоксов модулей в `MigrationApp`, обновление маркера хода без полного `canvas.draw()` и начальная синхронизация флагов `LOGGER`.
+  - Усилена санитизация HTML в `renderItemCard` (`cleanHTML` выполняется всегда), а мутирующие обработчики на листах персонажа и моба закрыты проверкой `this.isEditable`.
+- **Шаблоны, локализация и CSS**:
+  - Исправлены ключи сворачивания секций снаряжения (`drug`, `cyberdeck`, `itemUpgrade`, `program`), опечатка `rightPange` в броне, лишний `</header>` на вкладке боя, `{{role.id}}`/`{{role.name}}` на вкладке ролей, иконки `iconPre`/`iconPost` в `migration-buttons.hbs`, экранирование тултипов, 17 некорректных атрибутов `data-dtype` и недостающие ключи локализации EN/RU.
+  - Анимации паузы и удержания кнопки миграции переведены на GPU-`transform`, возвращена подсветка `:focus-visible`, подключён курсивный `Rubik-Italic.ttf`, добавлена 4-я колонка в `ledger.css`, удалены дубликаты в `common/layout.css` и расширена поддержка `prefers-reduced-motion`.
+
 ## Version 0.95.0
 
 ### Аудит производительности и багов, блочная архитектура кода

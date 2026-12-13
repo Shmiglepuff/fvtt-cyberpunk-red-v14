@@ -98,7 +98,8 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
       if (netrunnerToken?.actor) {
         program = netrunnerToken.actor.getOwnedItem(externalData.programUUID);
       }
-    } else if (externalData.programUUID) {
+    }
+    if (!program && externalData.programUUID) {
       program = game.items.find((i) => i.uuid === externalData.programUUID);
     }
 
@@ -168,7 +169,7 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
     // output to chat
     const token = this.token === null ? null : this.token.id;
     cprRoll.entityData = { actor: this.actor.id, token };
-    CPRChat.RenderRollCard(cprRoll);
+    await CPRChat.RenderRollCard(cprRoll);
   }
 
   /**
@@ -227,7 +228,11 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
 
     const { programUUID } = dialogData;
     if (programUUID === "unlink") {
-      await this.actor.token.unsetFlag(game.system.id, "programUUID");
+      await this.actor.token.update({
+        [`flags.${game.system.id}.-=programUUID`]: null,
+        [`flags.${game.system.id}.-=netrunnerTokenId`]: null,
+        [`flags.${game.system.id}.-=sceneId`]: null,
+      });
     } else {
       const program = biPrograms.find(
         (p) => p.uuid === dialogData.programUUID,
@@ -252,6 +257,8 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
           src: program.img,
         },
         [`flags.${game.system.id}.programUUID`]: program.uuid,
+        [`flags.${game.system.id}.-=netrunnerTokenId`]: null,
+        [`flags.${game.system.id}.-=sceneId`]: null,
       });
     }
     this.render();

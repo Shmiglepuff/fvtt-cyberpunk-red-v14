@@ -9,7 +9,7 @@
             <div class="collapsible">
               <li class="item items-header flexrow" data-item-id="{{role._id}}">
                 <span class="item-name role-name text-nowrap text-padding-left-smallest"
-                      id="roleTab-{{role}}">
+                      id="roleTab-{{role.id}}">
                   <a class="item-edit">
                     {{localize (cprGetLocalizedlNameKey role)}} {{localize "CPR.characterSheet.bottomPane.role.abilities"}}
                   </a>
@@ -125,7 +125,7 @@
                           <input class="number ability-input"
                                  value="{{ability.rank}}"
                                  data-item-prop="system.abilities.{{ability.name}}"
-                                 data-role-name="{{role}}"
+                                 data-role-name="{{role.name}}"
                                  data-ability-name="{{role.system.mainRoleAbility}}"
                                  data-subskill-name="{{ability.name}}"
                                  type="number"/>

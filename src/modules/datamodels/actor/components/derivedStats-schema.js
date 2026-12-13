@@ -3,6 +3,9 @@ import CPRSystemDataModel from "../../system-data-model.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
 import HpSchema from "./hp-schema.js";
 
+/** @type {WeakMap<object, { value: boolean, reasons: string[] }>} */
+const hardenedCache = new WeakMap();
+
 export default class DerivedStatsSchema extends CPRSystemDataModel {
   static defineSchema() {
     const { fields } = foundry.data;
@@ -100,7 +103,12 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
    *                   explaining why this status was granted.
    */
   get isHardened() {
-    const actorData = this.parent.parent;
+    const actorData = this.parent?.parent;
+    if (!actorData) {
+      return { value: false, reasons: [] };
+    }
+    const cached = hardenedCache.get(actorData);
+    if (cached) return cached;
 
     /**
      * Helper function to retrieve the skill name from a slugified version.
@@ -110,19 +118,15 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
      * @returns {string} - The skill name corresponding to the slugified version.
      */
     const getSkillName = (skillSlug) => {
-      // Get the translated skill name
       const translatedSkill = SystemUtils.Localize(
         `CPR.global.itemType.skill.${skillSlug}`,
       );
-
-      // Convert the translated skill name back to the slugified version
-      // if they don't match it means it's either a custom skill wihtout
-      // a translation, or it doesn't have a translation in lang/*.json
       if (SystemUtils.slugify(translatedSkill) !== skillSlug) {
-        const skillItem = actorData.items.find(
+        const skillPool = actorData.itemTypes?.skill ?? actorData.items ?? [];
+        const skillItem = skillPool.find(
           (item) => SystemUtils.slugify(item.name) === skillSlug,
         );
-        return skillItem.name;
+        return skillItem?.name ?? skillSlug;
       }
       return translatedSkill;
     };
@@ -259,6 +263,8 @@ export default class DerivedStatsSchema extends CPRSystemDataModel {
       }
     }
 
+    hardenedCache.set(actorData, output);
+    queueMicrotask(() => hardenedCache.delete(actorData));
     return output;
   }
 }

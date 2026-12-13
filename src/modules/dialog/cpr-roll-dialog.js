@@ -112,13 +112,13 @@ export class CPRRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   getProgramDamageSelectOptions() {
-    const { program } = this.rollData.rollCardExtraArgs;
-    const standardDamage = program.system
-      ? program.system.damage.standard
-      : program.damage.standard;
-    const blackIceDamage = program.system
-      ? program.system.damage.blackIce
-      : program.damage.blackIce;
+    const program = this.rollData.rollCardExtraArgs?.program;
+    const damage = program?.system?.damage ?? program?.damage;
+    if (!damage || typeof damage !== "object") {
+      return [];
+    }
+    const standardDamage = damage.standard;
+    const blackIceDamage = damage.blackIce;
     return [
       {
         value: standardDamage,

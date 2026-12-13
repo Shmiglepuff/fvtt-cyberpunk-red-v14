@@ -153,12 +153,16 @@ export default class CPRItemSheet extends CPRScrollableSheetMixin(ItemSheetV2) {
       }
     });
 
-    if (!this.isEditable) return;
-
     const on = (selector, evt, handler) =>
       root
         .querySelectorAll(selector)
         .forEach((el) => el.addEventListener(evt, handler));
+
+    // Read-only navigation actions remain available to observers and read-only sheets.
+    on(".item-view", "click", (event) => this._renderReadOnlyItemCard(event));
+    on(".netarch-item-link", "click", (event) => this._openItemFromId(event));
+
+    if (!this.isEditable) return;
 
     root
       .querySelectorAll('input[type="text"]')
@@ -190,7 +194,6 @@ export default class CPRItemSheet extends CPRScrollableSheetMixin(ItemSheetV2) {
     on(".uninstall-single-item", "click", (event) =>
       this._uninstallSingleItem(event),
     );
-    on(".item-view", "click", (event) => this._renderReadOnlyItemCard(event));
     on(".manage-installable-types", "click", (event) =>
       this._manageInstallableTypes(event),
     );
@@ -214,7 +217,6 @@ export default class CPRItemSheet extends CPRScrollableSheetMixin(ItemSheetV2) {
         );
       }
     });
-    on(".netarch-item-link", "click", (event) => this._openItemFromId(event));
     on(".effect-control", "click", (event) => this.item.manageEffects(event));
     on(".set-usage", "change", (event) => this._setUsage(event));
   }

@@ -138,20 +138,32 @@ export async function handleDeleteOwnedItem(sheet, item, skipConfirm = false) {
     if (!confirmDelete) return;
   }
 
-  // Untrack ALL covered locations independently (handles dual head+body armor).
+  // Untrack ONLY the locations currently tracking this specific armor item,
+  // batched into one actor update.
   if (
     item.type === "armor" &&
     sheet.actor.type !== "container" &&
     item.system.isTracked
   ) {
-    if (item.system.isHeadLocation) {
-      await sheet.actor.updateTrackedArmor("head");
+    const ext = sheet.actor.system.externalData;
+    const clearPayload = {};
+    if (ext?.currentArmorHead?.id === item.id) {
+      clearPayload["system.externalData.currentArmorHead.id"] = null;
+      clearPayload["system.externalData.currentArmorHead.value"] = 0;
+      clearPayload["system.externalData.currentArmorHead.max"] = 0;
     }
-    if (item.system.isBodyLocation) {
-      await sheet.actor.updateTrackedArmor("body");
+    if (ext?.currentArmorBody?.id === item.id) {
+      clearPayload["system.externalData.currentArmorBody.id"] = null;
+      clearPayload["system.externalData.currentArmorBody.value"] = 0;
+      clearPayload["system.externalData.currentArmorBody.max"] = 0;
     }
-    if (item.system.isShield) {
-      await sheet.actor.updateTrackedArmor("shield");
+    if (ext?.currentArmorShield?.id === item.id) {
+      clearPayload["system.externalData.currentArmorShield.id"] = null;
+      clearPayload["system.externalData.currentArmorShield.value"] = 0;
+      clearPayload["system.externalData.currentArmorShield.max"] = 0;
+    }
+    if (Object.keys(clearPayload).length > 0) {
+      await sheet.actor.update(clearPayload, { cprSkipArmorSync: true });
     }
   }
 

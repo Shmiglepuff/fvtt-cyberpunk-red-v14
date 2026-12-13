@@ -301,17 +301,12 @@ const Loadable = function Loadable() {
     const { actor } = this;
     const magazineData = this.system.magazine;
     const effectiveCapacity = Math.max(0, this.getMagazineCapacity());
-
-    // When called from uninstallItems, the uninstalled upgrade may still be in
-    // installedItems.list until uninstallItems updates the list; clamp against
-    // base max if current capacity still reflects the removed upgrade.
-    const clampCap = Math.min(effectiveCapacity, magazineData.max);
-    const overage = magazineData.value - clampCap;
+    const overage = magazineData.value - effectiveCapacity;
 
     if (overage > 0) {
       updateData.push({
         _id: this._id,
-        "system.magazine.value": clampCap,
+        "system.magazine.value": effectiveCapacity,
       });
       const ammoItem = this.system.loadedAmmo;
       if (ammoItem) {

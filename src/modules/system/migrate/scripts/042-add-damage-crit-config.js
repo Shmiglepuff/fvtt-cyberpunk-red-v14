@@ -23,7 +23,6 @@ export default class AddDamageCritConfig extends BaseMigrationScript {
 
   static documentFilters = {
     Item: { types: ["ammo"], mixins: ["attackable"] },
-    Actor: { types: [], mixins: [] },
   };
 
   /**

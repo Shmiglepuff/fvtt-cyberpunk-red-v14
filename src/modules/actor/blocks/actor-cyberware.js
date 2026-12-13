@@ -91,7 +91,7 @@ export async function installCyberware(actor, itemId) {
       item,
       foundationalCyberware: compatibleTargetCyberware,
       foundationalId: compatibleTargetCyberware[0]?._id,
-      humanityLossType: "rolled",
+      humanityLossType: "roll",
       humanityLossSelectOptions,
     },
     title: SystemUtils.Localize("CPR.dialog.installCyberware.title"),
@@ -169,7 +169,7 @@ export async function loseHumanityValue(actor, itemArray, humanityLossType) {
       actor: actor.id,
       static: humanityLossType === "static",
     };
-    CPRChat.RenderRollCard(humRoll);
+    await CPRChat.RenderRollCard(humRoll);
   }
 
   value = Math.max(MIN_HUMANITY_VALUE, value);

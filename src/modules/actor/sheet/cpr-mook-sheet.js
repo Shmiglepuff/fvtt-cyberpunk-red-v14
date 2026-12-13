@@ -87,6 +87,7 @@ export default class CPRMookActorSheet extends CPRActorSheet {
    */
   _onRender(context, options) {
     super._onRender(context, options);
+    if (!this.isEditable) return;
 
     this._on(".mod-mook-skill", "click", () => this._modMookSkills());
     this._on(".change-mook-name", "click", () => this._changeMookName());

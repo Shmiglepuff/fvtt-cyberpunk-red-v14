@@ -97,23 +97,23 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
   }
 
   /**
-   * Wire each group's header checkbox: toggling it enables/disables every pack
-   * in that group, and a fully-disabled group collapses its pack list. The
-   * header checkbox also reflects the packs' combined state (checked / unchecked
-   * / indeterminate) as individual packs are toggled.
+   * Wire each group's header checkbox on the form part only so partial
+   * re-renders never double-bind listeners.
    *
    * @inheritDoc
    */
+  _attachPartListeners(partId, htmlElement, options) {
+    super._attachPartListeners(partId, htmlElement, options);
+    if (partId !== "form") return;
 
-  _onRender(context, options) {
-    super._onRender(context, options);
-    const blocks = this.element.querySelectorAll(
+    const blocks = htmlElement.querySelectorAll(
       ".cpr-browser-compendia-group-block",
     );
     for (const block of blocks) {
       const groupToggle = block.querySelector(
         ".cpr-browser-compendia-group-toggle",
       );
+      if (!groupToggle) continue;
       const packBoxes = [...block.querySelectorAll("input[data-pack-id]")];
       const sync = () => {
         const checked = packBoxes.filter((box) => box.checked).length;

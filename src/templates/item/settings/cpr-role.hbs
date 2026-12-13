@@ -9,7 +9,7 @@
     </div>
     <div class="item flexrow setting-value text-nowrap item-end">
       <input name="system.mainRoleAbility"
-             data-dtype="{{item.system.mainRoleAbility}}"
+             data-dtype="String"
              value="{{item.system.mainRoleAbility}}"
              type="text"/>
     </div>
@@ -20,7 +20,7 @@
     </div>
     <div class="item flexrow setting-value text-nowrap item-end">
       <input name="system.rank"
-             data-dtype="{{item.system.rank}}"
+             data-dtype="Number"
              value="{{item.system.rank}}"
              type="number"/>
     </div>
@@ -55,7 +55,7 @@
         {{localize "CPR.global.generic.stat"}}
       </div>
       <div class="item flexrow setting-value text-nowrap item-end">
-        <select name="system.stat" data-dtype="{{item.system.stat}}">
+        <select name="system.stat" data-dtype="String">
           {{!-- The first `selectOptions` is a helper from foundry.  --}}
           {{!-- The second is a variable that the template can access, prepared in CPRItemSheet.getData() --}}
           {{selectOptions selectOptions.statOptions selected=item.system.stat}}
@@ -67,7 +67,7 @@
       {{localize "CPR.itemSheet.role.skill"}}
     </div>
     <div class="item flexrow setting-value text-nowrap item-end">
-      <select name="system.skill" data-dtype="{{item.system.skill}}">
+      <select name="system.skill" data-dtype="String">
         {{selectOptions selectOptions.skillOptions selected=item.system.skill}}
     </select>
   </div>

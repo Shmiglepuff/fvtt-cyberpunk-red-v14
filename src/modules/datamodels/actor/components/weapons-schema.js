@@ -1,6 +1,11 @@
 import CPRSystemDataModel from "../../system-data-model.js";
 import CPR from "../../../system/config.js";
 
+/** @type {WeakMap<object, Map<string, Array>>} */
+const weaponsCache = new WeakMap();
+
+const EQUIPPED_STATES = new Set(Object.keys(CPR.equipped));
+
 export default class ActorWeaponsSchema extends CPRSystemDataModel {
   static defineSchema() {
     return {};
@@ -9,112 +14,95 @@ export default class ActorWeaponsSchema extends CPRSystemDataModel {
   /**
    * Returns a list of weapons based on the options passed.
    *
-   * What are considered weapons:
-   *   * item.type === weapon
-   *   * item.type === cyberware.isWeapon
-   *   * item.type === itemUpgrade.modifiers.secondaryWeapon.configuired
-   *
-   * Options:
-   *
-   * `all`: Everything considered a weapon above
-   *
-   * `available`:      weapon: owned/carried/equipped
-   *              cyberWeapon: isWeapon && isInstalledInActor
-   *              itemUpgrade: secondaryWeapon.configuired &&
-   *                           installedIn weapon that is owned/carried/equipped
-   *
-   * `owned`:          weapon: owned
-   *              itemUpgrade: secondaryWeapon.configuired &&
-   *                           installedIn weapon that is owned
-   *
-   * `carried`:        weapon: carried
-   *              itemUpgrade: secondaryWeapon.configuired &&
-   *                           installedIn weapon that is carried
-   *
-   * `equipped`:       weapon: equipped
-   *              cyberWeapon: isWeapon && isInstalledInActor
-   *              itemUpgrade: secondaryWeapon.configuired &&
-   *                           installedIn weapon that is equipped
-   *
-   * @param {string} option - filter weapons by one of the above options
-   *
+   * @param {string} option - "all" | "available" | "owned" | "carried" | "equipped"
    * @return {Array} of CPRItems that match the filter option.
    */
   getWeapons(option) {
-    // Retrieve all possible equipped states an item can be in
-    const equippedStates = Object.keys(CPR.equipped);
+    const actor = this.parent?.parent;
+    if (!actor?.items) return [];
 
-    // Helper function to check if an item is a weapon or cyberWeapon
-    const isWeapon = (item) =>
-      item.type === "weapon" ||
-      (item.type === "cyberware" && item.system.isWeapon);
+    let actorCache = weaponsCache.get(actor);
+    if (actorCache?.has(option)) {
+      return [...actorCache.get(option)];
+    }
 
-    // Helper function to check if an item is a itemUpgrade secondary weapon
-    const isWeaponUpgrade = (item) =>
-      item.type === "itemUpgrade" &&
-      item.system.modifiers.secondaryWeapon.configured;
-
-    // Create an array of all weapon items
-    const allWeapons = this.parent.parent.items.filter(isWeapon);
-
-    // Create an array of all itemUpgrades that are configuired as weapons
-    const allUpgrades = this.parent.parent.items.filter(isWeaponUpgrade);
-
-    const allInstalledCyberWeapons = allWeapons.filter(
-      (item) => item.system.isInstalledInActor,
+    const weapons = actor.itemTypes?.weapon ?? [];
+    const cyberWeapons = (actor.itemTypes?.cyberware ?? []).filter(
+      (item) => item.system.isWeapon,
+    );
+    const allWeapons = [...weapons, ...cyberWeapons];
+    const allUpgrades = (actor.itemTypes?.itemUpgrade ?? []).filter(
+      (item) => item.system.modifiers?.secondaryWeapon?.configured,
     );
 
-    // Helper function to determine if an item is available based on its
-    // equipped status
     const isAvailable = (item) =>
-      equippedStates.includes(item.system.equipped) ||
+      EQUIPPED_STATES.has(item.system.equipped) ||
       (item.type === "cyberware" && item.system.isInstalledInActor) ||
-      (item.type === "itemUpgrade" && isWeaponUpgrade(item));
+      (item.type === "itemUpgrade" &&
+        item.system.modifiers?.secondaryWeapon?.configured);
 
-    // Helper function to filter items based on a provided condition
-    const filterItems = (condition) => allWeapons.filter(condition);
-
-    // Helper function to filter upgrades based on the equipped state
-    // of the weapon it is installed into
     const filterUpgrades = (upgrades, condition) =>
       upgrades.filter((upgrade) => {
-        const parent = this.parent.parent.items.get(
-          upgrade.system.installedIn[0],
-        );
+        const parentId = upgrade.system.installedIn?.[0];
+        if (!parentId) return false;
+        const parent = actor.items.get(parentId);
         return parent && condition(parent);
       });
 
+    let result;
     switch (option) {
-      // Return all weapons and itemUpgrade weapons
       case "all": {
-        return [...allWeapons, ...allUpgrades];
+        result = [...allWeapons, ...allUpgrades];
+        break;
       }
-      // Filter weapons and upgrades that are available
       case "available": {
-        const availableWeapons = filterItems(isAvailable);
+        const availableWeapons = allWeapons.filter(isAvailable);
         const availableUpgrades = filterUpgrades(allUpgrades, isAvailable);
-        return [...availableWeapons, ...availableUpgrades];
+        result = [...availableWeapons, ...availableUpgrades];
+        break;
       }
-      // Filter weapons and upgrades based on a their equipped status
       case "owned":
       case "carried":
       case "equipped": {
-        const condition = (item) => item.system.equipped === option;
-        const specificEquippedWeapons = filterItems(condition);
-        const specificUpgrades = filterUpgrades(allUpgrades, condition);
         if (option === "equipped") {
-          return [
-            ...specificEquippedWeapons,
-            ...specificUpgrades,
-            ...allInstalledCyberWeapons,
+          const isEquippedParent = (item) =>
+            item.system.equipped === "equipped" ||
+            (item.type === "cyberware" && item.system.isInstalledInActor);
+          const equippedWeapons = weapons.filter(
+            (item) => item.system.equipped === "equipped",
+          );
+          const installedCyberWeapons = cyberWeapons.filter(
+            (item) => item.system.isInstalledInActor,
+          );
+          const equippedUpgrades = filterUpgrades(
+            allUpgrades,
+            isEquippedParent,
+          );
+          result = [
+            ...equippedWeapons,
+            ...equippedUpgrades,
+            ...installedCyberWeapons,
           ];
+        } else {
+          const condition = (item) => item.system.equipped === option;
+          const specificWeapons = weapons.filter(condition);
+          const specificUpgrades = filterUpgrades(allUpgrades, condition);
+          result = [...specificWeapons, ...specificUpgrades];
         }
-        return [...specificEquippedWeapons, ...specificUpgrades];
+        break;
       }
       default: {
-        return [];
+        result = [];
       }
     }
+
+    if (!actorCache) {
+      actorCache = new Map();
+      weaponsCache.set(actor, actorCache);
+      queueMicrotask(() => weaponsCache.delete(actor));
+    }
+    actorCache.set(option, result);
+    return [...result];
   }
 
   // Getters to return one of the above options from `getWeapons`

@@ -810,3 +810,20 @@
 .cpr-purchase-log-total {
   text-align: right;
 }
+
+.cpr-browser-scroll-sentinel {
+  list-style: none;
+  height: 0.063rem;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpr-document-browser *,
+  .cpr-document-browser *::before,
+  .cpr-document-browser *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

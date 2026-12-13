@@ -71,6 +71,7 @@ export default class CPRDocumentBrowser extends HandlebarsApplicationMixin(
     this._rendered = 0;
     this._loadHandle = null;
     this._scrollObserver = null;
+    this._scrollSentinel = null;
     this._renderGeneration = 0;
     this._isLoadingBatch = false;
     this._searchTimer = null;
@@ -271,7 +272,6 @@ export default class CPRDocumentBrowser extends HandlebarsApplicationMixin(
   _onClose(options) {
     clearSearchDebounce(this);
     cancelResultsRendering(this);
-    this._hadCart = false;
     super._onClose(options);
   }
 

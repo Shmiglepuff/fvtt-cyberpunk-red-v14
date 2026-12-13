@@ -71,7 +71,7 @@ async function handleRollDamage(event, target) {
     if (!netRoleItem) {
       SystemUtils.DisplayMessage(
         "warn",
-        SystemUtils.Localize("CPR.messages.noNetrunningRole"),
+        SystemUtils.Localize("CPR.messages.noNetrunningRoleConfigured"),
       );
       return;
     }

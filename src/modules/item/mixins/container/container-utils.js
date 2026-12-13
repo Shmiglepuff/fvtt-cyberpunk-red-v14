@@ -39,9 +39,10 @@ export class ContainerUtils {
    * @param {Array<Object>|undefined} installTree
    */
   static setInstallTreeFlag(containerObj, installTree) {
+    if (!containerObj) return;
     foundry.utils.setProperty(
-      containerObj.flags,
-      `${game.system.id}.cprInstallTree`,
+      containerObj,
+      `flags.${game.system.id}.cprInstallTree`,
       installTree,
     );
   }

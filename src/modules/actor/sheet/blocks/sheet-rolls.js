@@ -1,6 +1,5 @@
 import * as CPRRolls from "../../../rolls/cpr-rolls.js";
 import CPRChat from "../../../chat/cpr-chat.js";
-import LOGGER from "../../../utils/cpr-logger.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
 
 /**
@@ -8,14 +7,7 @@ import SystemUtils from "../../../utils/cpr-systemUtils.js";
  */
 
 export function getItemIdFromEvent(event) {
-  let id = SystemUtils.GetEventDatum(event, "data-item-id");
-  if (typeof id === "undefined") {
-    LOGGER.debug(
-      "Could not find itemId in parent elements, trying currentTarget",
-    );
-    id = SystemUtils.GetEventDatum(event, "data-item-id");
-  }
-  return id;
+  return SystemUtils.GetEventDatum(event, "data-item-id");
 }
 
 export function getFireCheckboxMode(actor, event) {

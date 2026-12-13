@@ -62,7 +62,7 @@ export default class ContainerSchema extends CPRSystemDataModel {
         required: true,
         nullable: false,
         integer: true,
-        initial: initialSlots || 3,
+        initial: initialSlots ?? 3,
         min: 0,
       }),
     };
@@ -92,6 +92,6 @@ export default class ContainerSchema extends CPRSystemDataModel {
   }
 
   get hasInstalled() {
-    return this.parent.system.installedItems?.list.length > 0;
+    return (this.installedItems?.list?.length ?? 0) > 0;
   }
 }

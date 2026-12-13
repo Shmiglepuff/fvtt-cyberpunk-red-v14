@@ -4,7 +4,7 @@
       data-item-category="{{item.type}}"
       draggable="true">
     <div class="item-name text-nowrap flexrow">
-      <a class="name item-edit flex-center" data-tooltip="{{item.system.description.value}}">
+      <a class="name item-edit flex-center" data-tooltip="{{cprSanitizeText item.system.description.value}}">
         <div class="item-thumb">
           <img src="{{item.img}}"/>
           {{#if item.system.isUpgraded }}

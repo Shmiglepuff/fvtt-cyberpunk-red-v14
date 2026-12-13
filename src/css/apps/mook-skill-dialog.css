@@ -1,6 +1,7 @@
 /* Mook skill dialog — two-column scrollable list with sticky headers */
 
 .mook-skills-scrollable {
+  isolation: isolate;
   overflow-y: auto;
   max-height: 25rem;
 }
@@ -19,7 +20,7 @@
 .mook-skills-column > .dialog-item-header {
   position: sticky;
   top: 0;
-  z-index: 100 !important;
+  z-index: 1;
   background-color: var(--cpr-background-header);
   color: var(--cpr-text-header);
   border-bottom: 0.063rem solid var(--cpr-border-color);

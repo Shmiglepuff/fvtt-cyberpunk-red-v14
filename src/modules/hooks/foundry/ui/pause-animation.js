@@ -16,7 +16,8 @@ const PauseAnimation = () => {
 
     const caption = root.querySelector("figcaption");
     if (caption) {
-      caption.className = animationEnabled ? "pause-glitch" : "pause-static";
+      caption.classList.toggle("pause-glitch", Boolean(animationEnabled));
+      caption.classList.toggle("pause-static", !animationEnabled);
       caption.setAttribute("data-text", game.i18n.localize("GAME.Paused"));
     }
 

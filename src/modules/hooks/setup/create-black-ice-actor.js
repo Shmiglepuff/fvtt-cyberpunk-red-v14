@@ -3,10 +3,12 @@ import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 const createDefaultBlackIceActor = () => {
   /**
-   * Create a default Black ICE Actor on first run (GM only, checked before scanning actors).
+   * Create a default Black ICE Actor on first run (single active GM only, skipped while migrating).
    */
-  Hooks.on("ready", async () => {
+  Hooks.once("ready", async () => {
     if (!game.user.isGM) return;
+    if (game.users.activeGM && game.users.activeGM !== game.user) return;
+    if (game.cpr?.MigrationRunner?.needsMigration) return;
 
     const settingKey = "firstRunCreateBlackIceActor";
     if (game.settings.get(game.system.id, settingKey)) return;

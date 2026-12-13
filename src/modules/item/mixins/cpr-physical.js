@@ -14,15 +14,13 @@ const Physical = function Physical() {
    * @param {Boolean} val - set whether the Item is concealable (true) or not (false)
    */
   this.setConcealable = function setConcealable(val) {
-    const cprItemData = foundry.utils.duplicate(this.system);
-    let target = "concealable.concealable";
-    foundry.utils.setProperty(cprItemData, target, val);
-    // if we are making an item "unconcealable" (too big), we also unset "concealed" for consistency's sake
-    if (!val) {
-      target = "concealable.isConcealed";
-      foundry.utils.setProperty(cprItemData, target, val);
+    const isConcealable = Boolean(val);
+    const updateData = { "system.concealable.concealable": isConcealable };
+    // If making an item unconcealable (too big), also unset isConcealed for consistency.
+    if (!isConcealable) {
+      updateData["system.concealable.isConcealed"] = false;
     }
-    this.update({ system: cprItemData });
+    return this.update(updateData);
   };
 };
 

@@ -5,7 +5,7 @@
     </div>
     <div class="item flexrow setting-value text-nowrap item-end">
       {{#if this.editable }}
-        <select name="system.equipped" data-dtype="{{item.system.equipped}}">
+        <select name="system.equipped" data-dtype="String">
           {{selectOptions (cprFindConfigObj "equipped") selected=item.system.equipped localize=true}}
         </select>
       {{else}}

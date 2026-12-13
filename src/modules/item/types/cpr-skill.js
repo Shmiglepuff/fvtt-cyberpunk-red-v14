@@ -16,7 +16,9 @@ export default class CPRSkillItem extends CPRItem {
    * @param {Number} value
    */
   async setSkillLevel(value) {
-    await this.update({ "system.level": Math.clamp(-99, value, 99) });
+    const parsed = Number.parseInt(value, 10);
+    if (!Number.isFinite(parsed)) return undefined;
+    return this.update({ "system.level": Math.clamp(parsed, 0, 99) });
   }
 
   /**

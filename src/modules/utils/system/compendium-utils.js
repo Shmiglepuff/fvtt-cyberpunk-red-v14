@@ -32,6 +32,9 @@ function ensureCacheHooks() {
     }
   };
   for (const hook of [
+    "createActor",
+    "updateActor",
+    "deleteActor",
     "createItem",
     "updateItem",
     "deleteItem",
@@ -174,7 +177,7 @@ export async function SetDvTable(token, tableName) {
     if (result.type === "text") {
       const [start, end] = result.range;
       dvSetting.table[`${start}_${end}`] =
-        result.description ?? result.name ?? "";
+        result.description || result.name || "";
     }
   }
 

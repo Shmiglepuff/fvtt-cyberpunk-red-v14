@@ -2,6 +2,23 @@
 
 # Changelog
 
+## Version 0.96.0
+
+### Wave 2 Deep Audit, Bug/Regression Fixes & Complete Modular Decomposition
+
+- **Complete Modular Architecture**: Decomposed all 8 remaining large files (`migration.js`, `migration-app.js`, `settings.js`, `dice-so-nice-preset.js`, `cpr-container-sheet.js`, `cpr-character-sheet.js`, `cpr-cyberdeck.js`, `cpr-attackable.js`) into 25 focused blocks behind backwards-compatible facades, plus converted `src/modules/system/hooks.js` from 31 async dynamic imports to synchronous static registration.
+- **Critical & High Fixes**:
+  - Fixed Document Browser scroll pagination (in-list `IntersectionObserver` sentinel inside `.cpr-browser-results-list`), prevented window width creep on reopen, reused singleton browser instance, and made shopping-cart checkout rollback safe against pre-existing item stacks and rejected/filtered items.
+  - Fixed standalone Black ICE damage dialog crash and unlinking/re-linking of `netrunnerTokenId`/`sceneId` flags.
+  - Fixed nested upgrade duplication on actor item creation (`createInstalled: false`), removed DB write mutation in `CPRItem.fromDropData` (using in-memory clone), protected `CPRActor.create` caller items from core-cyberware rewrite, fixed unlinked-token drag/vendor seller attribution, and persisted `installedItems.list` before `syncMagazine()`.
+  - Fixed `CPRItemSheet` read-only navigation (`.item-view`, `.netarch-item-link`), NET Architecture multi-branch `CPRRoll` re-evaluation crash, inverted `attackmod` override check in `Attackable`, inverted `Math.clamp` arguments in `CPRSkillItem#setSkillLevel`, and `ContainerSheet` fractional purchase `NaN` validation bypass.
+  - Fixed DataModel bugs and O(N²) lag: cycle-safe/null-safe `CyberwareDataModel#isInstalledInActor`, dual-location `ArmorDataModel#isTracked`, microtask-indexed O(1) `InstallableSchema` (`isInstalled`/`installedIn`) and cached `ActorWeaponsSchema`/`DerivedStatsSchema#isHardened`, and full ancestor hardening checks in `getEMPableItems`.
+  - Fixed Foundry v14 hooks & migrations: `TokenHUD#close()` in DV selector, Babele `babele.init` hook, `039-split-packs` Foundry v14 `TableResult.documentUuid` + `try/finally` pack lock restoration + selected-module filtering, `038-update-medtech-role` idempotency/integer ranks/custom ability preservation, `MigrationRunner` post-`pack.migrate()` re-fetch and token `diff: true` updates, `MigrationApp` single-module checkbox DOM reading, `tokenMarker` refresh without full `canvas.draw()`, and `LOGGER` initial setting sync.
+  - Hardened `renderItemCard` HTML sanitization (`cleanHTML` always runs) and gated mutating listeners behind `this.isEditable` on Character and Mook sheets.
+- **Templates, Localization & CSS**:
+  - Fixed gear-tab collapse keys (`drug`, `cyberdeck`, `itemUpgrade`, `program`), armor SP typo (`rightPange` → `CPR.global.itemType.armor.sp`), stray `</header>` in fight tab, role tab `{{role.id}}`/`{{role.name}}`, `migration-buttons.hbs` `iconPre`/`iconPost`, tooltip HTML sanitization, 17 broken `data-dtype` attributes, and missing EN/RU localization keys.
+  - Switched pause glitch and migration hold-meter animations to GPU-composited `transform`, restored `:focus-visible` outlines, fixed italic `Rubik-Italic.ttf`, added explicit 4th column in `ledger.css`, deduplicated `common/layout.css`, and expanded `prefers-reduced-motion` coverage.
+
 ## Version 0.95.0
 
 ### Performance, Bug Audit & Modular Block Architecture

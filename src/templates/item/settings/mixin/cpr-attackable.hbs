@@ -17,7 +17,7 @@
     {{localize "CPR.global.itemTypes.weapon"}} {{localize "CPR.global.generic.type"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.weaponType" data-dtype="{{item.system.weaponType}}">
+    <select name="system.weaponType" data-dtype="String">
       {{selectOptions (cprFindConfigObj "weaponTypes") selected=item.system.weaponType localize=true}}
   </select>
 </div>
@@ -28,7 +28,7 @@
     {{localize "CPR.global.itemTypes.weapon"}} {{localize "CPR.global.itemTypes.skill"}}
   </div>
   <div class="item flexrow setting-value text-nowrap item-end">
-    <select name="system.weaponSkill" data-dtype="{{item.system.weaponSkill}}">
+    <select name="system.weaponSkill" data-dtype="String">
       {{selectOptions weaponSkillSelectOptions selected=item.system.weaponSkill localize=true}}
   </select>
 </div>
@@ -246,7 +246,7 @@
       {{localize "CPR.itemSheet.weapon.dvTable"}}:
     </div>
     <div class="item flexrow setting-value text-nowrap item-end">
-      <select name="system.dvTable" data-dtype="{{item.system.dvTable}}">
+      <select name="system.dvTable" data-dtype="String">
         {{selectOptions dvTableNames selected=item.system.dvTable}}
     </select>
   </div>

@@ -15,7 +15,7 @@
       {{localize "CPR.itemSheet.critFailEffect.text"}}
     </div>
     <div class="item flexrow setting-value text-nowrap item-end">
-      <select name="system.critFailEffect" data-dtype="{{item.system.critFailEffect}}">
+      <select name="system.critFailEffect" data-dtype="String">
         {{selectOptions (cprFindConfigObj "attackableCritFailEffects") selected=item.system.critFailEffect localize=true}}
       </select>
     </div>

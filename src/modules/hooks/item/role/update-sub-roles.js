@@ -6,7 +6,13 @@ const UpdateSubRoles = () => {
    */
   Hooks.on("updateItem", (doc, updateData, _options, userId) => {
     if (userId && game.user?.id && userId !== game.user.id) return;
-    if (doc.type !== "role" || !updateData?.system?.abilities) return;
+    if (
+      doc.type !== "role" ||
+      (updateData?.system?.abilities === undefined &&
+        updateData?.system?.rank === undefined)
+    ) {
+      return;
+    }
 
     const roleRank = doc.system.rank;
     let subRolesValue = 0;

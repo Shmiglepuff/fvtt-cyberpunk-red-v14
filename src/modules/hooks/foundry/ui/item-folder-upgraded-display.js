@@ -1,3 +1,4 @@
+import LOGGER from "../../../utils/cpr-logger.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
 
 function escapeHtml(value) {
@@ -36,7 +37,12 @@ function recursiveHTML(parentItem, topLevelId, level = 0, visited = new Set()) {
         default:
           break;
       }
-      return sortOrder.indexOf(a.type) > sortOrder.indexOf(b.type) ? -1 : 1;
+      const orderA = sortOrder.indexOf(a.type);
+      const orderB = sortOrder.indexOf(b.type);
+      const rankA = orderA === -1 ? sortOrder.length : orderA;
+      const rankB = orderB === -1 ? sortOrder.length : orderB;
+      if (rankA !== rankB) return rankA - rankB;
+      return (a.type ?? "").localeCompare(b.type ?? "", game.i18n?.lang);
     });
 
   let listItem = "";
@@ -119,35 +125,46 @@ const renderItemDirHooks = () => {
 
     const showInstallFlag =
       game.user.getFlag(game.system.id, "showInstalledList") ?? {};
-    const itemElements = root.querySelectorAll("li.item");
+    const itemElements = root.querySelectorAll(
+      "li.directory-item[data-entry-id], li.item[data-entry-id]",
+    );
 
     for (const element of itemElements) {
       const itemId = element.dataset.entryId;
       const item = itemId ? game.items.get(itemId) : null;
       if (!item) continue;
 
+      const existingToggle = element.querySelector(".toggle-install-list-button");
+      const existingSubList =
+        element.nextElementSibling?.matches?.(".sub-list") &&
+        element.nextElementSibling.dataset.itemsWrapperForParent === itemId
+          ? element.nextElementSibling
+          : null;
+
       if (item.system?.isInstalled) {
         element.classList.add("directory-item-hidden");
+        existingToggle?.remove();
+        existingSubList?.remove();
         continue;
       }
 
+      element.classList.remove("directory-item-hidden");
+
       if (item.system?.hasInstalled) {
-        if (!element.querySelector(".toggle-install-list-button")) {
+        if (!existingToggle) {
           element.insertAdjacentHTML(
             "beforeend",
             _prepareChevron(itemId, showInstallFlag),
           );
         }
-        const existingSubList = element.nextElementSibling;
-        const matchesWrapper =
-          existingSubList?.matches?.(".sub-list") &&
-          existingSubList.dataset.itemsWrapperForParent === itemId;
-        if (!matchesWrapper) {
-          const installedListHTML = _prepareSubList(element, showInstallFlag);
-          if (installedListHTML) {
-            element.insertAdjacentHTML("afterend", installedListHTML);
-          }
+        const installedListHTML = _prepareSubList(element, showInstallFlag);
+        existingSubList?.remove();
+        if (installedListHTML) {
+          element.insertAdjacentHTML("afterend", installedListHTML);
         }
+      } else {
+        existingToggle?.remove();
+        existingSubList?.remove();
       }
     }
 
@@ -161,7 +178,9 @@ const renderItemDirHooks = () => {
         if (toggleBtn) {
           event.preventDefault();
           event.stopPropagation();
-          _toggleInstalledVisibility(toggleBtn);
+          _toggleInstalledVisibility(toggleBtn).catch((err) =>
+            LOGGER.error(err),
+          );
           return;
         }
         const viewLink = event.target?.closest?.(".sub-list .item-view");

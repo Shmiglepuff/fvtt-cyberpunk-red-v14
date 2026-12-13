@@ -4,7 +4,8 @@ const updateTrackedArmor = () => {
    * Updates the armor tracking on the associated actor when shield HP or
    * body/head locations change.
    */
-  Hooks.on("updateItem", (doc, updateData, _options, userId) => {
+  Hooks.on("updateItem", (doc, updateData, options, userId) => {
+    if (options?.cprSkipArmorSync) return;
     if (userId && game.user?.id && userId !== game.user.id) return;
     if (updateData?.system == null) return;
 

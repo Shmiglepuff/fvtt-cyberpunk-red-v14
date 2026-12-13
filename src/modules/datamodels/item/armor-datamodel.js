@@ -91,19 +91,13 @@ export default class ArmorDataModel extends CPRSystemDataModel.mixin(
    */
   get isTracked() {
     const item = this.parent;
-    if (!item.isEmbedded) return false; // Return false if this item is not embedded in an actor (owned)
-    switch (true) {
-      case item.system.isHeadLocation: {
-        return item.actor.system.externalData.currentArmorHead.id === item.id;
-      }
-      case item.system.isBodyLocation: {
-        return item.actor.system.externalData.currentArmorBody.id === item.id;
-      }
-      case item.system.isShield: {
-        return item.actor.system.externalData.currentArmorShield.id === item.id;
-      }
-      default:
-        return null;
-    }
+    if (!item?.isEmbedded) return false;
+    const ext = item.actor?.system?.externalData;
+    if (!ext) return false;
+    return Boolean(
+      (item.system.isHeadLocation && ext.currentArmorHead?.id === item.id) ||
+        (item.system.isBodyLocation && ext.currentArmorBody?.id === item.id) ||
+        (item.system.isShield && ext.currentArmorShield?.id === item.id),
+    );
   }
 }

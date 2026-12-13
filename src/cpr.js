@@ -14,7 +14,6 @@ import CPRItemSheet from "./modules/item/sheet/cpr-item-sheet.js";
 import CPRDocumentBrowser from "./modules/apps/browser/cpr-document-browser.js";
 import LOGGER from "./modules/utils/cpr-logger.js";
 import CPRMacro from "./modules/utils/cpr-macros.js";
-import SystemUtils from "./modules/utils/cpr-systemUtils.js";
 import MigrationRunner from "./modules/system/migrate/migration.js";
 import MigrationApp from "./modules/system/migrate/migration-app.js";
 
@@ -59,48 +58,48 @@ import * as CPRRolls from "./modules/rolls/cpr-rolls.js";
 const { DocumentSheetConfig } = foundry.applications.apps;
 const { Actors, Items } = foundry.documents.collections;
 
-Hooks.once("init", async () => {
+Hooks.once("init", () => {
   LOGGER.log("THANK YOU TO EVERYONE WHO HELPED!!!!");
   LOGGER.credits();
-  // Register Actor Sheet Application Classes
-  // (Foundry v13 registers no "core" default sheet for Actor/Item, so there is
-  // nothing to unregister — our sheets are the defaults via makeDefault.)
+  // Register Actor Sheet Application Classes using raw i18n keys so Foundry
+  // localizes them after language files finish loading.
   Actors.registerSheet(game.system.id, CPRCharacterActorSheet, {
-    label: SystemUtils.Localize("CPR.sheets.characterSheet"),
+    label: "CPR.sheets.characterSheet",
     types: ["character"],
     makeDefault: true,
   });
   Actors.registerSheet(game.system.id, CPRCharacterActorSheet, {
-    label: SystemUtils.Localize("CPR.sheets.characterSheet"),
+    label: "CPR.sheets.characterSheet",
     types: ["mook"],
   });
   Actors.registerSheet(game.system.id, CPRMookActorSheet, {
-    label: SystemUtils.Localize("CPR.sheets.mookSheet"),
+    label: "CPR.sheets.mookSheet",
     types: ["mook"],
     makeDefault: true,
   });
   Actors.registerSheet(game.system.id, CPRMookActorSheet, {
-    label: SystemUtils.Localize("CPR.sheets.mookSheet"),
+    label: "CPR.sheets.mookSheet",
     types: ["character"],
   });
   Actors.registerSheet(game.system.id, CPRBlackIceActorSheet, {
-    label: SystemUtils.Localize("CPR.sheets.blackiceSheet"),
+    label: "CPR.sheets.blackiceSheet",
     types: ["blackIce"],
     makeDefault: true,
   });
   Actors.registerSheet(game.system.id, CPRContainerActorSheet, {
-    label: SystemUtils.Localize("CPR.sheets.containerSheet"),
+    label: "CPR.sheets.containerSheet",
     types: ["container"],
     makeDefault: true,
   });
   Actors.registerSheet(game.system.id, CPRDemonActorSheet, {
-    label: SystemUtils.Localize("CPR.sheets.demonSheet"),
+    label: "CPR.sheets.demonSheet",
     types: ["demon"],
     makeDefault: true,
   });
 
   // Register Item Sheet Application Classes
   Items.registerSheet(game.system.id, CPRItemSheet, {
+    label: "CPR.sheets.itemSheet",
     types: [
       "ammo",
       "armor",
@@ -197,9 +196,6 @@ Hooks.once("init", async () => {
     CPRRolls.CPRHumanityLossRoll,
     CPRRolls.CPRTableRoll,
   );
-
-  // Turn legacy tranferral for active effects off. Necessary for v11.
-  CONFIG.ActiveEffect.legacyTransferral = false;
 
   // Make System fonts available to Foundry
   CONFIG.fontDefinitions.Jost = {
@@ -299,7 +295,7 @@ Hooks.once("init", async () => {
     ],
   };
 
-  preloadHandlebarsTemplates();
+  game.cpr.templatesReady = preloadHandlebarsTemplates();
   registerHandlebarsHelpers();
   registerSystemSettings();
 
@@ -324,16 +320,21 @@ Hooks.once("ready", async () => {
   // `canvas.controls.ruler` threw when launching into a world with no active scene.
   CONFIG.Canvas.rulerClass.WAYPOINT_LABEL_TEMPLATE = `systems/${game.system.id}/templates/hud/waypoint-label-dv.hbs`;
 
+  await game.cpr?.templatesReady;
+
   if (!game.user.isGM) return;
   const { settings } = game;
+
+  // Only the single active GM should mutate world settings or run world migrations
+  // so multiple simultaneously connected GMs never collide.
+  if (game.users.activeGM && game.users.activeGM !== game.user) return;
 
   // If the world was just migrated, i.e., a user has refreshed
   // directly after a successful migration, pop up the relevant
   // Changelog from the Compendium
   if (settings.get(game.system.id, "justMigrated")) {
-    MigrationApp.showChangelog();
-    // Set justMigrated back to false.
-    settings.set(game.system.id, "justMigrated", false);
+    await settings.set(game.system.id, "justMigrated", false);
+    MigrationApp.showChangelog().catch((err) => LOGGER.error(err));
   }
 
   // Handle Migration.
@@ -349,14 +350,16 @@ Hooks.once("ready", async () => {
   try {
     await MR.migrateWorld();
   } catch (error) {
+    LOGGER.error(error);
     MR.error = new MigrationError(
       {},
       `Error occurred outside of migration scripts: '${error.message}'`,
       { cause: error, type: "NonMigrationScriptError" },
     );
-    await MR.app.setCurrentPhase("error");
-    LOGGER.error(error);
-    await MR.app.setCurrentPhase("end");
+    if (MR.app) {
+      await MR.app.setCurrentPhase("error");
+      await MR.app.setCurrentPhase("end");
+    }
   }
 });
 

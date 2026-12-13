@@ -15,6 +15,7 @@ const onWheel = (event) => {
     active !== event.target ||
     active.disabled ||
     active.readOnly ||
+    !active.closest?.(".cpr, .cyberpunk-red-core") ||
     !active.matches('input[type="number"], input[data-dtype="Number"]')
   ) {
     return;
@@ -23,15 +24,23 @@ const onWheel = (event) => {
   event.preventDefault();
   if (event.deltaY === 0) return;
 
-  if (active.type === "number") {
-    if (event.deltaY < 0) active.stepUp();
-    else active.stepDown();
+  if (active.type === "number" && active.step !== "any") {
+    try {
+      if (event.deltaY < 0) active.stepUp();
+      else active.stepDown();
+    } catch {
+      const current = Number(active.value) || 0;
+      active.value = String(current + (event.deltaY < 0 ? 1 : -1));
+    }
   } else {
-    const step = Number(active.step) || 1;
-    const current = Number(active.value) || 0;
-    let next = current + (event.deltaY < 0 ? step : -step);
-    if (active.min !== "") next = Math.max(Number(active.min), next);
-    if (active.max !== "") next = Math.min(Number(active.max), next);
+    const parsedStep = Number(active.step);
+    const step = Number.isFinite(parsedStep) && parsedStep > 0 ? parsedStep : 1;
+    const current = Number(active.value);
+    let next = (Number.isFinite(current) ? current : 0) + (event.deltaY < 0 ? step : -step);
+    const minVal = active.min !== "" ? Number(active.min) : NaN;
+    const maxVal = active.max !== "" ? Number(active.max) : NaN;
+    if (Number.isFinite(minVal)) next = Math.max(minVal, next);
+    if (Number.isFinite(maxVal)) next = Math.min(maxVal, next);
     active.value = String(next);
   }
 

@@ -14,69 +14,74 @@ export default class UpdateMedtechRole extends BaseMigrationScript {
 
   static documentFilters = {
     Item: { types: ["role"], mixins: [] },
-    Actor: { types: [], mixins: [] },
   };
 
   async updateItem(doc) {
-    if (doc.name === "Medtech" && doc.type === "role") {
-      const migratedData = [];
+    const roleName = doc.flags?.babele?.originalName ?? doc.name;
+    if (roleName !== "Medtech" || doc.type !== "role") return;
 
-      doc.system.abilities.forEach((ability) => {
-        const abilityRank = ability.rank;
-        const abilityTemplate = {
-          bonusRatio: 1,
-          bonuses: [],
-          hasRoll: false,
-          isSituational: false,
-          multiplier: 0.5,
-          onByDefault: false,
-          rank: abilityRank,
-          skill: "--",
-          stat: "--",
-          universalBonuses: [],
-        };
+    const abilities = Array.isArray(doc.system?.abilities)
+      ? doc.system.abilities
+      : [];
+    // Idempotency guard: skip if Medtech was already migrated to v38 format.
+    if (abilities.some((a) => a?.name === "Surgery Skill")) return;
 
-        if (ability.name === "Medical Tech") {
-          abilityTemplate.name = "Medical Tech Skill";
-          abilityTemplate.stat = "tech";
-          abilityTemplate.hasRoll = true;
-        }
-        if (ability.name === "Medical Tech (Cryosystem Operation)") {
-          abilityTemplate.name = "Medical Tech (Cryosystem Operation)";
-        }
-        if (ability.name === "Medical Tech (Pharmaceuticals)") {
-          abilityTemplate.name = "Medical Tech (Pharmaceuticals)";
-        }
-        if (ability.name === "Surgery") {
-          abilityTemplate.name = "Surgery Skill";
-          abilityTemplate.multiplier = 0.25;
-          abilityTemplate.stat = "tech";
-          abilityTemplate.hasRoll = true;
-        }
-
-        migratedData.push(abilityTemplate);
-      });
-
-      const oldSurgeryRank = doc.system.abilities.find(
-        (oa) => oa.name === "Surgery",
-      )?.rank;
-      const newSurgery = {
+    const migratedData = [];
+    for (const ability of abilities) {
+      const abilityRank = Number(ability?.rank) || 0;
+      const abilityTemplate = {
         bonusRatio: 1,
         bonuses: [],
         hasRoll: false,
         isSituational: false,
         multiplier: 0.5,
         onByDefault: false,
-        rank: oldSurgeryRank / 2,
-        name: "Surgery",
+        rank: abilityRank,
         skill: "--",
         stat: "--",
         universalBonuses: [],
       };
 
-      migratedData.push(newSurgery);
-
-      doc.system.abilities = migratedData;
+      if (ability?.name === "Medical Tech") {
+        abilityTemplate.name = "Medical Tech Skill";
+        abilityTemplate.stat = "tech";
+        abilityTemplate.hasRoll = true;
+        migratedData.push(abilityTemplate);
+      } else if (ability?.name === "Medical Tech (Cryosystem Operation)") {
+        abilityTemplate.name = "Medical Tech (Cryosystem Operation)";
+        migratedData.push(abilityTemplate);
+      } else if (ability?.name === "Medical Tech (Pharmaceuticals)") {
+        abilityTemplate.name = "Medical Tech (Pharmaceuticals)";
+        migratedData.push(abilityTemplate);
+      } else if (ability?.name === "Surgery") {
+        abilityTemplate.name = "Surgery Skill";
+        abilityTemplate.multiplier = 0.25;
+        abilityTemplate.stat = "tech";
+        abilityTemplate.hasRoll = true;
+        migratedData.push(abilityTemplate);
+      } else if (ability) {
+        // Preserve unrecognized/custom abilities untouched instead of erasing their name.
+        migratedData.push(ability);
+      }
     }
+
+    const oldSurgeryRank =
+      abilities.find((oa) => oa?.name === "Surgery")?.rank ?? 0;
+    const newSurgery = {
+      bonusRatio: 1,
+      bonuses: [],
+      hasRoll: false,
+      isSituational: false,
+      multiplier: 0.5,
+      onByDefault: false,
+      rank: Math.floor((Number(oldSurgeryRank) || 0) / 2),
+      name: "Surgery",
+      skill: "--",
+      stat: "--",
+      universalBonuses: [],
+    };
+
+    migratedData.push(newSurgery);
+    doc.system.abilities = migratedData;
   }
 }

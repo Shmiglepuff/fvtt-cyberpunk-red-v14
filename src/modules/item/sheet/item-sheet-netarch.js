@@ -125,15 +125,20 @@ export async function netarchGenerateFromTables(sheet) {
   await numberOfFloorsRoll.roll();
   const numberOfFloors = numberOfFloorsRoll.resultTotal;
 
-  const branchCheck = CPRRoll.create(
+  let branchCounter = 0;
+  let branchCheck = CPRRoll.create(
     SystemUtils.Localize("CPR.rolls.roll"),
     "1d10",
   );
   await branchCheck.roll();
-  let branchCounter = 0;
   while (branchCheck.initialRoll >= 7) {
     branchCounter += 1;
     if (branchCounter > 7) break;
+    // Foundry v14 Roll instances cannot be evaluated twice; create a fresh roll per check.
+    branchCheck = CPRRoll.create(
+      SystemUtils.Localize("CPR.rolls.roll"),
+      "1d10",
+    );
     await branchCheck.roll();
   }
 
