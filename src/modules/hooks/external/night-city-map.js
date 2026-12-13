@@ -2,6 +2,7 @@ import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 const NIGHT_CITY_MAP_MODULE_ID = "cpr-night-city-map";
 const LAUNCH_SELECTOR = "[data-cpr-ncm-launch]";
+const TOP_BAR_SELECTOR = "[data-cpr-ncm-topbar]";
 
 /**
  * Open the companion Night City Interactive Map module when active, or notify
@@ -19,6 +20,40 @@ export async function openNightCityMap(options = {}) {
     SystemUtils.Localize("CPR.module.nightCityMap.notActive"),
   );
   return null;
+}
+
+/**
+ * Mount a fallback top-bar Night City Map launcher inside `#ui-top` when the
+ * companion module has not already mounted its own enhanced button.
+ */
+function injectTopBarButton() {
+  const uiTop = document.getElementById("ui-top");
+  if (!uiTop || uiTop.querySelector(TOP_BAR_SELECTOR)) return;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "cpr-ncm-topbar-dock";
+  wrapper.dataset.cprNcmTopbar = "true";
+  wrapper.dataset.cprNcmOwner = game.system.id;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "cpr-ncm-topbar-btn";
+  button.title = SystemUtils.Localize("CPR.module.nightCityMap.launch");
+
+  const icon = document.createElement("i");
+  icon.className = "fa-solid fa-map-location-dot";
+  icon.setAttribute("aria-hidden", "true");
+
+  const label = document.createElement("span");
+  label.textContent = SystemUtils.Localize("CPR.module.nightCityMap.launch");
+
+  button.append(icon, label);
+  button.addEventListener("click", () => {
+    openNightCityMap();
+  });
+
+  wrapper.append(button);
+  uiTop.prepend(wrapper);
 }
 
 /**
@@ -64,6 +99,10 @@ const nightCityMapSupport = () => {
   Hooks.once("ready", () => {
     if (game.cpr) {
       game.cpr.openNightCityMap = openNightCityMap;
+    }
+    const mod = game.modules.get(NIGHT_CITY_MAP_MODULE_ID);
+    if (!mod?.active) {
+      injectTopBarButton();
     }
   });
 

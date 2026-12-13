@@ -1,4 +1,5 @@
-/* Quick-launch button for the Night City Interactive Map companion module. */
+/* Quick-launch buttons (top-bar #ui-top dock & sidebar directories) for the
+   Night City Interactive Map companion module. */
 .cpr-ncm-launch-btn {
   display: inline-flex;
   align-items: center;
@@ -40,8 +41,57 @@
   }
 }
 
+.cpr-ncm-topbar-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 0.2rem;
+  z-index: 5;
+}
+
+.cpr-ncm-topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2rem;
+  padding: 0.3rem 0.9rem;
+  border: 0.0625rem solid var(--cpr-background-border);
+  border-top-width: 0.125rem;
+  background: var(--cpr-background-header);
+  color: var(--cpr-text-header);
+  font-family: var(--cpr-font-pause), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.5rem),
+    calc(100% - 0.5rem) 100%,
+    0.5rem 100%,
+    0 calc(100% - 0.5rem)
+  );
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+
+  i {
+    color: var(--cpr-pause-highlight1);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--cpr-pause-highlight1);
+    outline-offset: 0.125rem;
+  }
+}
+
 @media (hover: hover) {
-  .cpr-ncm-launch-btn:hover {
+  .cpr-ncm-launch-btn:hover,
+  .cpr-ncm-topbar-btn:hover {
     border-color: var(--cpr-pause-highlight1);
     background: var(--cpr-background-tab-active);
     color: var(--cpr-text-tab-normal);
