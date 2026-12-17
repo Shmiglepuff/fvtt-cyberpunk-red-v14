@@ -1,171 +1,395 @@
+/* Skills, Gear, Cyberware, Effects, Role, Fight & Lifepath Tab Styles */
+
 .skills-tab {
-  background-color: var(--cpr-background-box);
+  background-color: var(--cpr-hud-surface-1);
   min-width: 100%;
 
   .skills-container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto;
     grid-template-areas: "skills-left skills-right";
     width: inherit;
-    gap: 0.313rem;
-    padding-bottom: 0.313rem;
-    background-color: var(--cpr-background-border);
+    gap: 0.35rem;
+    padding: 0.35rem;
+    background-color: var(--cpr-hud-surface-0);
 
     .left-pane-skills {
       grid-area: skills-left;
-      background-color: var(--cpr-background-box);
+      background-color: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
 
     .right-pane-skills {
       grid-area: skills-right;
-      background-color: var(--cpr-background-box);
+      background-color: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .collapsible {
+      border: 0.0625rem solid var(--cpr-hud-border-subtle);
+      background-color: var(--cpr-hud-surface-1);
     }
 
     .text-pill {
       flex-grow: 0;
       flex-shrink: 0;
-      flex-basis: 2.5rem;
+      flex-basis: 2.35rem;
       display: inline-flex;
       justify-content: center;
-      align-content: center;
-      background-color: var(--cpr-background-pill);
-      color: var(--cpr-text-pill);
+      align-items: center;
+      height: 1.15rem;
+      background-color: var(--cpr-hud-badge-bg);
+      border: 0.0625rem solid var(--cpr-hud-badge-border);
+      color: var(--cpr-hud-badge-text);
+      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      clip-path: polygon(
+        0.2rem 0,
+        100% 0,
+        100% calc(100% - 0.2rem),
+        calc(100% - 0.2rem) 100%,
+        0 100%,
+        0 0.2rem
+      );
     }
   }
 }
 
-.cyberware-tab.active {
-  display: grid;
-  grid-template-columns: auto;
-  grid-template-rows: auto;
-  width: inherit;
+.tab.cyberware-tab.active {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: max-content;
+  min-height: 100%;
+
+  > .cyberware-tab {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
 
   .icon-button {
     color: var(--cpr-text-icon-highlight);
   }
 }
 
-.effects-tab.active,
-.gear-tab.active {
-  display: grid;
-  grid-template-columns: auto;
-  grid-template-rows: auto;
-  width: inherit;
+.tab.gear-tab.active {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: max-content;
+  min-height: 100%;
 }
 
+.tab.effects-tab.active {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-content: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.gear-tab-data {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+
+  .collapsible {
+    border-bottom: 0.0625rem solid var(--cpr-hud-border-subtle);
+  }
+}
+
+/* Lifepath NCPD Dossier Layout */
 .lifepath-tab.active {
+  width: 100%;
+
   .lifepath-tab-grid {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.15fr 0.85fr;
     grid-template-rows: auto;
+    gap: 0.45rem;
+    padding: 0.4rem;
     grid-template-areas: "notes-pane lifepath-pane";
   }
 
   .section-name {
-    background-color: var(--cpr-background-header);
+    background-color: var(--cpr-hud-surface-void);
     color: var(--cpr-text-header);
+    border-left: 0.1875rem solid var(--cpr-hud-accent-primary);
+    border-bottom: 0.0625rem solid var(--cpr-hud-border-subtle);
+    padding: 0.2rem 0.45rem;
+    font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
   }
 
   .lifepath-section {
     grid-area: lifepath-pane;
-    margin: 0.313rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    > br {
+      display: none;
+    }
+
+    > div {
+      background-color: var(--cpr-hud-surface-2);
+      border: 0.0625rem solid var(--cpr-hud-border-subtle);
+    }
+
+    .lifepath-value {
+      padding: 0.3rem 0.45rem;
+      min-height: 1.5rem;
+      font-size: 0.88rem;
+    }
   }
 
   .notes-section {
     grid-area: notes-pane;
-    margin: 0.313rem;
+    margin: 0;
     height: 100%;
 
     .notes-details {
       height: 100%;
+      border: 0.0625rem solid var(--cpr-hud-border-subtle);
+      background-color: var(--cpr-hud-surface-2);
+      display: flex;
+      flex-direction: column;
     }
 
     .note-pad {
       display: flex;
-      min-height: 26.563rem;
+      min-height: 18rem;
       height: 100%;
+      padding: 0.25rem;
     }
   }
 }
 
+/* Combat Console (Meatspace & Netspace — Backlit Cyberpunk 2077 Tactical Deck) */
 .fight-tab.active {
   width: inherit;
-  background-color: var(--cpr-background-border);
-  height: 100%;
+  min-height: 100%;
+  background-color: var(--cpr-ripper-void);
+  background-image: url("../images/ripperdoc/combat-console-bg.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: var(--cpr-ripper-text);
 
   .fight-tab-grid {
     display: grid;
-    grid-template-columns: 25% 25% auto;
+    grid-template-columns: 23.5% 26.5% minmax(0, 1fr);
     grid-template-rows: auto;
     grid-template-areas: "injuries armor weapon";
-    gap: 0.313rem;
-    height: 100%;
+    gap: 0.42rem;
+    padding: 0.42rem;
+    min-height: 100%;
 
-    .fight-tab > div {
-      background-color: var(--cpr-background-box);
+    > div {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 0.55rem),
+        calc(100% - 0.55rem) 100%,
+        0 100%
+      );
+      overflow: hidden;
+    }
+
+    .items-header {
+      display: flex;
+      align-items: center;
+      min-height: 1.55rem;
+      padding: 0.16rem 0.48rem;
+      margin: 0;
+      background-color: var(--cpr-ripper-void);
+      border-bottom: 0.0625rem solid var(--cpr-ripper-bar-empty);
+      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cpr-ripper-text);
     }
 
     .section-name {
-      background-color: var(--cpr-background-header);
-      color: var(--cpr-text-header);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      width: 100%;
+      padding: 0;
+      background-color: transparent;
+      color: var(--cpr-ripper-text);
     }
 
     .injuries-section {
       grid-area: injuries;
-      min-height: 2.188rem;
-      background-color: var(--cpr-background-box);
+      min-height: 2.5rem;
+      background-color: var(--cpr-ripper-surface-scrim);
+      border: 0.0625rem solid var(--cpr-ripper-border-dim);
+      border-top: 0.1563rem solid var(--cpr-ripper-red);
+      box-shadow: inset 0 0 0.85rem var(--cpr-ripper-red-soft);
+
+      .items-header {
+        border-bottom-color: var(--cpr-ripper-border-dim);
+        background-image:
+          linear-gradient(90deg, var(--cpr-ripper-red-soft) 0%, transparent 65%),
+          repeating-linear-gradient(
+            -45deg,
+            transparent 0,
+            transparent 0.45rem,
+            var(--cpr-ripper-red-soft) 0.45rem,
+            var(--cpr-ripper-red-soft) 0.62rem
+          );
+
+        .section-name {
+          color: var(--cpr-ripper-red);
+          text-shadow: 0 0 0.45rem var(--cpr-ripper-red-glow);
+
+          &::before {
+            content: "";
+            flex: 0 0 auto;
+            width: 0.38rem;
+            height: 0.38rem;
+            border-radius: 50%;
+            background-color: var(--cpr-ripper-red);
+            box-shadow: 0 0 0.4rem var(--cpr-ripper-red-glow);
+          }
+        }
+      }
 
       .fa-trash-can {
-        color: var(--cpr-text-icon-highlight);
+        color: var(--cpr-ripper-red);
       }
     }
 
     .armor-section {
       grid-area: armor;
-      min-height: 2.188rem;
-      background-color: var(--cpr-background-box);
+      min-height: 2.5rem;
+      background-color: var(--cpr-ripper-surface-scrim);
+      border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+      border-top: 0.1563rem solid var(--cpr-ripper-cyan);
+      box-shadow: inset 0 0 0.85rem var(--cpr-ripper-cyan-soft);
+
+      .items-header {
+        border-bottom-color: var(--cpr-ripper-border-cyan);
+        background-image: linear-gradient(
+          90deg,
+          var(--cpr-ripper-cyan-soft) 0%,
+          transparent 70%
+        );
+
+        .section-name {
+          color: var(--cpr-ripper-cyan);
+          text-shadow: 0 0 0.45rem var(--cpr-ripper-cyan-glow);
+
+          &::before {
+            content: "";
+            flex: 0 0 auto;
+            width: 0.38rem;
+            height: 0.38rem;
+            background-color: var(--cpr-ripper-cyan);
+            box-shadow: 0 0 0.4rem var(--cpr-ripper-cyan-glow);
+            clip-path: polygon(50% 0%, 100% 35%, 82% 100%, 18% 100%, 0% 35%);
+          }
+        }
+      }
     }
 
     .weapon-section {
       grid-area: weapon;
-      min-height: 2.188rem;
-      background-color: var(--cpr-background-box);
+      min-height: 2.5rem;
+      background-color: var(--cpr-ripper-surface-scrim);
+      border: 0.0625rem solid var(--cpr-ripper-yellow-soft);
+      border-top: 0.1563rem solid var(--cpr-ripper-yellow);
+      box-shadow: inset 0 0 0.85rem var(--cpr-ripper-void);
 
       .items-header {
-        background-color: var(--cpr-background-header);
-        color: var(--cpr-text-header);
+        border-bottom-color: var(--cpr-ripper-yellow-soft);
+        background-image: linear-gradient(
+          90deg,
+          var(--cpr-ripper-yellow-soft) 0%,
+          transparent 65%
+        );
+        color: var(--cpr-ripper-yellow);
+        text-shadow: 0 0 0.45rem var(--cpr-ripper-yellow-glow);
+
+        > span {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0;
+
+          &::before {
+            content: "";
+            flex: 0 0 auto;
+            width: 0.38rem;
+            height: 0.38rem;
+            background-color: var(--cpr-ripper-yellow);
+            box-shadow: 0 0 0.4rem var(--cpr-ripper-yellow-glow);
+            transform: rotate(45deg);
+          }
+        }
       }
     }
 
+    /* Netspace Holographic Console */
     .interface-abilities-section {
       grid-area: injuries;
-      min-height: 2.188rem;
-      background-color: var(--cpr-background-box);
+      min-height: 2.5rem;
+      background-color: var(--cpr-ripper-surface-scrim);
+      border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+      border-top: 0.1563rem solid var(--cpr-ripper-cyan);
 
       .items-header {
-        height: 1.25rem;
+        min-height: 1.55rem;
+        color: var(--cpr-ripper-cyan);
       }
     }
 
     .select-net-role {
-      height: 1.25rem;
-      max-width: 50%;
-      background-color: var(--cpr-background-box);
+      height: 1.35rem;
+      max-width: 55%;
+      background-color: var(--cpr-ripper-surface);
+      color: var(--cpr-ripper-text);
+      border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+      font-size: 0.76rem;
     }
 
     .cyberdeck-installed-section {
       grid-area: armor;
-      min-height: 2.188rem;
-      background-color: var(--cpr-background-box);
+      min-height: 2.5rem;
+      background-color: var(--cpr-ripper-surface-scrim);
+      border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+      border-top: 0.1563rem solid var(--cpr-ripper-cyan);
 
       .items-header {
-        background-color: var(--cpr-background-cyberdeck-section-header);
+        background-color: var(--cpr-ripper-void);
+        color: var(--cpr-ripper-cyan);
       }
 
       .cyberdeck-installed-software-list {
         display: grid;
-        grid-template-columns: 1fr 1.875rem 1.875rem;
+        grid-template-columns: 1fr 2.2rem 2rem;
         grid-template-areas: "program-name program-attack-and-damage program-actions";
 
         .installed-program-name {
@@ -175,11 +399,7 @@
         .installed-program-attack-and-damage {
           grid-area: program-attack-and-damage;
           display: grid;
-          grid-template-columns: 0.938rem 0.938rem;
-
-          /* Both row types share this container: attacker programs fill the
-             first row, defender/booster/blackice rows the second. Unused
-             auto rows collapse to zero height. */
+          grid-template-columns: 1.1rem 1.1rem;
           grid-template-areas:
             "program-attack program-damage"
             "program-defense program-rez";
@@ -213,17 +433,20 @@
 
     .cyberdeck-rezzed-section {
       grid-area: weapon;
-      min-height: 2.188rem;
-      background-color: var(--cpr-background-box);
+      min-height: 2.5rem;
+      background-color: var(--cpr-ripper-surface-scrim);
+      border: 0.0625rem solid var(--cpr-ripper-yellow-soft);
+      border-top: 0.1563rem solid var(--cpr-ripper-yellow);
 
       .items-header {
-        background-color: var(--cpr-background-cyberdeck-section-header);
+        background-color: var(--cpr-ripper-void);
+        color: var(--cpr-ripper-yellow);
       }
 
       .cyberdeck-rezzed-software-list {
         display: grid;
-        grid-template-columns: 1fr 1.875rem 1.875rem 1.875rem 1.875rem 1.875rem 4.375rem;
-        grid-template-areas: "program-name program-per  program-spd program-atk program-def program-rez-and-decrement program-reset";
+        grid-template-columns: 1fr 1.95rem 1.95rem 1.95rem 1.95rem 2.1rem 4.375rem;
+        grid-template-areas: "program-name program-per program-spd program-atk program-def program-rez-and-decrement program-reset";
 
         .rezzed-program-name {
           grid-area: program-name;
@@ -248,7 +471,7 @@
         .rezzed-program-rez-and-decrement {
           grid-area: program-rez-and-decrement;
           display: grid;
-          grid-template-columns: 0.938rem 0.938rem;
+          grid-template-columns: 1.05rem 1.05rem;
           grid-template-areas: "program-rez program-rez-decrement";
 
           .rezzed-program-rez {

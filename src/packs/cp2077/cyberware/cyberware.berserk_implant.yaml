@@ -1,0 +1,123 @@
+_id: NYiSsnJ1gUJhWf3a
+_key: '!items!NYiSsnJ1gUJhWf3a'
+effects:
+  - _id: ZRXvf7639jHqmVzH
+    _key: '!items.effects!NYiSsnJ1gUJhWf3a.ZRXvf7639jHqmVzH'
+    _stats:
+      compendiumSource: null
+      coreVersion: '14.361'
+      createdTime: null
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: null
+      modifiedTime: null
+      systemId: null
+      systemVersion: null
+    changes:
+      - key: bonuses.hasPainSuppression
+        mode: 2
+        priority: null
+        value: '1'
+    description: ''
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            '0': combat
+          situational:
+            '0':
+              isSituational: true
+              onByDefault: false
+    img: systems/cyberpunk-red-core/icons/compendium/cyberware/pain_editor.svg
+    name: Berserk Implant
+    origin: null
+    sort: 0
+    statuses: []
+    system: {}
+    tint: '#ffffff'
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/cyberware/pain_editor.svg
+name: Berserk Implant
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ''
+  canIgnoreArmor: true
+  concealable:
+    concealable: false
+    isConcealed: false
+  core: false
+  critFailEffect: jammed
+  damage: 1d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>Operating System Implant (2077 CEMK).</strong> Activate with an
+      Action for 20 rounds (1 hr cooldown): ignore penalties from Seriously
+      Wounded and Mortally Wounded states!</p>
+  dvTable: ''
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  humanityLoss:
+    roll: 2d6
+    static: 7
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installLocation: clinic
+  installedItems:
+    allowed: false
+    allowedTypes:
+      - cyberware
+      - itemUpgrade
+    list: []
+    slots: 0
+    usedSlots: 0
+  isElectronic: true
+  isFoundational: false
+  isRanged: false
+  isWeapon: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 1000
+  providesHardening: false
+  revealed: true
+  rof: 1
+  size: 1
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 35
+  type: neuralWare
+  unarmedAutomaticCalculation: false
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Melee Weapon
+  weaponTechType: standard
+  weaponType: heavyMelee
+type: cyberware

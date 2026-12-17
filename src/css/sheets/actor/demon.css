@@ -1,19 +1,25 @@
+/* Netspace Demon Tactical Sheet */
+
 [id^="CPRDemonActorSheet"] {
   min-width: 36.625rem;
   height: auto;
 
   .demon-sheet {
-    background-color: var(--cpr-background-border);
-    color: var(--cpr-text-mook-header);
+    background-color: var(--cpr-hud-surface-0);
+    background-image:
+      linear-gradient(var(--cpr-hud-grid-line) 0.0625rem, transparent 0.0625rem),
+      linear-gradient(
+        90deg,
+        var(--cpr-hud-grid-line) 0.0625rem,
+        transparent 0.0625rem
+      );
+    background-size: 1.5rem 1.5rem;
+    color: var(--cpr-hud-stat-label);
     display: grid;
-    gap: 0.313rem;
+    gap: 0.35rem;
     grid-auto-flow: row;
-    grid-template-columns: 6rem auto;
-    grid-template-rows:
-      auto
-      auto
-      auto
-      1fr;
+    grid-template-columns: 6.2rem auto;
+    grid-template-rows: auto auto auto 1fr;
     grid-template-areas:
       "demon-image demon-name"
       "demon-image demon-stats-title"
@@ -21,42 +27,76 @@
       "demon-notes demon-notes";
     height: 100%;
     min-width: 35.625rem;
-    padding: 0.313rem;
+    padding: 0.35rem;
     width: 100%;
 
     input {
       border: none;
       border-radius: unset;
-      height: 80%;
+      height: 100%;
       color: var(--cpr-text-normal);
-      background-color: var(--cpr-background-box) !important;
+      background-color: var(--cpr-hud-surface-1) !important;
     }
   }
 
   .demon-image {
     grid-area: demon-image;
-    width: 6rem;
-    height: 6rem;
+    width: 6.2rem;
+    height: 6.2rem;
+    background-color: var(--cpr-hud-surface-void);
+    border: 0.0625rem solid var(--cpr-hud-accent-secondary);
+    clip-path: polygon(0.85rem 0, 100% 0, 100% 100%, 0 100%, 0 0.85rem);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   .demon-name {
     grid-area: demon-name;
     min-width: 21.875rem;
+    background-color: var(--cpr-hud-handle-bg);
+    border-left: 0.25rem solid var(--cpr-hud-accent-secondary);
+    padding: 0.1rem 0.4rem;
+
+    input {
+      background-color: transparent !important;
+      color: var(--cpr-hud-handle-text);
+      font-family: var(--cpr-font-display), var(--cpr-font-hero), sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
   }
 
   .demon-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
     grid-template-rows: 1fr;
-    gap: 0.313rem;
+    gap: 0.28rem;
     grid-auto-flow: row;
     grid-template-areas: "demon-stats-rez demon-stats-interface demon-stats-netactions demon-stats-combatNumber";
     grid-area: demon-stats;
     align-items: center;
-    justify-items: center;
+    justify-items: stretch;
+
+    > div {
+      background-color: var(--cpr-hud-surface-1);
+      border: 0.0625rem solid var(--cpr-hud-border-subtle);
+      height: 1.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
     input {
       text-align: center;
+      font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background-color: transparent !important;
     }
   }
 
@@ -74,8 +114,10 @@
 
   .demon-notes {
     grid-area: demon-notes;
-    background-color: var(--cpr-background-box);
+    background-color: var(--cpr-hud-surface-1);
+    border: 0.0625rem solid var(--cpr-hud-border-subtle);
     min-height: 4rem;
+    padding: 0.25rem;
 
     .demon-edit-section {
       height: 100%;
@@ -84,14 +126,21 @@
 
   .demon-stats-title {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
     grid-template-rows: 1fr;
-    gap: 0.313rem;
+    gap: 0.28rem;
     grid-auto-flow: row;
     grid-template-areas: "demon-stats-title-rez demon-stats-title-interface demon-stats-title-netactions demon-stats-title-combatNumber";
     grid-area: demon-stats-title;
     align-items: center;
     justify-items: center;
+    background-color: var(--cpr-hud-surface-void);
+    border: 0.0625rem solid var(--cpr-hud-border-subtle);
+    padding: 0.16rem 0;
+    font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .demon-stats-title-rez {

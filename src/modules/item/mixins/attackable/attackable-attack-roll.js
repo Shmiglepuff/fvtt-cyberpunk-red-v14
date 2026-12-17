@@ -2,6 +2,10 @@ import * as CPRRolls from "../../../rolls/cpr-rolls.js";
 import Rules from "../../../utils/cpr-rules.js";
 import CPRMod from "../../../rolls/cpr-modifiers.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
+import {
+  resolveWeaponTechType,
+  WEAPON_TECH_RULES,
+} from "../../../system/era-2077.js";
 
 /**
  * Attack roll construction (single shot, aimed, autofire, suppressive)
@@ -152,6 +156,40 @@ export function createAttackRoll(item, type, actor) {
       cprRoll.addMod(rangedMods);
       break;
     }
+    case CPRRolls.rollTypes.RICOCHET: {
+      cprRoll = CPRRolls.CPRAttackRoll.create(
+        weaponName,
+        niceStatName,
+        statValue,
+        skillName,
+        skillValue,
+        weaponType,
+      );
+      cprRoll.addMod([
+        {
+          value: WEAPON_TECH_RULES.power.ricochetPenalty,
+          source: SystemUtils.Localize("CPR.cp2077.weaponMod.ricochet"),
+        },
+      ]);
+      cprRoll.addMod(singleShotMods);
+      cprRoll.addMod(rangedMods);
+      cprRoll.rollCardExtraArgs.cp2077Mode = "ricochet";
+      break;
+    }
+    case CPRRolls.rollTypes.CHARGED: {
+      cprRoll = CPRRolls.CPRAttackRoll.create(
+        weaponName,
+        niceStatName,
+        statValue,
+        skillName,
+        skillValue,
+        weaponType,
+      );
+      cprRoll.addMod(singleShotMods);
+      cprRoll.addMod(rangedMods);
+      cprRoll.rollCardExtraArgs.cp2077Mode = "charged";
+      break;
+    }
     default: {
       cprRoll = CPRRolls.CPRAttackRoll.create(
         weaponName,
@@ -205,6 +243,24 @@ export function createAttackRoll(item, type, actor) {
         source: item.name,
         category: "combat",
         key: "bonuses.universalAttack",
+      },
+    ]);
+  }
+
+  // Official CEMK 2077 Smart Weapon targeting bonus (+1 to Attack & Autofire checks).
+  const weaponTechType = resolveWeaponTechType(cprWeaponData);
+  if (weaponTechType !== "standard") {
+    cprRoll.rollCardExtraArgs.weaponTechType = weaponTechType;
+  }
+  if (
+    weaponTechType === "smart" &&
+    !relevantUpgradeMods.some((m) => m.type === "override")
+  ) {
+    cprRoll.addMod([
+      {
+        value: WEAPON_TECH_RULES.smart.attackBonus,
+        source: SystemUtils.Localize("CPR.cp2077.weaponMod.smartTargeting"),
+        category: "combat",
       },
     ]);
   }

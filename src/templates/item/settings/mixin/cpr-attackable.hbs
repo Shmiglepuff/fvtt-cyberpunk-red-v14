@@ -22,6 +22,17 @@
   </select>
 </div>
 </li>
+{{!-- 2077 Weapon Engineering Class (Power / Tech / Smart) --}}
+<li class="item flexrow">
+  <div class="item flexrow setting-name text-nowrap">
+    {{localize "CPR.itemSheet.weapon.weaponTechType"}}
+  </div>
+  <div class="item flexrow setting-value text-nowrap item-end">
+    <select name="system.weaponTechType" data-dtype="String">
+      {{selectOptions (cprFindConfigObj "weaponTechTypes") selected=item.system.weaponTechType localize=true}}
+    </select>
+  </div>
+</li>
 {{!-- Weapon Skill Settings --}}
 <li class="item flexrow">
   <div class="item flexrow setting-name text-nowrap">

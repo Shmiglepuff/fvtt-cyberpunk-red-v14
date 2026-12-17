@@ -32,23 +32,35 @@
        ">
       {{ weapon.name }}
     </a>
+    {{#if (cprCompare weapon.system.weaponTechType "===" "power")}}
+      <span class="cpr-2077-tech-badge is-power" data-tooltip="{{localize "CPR.cp2077.weaponTooltip.power"}}">{{localize "CPR.global.weaponTechType.powerShort"}}</span>
+    {{else if (cprCompare weapon.system.weaponTechType "===" "tech")}}
+      <span class="cpr-2077-tech-badge is-tech" data-tooltip="{{localize "CPR.cp2077.weaponTooltip.tech"}}">{{localize "CPR.global.weaponTechType.techShort"}}</span>
+    {{else if (cprCompare weapon.system.weaponTechType "===" "smart")}}
+      <span class="cpr-2077-tech-badge is-smart" data-tooltip="{{localize "CPR.cp2077.weaponTooltip.smart"}}">{{localize "CPR.global.weaponTechType.smartShort"}}</span>
+    {{/if}}
   </div>
 
   {{!-- Ammo Ammo Details --}}
-  <div class="weapon-ammo">
+  <div class="weapon-ammo {{#if weapon.system.isRanged}}{{#unless weapon.system.hasAmmoLoaded}}is-empty{{else}}{{#if (cprCompare weapon.system.magazine.value "===" 0)}}is-empty{{/if}}{{/unless}}{{/if}}">
     {{#if weapon.system.isRanged}}
       {{#if weapon.system.hasAmmoLoaded}}
-        {{#with weapon.system.loadedAmmo as |ammo|}}
-          {{localize (cprFindConfigValue "ammoTypes" ammo.system.type)}}:
-        {{/with}}
-        {{weapon.system.magazine.value}}
-        /
-        {{cprApplyUpgrade weapon weapon.system.magazine.max "magazine"}}
+        <span class="weapon-ammo-text">
+          {{#with weapon.system.loadedAmmo as |ammo|}}
+            {{localize (cprFindConfigValue "ammoTypes" ammo.system.type)}}:
+          {{/with}}
+          {{weapon.system.magazine.value}}
+          /
+          {{cprApplyUpgrade weapon weapon.system.magazine.max "magazine"}}
+        </span>
+        <span class="cpr-hud-ammo-bar" aria-hidden="true">
+          <span class="cpr-hud-ammo-bar-fill" style="width: {{cprPercent weapon.system.magazine.value (cprApplyUpgrade weapon weapon.system.magazine.max "magazine")}}%;"></span>
+        </span>
       {{else}}
-        {{localize "CPR.mookSheet.items.unloaded"}}
+        <span class="weapon-ammo-text">{{localize "CPR.mookSheet.items.unloaded"}}</span>
       {{/if}}
     {{else}}
-      {{localize "CPR.global.itemType.skill.meleeWeapon"}}
+      <span class="weapon-ammo-text">{{localize "CPR.global.itemType.skill.meleeWeapon"}}</span>
     {{/if}}
   </div>
 
@@ -137,6 +149,36 @@
           </span>
           <a class="fire-checkbox" data-fire-mode="autofire" data-item-id="{{weapon.id}}">
             {{#if (cprFireMode actor "autofire" weapon.id) }}
+              <i class="far fa-circle-dot text-padding-right-smallest"></i>
+            {{else}}
+              <i class="far fa-circle text-padding-right-smallest"></i>
+            {{/if}}
+          </a>
+        </li>
+      {{/if}}
+      {{!-- 2077 Power Weapon Ricochet (-4) --}}
+      {{#if (cprCompare weapon.system.weaponTechType "===" "power")}}
+        <li>
+          <span class="text-padding-right-small" data-tooltip="{{localize "CPR.cp2077.weaponTooltip.power"}}">
+            {{localize "CPR.actorSheets.fireModes.ricochet"}}
+          </span>
+          <a class="fire-checkbox" data-fire-mode="ricochet" data-item-id="{{weapon.id}}">
+            {{#if (cprFireMode actor "ricochet" weapon.id) }}
+              <i class="far fa-circle-dot text-padding-right-smallest"></i>
+            {{else}}
+              <i class="far fa-circle text-padding-right-smallest"></i>
+            {{/if}}
+          </a>
+        </li>
+      {{/if}}
+      {{!-- 2077 Tech Weapon Charged Shot (1/2 SP) --}}
+      {{#if (cprCompare weapon.system.weaponTechType "===" "tech")}}
+        <li>
+          <span class="text-padding-right-small" data-tooltip="{{localize "CPR.cp2077.weaponTooltip.tech"}}">
+            {{localize "CPR.actorSheets.fireModes.charged"}}
+          </span>
+          <a class="fire-checkbox" data-fire-mode="charged" data-item-id="{{weapon.id}}">
+            {{#if (cprFireMode actor "charged" weapon.id) }}
               <i class="far fa-circle-dot text-padding-right-smallest"></i>
             {{else}}
               <i class="far fa-circle text-padding-right-smallest"></i>

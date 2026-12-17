@@ -1,74 +1,165 @@
 .skills-tab {
   li:nth-child(even) {
-    background-color: var(--cpr-background-row-odd);
+    background-color: var(--cpr-hud-surface-row-alt);
   }
 
   li:nth-child(odd) {
-    background-color: var(--cpr-background-row-even);
+    background-color: var(--cpr-hud-surface-1);
   }
 
-  .skill-level,
-  .skill-base,
+  li.item.favorite {
+    border-left: 0.1563rem solid var(--cpr-hud-accent-primary);
+  }
+
+  .items-header {
+    .skill-mod-value,
+    .skill-level,
+    .skill-base {
+      font-size: 0.62rem;
+      letter-spacing: 0.02em;
+    }
+  }
+
   .skill-mod-value {
-    flex: 0 0 2.375rem;
+    flex: 0 0 2.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skill-level {
+    flex: 0 0 2.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skill-base {
+    flex: 0 0 2.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skill-input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 0.0625rem solid var(--cpr-hud-border-subtle) !important;
+    background-color: var(--cpr-hud-input-bg) !important;
+    border-radius: 0;
+    height: 1.3rem !important;
+    font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
+    font-weight: 600;
+    text-align: center !important;
+    transition:
+      border-color 120ms ease,
+      background-color 120ms ease;
+
+    &:hover,
+    &:focus {
+      border-color: var(--cpr-hud-accent-secondary) !important;
+      background-color: var(--cpr-hud-input-focus-bg) !important;
+    }
+  }
+
+  .item .skill-base {
+    font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--cpr-hud-skill-base-text);
+    background-color: var(--cpr-hud-skill-base-bg);
+    padding: 0.08rem 0;
+    margin: 0 0.12rem;
+  }
+
+  .item .skill-mod-value {
+    font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--cpr-hud-accent-primary);
   }
 
   .skill-favorite {
-    flex: 0 0 2.313rem;
+    flex: 0 0 2.15rem;
     text-align: center;
   }
 
   .skill-custom {
     flex: none;
+    margin-left: 0.2rem;
+    opacity: 0.72;
+
+    &:hover {
+      opacity: 1;
+      color: var(--cpr-hud-accent-secondary);
+    }
   }
 }
 
 .gear-tab {
   li:nth-child(even) {
-    background-color: var(--cpr-background-row-odd);
+    background-color: var(--cpr-hud-surface-row-alt);
   }
 
   li:nth-child(odd) {
-    background-color: var(--cpr-background-row-even);
+    background-color: var(--cpr-hud-surface-1);
   }
 
   .gear-section-header {
-    padding: 0.313rem;
+    padding: 0.22rem 0.28rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.03em;
   }
 
   .gear-name {
     text-overflow: ellipsis;
-    flex: 0 0 33%;
+    flex: 1 1 32%;
+    min-width: 0;
   }
 
   .name.item-edit > sup {
     margin-left: 0.313rem;
+    color: var(--cpr-hud-accent-secondary);
   }
 
   .gear-amount {
-    max-width: 3.75rem;
+    flex: 0 0 6.8rem;
+    max-width: 6.8rem;
     margin: 0;
+    text-align: center;
+    font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
+    font-variant-numeric: tabular-nums;
 
     .gear-amount-value {
       max-width: 100%;
-      padding: 0.188rem;
+      padding: 0.15rem;
 
       .gear-amount-input {
-        width: 1.875rem;
+        width: 2.3rem;
+        background-color: var(--cpr-hud-input-bg) !important;
+        border: 0.0625rem solid var(--cpr-hud-border-subtle) !important;
+        text-align: center !important;
       }
     }
   }
 
   .gear-data {
     text-align: left;
-    flex: 0 0 40%;
-    padding-left: 0.125rem;
+    flex: 1 1 28%;
+    min-width: 0;
+    padding-left: 0.3rem;
+    color: var(--cpr-text-hint);
+    font-size: 0.84rem;
   }
 
   .gear-actions {
+    flex: 0 0 7.4rem;
     text-align: end;
-    min-width: 7.188rem;
+    min-width: 7.4rem;
     padding-right: 0.438rem !important;
+
+    .fa-hand {
+      color: var(--cpr-hud-accent-primary);
+    }
+
+    .fa-suitcase {
+      color: var(--cpr-hud-accent-secondary);
+    }
 
     .fa-trash-can {
       color: var(--cpr-text-icon-highlight);
@@ -78,11 +169,24 @@
 
 .role-tab {
   width: 100%;
+  padding: 0.35rem;
 
   .role-tab-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+
     .role-item {
+      border: 0.0625rem solid var(--cpr-hud-border-subtle);
+      background-color: var(--cpr-hud-surface-1);
+
       .fa-trash-can {
         color: var(--cpr-text-icon-highlight);
+      }
+
+      .fa-diamond {
+        color: var(--cpr-hud-accent-primary);
+        margin-right: 0.3rem;
       }
 
       .role-name,
@@ -97,6 +201,22 @@
         flex: 0 0 5.625rem;
         text-align: center;
         padding-right: 0.313rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ability-input {
+        background-color: var(--cpr-hud-input-bg) !important;
+        border: 0.0625rem solid var(--cpr-hud-border-subtle) !important;
+        font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
+        font-weight: 700;
+        text-align: center !important;
+        max-width: 3.2rem;
+        margin: 0 auto;
+        height: 1.4rem !important;
+
+        &:focus {
+          border-color: var(--cpr-hud-accent-primary) !important;
+        }
       }
     }
   }
@@ -110,6 +230,7 @@
 @media (prefers-reduced-motion: reduce) {
   .items-list .sub-list,
   .items-list .item-name .toggle-installed-visibility i,
+  .skills-tab .skill-input,
   .zero-not-visible:not(:hover, :focus-within) {
     transition-duration: 0.01ms !important;
   }

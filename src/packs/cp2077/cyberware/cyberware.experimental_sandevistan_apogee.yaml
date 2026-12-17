@@ -1,0 +1,123 @@
+_id: 11L4yfVwFXOAu4q0
+_key: '!items!11L4yfVwFXOAu4q0'
+effects:
+  - _id: 5O5JzrySxbEWsyFq
+    _key: '!items.effects!11L4yfVwFXOAu4q0.5O5JzrySxbEWsyFq'
+    _stats:
+      compendiumSource: null
+      coreVersion: '14.361'
+      createdTime: null
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: null
+      modifiedTime: null
+      systemId: null
+      systemVersion: null
+    changes:
+      - key: bonuses.initiative
+        mode: 2
+        priority: null
+        value: '5'
+    description: ''
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            '0': combat
+          situational:
+            '0':
+              isSituational: true
+              onByDefault: true
+    img: systems/cyberpunk-red-core/icons/compendium/cyberware/sandevistan.svg
+    name: Experimental Sandevistan (Apogee)
+    origin: null
+    sort: 0
+    statuses: []
+    system: {}
+    tint: '#ffffff'
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/cyberware/sandevistan.svg
+name: Experimental Sandevistan (Apogee)
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ''
+  canIgnoreArmor: true
+  concealable:
+    concealable: false
+    isConcealed: false
+  core: false
+  critFailEffect: jammed
+  damage: 1d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>Military-Grade Borgware Speedware (2077 CEMK).</strong> Iconic
+      David Martinez / Militech Apogee prototype. +5 Initiative and bonus combat
+      speed burst at severe Humanity risk (requires Immunoblockers!).</p>
+  dvTable: ''
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  humanityLoss:
+    roll: 4d6
+    static: 14
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installLocation: hospital
+  installedItems:
+    allowed: false
+    allowedTypes:
+      - cyberware
+      - itemUpgrade
+    list: []
+    slots: 0
+    usedSlots: 0
+  isElectronic: true
+  isFoundational: false
+  isRanged: false
+  isWeapon: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 5000
+  providesHardening: false
+  revealed: true
+  rof: 1
+  size: 1
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 35
+  type: borgware
+  unarmedAutomaticCalculation: false
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Melee Weapon
+  weaponTechType: standard
+  weaponType: heavyMelee
+type: cyberware

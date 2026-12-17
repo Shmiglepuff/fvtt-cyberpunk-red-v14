@@ -3,7 +3,8 @@ import LOGGER from "../utils/cpr-logger.js";
 export default function preloadHandlebarsTemplates() {
   LOGGER.log("Calling Preload Handlebars");
   return foundry.applications.handlebars.loadTemplates([
-    // Actor: Character - Left Pane
+    // Actor: Character - Left Pane & HUD Topbar
+    `systems/${game.system.id}/templates/actor/character/cpr-hud-topbar.hbs`,
     `systems/${game.system.id}/templates/actor/character/cpr-left-pane.hbs`,
     `systems/${game.system.id}/templates/actor/character/left-pane/cpr-left-pane-info.hbs`,
     `systems/${game.system.id}/templates/actor/character/left-pane/cpr-left-pane-stats.hbs`,
@@ -34,6 +35,7 @@ export default function preloadHandlebarsTemplates() {
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-cyberware-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-drug-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-gear-content.hbs`,
+    `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-gear-slot.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-itemUpgrade-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-netarch-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-program-content.hbs`,
@@ -44,6 +46,7 @@ export default function preloadHandlebarsTemplates() {
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/cyberware/cpr-cyberware-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/cyberware/cpr-cyberware-foundational-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/cyberware/cpr-cyberware-optional-content.hbs`,
+    `systems/${game.system.id}/templates/actor/character/right-pane/tabs/cyberware/cpr-ripperdoc-zone.hbs`,
 
     // Actor: Character - Debug
     `systems/${game.system.id}/templates/actor/character/debug/cpr-item-debug.hbs`,
@@ -73,6 +76,7 @@ export default function preloadHandlebarsTemplates() {
     // Actor: Mixins: Netrunning
     `systems/${game.system.id}/templates/actor/mixin/netrunning/cpr-installedPrograms.hbs`,
     `systems/${game.system.id}/templates/actor/mixin/netrunning/cpr-netActions.hbs`,
+    `systems/${game.system.id}/templates/actor/mixin/netrunning/cpr-quickhacks2077.hbs`,
     `systems/${game.system.id}/templates/actor/mixin/netrunning/cpr-rezzedPrograms.hbs`,
 
     // Actor: Mook - Sheet

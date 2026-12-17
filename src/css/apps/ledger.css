@@ -16,23 +16,26 @@
   grid-template-rows: 5rem minmax(0, 1fr);
   grid-auto-columns: 1fr;
   grid-auto-rows: 1fr;
-  gap: 0.313rem;
+  gap: 0.35rem;
   grid-auto-flow: row;
   grid-template-areas:
     "ledger-info    ledger-edit"
     "ledger-history ledger-history";
   width: 100%;
   height: 100%;
-  padding: 0.313rem;
-  background-color: var(--cpr-background-border);
+  padding: 0.35rem;
+  background-color: var(--cpr-hud-surface-0);
 }
 
 .ledger-info {
   grid-area: ledger-info;
   display: grid;
-  padding: 0.313rem;
+  padding: 0.35rem 0.5rem;
   align-content: center;
-  background-color: var(--cpr-background-box);
+  background-color: var(--cpr-hud-surface-1);
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  border-left: 0.25rem solid var(--cpr-hud-accent-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .ledger-edit {
@@ -48,8 +51,9 @@
   height: auto;
   align-content: center;
   justify-content: right;
-  padding: 0.313rem;
-  background-color: var(--cpr-background-box);
+  padding: 0.35rem 0.5rem;
+  background-color: var(--cpr-hud-surface-1);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
 }
 
 .ledger-edit-reason {
@@ -97,7 +101,8 @@
   align-content: flex-start;
   min-height: 0;
   overflow-y: auto;
-  background-color: var(--cpr-background-box);
+  background-color: var(--cpr-hud-surface-1);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
 
   li:nth-child(even) {
     background-color: var(--cpr-background-row-even);

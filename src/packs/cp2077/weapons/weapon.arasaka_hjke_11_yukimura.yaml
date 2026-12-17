@@ -1,0 +1,73 @@
+_id: GSbobdNaaSy4iXIN
+_key: '!items!GSbobdNaaSy4iXIN'
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/SMG.svg
+name: Arasaka HJKE-11 Yukimura
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - medPistol
+    - heavyPistol
+  attackmod: 0
+  brand: Arasaka
+  canIgnoreArmor: false
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 3d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>Smart SMG (2077 CEMK).</strong> Concealable, automatic +1 Smart
+      Targeting bonus to Attack & Autofire (x3). Compatible with Improved Smart
+      Ammo (miss by <=5 rerolls at 14+1d10). Requires Personal Link or
+      Smartlink.</p>
+  dvTable: DV SMG
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 3
+    suppressiveFire: true
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list: []
+    slots: 3
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 30
+    value: 0
+  price:
+    market: 500
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 32
+  unarmedAutomaticCalculation: false
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Handgun
+  weaponTechType: smart
+  weaponType: smg
+type: weapon

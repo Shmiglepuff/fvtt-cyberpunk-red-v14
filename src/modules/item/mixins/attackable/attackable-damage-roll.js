@@ -1,6 +1,10 @@
 import * as CPRRolls from "../../../rolls/cpr-rolls.js";
 import CPRMod from "../../../rolls/cpr-modifiers.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
+import {
+  resolveWeaponTechType,
+  WEAPON_TECH_RULES,
+} from "../../../system/era-2077.js";
 
 /**
  * Damage roll construction and weapon/unarmed/ammo-override damage calculation
@@ -99,6 +103,7 @@ export function createDamageRoll(item, type, actor) {
     }
   }
 
+  const weaponTechType = resolveWeaponTechType(cprWeaponData);
   const weaponCrit = cprWeaponData.damageCrit ?? {};
   const ammoCrit = item._getLoadedAmmoProp("overrides")?.crit;
   const critConfig =
@@ -113,6 +118,11 @@ export function createDamageRoll(item, type, actor) {
           count: weaponCrit.count ?? 2,
           bonus: weaponCrit.bonus ?? 5,
         };
+  // Official CEMK 2077 Power Weapon rule: +5 bonus damage on Critical Injuries.
+  if (weaponTechType === "power" && (critConfig.count ?? 2) > 0) {
+    critConfig.bonus =
+      (critConfig.bonus ?? 5) + WEAPON_TECH_RULES.power.critBonusDelta;
+  }
   Hooks.callAll("cprDamageCrit", { item, actor, config: critConfig });
 
   const cprRoll = CPRRolls.CPRDamageRoll.create(
@@ -164,8 +174,21 @@ export function createDamageRoll(item, type, actor) {
     }
   }
 
-  cprRoll.rollCardExtraArgs.ignoreArmorPercent =
-    cprWeaponData.ignoreArmorPercent;
+  let effectiveIgnoreArmorPercent =
+    Number(cprWeaponData.ignoreArmorPercent) || 0;
+  // Official CEMK 2077 Tech Weapon Charged Shot: halves target personal armor SP & pierces thin cover.
+  if (weaponTechType === "tech" && type === CPRRolls.rollTypes.CHARGED) {
+    effectiveIgnoreArmorPercent = Math.max(
+      effectiveIgnoreArmorPercent,
+      WEAPON_TECH_RULES.tech.chargedIgnoreArmorPercent,
+    );
+    cprRoll.rollCardExtraArgs.cp2077Mode = "charged";
+  }
+  if (weaponTechType !== "standard") {
+    cprRoll.rollCardExtraArgs.weaponTechType = weaponTechType;
+  }
+
+  cprRoll.rollCardExtraArgs.ignoreArmorPercent = effectiveIgnoreArmorPercent;
   cprRoll.rollCardExtraArgs.ignoreBelowSP = cprWeaponData.ignoreBelowSP;
 
   let roleMods = [];

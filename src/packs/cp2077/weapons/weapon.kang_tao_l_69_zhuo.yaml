@@ -1,0 +1,70 @@
+_id: M1Mbq3OPlroVnrGC
+_key: '!items!M1Mbq3OPlroVnrGC'
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/Shotgun_excellent.svg
+name: Kang Tao L-69 Zhuo
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - shotgunShell
+  attackmod: 0
+  brand: Kang Tao
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 4d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>Smart Shotgun (2077 CEMK).</strong> Fires 8 guided micro-shells
+      per blast for 4d6 across a 6x6m cone with +1 Smart Targeting bonus.</p>
+  dvTable: DV Shotgun (Shell)
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list: []
+    slots: 3
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 32
+    value: 0
+  price:
+    market: 1000
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 32
+  unarmedAutomaticCalculation: false
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Shoulder Arms
+  weaponTechType: smart
+  weaponType: shotgun
+type: weapon

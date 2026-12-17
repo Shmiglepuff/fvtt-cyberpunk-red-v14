@@ -11,6 +11,12 @@ export default class AttackableSchema extends CPRSystemDataModel {
         blank: true,
         choices: Object.keys(CPR.weaponTypes),
       }),
+      weaponTechType: new fields.StringField({
+        required: false,
+        blank: false,
+        initial: "standard",
+        choices: Object.keys(CPR.weaponTechTypes),
+      }),
       weaponSkill: new fields.StringField({
         initial: "Handgun",
         // Write function for choices:

@@ -1,0 +1,420 @@
+/* ==========================================================================
+ * Cyberpunk 2077 (CEMK) Era HUD, Weapon Tech Badges, Neuroport Defense Strip,
+ * Quickhacking Deck & Styled Chat Cards
+ * ========================================================================== */
+
+.cpr-2077-era-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.08rem 0.42rem;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 0.0625rem solid var(--cpr-ripper-yellow-glow);
+  background: var(--cpr-ripper-yellow-soft);
+  color: var(--cpr-ripper-yellow);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.25rem),
+    calc(100% - 0.25rem) 100%,
+    0 100%
+  );
+}
+
+.cpr-2077-era-pill.is-2045 {
+  border-color: var(--cpr-ripper-red-glow);
+  background: var(--cpr-ripper-red-soft);
+  color: var(--cpr-ripper-red);
+}
+
+.cpr-2077-era-pill.is-neuroport {
+  border-color: var(--cpr-ripper-border-cyan);
+  background: var(--cpr-ripper-cyan-soft);
+  color: var(--cpr-ripper-cyan);
+}
+
+/* Weapon Tech Classification Badges (Power / Tech / Smart) */
+.cpr-2077-tech-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 0.35rem;
+  padding: 0.04rem 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.25rem),
+    calc(100% - 0.25rem) 100%,
+    0 100%
+  );
+}
+
+.cpr-2077-tech-badge.is-power {
+  background: var(--cpr-ripper-red-soft);
+  border: 0.0625rem solid var(--cpr-ripper-red-glow);
+  color: var(--cpr-ripper-red);
+}
+
+.cpr-2077-tech-badge.is-tech {
+  background: var(--cpr-ripper-cyan-soft);
+  border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+  color: var(--cpr-ripper-cyan);
+}
+
+.cpr-2077-tech-badge.is-smart {
+  background: var(--cpr-ripper-yellow-soft);
+  border: 0.0625rem solid var(--cpr-ripper-yellow-glow);
+  color: var(--cpr-ripper-yellow);
+}
+
+/* Meatspace Neuroport Defense Strip */
+.cpr-2077-neuroport-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.28rem 0.55rem;
+  margin-block-end: 0.35rem;
+  background: linear-gradient(
+    90deg,
+    var(--cpr-ripper-surface) 0%,
+    var(--cpr-ripper-surface-tile) 100%
+  );
+  border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+  border-inline-start: 0.1875rem solid var(--cpr-ripper-yellow);
+}
+
+.cpr-2077-neuroport-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+}
+
+.cpr-2077-neuroport-label {
+  font-weight: 700;
+  color: var(--cpr-ripper-text);
+}
+
+/* Netspace 2077 Quickhacking Deck */
+.cpr-2077-qh-panel {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  margin-block-end: 0.45rem;
+  background: linear-gradient(
+    145deg,
+    var(--cpr-ripper-void) 0%,
+    var(--cpr-ripper-surface) 100%
+  );
+  border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+  border-block-start: 0.125rem solid var(--cpr-ripper-yellow);
+}
+
+.cpr-2077-qh-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.cpr-2077-qh-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cpr-2077-qh-badge {
+  padding: 0.08rem 0.38rem;
+  background: var(--cpr-ripper-yellow);
+  color: var(--cpr-ripper-yellow-ink);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cpr-2077-qh-title {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cpr-ripper-text);
+}
+
+.cpr-2077-qh-telemetry {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cpr-2077-qh-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.4rem;
+  background: var(--cpr-ripper-surface-tile);
+  border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+  color: var(--cpr-ripper-cyan);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.cpr-2077-qh-stat.is-ice {
+  border-color: var(--cpr-ripper-yellow-glow);
+  color: var(--cpr-ripper-yellow);
+}
+
+.cpr-2077-qh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cpr-2077-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 1.75rem;
+  padding: 0.22rem 0.62rem;
+  border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+  background: var(--cpr-ripper-surface-tile);
+  color: var(--cpr-ripper-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cpr-2077-action-btn.is-jackin {
+  border-color: var(--cpr-ripper-yellow);
+  background: var(--cpr-ripper-yellow-soft);
+  color: var(--cpr-ripper-yellow);
+}
+
+.cpr-2077-action-btn.is-eject {
+  border-color: var(--cpr-ripper-border-cyan);
+  color: var(--cpr-ripper-cyan);
+}
+
+.cpr-2077-action-btn.is-compact {
+  min-block-size: 1.5rem;
+  padding: 0.14rem 0.5rem;
+  font-size: 0.68rem;
+}
+
+.cpr-2077-qh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.3rem;
+}
+
+.cpr-2077-qh-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-block-size: 1.875rem;
+  padding: 0.24rem 0.45rem;
+  background: var(--cpr-ripper-surface-tile);
+  border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+  color: var(--cpr-ripper-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cpr-2077-qh-btn.is-tier-simple {
+  border-inline-start: 0.1875rem solid var(--cpr-hud-accent-success);
+}
+
+.cpr-2077-qh-btn.is-tier-standard {
+  border-inline-start: 0.1875rem solid var(--cpr-ripper-cyan);
+}
+
+.cpr-2077-qh-btn.is-tier-difficult {
+  border-inline-start: 0.1875rem solid var(--cpr-inv-amber);
+}
+
+.cpr-2077-qh-btn.is-tier-advanced {
+  border-inline-start: 0.1875rem solid var(--cpr-inv-purple);
+}
+
+.cpr-2077-qh-btn.is-locked {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.cpr-2077-qh-icon {
+  color: var(--cpr-ripper-yellow);
+  flex: 0 0 auto;
+}
+
+.cpr-2077-qh-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-2077-qh-dv {
+  padding: 0.05rem 0.3rem;
+  background: var(--cpr-ripper-void);
+  border: 0.0625rem solid var(--cpr-ripper-bar-empty);
+  color: var(--cpr-ripper-text-muted);
+  font-size: 0.64rem;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+
+/* Ripperdoc Immunoblocker Quick Button */
+.cpr-ripper-side-btn.is-immuno {
+  margin-block-start: 0.28rem;
+  border-color: var(--cpr-inv-purple-glow);
+  color: var(--cpr-inv-purple);
+}
+
+/* Styled 2077 Quickhack / Neuroport / Immunoblocker Chat Cards */
+.cpr-2077-chat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  background: var(--cpr-ripper-surface);
+  border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+  border-inline-start: 0.1875rem solid var(--cpr-ripper-yellow);
+  color: var(--cpr-ripper-text);
+  font-size: 0.78rem;
+}
+
+.cpr-2077-chat-card.is-success {
+  border-inline-start-color: var(--cpr-hud-accent-success);
+}
+
+.cpr-2077-chat-card.is-fail {
+  border-inline-start-color: var(--cpr-ripper-red);
+}
+
+.cpr-2077-chat-card.is-immuno {
+  border-inline-start-color: var(--cpr-inv-purple);
+}
+
+.cpr-2077-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  color: var(--cpr-ripper-yellow);
+}
+
+.cpr-2077-chat-pill {
+  padding: 0.05rem 0.36rem;
+  background: var(--cpr-ripper-yellow-soft);
+  border: 0.0625rem solid var(--cpr-ripper-yellow-glow);
+  color: var(--cpr-ripper-yellow);
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cpr-2077-chat-pill.is-cyan {
+  background: var(--cpr-ripper-cyan-soft);
+  border-color: var(--cpr-ripper-border-cyan);
+  color: var(--cpr-ripper-cyan);
+}
+
+.cpr-2077-chat-roll {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.cpr-2077-chat-total {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--cpr-ripper-text);
+}
+
+.cpr-2077-chat-outcome {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cpr-2077-chat-outcome.is-success {
+  color: var(--cpr-hud-accent-success);
+}
+
+.cpr-2077-chat-outcome.is-fail {
+  color: var(--cpr-ripper-red);
+}
+
+.cpr-2077-chat-formula,
+.cpr-2077-chat-meta {
+  font-size: 0.7rem;
+  color: var(--cpr-ripper-text-muted);
+}
+
+.cpr-2077-chat-warn {
+  font-size: 0.72rem;
+  color: var(--cpr-inv-amber);
+}
+
+.cpr-2077-chat-effect {
+  padding: 0.3rem 0.42rem;
+  background: var(--cpr-ripper-void);
+  border: 0.0625rem solid var(--cpr-ripper-bar-empty);
+  color: var(--cpr-ripper-text);
+  line-height: 1.38;
+}
+
+.cpr-2077-chat-dmg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-block-start: 0.25rem;
+  border-block-start: 0.0625rem solid var(--cpr-ripper-border-cyan);
+}
+
+.cpr-2077-chat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.52rem;
+  background: var(--cpr-ripper-red-soft);
+  border: 0.0625rem solid var(--cpr-ripper-red);
+  color: var(--cpr-ripper-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .cpr-2077-action-btn:hover,
+  .cpr-2077-qh-btn:hover {
+    border-color: var(--cpr-ripper-yellow);
+    background: var(--cpr-ripper-yellow-soft);
+  }
+
+  .cpr-2077-chat-btn:hover {
+    background: var(--cpr-ripper-red);
+  }
+}

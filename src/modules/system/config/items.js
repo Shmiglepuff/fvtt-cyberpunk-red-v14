@@ -20,6 +20,13 @@ CPR.weaponTypes = {
   vHeavyPistol: "CPR.global.weaponType.veryHeavyPistol",
 };
 
+CPR.weaponTechTypes = {
+  standard: "CPR.global.weaponTechType.standard",
+  power: "CPR.global.weaponTechType.power",
+  tech: "CPR.global.weaponTechType.tech",
+  smart: "CPR.global.weaponTechType.smart",
+};
+
 // Sorted A-Z, with custom at the end
 CPR.ammoVarieties = {
   arrow: "CPR.global.ammo.variety.arrow",

@@ -63,6 +63,13 @@ CPR.browserFilters = {
       choices: "weaponTypes",
       label: "CPR.browser.filter.type",
     },
+    {
+      id: "weaponTechType",
+      type: "set",
+      field: "system.weaponTechType",
+      choices: "weaponTechTypes",
+      label: "CPR.browser.filter.weaponTechType",
+    },
     ...CPR.browserWeaponStatFilters,
     {
       id: "hands",

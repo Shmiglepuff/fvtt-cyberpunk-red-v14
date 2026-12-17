@@ -118,6 +118,15 @@ export default function registerComparisonMathHelpers() {
     }
   });
 
+  Handlebars.registerHelper("cprPercent", (value, max) => {
+    const numVal = Number(value);
+    const numMax = Number(max);
+    if (!Number.isFinite(numVal) || !Number.isFinite(numMax) || numMax <= 0) {
+      return 0;
+    }
+    return Math.max(0, Math.min(100, Math.round((numVal / numMax) * 100)));
+  });
+
   Handlebars.registerHelper(
     "cprSheetContentFilter",
     (filterValue, applyToText) => {

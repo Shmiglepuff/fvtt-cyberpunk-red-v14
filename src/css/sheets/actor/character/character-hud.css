@@ -1,0 +1,1080 @@
+/*
+ * Cyberpunk 2077 Breached Netrunner Port HUD components:
+ * Intrusion header strip, Breach Protocol hex buffer, atmospheric CRT/scanline FX,
+ * biometric portrait scanner, segmented neon gauges, and quick filter toolbars.
+ */
+
+@keyframes cpr-breach-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0.45rem var(--cpr-hud-glow-red);
+  }
+
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 0.15rem var(--cpr-hud-glow-red);
+  }
+}
+
+@keyframes cpr-portrait-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.75;
+  }
+
+  85% {
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translateY(600%);
+    opacity: 0;
+  }
+}
+
+/* ApplicationV2 Window Frame — Breached Netrunner Terminal Chrome */
+.application.cpr {
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  box-shadow:
+    var(--cpr-hud-card-shadow),
+    0 0 1.4rem var(--cpr-hud-aura-cyan),
+    inset 0 0 0.75rem var(--cpr-hud-aura-red);
+
+  .window-header {
+    background-color: var(--cpr-hud-surface-void);
+    background-image: linear-gradient(
+      90deg,
+      var(--cpr-hud-aura-red) 0%,
+      transparent 38%,
+      transparent 70%,
+      var(--cpr-hud-aura-cyan) 100%
+    );
+    border-top: 0.1563rem solid var(--cpr-hud-accent-primary);
+    border-bottom: 0.0625rem solid var(--cpr-hud-border-strong);
+
+    .window-title {
+      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cpr-text-header);
+      text-shadow:
+        -0.0625rem 0 var(--cpr-hud-glitch-cyan),
+        0.0625rem 0 var(--cpr-hud-glitch-red);
+    }
+  }
+}
+
+/* Stacked Two-Row Breached Port Header */
+.cpr-hud-header {
+  grid-area: hud-topbar;
+  display: flex;
+  flex-direction: column;
+  margin: 0 -0.375rem;
+  border-bottom: 0.0625rem solid var(--cpr-hud-border-strong);
+  box-shadow: 0 0.25rem 0.9rem var(--cpr-hud-aura-cyan);
+}
+
+/* Row 1: Breached Netrunner Port Intrusion Strip */
+.cpr-hud-breach-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.18rem 0.55rem;
+  min-height: 1.55rem;
+  background-color: var(--cpr-hud-surface-void);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 0.45rem,
+      var(--cpr-hud-grid-line) 0.45rem,
+      var(--cpr-hud-grid-line) 0.65rem
+    ),
+    linear-gradient(
+      90deg,
+      var(--cpr-hud-aura-red) 0%,
+      transparent 40%,
+      var(--cpr-hud-aura-cyan) 100%
+    );
+  border-bottom: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-left: 0.25rem solid var(--cpr-hud-accent-danger);
+
+  &.is-danger {
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0,
+        transparent 0.4rem,
+        var(--cpr-hud-hazard-red) 0.4rem,
+        var(--cpr-hud-hazard-red) 0.6rem
+      ),
+      linear-gradient(
+        90deg,
+        var(--cpr-hud-accent-danger-soft) 0%,
+        transparent 65%
+      );
+  }
+}
+
+.cpr-hud-breach-left,
+.cpr-hud-breach-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.cpr-hud-breach-dot {
+  width: 0.44rem;
+  height: 0.44rem;
+  background-color: var(--cpr-hud-accent-danger);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: cpr-breach-pulse 1.8s ease-in-out infinite;
+}
+
+.cpr-hud-breach-title {
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cpr-hud-topbar-muted);
+}
+
+.cpr-hud-breach-port {
+  color: var(--cpr-hud-accent-secondary);
+  margin-left: 0.2rem;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 0.45rem var(--cpr-hud-glow-cyan);
+}
+
+.cpr-hud-breach-root {
+  padding: 0.04rem 0.38rem;
+  background-color: var(--cpr-hud-surface-void);
+  border: 0.0625rem solid var(--cpr-hud-accent-danger);
+  color: var(--cpr-hud-accent-danger);
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0.4rem var(--cpr-hud-glow-red);
+}
+
+/* Cyberpunk 2077 Breach Protocol Hex Daemon Buffer (1C BD E9 55 7A) */
+.cpr-hud-hex-buffer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.06rem 0.25rem;
+  background-color: var(--cpr-hud-badge-bg);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+}
+
+.cpr-hud-hex-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.05rem;
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  color: var(--cpr-hud-topbar-muted);
+
+  &.is-cyan {
+    color: var(--cpr-hud-accent-secondary);
+    border-color: var(--cpr-hud-border-strong);
+    background-color: var(--cpr-hud-accent-secondary-soft);
+    text-shadow: 0 0 0.35rem var(--cpr-hud-glow-cyan);
+  }
+
+  &.is-success {
+    color: var(--cpr-hud-accent-success);
+    border-color: var(--cpr-hud-accent-success);
+    background-color: var(--cpr-hud-accent-success-soft);
+  }
+
+  &.is-yellow {
+    color: var(--cpr-hud-accent-primary-ink);
+    border-color: var(--cpr-hud-accent-primary);
+    background-color: var(--cpr-hud-accent-primary);
+  }
+
+  &.is-warn {
+    color: var(--cpr-hud-accent-warn);
+    border-color: var(--cpr-hud-accent-warn);
+    background-color: var(--cpr-hud-accent-warn-soft);
+  }
+
+  &.is-danger {
+    color: var(--cpr-color-white);
+    border-color: var(--cpr-hud-accent-danger);
+    background-color: var(--cpr-hud-accent-danger);
+    box-shadow: 0 0 0.45rem var(--cpr-hud-glow-red);
+  }
+
+  &.is-dim {
+    opacity: 0.45;
+  }
+}
+
+.cpr-hud-breach-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.04rem 0.45rem;
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  color: var(--cpr-hud-accent-secondary);
+  background-color: var(--cpr-hud-accent-secondary-soft);
+
+  &.is-warn {
+    border-color: var(--cpr-hud-accent-warn);
+    color: var(--cpr-hud-accent-warn);
+    background-color: var(--cpr-hud-accent-warn-soft);
+  }
+
+  &.is-danger {
+    border-color: var(--cpr-hud-accent-danger);
+    color: var(--cpr-color-white);
+    background-color: var(--cpr-hud-accent-danger);
+    box-shadow: 0 0 0.55rem var(--cpr-hud-glow-red);
+  }
+}
+
+.actor-sheet .cpr-hud-fx-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.25rem;
+  padding: 0 0.38rem;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-radius: 0;
+  background-color: var(--cpr-hud-topbar-btn-bg);
+  color: var(--cpr-hud-topbar-muted);
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    color 120ms ease,
+    background-color 120ms ease;
+
+  &.is-active {
+    border-color: var(--cpr-hud-accent-secondary);
+    color: var(--cpr-hud-accent-secondary);
+    background-color: var(--cpr-hud-accent-secondary-soft);
+  }
+
+  &:hover {
+    border-color: var(--cpr-hud-accent-primary);
+    color: var(--cpr-hud-accent-primary);
+  }
+}
+
+/* Row 2: Tactical Telemetry & Quick Actions Ribbon */
+.cpr-hud-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.24rem 0.55rem;
+  background-color: var(--cpr-hud-surface-void);
+  border-left: 0.25rem solid var(--cpr-hud-accent-primary);
+  min-height: 2.1rem;
+  overflow: hidden;
+}
+
+.cpr-hud-topbar-left,
+.cpr-hud-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.cpr-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.16rem 0.45rem;
+  background-color: var(--cpr-hud-badge-bg);
+  border: 0.0625rem solid var(--cpr-hud-badge-border);
+  color: var(--cpr-hud-topbar-text);
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  clip-path: polygon(
+    0.3rem 0,
+    100% 0,
+    100% calc(100% - 0.3rem),
+    calc(100% - 0.3rem) 100%,
+    0 100%,
+    0 0.3rem
+  );
+
+  i {
+    font-size: 0.72rem;
+    color: var(--cpr-hud-accent-secondary);
+  }
+}
+
+.cpr-hud-chip-label {
+  opacity: 0.78;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.cpr-hud-chip-value {
+  font-weight: 700;
+}
+
+.cpr-hud-chip-sep {
+  opacity: 0.45;
+}
+
+.cpr-hud-status-chip {
+  &.is-healthy {
+    border-color: var(--cpr-hud-accent-success);
+
+    i {
+      color: var(--cpr-hud-accent-success);
+    }
+  }
+
+  &.is-light {
+    border-color: var(--cpr-hud-accent-primary);
+
+    i {
+      color: var(--cpr-hud-accent-primary);
+    }
+  }
+
+  &.is-serious {
+    border-color: var(--cpr-hud-accent-warn);
+    background-color: var(--cpr-hud-accent-warn-soft);
+
+    i {
+      color: var(--cpr-hud-accent-warn);
+    }
+  }
+
+  &.is-mortal {
+    border-color: var(--cpr-hud-accent-danger);
+    background-color: var(--cpr-hud-accent-danger-soft);
+    box-shadow: 0 0 0.6rem var(--cpr-hud-glow-red);
+
+    i {
+      color: var(--cpr-hud-accent-danger);
+    }
+  }
+}
+
+.cpr-hud-penalty-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.02rem 0.3rem;
+  background-color: var(--cpr-hud-accent-danger);
+  color: var(--cpr-color-white);
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cpr-hud-supp-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.02rem 0.3rem;
+  background-color: var(--cpr-hud-accent-secondary);
+  color: var(--cpr-hud-accent-primary-ink);
+  font-weight: 700;
+  font-size: 0.63rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cpr-hud-armor-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+
+  &.is-ablated .cpr-hud-chip-value {
+    color: var(--cpr-hud-accent-warn);
+  }
+
+  &.is-broken .cpr-hud-chip-value {
+    color: var(--cpr-hud-accent-danger);
+  }
+}
+
+/* Quick HUD Action Controls (HP +/- , LUCK Burn/Restore, Initiative, Theme) */
+.cpr-hud-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.1rem;
+  background-color: var(--cpr-hud-badge-bg);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+}
+
+.cpr-hud-group-tag {
+  padding: 0 0.28rem;
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cpr-hud-topbar-muted);
+}
+
+.actor-sheet .cpr-hud-micro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 1.55rem;
+  height: 1.38rem;
+  padding: 0 0.26rem;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-radius: 0;
+  background-color: var(--cpr-hud-topbar-btn-bg);
+  color: var(--cpr-hud-topbar-text);
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+
+  &:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--cpr-hud-accent-secondary);
+    outline-offset: 0.0625rem;
+  }
+
+  &.is-danger:hover:not(:disabled) {
+    background-color: var(--cpr-hud-accent-danger);
+    border-color: var(--cpr-hud-accent-danger);
+    color: var(--cpr-color-white);
+    box-shadow: 0 0 0.5rem var(--cpr-hud-glow-red);
+  }
+
+  &.is-success:hover:not(:disabled) {
+    background-color: var(--cpr-hud-accent-success);
+    border-color: var(--cpr-hud-accent-success);
+    color: var(--cpr-hud-accent-primary-ink);
+  }
+
+  &.is-warn:hover:not(:disabled) {
+    background-color: var(--cpr-hud-accent-primary);
+    border-color: var(--cpr-hud-accent-primary);
+    color: var(--cpr-hud-accent-primary-ink);
+  }
+
+  &.is-cyan:hover:not(:disabled) {
+    background-color: var(--cpr-hud-accent-secondary);
+    border-color: var(--cpr-hud-accent-secondary);
+    color: var(--cpr-hud-accent-primary-ink);
+  }
+}
+
+.actor-sheet .cpr-hud-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.62rem;
+  padding: 0 0.65rem;
+  border: 0.0625rem solid var(--cpr-hud-accent-primary);
+  border-radius: 0;
+  background-color: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-ink);
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.38rem),
+    calc(100% - 0.38rem) 100%,
+    0 100%
+  );
+  box-shadow: 0 0 0.55rem var(--cpr-hud-glow-yellow);
+  transition:
+    box-shadow 140ms ease,
+    filter 140ms ease,
+    transform 100ms ease;
+
+  &:hover {
+    filter: brightness(1.07);
+    box-shadow:
+      0 0 0.85rem var(--cpr-hud-glow-yellow),
+      -0.125rem 0 0.45rem var(--cpr-hud-glitch-cyan),
+      0.125rem 0 0.45rem var(--cpr-hud-glitch-red);
+  }
+
+  &:active {
+    transform: translateY(0.0625rem);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--cpr-hud-accent-secondary);
+    outline-offset: 0.0625rem;
+  }
+}
+
+.actor-sheet .cpr-hud-icon-btn,
+.actor-sheet .cpr-hud-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-radius: 0;
+  background-color: var(--cpr-hud-topbar-btn-bg);
+  color: var(--cpr-hud-accent-secondary);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+
+  &:hover {
+    border-color: var(--cpr-hud-accent-primary);
+    background-color: var(--cpr-hud-accent-secondary-soft);
+    color: var(--cpr-hud-accent-primary);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--cpr-hud-accent-secondary);
+    outline-offset: 0.0625rem;
+  }
+}
+
+.actor-sheet .cpr-hud-tool-btn {
+  width: 1.6rem;
+  height: 1.5rem;
+}
+
+/* Portrait Biometric Laser Scanner & Live LINK Badge */
+.cpr-hud-portrait-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 0.18rem,
+    var(--cpr-hud-scanline) 0.18rem,
+    var(--cpr-hud-scanline) 0.24rem
+  );
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 16%;
+    background-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--cpr-hud-glow-cyan) 75%,
+      var(--cpr-hud-accent-secondary) 100%
+    );
+    opacity: 0.45;
+    animation: cpr-portrait-sweep 4.8s linear infinite;
+  }
+}
+
+.cpr-hud-portrait-tag {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.05rem 0.32rem;
+  background-color: var(--cpr-hud-surface-void);
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  color: var(--cpr-hud-accent-secondary);
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  pointer-events: none;
+}
+
+.cpr-hud-portrait-dot {
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background-color: var(--cpr-hud-accent-danger);
+  animation: cpr-breach-pulse 1.5s ease-in-out infinite;
+}
+
+/* FX-Off Mode: Calm high-clarity sheet without CRT scanlines or pulse animations */
+.actor-sheet.cpr-fx-off {
+  .cpr-hud-portrait-scan,
+  .cpr-hud-breach-dot,
+  .cpr-hud-portrait-dot {
+    animation: none;
+  }
+
+  .cpr-hud-portrait-scan {
+    display: none;
+  }
+}
+
+/* Segmented Neon Cyberpunk 2077 Vital & Resource Gauges */
+.cpr-hud-meter {
+  position: relative;
+  width: 100%;
+  height: 0.38rem;
+  background-color: var(--cpr-hud-bar-track);
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 0.44rem,
+      var(--cpr-hud-surface-void) 0.44rem,
+      var(--cpr-hud-surface-void) 0.53rem
+    );
+    opacity: 0.6;
+  }
+}
+
+.cpr-hud-meter-fill {
+  position: relative;
+  display: block;
+  height: 100%;
+  background-color: var(--cpr-hud-accent-secondary);
+  transition:
+    width 220ms ease-out,
+    background-color 180ms ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 0.14rem;
+    background-color: var(--cpr-hud-meter-tip);
+    opacity: 0.85;
+  }
+}
+
+.cpr-hud-meter-hp {
+  grid-area: actor-details-hp-bar;
+
+  &.is-healthy .cpr-hud-meter-fill,
+  &.is-notWounded .cpr-hud-meter-fill {
+    background-image: linear-gradient(
+      90deg,
+      var(--cpr-hud-accent-secondary) 0%,
+      var(--cpr-hud-accent-success) 100%
+    );
+    box-shadow: 0 0 0.55rem var(--cpr-hud-glow-cyan);
+  }
+
+  &.is-light .cpr-hud-meter-fill,
+  &.is-lightlyWounded .cpr-hud-meter-fill {
+    background-image: linear-gradient(
+      90deg,
+      var(--cpr-hud-accent-warn) 0%,
+      var(--cpr-hud-accent-primary) 100%
+    );
+    box-shadow: 0 0 0.5rem var(--cpr-hud-glow-yellow);
+  }
+
+  &.is-serious .cpr-hud-meter-fill,
+  &.is-seriouslyWounded .cpr-hud-meter-fill {
+    background-image: linear-gradient(
+      90deg,
+      var(--cpr-hud-accent-danger) 0%,
+      var(--cpr-hud-accent-warn) 100%
+    );
+    box-shadow: 0 0 0.55rem var(--cpr-hud-glow-red);
+  }
+
+  &.is-mortal .cpr-hud-meter-fill,
+  &.is-mortallyWounded .cpr-hud-meter-fill {
+    background-color: var(--cpr-hud-accent-danger);
+    box-shadow: 0 0 0.65rem var(--cpr-hud-glow-red);
+  }
+}
+
+.cpr-hud-meter-humanity {
+  grid-area: actor-details-humanity-bar;
+
+  &.is-stable .cpr-hud-meter-fill {
+    background-image: linear-gradient(
+      90deg,
+      var(--cpr-background-border) 0%,
+      var(--cpr-hud-accent-secondary) 100%
+    );
+    box-shadow: 0 0 0.55rem var(--cpr-hud-glow-cyan);
+  }
+
+  &.is-warning .cpr-hud-meter-fill {
+    background-image: linear-gradient(
+      90deg,
+      var(--cpr-hud-accent-warn) 0%,
+      var(--cpr-hud-accent-primary) 100%
+    );
+  }
+
+  &.is-critical .cpr-hud-meter-fill {
+    background-color: var(--cpr-hud-accent-danger);
+    box-shadow: 0 0 0.65rem var(--cpr-hud-glow-red);
+  }
+}
+
+/* Micro resource bar under LUCK & EMP stats */
+.cpr-hud-stat-meter {
+  width: 100%;
+  height: 0.1875rem;
+  background-color: var(--cpr-hud-bar-track);
+  overflow: hidden;
+  margin-top: 0.0625rem;
+}
+
+.cpr-hud-stat-meter-fill {
+  display: block;
+  height: 100%;
+  background-color: var(--cpr-hud-accent-secondary);
+  box-shadow: 0 0 0.35rem var(--cpr-hud-glow-cyan);
+  transition: width 200ms ease-out;
+}
+
+.actor-stats-stat[data-stat="luck"] .cpr-hud-stat-meter-fill {
+  background-color: var(--cpr-hud-accent-primary);
+  box-shadow: 0 0 0.35rem var(--cpr-hud-glow-yellow);
+}
+
+/* Quick Filter Toolbars inside Skills & Gear tabs */
+.cpr-hud-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem 0.45rem;
+  background-color: var(--cpr-hud-surface-void);
+  background-image: linear-gradient(
+    90deg,
+    var(--cpr-hud-aura-cyan) 0%,
+    transparent 55%
+  );
+  border-bottom: 0.0625rem solid var(--cpr-hud-border-strong);
+}
+
+.cpr-hud-filter-group,
+.cpr-hud-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  flex-wrap: nowrap;
+}
+
+.actor-sheet .cpr-hud-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  height: 1.48rem;
+  padding: 0 0.5rem;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-radius: 0;
+  background-color: var(--cpr-hud-topbar-btn-bg);
+  color: var(--cpr-hud-topbar-muted);
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(
+    0.25rem 0,
+    100% 0,
+    100% calc(100% - 0.25rem),
+    calc(100% - 0.25rem) 100%,
+    0 100%,
+    0 0.25rem
+  );
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+
+  &:hover:not(.is-active) {
+    border-color: var(--cpr-hud-accent-secondary);
+    color: var(--cpr-hud-topbar-text);
+    background-color: var(--cpr-hud-accent-secondary-soft);
+  }
+
+  &.is-active {
+    background-color: var(--cpr-hud-accent-primary);
+    border-color: var(--cpr-hud-accent-primary);
+    color: var(--cpr-hud-accent-primary-ink);
+    font-weight: 700;
+    box-shadow: 0 0 0.45rem var(--cpr-hud-glow-yellow);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--cpr-hud-accent-secondary);
+    outline-offset: 0.0625rem;
+  }
+}
+
+.cpr-hud-toolbar-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.14rem 0.5rem;
+  background-color: var(--cpr-hud-badge-bg);
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  color: var(--cpr-hud-accent-primary);
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cpr-hud-filtered-out,
+.cpr-hud-section-empty {
+  display: none !important;
+}
+
+/* Ripperdoc Cyberware Telemetry Banner */
+.cpr-hud-cyber-banner {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  background-color: var(--cpr-hud-surface-void);
+  background-image: linear-gradient(
+    90deg,
+    var(--cpr-hud-aura-cyan) 0%,
+    transparent 60%,
+    var(--cpr-hud-aura-red) 100%
+  );
+  border-bottom: 0.0625rem solid var(--cpr-hud-border-strong);
+  border-left: 0.25rem solid var(--cpr-hud-accent-secondary);
+
+  &.is-critical {
+    border-left-color: var(--cpr-hud-accent-danger);
+    box-shadow: inset 0 0 1.4rem var(--cpr-hud-accent-danger-soft);
+  }
+}
+
+.cpr-hud-cyber-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  padding-right: 0.65rem;
+  border-right: 0.0625rem solid var(--cpr-hud-border-subtle);
+}
+
+.cpr-hud-cyber-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cpr-hud-topbar-muted);
+
+  i {
+    color: var(--cpr-hud-accent-secondary);
+  }
+}
+
+.cpr-hud-cyber-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cpr-hud-topbar-text);
+
+  &.is-warn {
+    color: var(--cpr-hud-accent-primary);
+  }
+}
+
+.cpr-hud-cyber-meter-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.cpr-hud-cyber-meter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+/* Weapon Ammo & Armor SP Segmented Neon Micro-Gauges */
+.cpr-hud-ammo-bar,
+.cpr-hud-armor-bar {
+  position: relative;
+  display: block;
+  height: 0.3rem;
+  background-color: var(--cpr-ripper-void);
+  border: 0.0625rem solid var(--cpr-ripper-bar-empty);
+  overflow: hidden;
+  border-radius: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 0.3rem,
+      var(--cpr-ripper-void) 0.3rem,
+      var(--cpr-ripper-void) 0.38rem
+    );
+  }
+}
+
+.cpr-hud-ammo-bar {
+  flex: 1 1 3.8rem;
+  max-width: 6.2rem;
+  margin-left: 0.42rem;
+}
+
+.cpr-hud-ammo-bar-fill {
+  display: block;
+  height: 100%;
+  background-color: var(--cpr-ripper-cyan);
+  box-shadow: 0 0 0.4rem var(--cpr-ripper-cyan-glow);
+  transition: width 180ms ease-out;
+}
+
+.weapon-ammo.is-empty {
+  color: var(--cpr-ripper-red);
+
+  .cpr-hud-ammo-bar-fill {
+    background-color: var(--cpr-ripper-red);
+  }
+}
+
+.cpr-hud-armor-bar {
+  width: 100%;
+  margin-top: 0.1rem;
+}
+
+.cpr-hud-armor-bar-fill {
+  display: block;
+  height: 100%;
+  background-color: var(--cpr-ripper-cyan);
+  box-shadow: 0 0 0.35rem var(--cpr-ripper-cyan-glow);
+  transition: width 180ms ease-out;
+}
+
+.is-ablated .cpr-hud-armor-bar-fill {
+  background-color: var(--cpr-ripper-yellow);
+  box-shadow: 0 0 0.35rem var(--cpr-ripper-yellow-glow);
+}
+
+/* Accessibility: Reduced motion & Forced Colors Mode */
+@media (prefers-reduced-motion: reduce) {
+  .cpr-hud-breach-dot,
+  .cpr-hud-portrait-dot,
+  .cpr-hud-portrait-scan::after {
+    animation: none !important;
+  }
+
+  .actor-sheet .cpr-hud-micro-btn,
+  .actor-sheet .cpr-hud-action-btn,
+  .actor-sheet .cpr-hud-icon-btn,
+  .actor-sheet .cpr-hud-tool-btn,
+  .actor-sheet .cpr-hud-filter-pill,
+  .actor-sheet .cpr-hud-fx-toggle,
+  .cpr-hud-meter-fill,
+  .cpr-hud-stat-meter-fill,
+  .cpr-hud-ammo-bar-fill,
+  .cpr-hud-armor-bar-fill {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .cpr-hud-breach-bar,
+  .cpr-hud-topbar,
+  .cpr-hud-chip,
+  .cpr-hud-hex-node,
+  .actor-sheet .cpr-hud-action-btn,
+  .actor-sheet .cpr-hud-filter-pill,
+  .cpr-hud-meter {
+    border: 0.0625rem solid CanvasText;
+  }
+
+  .cpr-hud-meter-fill,
+  .cpr-hud-stat-meter-fill,
+  .cpr-hud-ammo-bar-fill,
+  .cpr-hud-armor-bar-fill {
+    background: Highlight;
+  }
+}

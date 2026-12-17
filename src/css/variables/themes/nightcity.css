@@ -1,0 +1,172 @@
+/*
+ * Night City 2077 (High-Volt HUD) theme — inspired by Cyberpunk 2077's
+ * holographic Night City map & in-game Kiroshi interface:
+ * deep midnight indigo void, electric yellow chamfered plates,
+ * luminous turquoise-cyan wireframes, and tactical crimson tags.
+ */
+html[data-cpr-theme="nightcity"] {
+  --cpr-color-scheme: dark;
+
+  /* Night City 2077 Core Palette */
+  --cpr-nc-void: #050911;
+  --cpr-nc-chassis: #080e1a;
+  --cpr-nc-panel: #0d1626;
+  --cpr-nc-elevated: #132138;
+  --cpr-nc-hover: #1a2f4d;
+  --cpr-nc-input: #0f1b2e;
+  --cpr-nc-yellow: #fcee0a;
+  --cpr-nc-yellow-ink: #060a12;
+  --cpr-nc-cyan: #24f7e4;
+  --cpr-nc-cyan-dim: #00b8c9;
+  --cpr-nc-teal: #34ffe5;
+  --cpr-nc-red: #ff2844;
+  --cpr-nc-green: #22f5a8;
+  --cpr-nc-amber: #ffbe0b;
+  --cpr-nc-text-main: #f0f7ff;
+  --cpr-nc-text-muted: #9eb9d6;
+  --cpr-nc-text-placeholder: #88a4c2;
+
+  /* Backgrounds */
+  --cpr-background-border: var(--cpr-nc-cyan-dim);
+  --cpr-background-box: var(--cpr-nc-panel);
+  --cpr-background-chat-border: #1d5d73;
+  --cpr-background-chat-card-block-before: #13243b;
+  --cpr-background-chat-card-block: #008b9e;
+  --cpr-background-chat-card: #0b1322;
+  --cpr-background-code: #132338;
+  --cpr-background-content-link: #132338;
+  --cpr-background-cyberdeck-section-header: #082e3d;
+  --cpr-background-dialog-border: var(--cpr-nc-yellow);
+  --cpr-background-dialog-hr-gradient-end: transparent;
+  --cpr-background-dialog-hr-gradient-middle: var(--cpr-nc-yellow);
+  --cpr-background-dialog-hr-gradient-start: transparent;
+  --cpr-background-dialog-selected: #173a59;
+  --cpr-background-editor-button-active: #173a59;
+  --cpr-background-editor-button-hover: #14304a;
+  --cpr-background-editor-button-selected: #1c4466;
+  --cpr-background-editor-button: #1d324d;
+  --cpr-background-editor-header: var(--cpr-nc-void);
+  --cpr-background-foundry-hover: #143854;
+  --cpr-background-foundry-input: var(--cpr-nc-input);
+  --cpr-background-header: var(--cpr-nc-void);
+  --cpr-background-journal-blockquote: #122238;
+  --cpr-background-pill: #07111f;
+  --cpr-background-row-even: var(--cpr-nc-elevated);
+  --cpr-background-row-odd: #0b1423;
+  --cpr-background-tab-active: var(--cpr-nc-yellow);
+  --cpr-background-tab-inactive: #0a1424;
+  --cpr-background-tab-underlay: #0d3a4a;
+  --cpr-background-toggle-checked: var(--cpr-nc-yellow);
+  --cpr-background-window: var(--cpr-nc-chassis);
+
+  /* UI Colors */
+  --cpr-checkbox-disabled-color: #7d96b3;
+  --cpr-checkbox-unchecked-color: #96b0cc;
+  --cpr-pause-highlight1: var(--cpr-nc-cyan);
+  --cpr-pause-highlight2: var(--cpr-nc-yellow);
+  --cpr-pause-text: var(--cpr-nc-text-main);
+
+  /* Chips */
+  --cpr-chip-blue: #38b6ff;
+  --cpr-chip-gray: var(--cpr-chip-grey);
+  --cpr-chip-green: #22f0a8;
+  --cpr-chip-grey: #6e85a1;
+  --cpr-chip-pink: #ff4fa3;
+  --cpr-chip-red: #ff2844;
+  --cpr-chip-yellow: #fcee0a;
+
+  /* Text Colors */
+  --cpr-text-chat-failure: #ff4d67;
+  --cpr-text-chat-normal: var(--cpr-nc-text-main);
+  --cpr-text-chat-success: var(--cpr-nc-green);
+  --cpr-text-content-link-icon: var(--cpr-nc-cyan);
+  --cpr-text-dir-list: var(--cpr-nc-text-main);
+  --cpr-text-editor-button: var(--cpr-nc-text-main);
+  --cpr-text-editor-header: var(--cpr-nc-text-main);
+  --cpr-text-foundry-hint: var(--cpr-nc-text-muted);
+  --cpr-text-foundry-hover: var(--cpr-nc-yellow);
+  --cpr-text-foundry-input: var(--cpr-nc-text-main);
+  --cpr-text-header-arrow: var(--cpr-nc-yellow);
+  --cpr-text-header-line-box: var(--cpr-nc-cyan);
+  --cpr-text-header-line: var(--cpr-nc-yellow);
+  --cpr-text-header: var(--cpr-nc-text-main);
+  --cpr-text-highlight: var(--cpr-nc-red);
+  --cpr-text-hint: var(--cpr-nc-text-muted);
+  --cpr-text-icon-dimmed: #6c85a3;
+  --cpr-text-icon-highlight: var(--cpr-nc-red);
+  --cpr-text-icon-normal: #c4dcf7;
+  --cpr-text-mook-header: var(--cpr-nc-yellow);
+  --cpr-text-mook-name: var(--cpr-nc-yellow-ink);
+  --cpr-text-mook-normal: var(--cpr-nc-text-main);
+  --cpr-text-normal: var(--cpr-nc-text-main);
+  --cpr-text-placeholder: var(--cpr-nc-text-placeholder);
+  --cpr-text-pill: var(--cpr-nc-teal);
+  --cpr-text-tab-highlight: var(--cpr-nc-cyan);
+  --cpr-text-tab-normal: var(--cpr-nc-text-main);
+  --cpr-text-window: var(--cpr-nc-text-main);
+
+  /* Override Foundry defaults */
+  --color-border-light-1: #1d5d73;
+  --color-border-light-primary: #1d5d73;
+  --color-shadow-primary: var(--cpr-nc-yellow);
+
+  /* Icon Colors */
+  --cpr-icon-actor-image-overlay-border: var(--cpr-nc-void);
+  --cpr-icon-actor-image-overlay: var(--cpr-nc-yellow);
+
+  /* High-Volt Night City 2077 HUD Tokens */
+  --cpr-hud-surface-void: var(--cpr-nc-void);
+  --cpr-hud-topbar-btn-bg: #12223a;
+  --cpr-hud-surface-0: var(--cpr-nc-chassis);
+  --cpr-hud-surface-1: var(--cpr-nc-panel);
+  --cpr-hud-surface-2: var(--cpr-nc-elevated);
+  --cpr-hud-surface-elevated: #172b47;
+  --cpr-hud-surface-hover: var(--cpr-nc-hover);
+  --cpr-hud-surface-row-alt: #101e33;
+  --cpr-hud-border-subtle: rgb(36 247 228 / 28%);
+  --cpr-hud-border-strong: rgb(36 247 228 / 62%);
+  --cpr-hud-border-accent: var(--cpr-nc-yellow);
+  --cpr-hud-grid-line: rgb(36 247 228 / 7%);
+  --cpr-hud-accent-primary: var(--cpr-nc-yellow);
+  --cpr-hud-accent-primary-ink: var(--cpr-nc-yellow-ink);
+  --cpr-hud-accent-secondary: var(--cpr-nc-cyan);
+  --cpr-hud-accent-secondary-soft: rgb(36 247 228 / 16%);
+  --cpr-hud-accent-danger: var(--cpr-nc-red);
+  --cpr-hud-accent-danger-soft: rgb(255 40 68 / 18%);
+  --cpr-hud-accent-success: var(--cpr-nc-green);
+  --cpr-hud-accent-success-soft: rgb(34 245 168 / 16%);
+  --cpr-hud-accent-warn: var(--cpr-nc-amber);
+  --cpr-hud-accent-warn-soft: rgb(255 190 11 / 20%);
+  --cpr-hud-glow-cyan: rgb(36 247 228 / 38%);
+  --cpr-hud-glow-yellow: rgb(252 238 10 / 45%);
+  --cpr-hud-glow-red: rgb(255 40 68 / 42%);
+  --cpr-hud-tab-active-bg: var(--cpr-nc-yellow);
+  --cpr-hud-tab-active-text: var(--cpr-nc-yellow-ink);
+  --cpr-hud-tab-inactive-bg: #091324;
+  --cpr-hud-tab-inactive-text: #c7e2f9;
+  --cpr-hud-tab-hover-bg: #132b46;
+  --cpr-hud-handle-bg: var(--cpr-nc-yellow);
+  --cpr-hud-handle-text: var(--cpr-nc-yellow-ink);
+  --cpr-hud-handle-accent: var(--cpr-nc-red);
+  --cpr-hud-bar-track: rgb(36 247 228 / 14%);
+  --cpr-hud-badge-bg: #07111f;
+  --cpr-hud-badge-border: rgb(36 247 228 / 45%);
+  --cpr-hud-badge-text: var(--cpr-nc-teal);
+  --cpr-hud-stat-label: var(--cpr-nc-yellow);
+  --cpr-hud-stat-value: var(--cpr-nc-text-main);
+  --cpr-hud-skill-base-bg: rgb(36 247 228 / 16%);
+  --cpr-hud-skill-base-text: var(--cpr-nc-teal);
+  --cpr-hud-input-bg: rgb(5 9 17 / 60%);
+  --cpr-hud-input-focus-bg: #061224;
+  --cpr-hud-card-shadow: 0 0.25rem 1.2rem rgb(0 0 0 / 60%);
+  --cpr-hud-aura-red: rgb(255 40 68 / 16%);
+  --cpr-hud-aura-cyan: rgb(36 247 228 / 14%);
+  --cpr-hud-scanline: rgb(36 247 228 / 4.5%);
+  --cpr-hud-hazard-stripe: rgb(252 238 10 / 42%);
+  --cpr-hud-hazard-red: rgb(255 40 68 / 45%);
+  --cpr-hud-glitch-cyan: rgb(36 247 228 / 72%);
+  --cpr-hud-glitch-red: rgb(255 40 68 / 75%);
+  --cpr-hud-meter-tip: #fff;
+  --cpr-scrollbar-thumb: #00b8c9;
+  --cpr-scrollbar-track: #070f1c;
+}

@@ -1,0 +1,49 @@
+<section class="cpr-2077-qh-panel">
+  <header class="cpr-2077-qh-head">
+    <div class="cpr-2077-qh-title-wrap">
+      <span class="cpr-2077-qh-badge">2077 CEMK</span>
+      <strong class="cpr-2077-qh-title">{{localize "CPR.cp2077.quickhacks.panelTitle"}}</strong>
+    </div>
+    <div class="cpr-2077-qh-telemetry">
+      <span class="cpr-2077-qh-stat" data-tooltip="{{localize "CPR.cp2077.hud.quickhackRangeTooltip"}}">
+        <i class="fa-solid fa-wifi" aria-hidden="true"></i> {{cp2077.neuroport.quickhackRange}}m
+      </span>
+      <span class="cpr-2077-qh-stat" data-tooltip="{{localize "CPR.cp2077.hud.netActionsTooltip"}}">
+        <i class="fa-solid fa-bolt" aria-hidden="true"></i> {{cp2077.neuroport.netActions}} {{localize "CPR.cp2077.hud.netActionsShort"}}
+      </span>
+      <span class="cpr-2077-qh-stat is-ice" data-tooltip="{{localize "CPR.cp2077.hud.selfIceTooltip"}}">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ICE {{cp2077.neuroport.selfIceCount}} · DV {{cp2077.neuroport.firewallDv}}
+      </span>
+    </div>
+  </header>
+
+  <div class="cpr-2077-qh-actions">
+    <button type="button"
+            class="cpr-2077-action-btn is-jackin cpr-2077-jackin-btn"
+            data-tooltip="{{localize "CPR.cp2077.actions.jackInTooltip"}}">
+      <i class="fa-solid fa-plug-circle-bolt" aria-hidden="true"></i>
+      <span>{{localize "CPR.cp2077.actions.jackIn"}}</span>
+    </button>
+    <button type="button"
+            class="cpr-2077-action-btn is-eject cpr-2077-eject-btn"
+            data-tooltip="{{localize "CPR.cp2077.actions.ejectTooltip"}}">
+      <i class="fa-solid fa-shield-virus" aria-hidden="true"></i>
+      <span>{{localize "CPR.cp2077.actions.ejectNetrunner"}} (+{{cp2077.neuroport.ejectTotalBase}})</span>
+    </button>
+  </div>
+
+  <div class="cpr-2077-qh-grid">
+    {{#each cp2077.neuroport.quickhacks as |qh|}}
+      <button type="button"
+              class="cpr-2077-qh-btn is-tier-{{qh.tier}}{{#unless qh.unlocked}} is-locked{{/unless}}"
+              data-quickhack-id="{{qh.id}}"
+              data-tooltip="{{localize qh.effectKey}}">
+        <span class="cpr-2077-qh-icon" aria-hidden="true">
+          <i class="fa-solid {{qh.icon}}"></i>
+        </span>
+        <span class="cpr-2077-qh-name">{{localize qh.nameKey}}</span>
+        <span class="cpr-2077-qh-dv">DV {{qh.dv}}</span>
+      </button>
+    {{/each}}
+  </div>
+</section>

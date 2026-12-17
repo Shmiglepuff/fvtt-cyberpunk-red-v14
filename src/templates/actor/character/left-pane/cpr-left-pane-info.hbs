@@ -6,6 +6,10 @@
          data-action="editImage"
          data-edit="img"
          data-tooltip="{{actor.name}}"/>
+    <span class="cpr-hud-portrait-scan" aria-hidden="true"></span>
+    <span class="cpr-hud-portrait-tag" aria-hidden="true">
+      <span class="cpr-hud-portrait-dot"></span>LINK
+    </span>
     {{#if isHardened.value }}
       <i class="fa-solid fa-shield overlay"
          data-tooltip="
@@ -35,7 +39,7 @@
            placeholder="{{localize "CPR.global.generic.role"}}"/>
   </div>
   {{!-- Hit Points --}}
-  <div class="actor-details-hp">
+  <div class="actor-details-hp is-{{hudData.hp.state}}" data-wound-state="{{hudData.hp.state}}">
     <div class="actor-details-hp-title text-semi text-padding-sides-smallest">
       <a class="calculate-hp"
          data-tooltip="{{localize "CPR.characterSheet.leftPane.calculateMaxHp"}}">
@@ -60,9 +64,12 @@
          value="{{actor.system.derivedStats.hp.max}}"
          data-dtype="Number" />
     </div>
+    <div class="cpr-hud-meter cpr-hud-meter-hp is-{{hudData.hp.state}}" aria-hidden="true">
+      <span class="cpr-hud-meter-fill" style="width: {{hudData.hp.percent}}%;"></span>
+    </div>
   </div>
   {{!-- Humanity --}}
-  <div class="actor-details-humanity">
+  <div class="actor-details-humanity is-{{hudData.humanity.state}}" data-humanity-state="{{hudData.humanity.state}}">
     <div class="actor-details-humanity-title text-semi text-padding-sides-smallest">
       <a class="calculate-humanity"
          data-tooltip="{{localize "CPR.characterSheet.leftPane.calculateMaxHumanity"}}">
@@ -86,6 +93,9 @@
          type="text"
          value="{{actor.system.derivedStats.humanity.max}}"
          data-dtype="Number" />
+    </div>
+    <div class="cpr-hud-meter cpr-hud-meter-humanity is-{{hudData.humanity.state}}" aria-hidden="true">
+      <span class="cpr-hud-meter-fill" style="width: {{hudData.humanity.percent}}%;"></span>
     </div>
   </div>
   {{!-- Death Save --}}
@@ -121,7 +131,7 @@
     </div>
   </div>
   {{!-- Wound State --}}
-  <div class="actor-details-wound-state">
+  <div class="actor-details-wound-state is-{{hudData.hp.state}}" data-wound-state="{{hudData.hp.state}}">
     <div class="actor-details-wound-state-title text-semi text-padding-sides-smallest">
       {{localize "CPR.characterSheet.leftPane.woundState"}}
     </div>

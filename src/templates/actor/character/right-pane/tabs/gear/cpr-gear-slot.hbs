@@ -1,0 +1,44 @@
+{{#if tile.filled}}
+  <div class="cpr-inv-tile is-filled is-tier-{{tile.tier}}{{#if isSpecial}} is-special{{/if}}"
+       data-item-id="{{tile.id}}">
+    <a class="cpr-inv-tile-open cpr-inv-item-open"
+       data-item-id="{{tile.id}}"
+       data-tooltip="<strong>{{tile.name}}</strong>{{#if tile.badge}}<br/>{{tile.badge}}{{/if}}">
+      <img class="cpr-inv-tile-img" src="{{tile.img}}" alt="{{tile.name}}" />
+      {{#if tile.badge}}
+        <span class="cpr-inv-tile-badge{{#if tile.isAblated}} is-ablated{{/if}}">{{tile.badge}}</span>
+      {{/if}}
+      {{#if tile.isUpgraded}}
+        <i class="fa-solid fa-square-caret-up cpr-inv-tile-upg" aria-hidden="true"></i>
+      {{/if}}
+      <span class="cpr-inv-tile-name">{{tile.name}}</span>
+    </a>
+    {{#if editable}}
+      <div class="cpr-inv-tile-actions">
+        <button type="button"
+                class="cpr-inv-mini-btn cpr-inv-slot-pick"
+                data-slot-key="{{tile.slotKey}}"
+                data-tooltip="{{localize "CPR.characterSheet.inventory.equipTitle"}}">
+          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+        </button>
+        <button type="button"
+                class="cpr-inv-mini-btn is-danger cpr-inv-unequip"
+                data-item-id="{{tile.id}}"
+                data-tooltip="{{localize "CPR.characterSheet.inventory.unequipTooltip"}}">
+          <i class="fa-solid fa-suitcase" aria-hidden="true"></i>
+        </button>
+      </div>
+    {{/if}}
+  </div>
+{{else}}
+  <button type="button"
+          class="cpr-inv-tile is-empty cpr-inv-slot-pick{{#if isSpecial}} is-special{{/if}}{{#if tile.availableCount}} has-available{{/if}}"
+          data-slot-key="{{tile.slotKey}}"
+          data-tooltip="{{localize "CPR.characterSheet.inventory.emptySlotTooltip"}}"
+          aria-label="{{tile.slotKey}}">
+    <i class="fa-solid {{tile.fallbackIcon}} cpr-inv-empty-glyph" aria-hidden="true"></i>
+    {{#if tile.availableCount}}
+      <span class="cpr-inv-avail-dot">+{{tile.availableCount}}</span>
+    {{/if}}
+  </button>
+{{/if}}

@@ -68,6 +68,8 @@ export function dispatchCreateItemRoll(item, type, actor, extraData = {}) {
     case CPRRolls.rollTypes.SUPPRESSIVE:
     case CPRRolls.rollTypes.AUTOFIRE:
     case CPRRolls.rollTypes.AIMED:
+    case CPRRolls.rollTypes.RICOCHET:
+    case CPRRolls.rollTypes.CHARGED:
     case CPRRolls.rollTypes.ATTACK:
       return item._createAttackRoll(type, actor);
     case CPRRolls.rollTypes.DAMAGE: {

@@ -1,0 +1,78 @@
+_id: QEIQMlI1O0tf2KvJ
+_key: '!items!QEIQMlI1O0tf2KvJ'
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/cyberware/slice_n_dice.svg
+name: Monowire
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ''
+  canIgnoreArmor: true
+  concealable:
+    concealable: true
+    isConcealed: false
+  core: false
+  critFailEffect: jammed
+  damage: 3d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>2077 Monomolecular Whip (1 slot).</strong> Concealable Heavy
+      Melee (3d6, ROF 2, halves SP) with <strong>6m (3 squares) reach</strong>!
+      On a Critical Injury, roll twice and choose the result.</p>
+  dvTable: ''
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  humanityLoss:
+    roll: 2d6
+    static: 7
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installLocation: clinic
+  installedItems:
+    allowed: false
+    allowedTypes:
+      - cyberware
+      - itemUpgrade
+    list: []
+    slots: 0
+    usedSlots: 0
+  isElectronic: true
+  isFoundational: false
+  isRanged: false
+  isWeapon: true
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 1000
+  providesHardening: false
+  revealed: true
+  rof: 2
+  size: 1
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 35
+  type: cyberArm
+  unarmedAutomaticCalculation: false
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Melee Weapon
+  weaponTechType: standard
+  weaponType: heavyMelee
+type: cyberware

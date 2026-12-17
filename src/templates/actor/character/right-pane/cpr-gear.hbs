@@ -1,4 +1,472 @@
 <div class="gear-tab-data">
+  {{!-- Cyberpunk 2077 Inventory Paper-Doll Stage --}}
+  <div class="cpr-inv-stage">
+    {{!-- Top Inventory Telemetry Banner --}}
+    <header class="cpr-inv-topbar">
+      <div class="cpr-inv-topbar-left">
+        <span class="cpr-inv-status-dot" aria-hidden="true"></span>
+        <span class="cpr-inv-banner-title">{{localize "CPR.characterSheet.inventory.bannerTitle"}}</span>
+      </div>
+      <div class="cpr-inv-topbar-right">
+        <span class="cpr-inv-top-stat is-cyan">
+          <i class="fa-solid fa-suitcase" aria-hidden="true"></i>
+          {{gearLoadoutData.stats.carriedTotal}}/{{gearLoadoutData.stats.itemsTotal}}
+        </span>
+        <span class="cpr-inv-top-stat is-yellow">
+          <i class="fa-solid fa-coins" aria-hidden="true"></i>
+          {{cprNumberFormat gearLoadoutData.stats.eurobucks}} eb
+        </span>
+        <button type="button"
+                class="cpr-inv-focus-btn"
+                aria-pressed="false"
+                data-tooltip="{{localize "CPR.characterSheet.inventory.focusToggle"}}"
+                aria-label="{{localize "CPR.characterSheet.inventory.focusToggle"}}">
+          <i class="fa-solid fa-expand" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    {{!-- Main 3-Column Cyberpunk 2077 Inventory Layout --}}
+    <div class="cpr-inv-grid">
+      {{!-- Left Column: 3 Wide Weapon Holsters + Stats + Backpack / Cyberware Buttons --}}
+      <div class="cpr-inv-col-left">
+        <section class="cpr-inv-weapons-block">
+          <header class="cpr-inv-sec-head">
+            <span class="cpr-inv-sec-title">{{localize "CPR.characterSheet.inventory.weaponsTitle"}}</span>
+            <span class="cpr-inv-sec-count">{{gearLoadoutData.weaponsEquippedCount}}</span>
+            {{#if gearLoadoutData.unequippedWeaponsCount}}
+              <button type="button"
+                      class="cpr-inv-bag-pill cpr-inv-slot-pick"
+                      data-slot-key="weapon"
+                      data-tooltip="{{localize "CPR.characterSheet.inventory.emptySlotTooltip"}}">
+                +{{gearLoadoutData.unequippedWeaponsCount}}
+              </button>
+            {{/if}}
+          </header>
+
+          <div class="cpr-inv-weapon-list">
+            {{#each gearLoadoutData.weapons as |w|}}
+              {{#if w.filled}}
+                <div class="cpr-inv-weapon-row is-filled is-tier-{{w.tier}}{{#if w.isEmpty}} is-empty-mag{{/if}}">
+                  <div class="cpr-inv-dmg-tri"
+                       data-tooltip="{{localize "CPR.characterSheet.inventory.dmgLabel"}}: {{w.damage}} · ROF {{w.rof}}">
+                    <span class="cpr-inv-dmg-tag">{{localize "CPR.characterSheet.inventory.dmgLabel"}}</span>
+                    <strong class="cpr-inv-dmg-val">{{w.damage}}</strong>
+                  </div>
+                  <div class="cpr-inv-weapon-card">
+                    <a class="cpr-inv-weapon-open cpr-inv-item-open"
+                       data-item-id="{{w.id}}"
+                       data-tooltip="<strong>{{w.name}}</strong><br/>{{localize w.weaponTypeKey}}<br/>{{localize "CPR.characterSheet.inventory.dmgLabel"}}: {{w.damage}} · ROF {{w.rof}}">
+                      <div class="cpr-inv-mod-dots" aria-hidden="true">
+                        {{#each w.modDots as |dot|}}
+                          <span class="cpr-inv-mod-dot{{#if dot.filled}} is-on{{/if}}"></span>
+                        {{/each}}
+                      </div>
+                      <img class="cpr-inv-weapon-img" src="{{w.img}}" alt="{{w.name}}" />
+                      <div class="cpr-inv-weapon-foot">
+                        <span class="cpr-inv-weapon-ammo{{#if w.isEmpty}} is-empty{{/if}}">
+                          <i class="fa-solid {{#if w.isRanged}}fa-bullseye{{else}}fa-hand-fist{{/if}}" aria-hidden="true"></i>
+                          {{w.ammoDisplay}}
+                        </span>
+                        <span class="cpr-inv-weapon-meta">
+                          <strong class="cpr-inv-weapon-name">{{w.name}}</strong>
+                          <small class="cpr-inv-weapon-type">{{localize w.weaponTypeKey}}</small>
+                        </span>
+                      </div>
+                    </a>
+                    {{#if ../editable}}
+                      <div class="cpr-inv-tile-actions">
+                        <button type="button"
+                                class="cpr-inv-mini-btn cpr-inv-slot-pick"
+                                data-slot-key="weapon"
+                                data-tooltip="{{localize "CPR.characterSheet.inventory.equipTitle"}}">
+                          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                        </button>
+                        <button type="button"
+                                class="cpr-inv-mini-btn is-danger cpr-inv-unequip"
+                                data-item-id="{{w.id}}"
+                                data-tooltip="{{localize "CPR.characterSheet.inventory.unequipTooltip"}}">
+                          <i class="fa-solid fa-suitcase" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    {{/if}}
+                  </div>
+                </div>
+              {{else}}
+                <div class="cpr-inv-weapon-row is-empty">
+                  <div class="cpr-inv-dmg-tri is-dim">
+                    <span class="cpr-inv-dmg-tag">{{localize "CPR.characterSheet.inventory.dmgLabel"}}</span>
+                    <strong class="cpr-inv-dmg-val">—</strong>
+                  </div>
+                  <button type="button"
+                          class="cpr-inv-weapon-card is-empty-card cpr-inv-slot-pick"
+                          data-slot-key="weapon"
+                          data-tooltip="{{localize "CPR.characterSheet.inventory.emptySlotTooltip"}}"
+                          aria-label="{{localize "CPR.characterSheet.inventory.weaponsTitle"}} +">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                  </button>
+                </div>
+              {{/if}}
+            {{/each}}
+          </div>
+        </section>
+
+        {{!-- Stats Telemetry Block (matching CP2077 bottom-left STATS panel) --}}
+        <section class="cpr-inv-stats-block">
+          <div class="cpr-inv-sec-head">
+            <span class="cpr-inv-sec-title">{{localize "CPR.characterSheet.inventory.statsTitle"}}</span>
+          </div>
+          <div class="cpr-inv-stats-row">
+            <div class="cpr-inv-stats-list">
+              <div class="cpr-inv-stat-line"
+                   data-tooltip="{{localize "CPR.characterSheet.hud.armorHead"}}: {{gearLoadoutData.stats.headSp}}/{{gearLoadoutData.stats.headSpMax}} | {{localize "CPR.characterSheet.hud.armorBody"}}: {{gearLoadoutData.stats.bodySp}}/{{gearLoadoutData.stats.bodySpMax}}">
+                <i class="fa-solid fa-shield-halved is-red" aria-hidden="true"></i>
+                <span class="cpr-inv-stat-name">{{localize "CPR.characterSheet.inventory.armorStat"}}</span>
+                <strong class="cpr-inv-stat-val">{{gearLoadoutData.stats.armorTotal}}</strong>
+              </div>
+              <div class="cpr-inv-stat-line">
+                <i class="fa-solid fa-heart-pulse is-red" aria-hidden="true"></i>
+                <span class="cpr-inv-stat-name">{{localize "CPR.characterSheet.inventory.healthStat"}}</span>
+                <strong class="cpr-inv-stat-val">{{gearLoadoutData.stats.hpCurrent}}/{{gearLoadoutData.stats.hpMax}}</strong>
+              </div>
+              <div class="cpr-inv-stat-line">
+                <i class="fa-solid fa-person-running is-red" aria-hidden="true"></i>
+                <span class="cpr-inv-stat-name">{{localize "CPR.characterSheet.inventory.moveStat"}}</span>
+                <strong class="cpr-inv-stat-val">{{gearLoadoutData.stats.moveMeters}}m</strong>
+              </div>
+            </div>
+            <button type="button"
+                    class="cpr-inv-nav-btn is-stats cpr-inv-jump-tab"
+                    data-target-tab="skills">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+              <span>{{localize "CPR.characterSheet.inventory.statsBtn"}}</span>
+            </button>
+          </div>
+
+          <div class="cpr-inv-shortcuts">
+            <button type="button" class="cpr-inv-nav-btn cpr-inv-open-backpack">
+              <i class="fa-solid fa-suitcase" aria-hidden="true"></i>
+              <span>{{localize "CPR.characterSheet.inventory.backpackBtn"}}</span>
+            </button>
+            <button type="button"
+                    class="cpr-inv-nav-btn cpr-inv-jump-tab"
+                    data-target-tab="cyberware">
+              <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+              <span>{{localize "CPR.characterSheet.inventory.cyberwareBtn"}}</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      {{!-- Center Column: Interactive Dressable Hologram Mannequin / Actor Portrait Showcase --}}
+      <div class="cpr-inv-col-center">
+        <div class="cpr-inv-hero-frame" data-inv-zoom-stage>
+          <div class="cpr-wd-zoom-hud is-sheet-hud{{#if gearLoadoutData.isHeroPortrait}} is-hidden{{/if}}">
+            <button type="button"
+                    class="cpr-wd-zoom-btn"
+                    data-inv-zoom="-0.35"
+                    data-tooltip="{{localize "CPR.characterSheet.wardrobe.zoomOut"}}"
+                    aria-label="{{localize "CPR.characterSheet.wardrobe.zoomOut"}}">
+              <i class="fa-solid fa-minus" aria-hidden="true"></i>
+            </button>
+            <button type="button"
+                    class="cpr-wd-zoom-readout"
+                    data-inv-zoom-reset
+                    data-tooltip="{{localize "CPR.characterSheet.wardrobe.zoomReset"}}">
+              100%
+            </button>
+            <button type="button"
+                    class="cpr-wd-zoom-btn"
+                    data-inv-zoom="0.35"
+                    data-tooltip="{{localize "CPR.characterSheet.wardrobe.zoomIn"}}"
+                    aria-label="{{localize "CPR.characterSheet.wardrobe.zoomIn"}}">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="cpr-wd-doll{{#if gearLoadoutData.isHeroPortrait}} is-hidden{{/if}}"
+               role="button"
+               tabindex="0"
+               data-tooltip="{{localize "CPR.characterSheet.wardrobe.openTooltip"}}"
+               aria-label="{{localize "CPR.characterSheet.wardrobe.title"}}">
+            <img class="cpr-inv-hero-img cpr-wd-base"
+                 src="{{gearLoadoutData.wardrobe.baseMannequinImg}}"
+                 alt="{{gearLoadoutData.characterName}}"
+                 decoding="async" />
+            {{#each gearLoadoutData.wardrobe.layers as |layer|}}
+              <div class="cpr-wd-layer"
+                   data-wardrobe-slot="{{layer.slot}}"
+                   data-wardrobe-asset="{{layer.asset}}"
+                   style="z-index:{{layer.zIndex}};"
+                   data-tooltip="{{layer.title}}">
+                <img class="cpr-wd-garment" src="{{layer.asset}}" alt="" decoding="async" style="filter:{{layer.tintFilter}}" />
+              </div>
+            {{/each}}
+          </div>
+          <img class="cpr-inv-hero-img cpr-inv-portrait-img is-portrait{{#unless gearLoadoutData.isHeroPortrait}} is-hidden{{/unless}}"
+               src="{{gearLoadoutData.actorPortraitImg}}"
+               alt="{{gearLoadoutData.characterName}}"
+               {{#if editable}}data-edit="img"{{/if}} />
+          <div class="cpr-inv-hero-pedestal" aria-hidden="true"></div>
+        </div>
+        <div class="cpr-inv-hero-footer">
+          <div class="cpr-inv-hero-caption">
+            <span class="cpr-inv-hero-name">{{gearLoadoutData.characterName}}</span>
+            <span class="cpr-inv-hero-val">
+              <i class="fa-solid fa-tag" aria-hidden="true"></i>
+              {{cprNumberFormat gearLoadoutData.stats.totalValue}} eb
+            </span>
+          </div>
+          <div class="cpr-inv-hero-switcher" role="group">
+            <button type="button"
+                    class="cpr-inv-hero-switch{{#if gearLoadoutData.isHeroFemale}} is-active{{/if}}"
+                    data-hero-mode="merc"
+                    data-body-variant="female"
+                    aria-pressed="{{gearLoadoutData.isHeroFemale}}"
+                    data-tooltip="{{localize "CPR.characterSheet.ripperdoc.bodySwitchTooltip"}}">
+              {{localize "CPR.characterSheet.ripperdoc.bodyFemale"}}
+            </button>
+            <button type="button"
+                    class="cpr-inv-hero-switch{{#if gearLoadoutData.isHeroMale}} is-active{{/if}}"
+                    data-hero-mode="merc"
+                    data-body-variant="male"
+                    aria-pressed="{{gearLoadoutData.isHeroMale}}"
+                    data-tooltip="{{localize "CPR.characterSheet.ripperdoc.bodySwitchTooltip"}}">
+              {{localize "CPR.characterSheet.ripperdoc.bodyMale"}}
+            </button>
+            <button type="button"
+                    class="cpr-inv-hero-switch{{#if gearLoadoutData.isHeroPortrait}} is-active{{/if}}"
+                    data-hero-mode="portrait"
+                    aria-pressed="{{gearLoadoutData.isHeroPortrait}}">
+              {{localize "CPR.characterSheet.inventory.heroModePortrait"}}
+            </button>
+            <button type="button"
+                    class="cpr-inv-hero-switch is-wardrobe cpr-inv-open-wardrobe"
+                    data-tooltip="{{localize "CPR.characterSheet.wardrobe.openTooltip"}}">
+              <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+              <span>{{localize "CPR.characterSheet.wardrobe.btnShort"}}</span>
+              <em class="cpr-inv-wardrobe-count">{{gearLoadoutData.wardrobe.equippedLayerCount}}</em>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {{!-- Right Column: 2x2 Paper-Doll Armor/Clothing Grid + Quick Access & Cyberdeck --}}
+      <div class="cpr-inv-col-right">
+        <div class="cpr-inv-paperdoll">
+          <section class="cpr-inv-slot-group">
+            <header class="cpr-inv-sec-head">
+              <span class="cpr-inv-sec-title">{{localize "CPR.characterSheet.inventory.headTitle"}}</span>
+            </header>
+            <div class="cpr-inv-slot-stack">
+              {{#each gearLoadoutData.paperDoll.head as |tile|}}
+                {{> "systems/cyberpunk-red-core/templates/actor/character/right-pane/tabs/gear/cpr-gear-slot.hbs" tile=tile editable=../editable}}
+              {{/each}}
+            </div>
+          </section>
+
+          <section class="cpr-inv-slot-group">
+            <header class="cpr-inv-sec-head">
+              <span class="cpr-inv-sec-title">{{localize "CPR.characterSheet.inventory.upperBodyTitle"}}</span>
+            </header>
+            <div class="cpr-inv-slot-stack">
+              {{#each gearLoadoutData.paperDoll.upperBody as |tile|}}
+                {{> "systems/cyberpunk-red-core/templates/actor/character/right-pane/tabs/gear/cpr-gear-slot.hbs" tile=tile editable=../editable}}
+              {{/each}}
+            </div>
+          </section>
+
+          <section class="cpr-inv-slot-group">
+            <header class="cpr-inv-sec-head">
+              <span class="cpr-inv-sec-title">{{localize "CPR.characterSheet.inventory.lowerBodyTitle"}}</span>
+            </header>
+            <div class="cpr-inv-slot-stack">
+              {{#each gearLoadoutData.paperDoll.lowerBody as |tile|}}
+                {{> "systems/cyberpunk-red-core/templates/actor/character/right-pane/tabs/gear/cpr-gear-slot.hbs" tile=tile editable=../editable}}
+              {{/each}}
+            </div>
+          </section>
+
+          <section class="cpr-inv-slot-group is-special-group">
+            <header class="cpr-inv-sec-head">
+              <span class="cpr-inv-sec-title">{{localize "CPR.characterSheet.inventory.specialTitle"}}</span>
+            </header>
+            <div class="cpr-inv-slot-stack is-special-stack">
+              {{> "systems/cyberpunk-red-core/templates/actor/character/right-pane/tabs/gear/cpr-gear-slot.hbs" tile=gearLoadoutData.paperDoll.special isSpecial=true editable=editable}}
+            </div>
+          </section>
+        </div>
+
+        {{!-- Bottom Right: Quick Access (Purple Epic Slots) + Cyberdeck (Amber Deck + 6 Program Dots) --}}
+        <div class="cpr-inv-bottom-right">
+          <section class="cpr-inv-quick-block">
+            <header class="cpr-inv-sec-head">
+              <span class="cpr-inv-sec-title">{{localize "CPR.characterSheet.inventory.quickAccessTitle"}}</span>
+            </header>
+            <div class="cpr-inv-quick-row">
+              {{#each gearLoadoutData.quickAccess as |q|}}
+                {{#if q.filled}}
+                  <div class="cpr-inv-tile is-filled is-quick" data-item-id="{{q.id}}">
+                    <a class="cpr-inv-tile-open cpr-inv-item-open"
+                       data-item-id="{{q.id}}"
+                       data-tooltip="<strong>{{q.name}}</strong>{{#if q.showAmount}}<br/>x{{q.amount}}{{/if}}">
+                      <img class="cpr-inv-tile-img" src="{{q.img}}" alt="{{q.name}}" />
+                      {{#if q.showAmount}}
+                        <span class="cpr-inv-tile-badge is-purple">{{q.amount}}</span>
+                      {{/if}}
+                      <span class="cpr-inv-tile-name">{{q.name}}</span>
+                    </a>
+                    {{#if ../editable}}
+                      <div class="cpr-inv-tile-actions">
+                        <button type="button"
+                                class="cpr-inv-mini-btn cpr-inv-slot-pick"
+                                data-slot-key="quickAccess"
+                                data-tooltip="{{localize "CPR.characterSheet.inventory.equipTitle"}}">
+                          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                        </button>
+                        {{#if q.isEquipped}}
+                          <button type="button"
+                                  class="cpr-inv-mini-btn is-danger cpr-inv-unequip"
+                                  data-item-id="{{q.id}}"
+                                  data-tooltip="{{localize "CPR.characterSheet.inventory.unequipTooltip"}}">
+                            <i class="fa-solid fa-suitcase" aria-hidden="true"></i>
+                          </button>
+                        {{/if}}
+                      </div>
+                    {{/if}}
+                  </div>
+                {{else}}
+                  <button type="button"
+                          class="cpr-inv-tile is-empty is-quick cpr-inv-slot-pick"
+                          data-slot-key="quickAccess"
+                          data-tooltip="{{localize "CPR.characterSheet.inventory.emptySlotTooltip"}}"
+                          aria-label="{{localize "CPR.characterSheet.inventory.quickAccessTitle"}} +">
+                    <i class="fa-solid fa-syringe cpr-inv-empty-glyph" aria-hidden="true"></i>
+                  </button>
+                {{/if}}
+              {{/each}}
+            </div>
+            <span class="cpr-inv-quick-hint">{{localize "CPR.characterSheet.inventory.quickAccessHint"}}</span>
+          </section>
+
+          <section class="cpr-inv-deck-block">
+            <header class="cpr-inv-sec-head">
+              <span class="cpr-inv-sec-title">{{localize "CPR.characterSheet.inventory.cyberdeckTitle"}}</span>
+            </header>
+            <div class="cpr-inv-deck-row">
+              {{#if gearLoadoutData.cyberdeck.filled}}
+                <div class="cpr-inv-tile is-filled is-deck" data-item-id="{{gearLoadoutData.cyberdeck.id}}">
+                  <a class="cpr-inv-tile-open cpr-inv-item-open"
+                     data-item-id="{{gearLoadoutData.cyberdeck.id}}"
+                     data-tooltip="<strong>{{gearLoadoutData.cyberdeck.name}}</strong><br/>{{localize "CPR.global.generic.slots"}}: {{gearLoadoutData.cyberdeck.usedSlots}}/{{gearLoadoutData.cyberdeck.maxSlots}}">
+                    <img class="cpr-inv-tile-img"
+                         src="{{gearLoadoutData.cyberdeck.img}}"
+                         alt="{{gearLoadoutData.cyberdeck.name}}" />
+                    <span class="cpr-inv-tile-badge is-amber">
+                      {{gearLoadoutData.cyberdeck.usedSlots}}/{{gearLoadoutData.cyberdeck.maxSlots}}
+                    </span>
+                    <span class="cpr-inv-tile-name">{{gearLoadoutData.cyberdeck.name}}</span>
+                  </a>
+                  {{#if editable}}
+                    <div class="cpr-inv-tile-actions">
+                      <button type="button"
+                              class="cpr-inv-mini-btn cpr-inv-slot-pick"
+                              data-slot-key="cyberdeck"
+                              data-tooltip="{{localize "CPR.characterSheet.inventory.equipTitle"}}">
+                        <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  {{/if}}
+                </div>
+              {{else}}
+                <button type="button"
+                        class="cpr-inv-tile is-empty is-deck cpr-inv-slot-pick"
+                        data-slot-key="cyberdeck"
+                        data-tooltip="{{localize "CPR.characterSheet.inventory.emptySlotTooltip"}}"
+                        aria-label="{{localize "CPR.characterSheet.inventory.cyberdeckTitle"}} +">
+                  <i class="fa-solid fa-network-wired cpr-inv-empty-glyph" aria-hidden="true"></i>
+                </button>
+              {{/if}}
+
+              <div class="cpr-inv-deck-dots"
+                   data-tooltip="{{localize "CPR.global.generic.slots"}}: {{gearLoadoutData.cyberdeck.usedSlots}}/{{gearLoadoutData.cyberdeck.maxSlots}}">
+                {{#each gearLoadoutData.cyberdeck.dots as |dot|}}
+                  <span class="cpr-inv-deck-dot{{#if dot.filled}} is-filled{{else if dot.open}} is-open{{/if}}"></span>
+                {{/each}}
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Docked Flush Manifest Footer Bar (Cleanly separates Paper-Doll from Backpack Table) --}}
+  <button type="button"
+          class="cpr-inv-manifest-bar cpr-inv-manifest-toggle"
+          data-tooltip="{{localize "CPR.characterSheet.inventory.backpackManifest"}}">
+    <span class="cpr-inv-manifest-label">
+      <i class="fa-solid fa-chevron-down cpr-inv-manifest-chevron" aria-hidden="true"></i>
+      <i class="fa-solid fa-suitcase" aria-hidden="true"></i>
+      {{localize "CPR.characterSheet.inventory.backpackManifest"}}
+    </span>
+    <span class="cpr-inv-manifest-count">{{gearLoadoutData.stats.itemsTotal}}</span>
+  </button>
+
+  {{!-- Full CPR Backpack Toolbar & Category Table (100% Preserved Below the Fold) --}}
+  <div class="cpr-hud-toolbar">
+    <div class="cpr-hud-filter-group">
+      <button type="button"
+              class="cpr-hud-filter-pill {{#if (cprCompare hudData.gearFilterMode "===" "all")}}is-active{{/if}}"
+              data-gear-filter="all"
+              aria-pressed="{{#if (cprCompare hudData.gearFilterMode "===" "all")}}true{{else}}false{{/if}}">
+        {{localize "CPR.characterSheet.hud.filterAll"}}
+      </button>
+      <button type="button"
+              class="cpr-hud-filter-pill {{#if (cprCompare hudData.gearFilterMode "===" "equipped")}}is-active{{/if}}"
+              data-gear-filter="equipped"
+              aria-pressed="{{#if (cprCompare hudData.gearFilterMode "===" "equipped")}}true{{else}}false{{/if}}">
+        <i class="fa-solid fa-hand" aria-hidden="true"></i>
+        {{localize "CPR.characterSheet.hud.filterEquipped"}} ({{hudData.inventory.equippedCount}})
+      </button>
+      <button type="button"
+              class="cpr-hud-filter-pill {{#if (cprCompare hudData.gearFilterMode "===" "carried")}}is-active{{/if}}"
+              data-gear-filter="carried"
+              aria-pressed="{{#if (cprCompare hudData.gearFilterMode "===" "carried")}}true{{else}}false{{/if}}">
+        <i class="fa-solid fa-suitcase" aria-hidden="true"></i>
+        {{localize "CPR.characterSheet.hud.filterCarried"}}
+      </button>
+      <button type="button"
+              class="cpr-hud-filter-pill {{#if (cprCompare hudData.gearFilterMode "===" "owned")}}is-active{{/if}}"
+              data-gear-filter="owned"
+              aria-pressed="{{#if (cprCompare hudData.gearFilterMode "===" "owned")}}true{{else}}false{{/if}}">
+        <i class="fa-solid fa-circle-notch" aria-hidden="true"></i>
+        {{localize "CPR.characterSheet.hud.filterOwned"}}
+      </button>
+    </div>
+    <div class="cpr-hud-toolbar-actions">
+      <span class="cpr-hud-toolbar-stat"
+            data-tooltip="{{localize "CPR.characterSheet.hud.inventoryValue"}}">
+        <i class="fa-solid fa-coins" aria-hidden="true"></i>
+        {{cprNumberFormat hudData.inventory.totalValue}} eb
+      </span>
+      <button type="button"
+              class="cpr-hud-tool-btn cpr-hud-collapse-all"
+              data-section-prefix="gearTab"
+              data-expand="true"
+              data-tooltip="{{localize "CPR.characterSheet.hud.expandAll"}}"
+              aria-label="{{localize "CPR.characterSheet.hud.expandAll"}}">
+        <i class="fa-solid fa-angles-down" aria-hidden="true"></i>
+      </button>
+      <button type="button"
+              class="cpr-hud-tool-btn cpr-hud-collapse-all"
+              data-section-prefix="gearTab"
+              data-expand="false"
+              data-tooltip="{{localize "CPR.characterSheet.hud.collapseAll"}}"
+              aria-label="{{localize "CPR.characterSheet.hud.collapseAll"}}">
+        <i class="fa-solid fa-angles-up" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
   <ol class="items-list">
     {{#each (cprFindConfigObj "inventoryCategories") as |category c| }}
       <div class="collapsible">

@@ -1,11 +1,11 @@
 {
-  "version": "0.100.2",
+  "version": "0.101.0",
   "flags": {
     "featureVideoURL": ""
   },
   "id": "cyberpunk-red-core",
-  "title": "Cyberpunk RED - CORE + DLC (Foundry v14)",
-  "description": "Cyberpunk RED Core & Official DLC unified game system ported for Foundry VTT v14.",
+  "title": "Cyberpunk RED / 2077 CEMK (Foundry v14)",
+  "description": "Cyberpunk RED Core, Official DLC & Cyberpunk 2077 (CEMK) unified game system ported for Foundry VTT v14 — featuring 2077 Era mode, Gen-3 Neuroport & Self-ICE, playable 11 Quickhacks, Power/Tech/Smart weapon mechanics, Immunoblockers, Ripperdoc Body-Map, and Night City 3D Map integration.",
   "compatibility": {
     "minimum": "14",
     "verified": "14.361",
@@ -49,6 +49,18 @@
     }
   ],
   "packFolders": [
+    {
+      "name": "Cyberpunk 2077: CEMK",
+      "sorting": "m",
+      "color": "#fcee0a",
+      "packs": [
+        "cp2077_weapons",
+        "cp2077_cyberware",
+        "cp2077_upgrades",
+        "cp2077_gear",
+        "cp2077_vehicles"
+      ]
+    },
     {
       "name": "Cyberpunk RED: Core",
       "sorting": "m",
@@ -130,6 +142,46 @@
     }
   ],
   "packs": [
+    {
+      "name": "cp2077_weapons",
+      "label": "Weapons (2077 CEMK)",
+      "path": "packs/cp2077/weapons",
+      "type": "Item",
+      "system": "cyberpunk-red-core",
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
+    {
+      "name": "cp2077_cyberware",
+      "label": "Cyberware (2077 CEMK)",
+      "path": "packs/cp2077/cyberware",
+      "type": "Item",
+      "system": "cyberpunk-red-core",
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
+    {
+      "name": "cp2077_upgrades",
+      "label": "Weapon Rebuilds & Upgrades (2077)",
+      "path": "packs/cp2077/upgrades",
+      "type": "Item",
+      "system": "cyberpunk-red-core",
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
+    {
+      "name": "cp2077_gear",
+      "label": "Cyberdecks, Drugs, Ammo & Armor (2077)",
+      "path": "packs/cp2077/gear",
+      "type": "Item",
+      "system": "cyberpunk-red-core",
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
+    {
+      "name": "cp2077_vehicles",
+      "label": "Vehicles (2077 CEMK)",
+      "path": "packs/cp2077/vehicles",
+      "type": "Item",
+      "system": "cyberpunk-red-core",
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
     {
       "label": "Ammo",
       "type": "Item",
@@ -671,6 +723,6 @@
   "url": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14",
   "bugs": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/issues",
   "manifest": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/releases/latest/download/system.json",
-  "download": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/releases/download/v0.100.2/cyberpunk-red-core.zip",
+  "download": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/releases/download/v0.101.0/cyberpunk-red-core.zip",
   "license": "GPL v3"
 }

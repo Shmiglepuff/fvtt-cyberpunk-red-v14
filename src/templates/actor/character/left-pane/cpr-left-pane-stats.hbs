@@ -1,6 +1,6 @@
 <div class="actor-stats">
   {{#each actor.system.stats as |stat s| }}
-    <div class="actor-stats-stat text-normal text-center">
+    <div class="actor-stats-stat text-normal text-center" data-stat="{{s}}">
       <div class="actor-stats-title text-semi">
         <a class="rollable" data-roll-type="stat" data-roll-title="{{s}}" data-tooltip="{{cprGetStatToolTip s}}">
           {{localize (cprFindConfigValue "statList" s)}}
@@ -39,6 +39,9 @@
                    data-dtype="Number"
                    value="{{this.max}}"/>
           </div>
+        </div>
+        <div class="cpr-hud-stat-meter" aria-hidden="true">
+          <span class="cpr-hud-stat-meter-fill" style="width: {{cprPercent this.value this.max}}%;"></span>
         </div>
       {{/unless}}
     </div>

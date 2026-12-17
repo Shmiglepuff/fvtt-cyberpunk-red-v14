@@ -1,3 +1,5 @@
+/* Netspace Black ICE Tactical Sheet */
+
 .blackice-sheet {
   font-family: var(--cpr-font-primary);
   display: grid;
@@ -9,20 +11,37 @@
     "blackice-image blackice-image blackice-stats blackice-stats blackice-stats blackice-stats blackice-stats blackice-stats"
     "blackice-notes blackice-notes blackice-notes blackice-notes blackice-notes blackice-notes blackice-notes blackice-notes";
   height: 100%;
-  gap: 0.313rem;
-  padding: 0.313rem;
-  background-color: var(--cpr-background-border);
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background-color: var(--cpr-hud-surface-0);
+  background-image:
+    linear-gradient(var(--cpr-hud-grid-line) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(
+      90deg,
+      var(--cpr-hud-grid-line) 0.0625rem,
+      transparent 0.0625rem
+    );
+  background-size: 1.5rem 1.5rem;
 
   .blackice-image {
     grid-area: blackice-image;
+    background-color: var(--cpr-hud-surface-void);
+    border: 0.0625rem solid var(--cpr-hud-accent-danger);
     clip-path: polygon(0.938rem 0, 100% 0, 100% 100%, 0 100%, 0 0.938rem);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   input {
     border: none;
     height: 100%;
     color: var(--cpr-text-normal);
-    background-color: var(--cpr-background-box) !important;
+    background-color: transparent !important;
   }
 
   .blackice-info {
@@ -34,27 +53,41 @@
       "blackice-info-name blackice-info-name blackice-info-name"
       "blackice-info-class blackice-info-class blackice-info-price";
     grid-area: blackice-info;
-    gap: 0.313rem;
+    gap: 0.3rem;
 
     .blackice-info-name {
       grid-area: blackice-info-name;
-      background-color: var(--cpr-background-box);
+      background-color: var(--cpr-hud-surface-void);
+      border: 0.0625rem solid var(--cpr-hud-accent-danger);
+      border-left: 0.25rem solid var(--cpr-hud-accent-danger);
       display: grid;
       align-content: center;
-      padding: 0.125rem;
+      padding: 0.15rem 0.4rem;
+
+      input {
+        font-family: var(--cpr-font-display), var(--cpr-font-hero), sans-serif;
+        color: var(--cpr-hud-accent-primary);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
     }
 
     .blackice-info-class {
       grid-area: blackice-info-class;
-      background-color: var(--cpr-background-box);
+      background-color: var(--cpr-hud-surface-1);
+      border: 0.0625rem solid var(--cpr-hud-border-subtle);
       display: flex;
       align-content: center;
       justify-content: left;
-      padding: 0.125rem;
+      padding: 0.125rem 0.3rem;
 
       .blackice-info-class-title {
         width: min-content;
         white-space: nowrap;
+        font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--cpr-text-hint);
       }
 
       .blackice-info-class-value {
@@ -69,14 +102,25 @@
 
     .blackice-info-price {
       grid-area: blackice-info-price;
-      background-color: var(--cpr-background-box);
+      background-color: var(--cpr-hud-surface-1);
+      border: 0.0625rem solid var(--cpr-hud-border-subtle);
       display: inline-flex;
       align-content: center;
       justify-content: left;
-      padding: 0.125rem;
+      padding: 0.125rem 0.3rem;
+
+      .blackice-info-price-title {
+        font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--cpr-text-hint);
+      }
 
       input {
-        width: 3rem;
+        width: 3.4rem;
+        color: var(--cpr-hud-accent-primary);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
       }
 
       div {
@@ -89,17 +133,26 @@
   .blackice-actions {
     display: grid;
     grid-area: blackice-actions;
-    background-color: var(--cpr-background-box);
+    background-color: var(--cpr-hud-surface-1);
+    border: 0.0625rem solid var(--cpr-hud-border-strong);
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr 3fr;
+    grid-template-rows: 1.25rem 1fr;
     grid-auto-flow: column;
     grid-template-areas:
       "blackice-actions-title"
       "blackice-actions-value";
-    gap: 0.313rem;
+    gap: 0.2rem;
 
     .blackice-actions-title {
       grid-area: blackice-actions-title;
+      background-color: var(--cpr-hud-surface-void);
+      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cpr-text-hint);
+      display: grid;
+      align-content: center;
     }
 
     .blackice-actions-value {
@@ -108,50 +161,71 @@
       grid-auto-flow: column;
       justify-content: center;
       align-content: center;
+      color: var(--cpr-hud-accent-danger);
     }
   }
 
   .blackice-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(6, 1fr);
     grid-template-rows: 1fr;
     grid-auto-flow: row;
     grid-template-areas: "blackice-stats-per blackice-stats-spd blackice-stats-atk blackice-stats-def blackice-stats-rez blackice-stats-dmg";
     grid-area: blackice-stats;
-    gap: 0.313rem;
-    background-color: var(--cpr-background-border);
+    gap: 0.28rem;
+    padding: 0.25rem;
+    background-color: var(--cpr-hud-surface-void);
+    border: 0.0625rem solid var(--cpr-hud-border-strong);
     align-content: center;
     justify-content: center;
+
+    > div {
+      background-color: var(--cpr-hud-surface-1);
+      border: 0.0625rem solid var(--cpr-hud-border-subtle);
+      border-top: 0.125rem solid var(--cpr-hud-accent-secondary);
+      padding: 0.14rem 0.15rem;
+    }
 
     input {
       width: 100%;
       border: none;
       text-align: center;
+      font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a.rollable {
+      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--cpr-hud-accent-secondary);
+
+      &:hover {
+        color: var(--cpr-hud-accent-primary);
+        text-shadow: none;
+      }
     }
 
     .blackice-stats-per {
       grid-area: blackice-stats-per;
-      background-color: var(--cpr-background-box);
     }
 
     .blackice-stats-spd {
       grid-area: blackice-stats-spd;
-      background-color: var(--cpr-background-box);
     }
 
     .blackice-stats-atk {
       grid-area: blackice-stats-atk;
-      background-color: var(--cpr-background-box);
     }
 
     .blackice-stats-def {
       grid-area: blackice-stats-def;
-      background-color: var(--cpr-background-box);
     }
 
     .blackice-stats-rez {
       grid-area: blackice-stats-rez;
-      background-color: var(--cpr-background-box);
+      border-top-color: var(--cpr-hud-accent-primary);
 
       .blackice-stats-rez-value {
         display: flex;
@@ -163,6 +237,7 @@
         .blackice-stats-rez-value-divider {
           justify-content: center;
           align-content: center;
+          color: var(--cpr-text-hint);
         }
 
         .blackice-stats-rez-value-max {
@@ -173,17 +248,22 @@
 
     .blackice-stats-dmg {
       grid-area: blackice-stats-dmg;
-      background-color: var(--cpr-background-box);
+      border-top-color: var(--cpr-hud-accent-danger);
 
       .blackice-stats-dmg-value {
         display: grid;
+        font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
+        font-weight: 700;
+        color: var(--cpr-hud-accent-danger);
       }
     }
   }
 
   .blackice-notes {
     grid-area: blackice-notes;
-    background-color: var(--cpr-background-box);
-    min-height: 2rem;
+    background-color: var(--cpr-hud-surface-1);
+    border: 0.0625rem solid var(--cpr-hud-border-subtle);
+    min-height: 2.5rem;
+    padding: 0.25rem;
   }
 }

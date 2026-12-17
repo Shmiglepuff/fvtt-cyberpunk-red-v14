@@ -1,0 +1,71 @@
+_id: knTDQA9xw485ZCgN
+_key: '!items!knTDQA9xw485ZCgN'
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/SniperRifle.svg
+name: Techtronika SPT32 Grad
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - rifle
+  attackmod: 0
+  brand: Techtronika
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 5d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>Power Sniper Rifle (2077 CEMK).</strong> Heavy anti-materiel
+      sniper rifle. +5 extra Critical Injury bonus damage and Ricochet (-4).
+      Bolt cycling requires an Action.</p>
+  dvTable: DV Sniper Rifle
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list: []
+    slots: 3
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 4
+    value: 0
+  price:
+    market: 500
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 32
+  unarmedAutomaticCalculation: false
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Shoulder Arms
+  weaponTechType: power
+  weaponType: sniperRifle
+type: weapon

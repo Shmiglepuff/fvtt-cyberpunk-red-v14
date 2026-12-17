@@ -52,18 +52,21 @@ export function SetTheme(node) {
     themeFoundry,
   );
 
-  const isFoundryVariant = themeSetting === "light" || themeSetting === "dark";
+  const targetFoundryScheme =
+    themeSetting === "nightcity" ? "dark" : themeSetting;
+  const isFoundryVariant =
+    targetFoundryScheme === "light" || targetFoundryScheme === "dark";
   const foundryThemeMatches =
-    uiConfig.colorScheme?.applications === themeSetting &&
-    uiConfig.colorScheme?.interface === themeSetting;
+    uiConfig.colorScheme?.applications === targetFoundryScheme &&
+    uiConfig.colorScheme?.interface === targetFoundryScheme;
 
   if (!node && themeFoundry && isFoundryVariant && !foundryThemeMatches) {
     return game.settings.set("core", "uiConfig", {
       ...uiConfig,
       colorScheme: {
         ...uiConfig.colorScheme,
-        applications: themeSetting,
-        interface: themeSetting,
+        applications: targetFoundryScheme,
+        interface: targetFoundryScheme,
       },
     });
   }

@@ -1,0 +1,205 @@
+import fs from "node:fs";
+import path from "node:path";
+import YAML from "js-yaml";
+import { describe, it, expect } from "vitest";
+
+import CPR from "../../src/modules/system/config.js";
+import {
+  QUICKHACKS_2077_CATALOG,
+  WEAPON_TECH_RULES,
+  buildNeuroportStarterItem,
+  computeImmunoblockerRestore,
+  computeNetActionsForRank,
+  computeNeuroportProfile,
+  computeSelfIceDefense,
+  getWorldEraMode,
+  resolveWeaponTechType,
+} from "../../src/modules/system/era-2077.js";
+
+const rootDir = path.resolve(import.meta.dirname, "../..");
+
+describe("Cyberpunk 2077 (CEMK) Ruleset Adaptation", () => {
+  it("registers 2077 era modes, Power/Tech/Smart weapon classes, and browser filter", () => {
+    expect(Object.keys(CPR.eraModes)).toEqual(["2045", "2077"]);
+    expect(Object.keys(CPR.weaponTechTypes)).toEqual([
+      "standard",
+      "power",
+      "tech",
+      "smart",
+    ]);
+    expect(
+      CPR.browserFilters.weapon.some((f) => f.id === "weaponTechType"),
+    ).toBe(true);
+    expect(getWorldEraMode()).toBe("2077");
+  });
+
+  it("exposes all 11 official CEMK Quickhacks with exact DV & Interface rank tiers", () => {
+    expect(QUICKHACKS_2077_CATALOG).toHaveLength(11);
+    const byId = Object.fromEntries(
+      QUICKHACKS_2077_CATALOG.map((q) => [q.id, q]),
+    );
+    expect(byId.impairMovement).toMatchObject({ dv: 6, minRank: 1 });
+    expect(byId.overheat).toMatchObject({
+      dv: 8,
+      minRank: 2,
+      directDamage: "4",
+    });
+    expect(byId.shortCircuit).toMatchObject({ dv: 8, minRank: 2 });
+    expect(byId.synapseBurnout).toMatchObject({
+      dv: 10,
+      minRank: 3,
+      directDamage: "3d6",
+    });
+    expect(byId.systemReset).toMatchObject({ dv: 12, minRank: 4 });
+    expect(byId.puppet).toMatchObject({ dv: 12, minRank: 4 });
+  });
+
+  it("computes Self-ICE Passwalls, breach DV, and Net Actions per official CEMK rules", () => {
+    expect(computeSelfIceDefense(0)).toEqual({ passwalls: 0, breachDv: 6 });
+    expect(computeSelfIceDefense(1)).toEqual({ passwalls: 1, breachDv: 6 });
+    expect(computeSelfIceDefense(2)).toEqual({ passwalls: 2, breachDv: 8 });
+    expect(computeSelfIceDefense(3)).toEqual({ passwalls: 3, breachDv: 10 });
+    expect(computeSelfIceDefense(7)).toEqual({ passwalls: 3, breachDv: 10 });
+
+    expect(computeNetActionsForRank(0)).toBe(0);
+    expect(computeNetActionsForRank(2)).toBe(2);
+    expect(computeNetActionsForRank(4)).toBe(3);
+    expect(computeNetActionsForRank(7)).toBe(4);
+    expect(computeNetActionsForRank(10)).toBe(5);
+  });
+
+  it("builds accurate Neuroport & Quickhacking profile from installed 2077 cyberware", () => {
+    const netrunnerActor = {
+      system: {
+        stats: { will: { value: 7 } },
+        roleInfo: { activeNetRole: "role-net" },
+      },
+      itemTypes: {
+        role: [
+          {
+            id: "role-net",
+            name: "Netrunner",
+            system: { mainRoleAbility: "interface", rank: 4 },
+          },
+        ],
+        skill: [{ name: "Concentration", system: { level: 5 } }],
+        cyberdeck: [
+          { name: "Militech Paraline", system: { equipped: "equipped" } },
+        ],
+        cyberware: [
+          {
+            name: "Neuroport (Gen 3)",
+            flags: { "cyberpunk-red-core": { isNeuroport2077: true } },
+            system: { isInstalled: true, isInstalledInActor: true },
+          },
+          {
+            name: "Neuroport Cyberdeck Port",
+            flags: { "cyberpunk-red-core": { isNeuroportDeckPort: true } },
+            system: { isInstalled: true, isInstalledInActor: true },
+          },
+          {
+            name: "Self-ICE",
+            flags: { "cyberpunk-red-core": { isSelfIce2077: true } },
+            system: { isInstalled: true, isInstalledInActor: true },
+          },
+          {
+            name: "Интра-ЛЁД (Self-ICE)",
+            system: { isInstalled: true, isInstalledInActor: true },
+          },
+        ],
+      },
+    };
+
+    const profile = computeNeuroportProfile(netrunnerActor);
+    expect(profile.hasNeuroport).toBe(true);
+    expect(profile.hasDeckPort).toBe(true);
+    expect(profile.selfIceCount).toBe(2);
+    expect(profile.passwalls).toBe(2);
+    expect(profile.firewallDv).toBe(8);
+    expect(profile.quickhackRange).toBe(50);
+    expect(profile.netArchRange).toBe(20);
+    expect(profile.interfaceRank).toBe(4);
+    expect(profile.netActions).toBe(3);
+    expect(profile.autoBypassBaseFirewall).toBe(true);
+    expect(profile.canQuickhack).toBe(true);
+    expect(profile.ejectTotalBase).toBe(12);
+    expect(profile.quickhacks.every((q) => q.unlocked)).toBe(true);
+  });
+
+  it("enforces weapon tech normalization, Immunoblocker clamping, and free Gen-3 Neuroport", () => {
+    expect(resolveWeaponTechType({ weaponTechType: "power" })).toBe("power");
+    expect(resolveWeaponTechType({ weaponTechType: "tech" })).toBe("tech");
+    expect(resolveWeaponTechType({ weaponTechType: "smart" })).toBe("smart");
+    expect(resolveWeaponTechType({ weaponTechType: "invalid" })).toBe(
+      "standard",
+    );
+    expect(WEAPON_TECH_RULES.power.critBonusDelta).toBe(5);
+    expect(WEAPON_TECH_RULES.power.ricochetPenalty).toBe(-4);
+    expect(WEAPON_TECH_RULES.tech.chargedIgnoreArmorPercent).toBe(50);
+    expect(WEAPON_TECH_RULES.smart.attackBonus).toBe(1);
+
+    expect(
+      computeImmunoblockerRestore({
+        currentHumanity: 32,
+        maxHumanity: 40,
+        rollTotal: 11,
+      }),
+    ).toEqual({ newHumanity: 40, restored: 8, newEmp: 4 });
+
+    const starterRu = buildNeuroportStarterItem("cyberpunk-red-core", "ru");
+    expect(starterRu.name).toContain("Нейропорт");
+    expect(starterRu.system.price.market).toBe(0);
+    expect(starterRu.system.humanityLoss.static).toBe(0);
+    expect(starterRu.system.installedItems.slots).toBe(5);
+    expect(starterRu.flags["cyberpunk-red-core"].isNeuroport2077).toBe(true);
+  });
+
+  it("ships 55 valid Cyberpunk 2077 CEMK compendium items with valid icons & RU Babele entries", () => {
+    const packsDir = path.join(rootDir, "src", "packs", "cp2077");
+    const packFolders = [
+      "weapons",
+      "cyberware",
+      "upgrades",
+      "gear",
+      "vehicles",
+    ];
+    const seenIds = new Set();
+    let count = 0;
+
+    for (const folder of packFolders) {
+      const dirPath = path.join(packsDir, folder);
+      expect(fs.existsSync(dirPath)).toBe(true);
+      const files = fs.readdirSync(dirPath).filter((f) => f.endsWith(".yaml"));
+      expect(files.length).toBeGreaterThan(0);
+
+      const babelePath = path.join(
+        rootDir,
+        "src",
+        "babele",
+        "ru",
+        `cyberpunk-red-core.cp2077_${folder}.json`,
+      );
+      expect(fs.existsSync(babelePath)).toBe(true);
+      const babele = JSON.parse(fs.readFileSync(babelePath, "utf8"));
+
+      for (const file of files) {
+        const doc = YAML.load(
+          fs.readFileSync(path.join(dirPath, file), "utf8"),
+        );
+        expect(doc._id).toHaveLength(16);
+        expect(seenIds.has(doc._id)).toBe(false);
+        seenIds.add(doc._id);
+        expect(babele.entries[doc.name]).toBeDefined();
+
+        const relIcon = String(doc.img || "").replace(
+          "systems/cyberpunk-red-core/",
+          "",
+        );
+        expect(fs.existsSync(path.join(rootDir, "src", relIcon))).toBe(true);
+        count += 1;
+      }
+    }
+
+    expect(count).toBe(55);
+  });
+});

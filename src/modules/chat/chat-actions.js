@@ -4,6 +4,7 @@ import { resolveChatActor } from "./chat-actor-resolver.js";
 import { resolveHtmlRoot } from "./chat-data-setup.js";
 import { applyChatDamage } from "./chat-damage-application.js";
 import { handleChatRollDamage } from "./chat-roll-damage.js";
+import { rollImmunoblockerComedown } from "../actor/sheet/blocks/character/character-quickhacks.js";
 
 /**
  * Bind delegated native DOM click listeners for CPR interactive chat cards.
@@ -81,7 +82,8 @@ export function bindChatListeners(html, damageHandler = applyChatDamage) {
           );
           break;
         }
-        const hpReduction = Number.parseInt(target.dataset.hpReduction, 10) || 0;
+        const hpReduction =
+          Number.parseInt(target.dataset.hpReduction, 10) || 0;
         const ablation = Number.parseInt(target.dataset.ablation, 10) || 0;
         const shieldAblation =
           Number.parseInt(target.dataset.shieldAblation, 10) || 0;
@@ -91,6 +93,17 @@ export function bindChatListeners(html, damageHandler = applyChatDamage) {
           ablation,
           shieldAblation,
         );
+        break;
+      }
+
+      case "immunoComedown": {
+        const { actorId, tokenId } = target.dataset;
+        const actor = resolveChatActor({ actorId, tokenId });
+        if (!actor) break;
+        const tokenDoc = tokenId
+          ? canvas?.tokens?.get?.(tokenId)?.document
+          : null;
+        await rollImmunoblockerComedown(actor, tokenDoc);
         break;
       }
 

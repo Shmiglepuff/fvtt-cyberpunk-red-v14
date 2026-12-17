@@ -41,6 +41,7 @@
       <li class="item flexrow{{#if skill.system.favorite }} favorite{{#if (cprListContains ../sheet.options.collapsedSections (cprGeneratePartial "skillTab-VAR-showFavorites" ../category)) }} hide{{/if}}{{else}}{{#if (cprListContains ../sheet.options.collapsedSections (cprGeneratePartial "skillTab-VAR" ../category)) }} hide{{/if}}{{/if}}"
           data-item-id="{{skill._id}}"
           data-skill-category="{{skill.system.category}}"
+          data-skill-level="{{skill.system.level}}"
           draggable="true">
         <div class="item-name text-nowrap flexrow">
           <span class="text-pill text-semi text-smaller">

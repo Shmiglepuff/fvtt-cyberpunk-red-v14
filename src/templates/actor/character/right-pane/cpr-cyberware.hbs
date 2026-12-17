@@ -1,4 +1,201 @@
-<div class="cyberware-tab">
+<div class="cyberware-tab{{#if ripperdocData.manifestCollapsed}} is-manifest-collapsed{{/if}}">
+  {{!-- Cyberpunk 2077 2.0 Ripperdoc Interactive Body-Map --}}
+  <div class="cpr-ripper-stage{{#if ripperdocData.humanity.isCritical}} is-cyberpsychosis{{/if}}">
+    {{!-- Compact Ripperdoc Clinic Status Banner --}}
+    <header class="cpr-ripper-topbar">
+      <div class="cpr-ripper-topbar-left">
+        <span class="cpr-ripper-status-dot" aria-hidden="true"></span>
+        <span class="cpr-ripper-clinic-title">{{localize "CPR.characterSheet.ripperdoc.clinicBanner"}}</span>
+        {{#if ripperdocData.humanity.isCritical}}
+          <span class="cpr-ripper-alert-pill">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            {{localize "CPR.characterSheet.ripperdoc.cyberpsychosisAlert"}}
+          </span>
+        {{else}}
+          <span class="cpr-ripper-scan-pill">{{localize "CPR.characterSheet.ripperdoc.medscanOk"}}</span>
+        {{/if}}
+      </div>
+      <div class="cpr-ripper-topbar-right">
+        {{#if cp2077.is2077}}
+          {{#if cp2077.neuroport.hasNeuroport}}
+            <span class="cpr-ripper-top-stat is-cyan"
+                  data-tooltip="{{localize "CPR.cp2077.hud.selfIceTooltip"}}">
+              NEUROPORT · ICE {{cp2077.neuroport.selfIceCount}}
+            </span>
+          {{/if}}
+        {{/if}}
+        <span class="cpr-ripper-top-stat is-red"
+              data-tooltip="{{localize "CPR.characterSheet.hud.cyberMaxHumLoss"}}">
+          -{{ripperdocData.humanity.chromePenalty}} MAX
+        </span>
+        <span class="cpr-ripper-top-stat is-yellow">
+          {{localize "CPR.global.stats.emp"}} {{ripperdocData.humanity.empCurrent}}/{{ripperdocData.humanity.empMax}}
+        </span>
+        <span class="cpr-ripper-top-stat is-cyan">
+          {{localize "CPR.characterSheet.ripperdoc.slotsUsed"}} {{ripperdocData.summary.usedSlots}}/{{ripperdocData.summary.maxSlots}}
+        </span>
+        <button type="button"
+                class="cpr-ripper-focus-btn"
+                aria-pressed="false"
+                data-tooltip="{{localize "CPR.characterSheet.ripperdoc.focusToggle"}}"
+                aria-label="{{localize "CPR.characterSheet.ripperdoc.focusToggle"}}">
+          <i class="fa-solid fa-expand" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    {{!-- Main 5-Column Ripperdoc Grid --}}
+    <div class="cpr-ripper-grid">
+      {{!-- Left Vertical Scale: Dual-Column Humanity Ladder + Floating Markers --}}
+      <aside class="cpr-ripper-gauge is-left">
+        <div class="cpr-ripper-gauge-icon is-yellow"
+             data-tooltip="{{localize "CPR.characterSheet.ripperdoc.humanityCapacity"}}">
+          <i class="fa-solid fa-brain" aria-hidden="true"></i>
+        </div>
+
+        <div class="cpr-ripper-ladder-wrap">
+          <span class="cpr-ripper-float-badge is-red"
+                style="top: {{ripperdocData.humanity.maxMarkerPct}}%;"
+                data-tooltip="{{localize "CPR.characterSheet.hud.cyberMaxHumLoss"}}: -{{ripperdocData.humanity.chromePenalty}}">
+            {{ripperdocData.humanity.max}}
+          </span>
+          <span class="cpr-ripper-float-badge is-yellow"
+                style="top: {{ripperdocData.humanity.currentMarkerPct}}%;"
+                data-tooltip="{{localize "CPR.characterSheet.leftPane.humanity"}}: {{ripperdocData.humanity.current}} / {{ripperdocData.humanity.max}}">
+            {{ripperdocData.humanity.current}}
+          </span>
+          <div class="cpr-ripper-ladder is-humanity"
+               data-tooltip="{{localize "CPR.characterSheet.leftPane.humanity"}}: {{ripperdocData.humanity.current}} / {{ripperdocData.humanity.max}} (EMP {{ripperdocData.humanity.empCurrent}}/{{ripperdocData.humanity.empMax}})">
+            {{#each ripperdocData.humanity.ladder as |seg|}}
+              <span class="cpr-ripper-ladder-seg is-{{seg.state}}">
+                <i aria-hidden="true"></i>
+                <i aria-hidden="true"></i>
+              </span>
+            {{/each}}
+          </div>
+        </div>
+
+        <div class="cpr-ripper-gauge-foot">
+          {{#if editable}}
+            <button type="button"
+                    class="cpr-ripper-side-btn cpr-ripper-therapy-btn"
+                    {{#unless ripperdocData.humanity.canTherapy}}disabled{{/unless}}
+                    data-tooltip="{{localize "CPR.characterSheet.ripperdoc.therapyTooltip"}}">
+              <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+              <span>{{localize "CPR.characterSheet.ripperdoc.therapyBtn"}}</span>
+            </button>
+            {{#if cp2077.is2077}}
+              <button type="button"
+                      class="cpr-ripper-side-btn is-immuno cpr-ripper-immuno-btn"
+                      {{#unless ripperdocData.humanity.canTherapy}}disabled{{/unless}}
+                      data-tooltip="{{localize "CPR.cp2077.actions.immunoblockerTooltip"}}">
+                <i class="fa-solid fa-syringe" aria-hidden="true"></i>
+                <span>{{localize "CPR.cp2077.actions.immunoblockerShort"}}</span>
+              </button>
+            {{/if}}
+          {{/if}}
+        </div>
+      </aside>
+
+      {{!-- Left Anatomical Zones Column --}}
+      <div class="cpr-ripper-col is-left">
+        {{#each ripperdocData.leftZones as |zone|}}
+          {{> "systems/cyberpunk-red-core/templates/actor/character/right-pane/tabs/cyberware/cpr-ripperdoc-zone.hbs" zone=zone align="left" editable=../editable}}
+        {{/each}}
+      </div>
+
+      {{!-- Center 3D Holographic Cybernetic Body Artwork --}}
+      <div class="cpr-ripper-body-wrap">
+        <div class="cpr-ripper-body-figure">
+          <img class="cpr-ripper-body-img{{#if ripperdocData.humanity.isCritical}} is-glitch{{/if}}"
+               src="{{ripperdocData.body.img}}"
+               alt="{{localize "CPR.characterSheet.rightPane.cyber.title"}}"
+               draggable="false" />
+        </div>
+
+        {{!-- Live Kiroshi Zone Telemetry Readout --}}
+        <div class="cpr-ripper-telemetry-live"
+             data-default-text="{{localize "CPR.characterSheet.hud.cyberChromeCount"}}: {{ripperdocData.summary.installedCount}} // {{localize "CPR.characterSheet.ripperdoc.slotsUsed"}} {{ripperdocData.summary.usedSlots}}/{{ripperdocData.summary.maxSlots}}">
+          {{localize "CPR.characterSheet.hud.cyberChromeCount"}}: {{ripperdocData.summary.installedCount}} // {{localize "CPR.characterSheet.ripperdoc.slotsUsed"}} {{ripperdocData.summary.usedSlots}}/{{ripperdocData.summary.maxSlots}}
+        </div>
+
+        {{!-- 3D Body Silhouette Switcher (Female / Male — synced with Inventory) --}}
+        <div class="cpr-ripper-body-switcher"
+             role="group"
+             aria-label="{{localize "CPR.characterSheet.ripperdoc.bodySwitchTooltip"}}">
+          <button type="button"
+                  class="cpr-ripper-body-switch{{#if ripperdocData.body.isFemale}} is-active{{/if}}"
+                  data-body-variant="female"
+                  aria-pressed="{{ripperdocData.body.isFemale}}"
+                  data-tooltip="{{localize "CPR.characterSheet.ripperdoc.bodySwitchTooltip"}}">
+            {{localize "CPR.characterSheet.ripperdoc.bodyFemale"}}
+          </button>
+          <button type="button"
+                  class="cpr-ripper-body-switch{{#if ripperdocData.body.isMale}} is-active{{/if}}"
+                  data-body-variant="male"
+                  aria-pressed="{{ripperdocData.body.isMale}}"
+                  data-tooltip="{{localize "CPR.characterSheet.ripperdoc.bodySwitchTooltip"}}">
+            {{localize "CPR.characterSheet.ripperdoc.bodyMale"}}
+          </button>
+        </div>
+      </div>
+
+      {{!-- Right Anatomical Zones Column --}}
+      <div class="cpr-ripper-col is-right">
+        {{#each ripperdocData.rightZones as |zone|}}
+          {{> "systems/cyberpunk-red-core/templates/actor/character/right-pane/tabs/cyberware/cpr-ripperdoc-zone.hbs" zone=zone align="right" editable=../editable}}
+        {{/each}}
+      </div>
+
+      {{!-- Right Vertical Scale: Dual-Column Cyan Armor Ladder + Floating Marker --}}
+      <aside class="cpr-ripper-gauge is-right">
+        <div class="cpr-ripper-gauge-icon is-cyan"
+             data-tooltip="{{localize "CPR.characterSheet.ripperdoc.armorLabel"}}">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        </div>
+
+        <div class="cpr-ripper-ladder-wrap">
+          <span class="cpr-ripper-float-badge is-cyan"
+                style="top: {{ripperdocData.armor.markerPct}}%;"
+                data-tooltip="{{localize "CPR.characterSheet.hud.armorHead"}}: {{ripperdocData.armor.headSp}}/{{ripperdocData.armor.headSpMax}} | {{localize "CPR.characterSheet.hud.armorBody"}}: {{ripperdocData.armor.bodySp}}/{{ripperdocData.armor.bodySpMax}}">
+            {{ripperdocData.armor.total}}
+          </span>
+          <div class="cpr-ripper-ladder is-cyan"
+               data-tooltip="{{localize "CPR.characterSheet.hud.armorHead"}}: {{ripperdocData.armor.headSp}}/{{ripperdocData.armor.headSpMax}} | {{localize "CPR.characterSheet.hud.armorBody"}}: {{ripperdocData.armor.bodySp}}/{{ripperdocData.armor.bodySpMax}}">
+            {{#each ripperdocData.armor.ladder as |seg|}}
+              <span class="cpr-ripper-ladder-seg{{#if seg.filled}} is-cyan-fill{{/if}}">
+                <i aria-hidden="true"></i>
+                <i aria-hidden="true"></i>
+              </span>
+            {{/each}}
+          </div>
+        </div>
+
+        <div class="cpr-ripper-gauge-foot">
+          <button type="button"
+                  class="cpr-ripper-side-btn is-cyan cpr-ripper-open-catalog"
+                  data-zone-type=""
+                  data-tooltip="{{localize "CPR.characterSheet.ripperdoc.openCatalog"}}">
+            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            <span>{{localize "CPR.characterSheet.ripperdoc.chromeRating"}}</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  {{!-- Collapsible Technical Manifest Header + Full CPR Cyberware Hierarchy --}}
+  <button type="button"
+          class="cpr-ripper-manifest-bar cpr-ripper-manifest-toggle"
+          aria-expanded="{{#if ripperdocData.manifestCollapsed}}false{{else}}true{{/if}}"
+          data-tooltip="{{localize "CPR.characterSheet.ripperdoc.toggleManifest"}}">
+    <span class="cpr-ripper-manifest-label">
+      <i class="fa-solid fa-chevron-down cpr-ripper-manifest-chevron" aria-hidden="true"></i>
+      <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+      {{localize "CPR.characterSheet.ripperdoc.manifestTitle"}}
+    </span>
+    <span class="cpr-ripper-manifest-count">{{ripperdocData.summary.installedCount}}</span>
+  </button>
   <ol class="items-list cyberware-list">
     {{#each (cprFindConfigObj "cyberwareTypes") as |type t| }}
       <div >

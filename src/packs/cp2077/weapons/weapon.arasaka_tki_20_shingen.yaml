@@ -1,0 +1,70 @@
+_id: THD6cuWOF7Kkdi9Q
+_key: '!items!THD6cuWOF7Kkdi9Q'
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/heavySMG.svg
+name: Arasaka TKI-20 Shingen
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - heavyPistol
+  attackmod: 0
+  brand: Arasaka
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 3d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>Smart Heavy SMG (2077 CEMK).</strong> Automatic +1 Smart
+      Targeting bonus, Autofire x4, and compatible with Improved Smart Ammo.</p>
+  dvTable: DV SMG
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 4
+    suppressiveFire: true
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list: []
+    slots: 3
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 30
+    value: 0
+  price:
+    market: 1000
+  quality: standard
+  revealed: true
+  rof: 1
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 32
+  unarmedAutomaticCalculation: false
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Handgun
+  weaponTechType: smart
+  weaponType: heavySmg
+type: weapon

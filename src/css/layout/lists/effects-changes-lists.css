@@ -6,9 +6,15 @@
   scrollbar-width: thin;
 
   .effects-category {
-    padding: 0;
+    padding: 0.12rem 0.25rem;
     color: var(--cpr-text-header) !important;
-    background-color: var(--cpr-background-header) !important;
+    background-color: var(--cpr-hud-surface-void) !important;
+    border-left: 0.1875rem solid var(--cpr-hud-accent-secondary);
+    border-bottom: 0.0625rem solid var(--cpr-hud-border-subtle);
+    font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 
     span {
       padding: 0.125rem;
@@ -16,11 +22,15 @@
 
     &.expand-button {
       cursor: pointer;
+
+      &:hover {
+        color: var(--cpr-hud-accent-primary) !important;
+      }
     }
   }
 
   .item-header {
-    background-color: var(--cpr-background-header) !important;
+    background-color: var(--cpr-hud-surface-void) !important;
     color: var(--cpr-text-header);
   }
 
@@ -29,16 +39,61 @@
   }
 
   li:nth-child(even) {
-    background-color: var(--cpr-background-row-even);
+    background-color: var(--cpr-hud-surface-row-alt);
   }
 
   li:nth-child(odd) {
-    background-color: var(--cpr-background-row-odd);
+    background-color: var(--cpr-hud-surface-1);
   }
 
   .item.effect {
+    border-bottom: 0.0625rem solid var(--cpr-hud-grid-line);
+
     div {
-      padding: 0.188rem;
+      padding: 0.22rem;
+    }
+
+    .text-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.04rem 0.35rem;
+      margin: 0.12rem 0.2rem 0 0;
+      background-color: var(--cpr-hud-badge-bg);
+      border: 0.0625rem solid var(--cpr-hud-badge-border);
+      color: var(--cpr-hud-badge-text);
+      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+      font-size: 0.68rem;
+    }
+  }
+
+  .effect-controls {
+    padding: 0 0.5rem 0.5rem;
+
+    a.effect-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      background-color: var(--cpr-hud-accent-primary);
+      color: var(--cpr-hud-accent-primary-ink);
+      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 0.35rem),
+        calc(100% - 0.35rem) 100%,
+        0 100%
+      );
+
+      &:hover {
+        filter: brightness(1.08);
+        text-shadow: none;
+        box-shadow: 0 0 0.65rem var(--cpr-hud-glow-yellow);
+      }
     }
   }
 

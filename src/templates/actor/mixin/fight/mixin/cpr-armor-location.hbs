@@ -1,8 +1,11 @@
 <div class="armor-{{cssLoc}}-location text-right text-padding-right-smaller">
   {{armorLocationLocal}}
 </div>
-<div class="armor-{{cssLoc}}-stats text-right">
-  {{armorStatsCur}}/{{armorStatsMax}}
+<div class="armor-{{cssLoc}}-stats text-right {{#if (cprCompare armorStatsCur "<" armorStatsMax)}}is-ablated{{/if}}">
+  <span>{{armorStatsCur}}/{{armorStatsMax}}</span>
+  <span class="cpr-hud-armor-bar" aria-hidden="true">
+    <span class="cpr-hud-armor-bar-fill" style="width: {{cprPercent armorStatsCur armorStatsMax}}%;"></span>
+  </span>
 </div>
 <div class="armor-{{cssLoc}}-type text-right text-padding-right-small">
   {{armorType}}

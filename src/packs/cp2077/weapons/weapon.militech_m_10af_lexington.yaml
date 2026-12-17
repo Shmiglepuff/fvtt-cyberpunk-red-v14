@@ -1,0 +1,71 @@
+_id: 44MwS2O4ZUCGVNVa
+_key: '!items!44MwS2O4ZUCGVNVa'
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/heavyPistol_excellent.svg
+name: Militech M-10AF Lexington
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - heavyPistol
+  attackmod: 0
+  brand: Militech
+  canIgnoreArmor: false
+  concealable:
+    concealable: true
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 3d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>Power Heavy Pistol (2077 CEMK).</strong> Extended 21-round
+      magazine, concealable, +5 extra Critical Injury bonus damage, and Ricochet
+      (-4).</p>
+  dvTable: DV Pistol
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 1
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list: []
+    slots: 3
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 21
+    value: 0
+  price:
+    market: 1000
+  quality: standard
+  revealed: true
+  rof: 2
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 32
+  unarmedAutomaticCalculation: false
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Handgun
+  weaponTechType: power
+  weaponType: heavyPistol
+type: weapon

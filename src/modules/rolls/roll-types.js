@@ -8,6 +8,8 @@ export const rollTypes = {
   AIMED: "aimed",
   AUTOFIRE: "autofire",
   SUPPRESSIVE: "suppressive",
+  RICOCHET: "ricochet",
+  CHARGED: "charged",
   DAMAGE: "damage",
   DEATHSAVE: "deathsave",
   LUCKROLL: "luckroll",

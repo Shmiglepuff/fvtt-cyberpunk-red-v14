@@ -1,0 +1,74 @@
+<section class="cpr-ripper-zone is-{{align}} is-level-{{zone.hotspotLevel}}{{#if zone.hasInstalled}} has-chrome{{/if}}"
+         data-zone-type="{{zone.type}}"
+         data-hotspot="{{zone.hotspot}}"
+         data-telemetry="{{localize zone.labelKey}} · {{#if zone.hasSlotSummary}}{{zone.usedSlotsTotal}}/{{zone.maxSlotsTotal}}{{else if zone.hasInstalled}}×{{zone.installedCount}}{{else}}{{localize "CPR.characterSheet.ripperdoc.zoneEmpty"}}{{/if}} · {{localize "CPR.characterSheet.ripperdoc.zoneLoss"}} -{{zone.totalHL}}">
+  <header class="cpr-ripper-zone-head">
+    <span class="cpr-ripper-zone-title">{{localize zone.labelKey}}</span>
+    {{#if zone.hasSlotSummary}}
+      <span class="cpr-ripper-zone-count"
+            data-tooltip="{{localize "CPR.characterSheet.ripperdoc.slotsUsed"}}">
+        {{zone.usedSlotsTotal}}/{{zone.maxSlotsTotal}}
+      </span>
+    {{else if zone.hasInstalled}}
+      <span class="cpr-ripper-zone-count">{{zone.installedCount}}</span>
+    {{/if}}
+    {{#if zone.hasOwnedUninstalled}}
+      <button type="button"
+              class="cpr-ripper-bag-pill cpr-ripper-slot-add"
+              data-zone-type="{{zone.type}}"
+              data-tooltip="{{localize "CPR.characterSheet.ripperdoc.emptySlotTooltip"}}">
+        +{{zone.ownedUninstalledCount}}
+      </button>
+    {{/if}}
+  </header>
+
+  <div class="cpr-ripper-slots">
+    {{#each zone.tiles as |tile|}}
+      <div class="cpr-ripper-tile is-filled is-{{tile.tier}}"
+           data-item-id="{{tile.id}}"
+           data-installation-id="{{tile.parentId}}">
+        <a class="cpr-ripper-tile-open item-view"
+           data-item-id="{{tile.id}}"
+           data-tooltip="<strong>{{tile.name}}</strong><br/>{{localize ../zone.labelKey}}{{#if tile.hasSlots}}<br/>{{localize "CPR.characterSheet.ripperdoc.slotsUsed"}}: {{tile.usedSlots}}/{{tile.maxSlots}}{{/if}}<br/>HL: {{tile.staticHL}} ({{tile.rollHL}})">
+          <img class="cpr-ripper-tile-img" src="{{tile.img}}" alt="{{tile.name}}" />
+          {{#if tile.hasSlots}}
+            <span class="cpr-ripper-tile-slots">{{tile.usedSlots}}/{{tile.maxSlots}}</span>
+          {{/if}}
+          {{#if tile.isUpgraded}}
+            <i class="fa-solid fa-square-caret-up cpr-ripper-tile-upg" aria-hidden="true"></i>
+          {{/if}}
+          <span class="cpr-ripper-tile-name">{{tile.name}}</span>
+        </a>
+        {{#if ../editable}}
+          <div class="cpr-ripper-tile-actions">
+            {{#if tile.canUninstall}}
+              <a class="cpr-ripper-mini-act install-remove-cyberware"
+                 data-item-id="{{tile.id}}"
+                 data-installation-id="{{tile.parentId}}"
+                 data-item-prop="system.isInstalled"
+                 data-tooltip="{{localize "CPR.actorSheets.commonActions.uninstallCyberware"}}">
+                <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
+              </a>
+            {{/if}}
+            {{#if tile.canUpgrade}}
+              <a class="cpr-ripper-mini-act item-action"
+                 data-item-id="{{tile.id}}"
+                 data-action-type="manage-upgrades"
+                 data-tooltip="{{localize "CPR.actorSheets.commonActions.manageUpgrades"}}">
+                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+              </a>
+            {{/if}}
+          </div>
+        {{/if}}
+      </div>
+    {{/each}}
+
+    {{#each zone.emptySlots as |slot|}}
+      <button type="button"
+              class="cpr-ripper-tile is-empty cpr-ripper-slot-add{{#if slot.isOptionSlot}} is-open-option{{/if}}"
+              data-zone-type="{{../zone.type}}"
+              data-tooltip="{{localize "CPR.characterSheet.ripperdoc.emptySlotTooltip"}}"
+              aria-label="{{localize ../zone.labelKey}} +"></button>
+    {{/each}}
+  </div>
+</section>

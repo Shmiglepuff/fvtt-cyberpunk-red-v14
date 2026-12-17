@@ -1,0 +1,79 @@
+_id: SNcEbbh4HovryVir
+_key: '!items!SNcEbbh4HovryVir'
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/cyberware/big_knucks.svg
+name: Gorilla Arms
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 1
+  brand: ''
+  canIgnoreArmor: true
+  concealable:
+    concealable: false
+    isConcealed: false
+  core: false
+  critFailEffect: jammed
+  damage: 3d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>2077 Cyberarm Weapon (2 slots).</strong> Excellent Quality
+      Heavy Melee (+1 Attack, 3d6, ROF 2, halves SP). Treat BODY as 11 for
+      weapons held in this arm (and for forcing doors/grappling with paired
+      Gorilla Arms).</p>
+  dvTable: ''
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  humanityLoss:
+    roll: 4d6
+    static: 14
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installLocation: clinic
+  installedItems:
+    allowed: false
+    allowedTypes:
+      - cyberware
+      - itemUpgrade
+    list: []
+    slots: 0
+    usedSlots: 0
+  isElectronic: true
+  isFoundational: false
+  isRanged: false
+  isWeapon: true
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 1000
+  providesHardening: false
+  revealed: true
+  rof: 2
+  size: 2
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 35
+  type: cyberArm
+  unarmedAutomaticCalculation: false
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Melee Weapon
+  weaponTechType: standard
+  weaponType: heavyMelee
+type: cyberware

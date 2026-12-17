@@ -12,6 +12,7 @@ export const ITEM_INDEX_FIELDS = [
   "system.variety",
   "system.style",
   "system.weaponType",
+  "system.weaponTechType",
   "system.isFoundational",
   "system.installLocation",
   "system.isWeapon",
@@ -106,7 +107,10 @@ function priceCategoryFor(source) {
   return Handlebars.helpers.cprGetPriceCategory(market);
 }
 
-function buildEntry(raw, { uuid, name, img, docClass, type, source, sourceLabel }) {
+function buildEntry(
+  raw,
+  { uuid, name, img, docClass, type, source, sourceLabel },
+) {
   return {
     uuid,
     name,

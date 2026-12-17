@@ -1,0 +1,973 @@
+import {
+  FVTT_COMPENDIUM_LOOKUP,
+  FVTT_ROLE_NAMES,
+  FVTT_SKILL_NAMES,
+  HOUSING_LIST,
+  LIFEPATH,
+  LIFESTYLE_LIST,
+  QUICKHACKS_2077,
+  ROLE_LIFEPATHS,
+  SKILLS,
+} from "./character-wizard-data.js";
+import {
+  computeDerived,
+  esc,
+  findCatalogItem,
+  getRoleObj,
+} from "./character-wizard-engine.js";
+import LOGGER from "../../utils/cpr-logger.js";
+
+/**
+ * Applies a completed CPRCharacterWizard state directly to a live Foundry VTT
+ * v14 `CPRActor` (type: "character"), cloning official compendium documents
+ * whenever available and constructing schema-valid 2077 CEMK items otherwise.
+ */
+
+const SKILL_ID_TO_WEAPON_SKILL = Object.freeze({
+  handgun: "Handgun",
+  shoulder_arms: "Shoulder Arms",
+  archery: "Archery",
+  heavy_weapons: "Heavy Weapons",
+  melee_weapon: "Melee Weapon",
+  athletics: "Athletics",
+  brawling: "Brawling",
+});
+
+function norm(s) {
+  return String(s || "")
+    .trim()
+    .toLowerCase();
+}
+
+function getOriginalItemName(item) {
+  return item?.flags?.babele?.originalName || item?.name || "";
+}
+
+async function resolveCompendiumItem(packKey, targetName, cache) {
+  const sysId = game?.system?.id || "cyberpunk-red-core";
+  const fullPackId = `${sysId}.${packKey}`;
+  const pack = game?.packs?.get(fullPackId);
+  if (!pack) return null;
+
+  if (!cache.has(fullPackId)) {
+    const idx = await pack.getIndex({
+      fields: ["name", "flags.babele.originalName"],
+    });
+    cache.set(fullPackId, idx);
+  }
+  const index = cache.get(fullPackId);
+  const needle = norm(targetName);
+  const hit = index.find(
+    (e) =>
+      norm(e.flags?.babele?.originalName) === needle || norm(e.name) === needle,
+  );
+  if (!hit) return null;
+
+  const doc = await pack.getDocument(hit._id);
+  if (!doc) return null;
+  const obj = doc.toObject();
+  delete obj._id;
+  return obj;
+}
+
+function inferWeaponTypeAndDv(item) {
+  const cls = norm(item.cls);
+  const name = norm(item.name);
+  if (item.skill === "melee_weapon") {
+    return {
+      isRanged: false,
+      weaponType: "heavyMelee",
+      dvTable: "",
+      handsReq: 1,
+      ammoVariety: [],
+      img: "icons/compendium/weapons/CombatKnife.svg",
+    };
+  }
+  if (item.skill === "archery") {
+    return {
+      isRanged: true,
+      weaponType: "bowsAndCrossbows",
+      dvTable: "DV Bows & Crossbows",
+      handsReq: 2,
+      ammoVariety: ["arrow"],
+      img: "icons/compendium/weapons/Bow.svg",
+    };
+  }
+  if (item.skill === "heavy_weapons") {
+    return {
+      isRanged: true,
+      weaponType: name.includes("ракет") ? "rocketLauncher" : "grenadeLauncher",
+      dvTable: name.includes("ракет")
+        ? "DV Rocket Launcher"
+        : "DV Grenade Launcher",
+      handsReq: 2,
+      ammoVariety: [name.includes("ракет") ? "rocket" : "grenade"],
+      img: "icons/compendium/weapons/GrenadeLauncher.svg",
+    };
+  }
+  if (item.skill === "shoulder_arms") {
+    if (name.includes("снайп") || name.includes("nekomata")) {
+      return {
+        isRanged: true,
+        weaponType: "sniperRifle",
+        dvTable: "DV Sniper Rifle",
+        handsReq: 2,
+        ammoVariety: ["rifle"],
+        img: "icons/compendium/weapons/SniperRifle.svg",
+      };
+    }
+    if (
+      name.includes("дробов") ||
+      name.includes("igla") ||
+      name.includes("crusher")
+    ) {
+      return {
+        isRanged: true,
+        weaponType: "shotgun",
+        dvTable: "DV Shotgun (Slug)",
+        handsReq: 2,
+        ammoVariety: ["slug", "shell"],
+        img: "icons/compendium/weapons/Shotgun.svg",
+      };
+    }
+    return {
+      isRanged: true,
+      weaponType: "assaultRifle",
+      dvTable: "DV Assault Rifle",
+      handsReq: 2,
+      ammoVariety: ["rifle"],
+      img: "icons/compendium/weapons/AssaultRifle.svg",
+    };
+  }
+  if (
+    name.includes("пп") ||
+    name.includes("saratoga") ||
+    name.includes("shingen")
+  ) {
+    return {
+      isRanged: true,
+      weaponType: "smg",
+      dvTable: "DV SMG",
+      handsReq: 1,
+      ammoVariety: ["mediumPistol"],
+      img: "icons/compendium/weapons/SMG.svg",
+    };
+  }
+  return {
+    isRanged: true,
+    weaponType:
+      cls.includes("умное") || name.includes("unity")
+        ? "heavyPistol"
+        : "veryHeavyPistol",
+    dvTable: "DV Pistol",
+    handsReq: 1,
+    ammoVariety: ["heavyPistol"],
+    img: "icons/compendium/weapons/HeavyPistol.svg",
+  };
+}
+
+function buildFallbackWeapon(item) {
+  const sysId = game?.system?.id || "cyberpunk-red-core";
+  const dmgMatch = String(item.dmg || "3d6").match(/\d+d\d+/);
+  const damage = dmgMatch ? dmgMatch[0] : "3d6";
+  const meta = inferWeaponTypeAndDv(item);
+  const clsNorm = norm(item.cls);
+  const weaponTechType = clsNorm.includes("силовое")
+    ? "power"
+    : clsNorm.includes("электромагн")
+      ? "tech"
+      : clsNorm.includes("умное")
+        ? "smart"
+        : "standard";
+  const isMelee = !meta.isRanged;
+
+  return {
+    name: item.name,
+    type: "weapon",
+    img: `systems/${sysId}/${meta.img}`,
+    system: {
+      description: {
+        value: `<p><strong>${esc(item.cls || "Оружие")}</strong>${item.era === "2077" ? " (2077 CEMK)" : ""}</p><p>${esc(item.note || "")}</p>`,
+      },
+      damage,
+      rof: Number(item.rof) || 1,
+      isRanged: meta.isRanged,
+      weaponType: meta.weaponType,
+      weaponTechType,
+      weaponSkill: SKILL_ID_TO_WEAPON_SKILL[item.skill] || "Handgun",
+      dvTable: meta.dvTable,
+      handsReq: meta.handsReq,
+      attackmod: 0,
+      canIgnoreArmor: isMelee,
+      ignoreArmorPercent: isMelee ? 50 : 0,
+      magazine: {
+        max: Number(item.mag) || 0,
+        value: Number(item.mag) || 0,
+      },
+      ammoVariety: meta.ammoVariety,
+      price: { market: Number(item.cost) || 100 },
+      equipped: "equipped",
+      quality: "standard",
+    },
+  };
+}
+
+function buildFallbackArmor(item) {
+  const sysId = game?.system?.id || "cyberpunk-red-core";
+  const isShield = item.loc === "shield";
+  const isBody = item.loc === "body" || item.loc === "both";
+  const isHead = item.loc === "head" || item.loc === "both";
+  return {
+    name: item.name,
+    type: "armor",
+    img: `systems/${sysId}/icons/compendium/armor/light_armorjack.svg`,
+    system: {
+      description: { value: `<p>${esc(item.note || "")}</p>` },
+      isBodyLocation: isBody,
+      isHeadLocation: isHead,
+      isShield,
+      bodyLocation: { sp: isBody ? Number(item.sp) || 0 : 0, ablation: 0 },
+      headLocation: { sp: isHead ? Number(item.sp) || 0 : 0, ablation: 0 },
+      shieldHitPoints: { value: isShield ? 10 : 0, max: isShield ? 10 : 0 },
+      penalty: Number(item.pen) || 0,
+      price: { market: Number(item.cost) || 100 },
+      equipped: "equipped",
+    },
+  };
+}
+
+function buildFallbackGearOrAmmo(item, qty) {
+  const sysId = game?.system?.id || "cyberpunk-red-core";
+  if (item.id === "g_deck") {
+    return {
+      name: item.name,
+      type: "cyberdeck",
+      img: `systems/${sysId}/icons/compendium/gear/cyberdeck.svg`,
+      system: {
+        description: { value: `<p>${esc(item.note || "")}</p>` },
+        price: { market: Number(item.cost) || 500 },
+        equipped: "equipped",
+        installedItems: {
+          allowed: true,
+          allowedTypes: ["program", "itemUpgrade"],
+          slots: 7,
+          list: [],
+        },
+      },
+    };
+  }
+  return {
+    name: item.name,
+    type: "gear",
+    img: `systems/${sysId}/icons/compendium/gear/carryall.svg`,
+    system: {
+      description: { value: `<p>${esc(item.note || "")}</p>` },
+      amount: qty,
+      price: { market: Number(item.cost) || 50 },
+      equipped: "carried",
+    },
+  };
+}
+
+function buildFallbackClothing(item, qty) {
+  const sysId = game?.system?.id || "cyberpunk-red-core";
+  let cType = "jacket";
+  const n = norm(item.name);
+  if (n.includes("очки")) cType = "mirrorshades";
+  else if (n.includes("украшен")) cType = "jewelry";
+  else if (n.includes("линз")) cType = "contactLenses";
+  else if (n.includes("убор") || n.includes("шлем")) cType = "hats";
+  else if (n.includes("рубашк")) cType = "top";
+
+  return {
+    name: item.name,
+    type: "clothing",
+    img: `systems/${sysId}/icons/compendium/clothing/generic_jacket.svg`,
+    system: {
+      description: { value: `<p>${esc(item.note || "")}</p>` },
+      amount: qty,
+      type: cType,
+      style: "genericChic",
+      price: { market: Number(item.cost) || 50 },
+      equipped: "equipped",
+    },
+  };
+}
+
+function mapWizardCyberwareMeta(item) {
+  if (item.id === "c77_neuroport" || item.id === "cn_link") {
+    return {
+      cwType: "neuralWare",
+      isFoundational: true,
+      slots: 5,
+      size: 0,
+      isWeapon: false,
+    };
+  }
+  if (item.id === "co_eye") {
+    return { cwType: "cyberEye", isFoundational: true, slots: 3, size: 0 };
+  }
+  if (item.id === "ca_suite") {
+    return {
+      cwType: "cyberAudioSuite",
+      isFoundational: true,
+      slots: 3,
+      size: 0,
+    };
+  }
+  if (item.id === "cl_arm") {
+    return { cwType: "cyberArm", isFoundational: true, slots: 4, size: 0 };
+  }
+  if (item.id === "cl_leg") {
+    return { cwType: "cyberLeg", isFoundational: true, slots: 3, size: 0 };
+  }
+  if (item.borg) {
+    return {
+      cwType: item.req === "cyberarm" ? "cyberArm" : "borgware",
+      isFoundational: !item.req,
+      slots: 0,
+      size: item.slots || 1,
+      isWeapon: item.id === "c77_pls",
+    };
+  }
+  if (item.fashion) {
+    return { cwType: "fashionware", isFoundational: false, slots: 0, size: 1 };
+  }
+  if (item.req === "neural") {
+    return {
+      cwType: "neuralWare",
+      isFoundational: false,
+      slots: 0,
+      size: item.slots || 1,
+    };
+  }
+  if (item.req === "eye") {
+    return {
+      cwType: "cyberEye",
+      isFoundational: false,
+      slots: 0,
+      size: item.slots || 1,
+    };
+  }
+  if (item.req === "audio") {
+    return {
+      cwType: "cyberAudioSuite",
+      isFoundational: false,
+      slots: 0,
+      size: item.slots || 1,
+    };
+  }
+  if (item.req === "cyberarm") {
+    const isWeapon = [
+      "c77_gorilla",
+      "c77_mantis",
+      "c77_monowire",
+      "cl_wolvers",
+      "c77_pls",
+    ].includes(item.id);
+    return {
+      cwType: "cyberArm",
+      isFoundational: false,
+      slots: 0,
+      size: item.slots || 1,
+      isWeapon,
+    };
+  }
+  if (item.req === "cyberleg") {
+    return {
+      cwType: "cyberLeg",
+      isFoundational: false,
+      slots: 0,
+      size: item.slots || 1,
+    };
+  }
+  if (item.cat === "Внешние") {
+    return {
+      cwType: "cyberwareExternal",
+      isFoundational: false,
+      slots: 0,
+      size: item.slots || 1,
+    };
+  }
+  return {
+    cwType: "cyberwareInternal",
+    isFoundational: false,
+    slots: 0,
+    size: item.slots || 1,
+  };
+}
+
+function buildFallbackCyberware(item) {
+  const sysId = game?.system?.id || "cyberpunk-red-core";
+  const meta = mapWizardCyberwareMeta(item);
+  const hlStatic = Number(item.hl) || 0;
+  const hlRoll =
+    hlStatic >= 14
+      ? "4d6"
+      : hlStatic >= 7
+        ? "2d6"
+        : hlStatic >= 3
+          ? "1d6"
+          : "0";
+  const cyberWeaponMap = {
+    c77_gorilla: {
+      damage: "3d6",
+      rof: 2,
+      weaponSkill: "Melee Weapon",
+      weaponType: "heavyMelee",
+      attackmod: 1,
+      canIgnoreArmor: true,
+      ignoreArmorPercent: 50,
+    },
+    c77_mantis: {
+      damage: "3d6",
+      rof: 2,
+      weaponSkill: "Melee Weapon",
+      weaponType: "heavyMelee",
+      attackmod: 1,
+      canIgnoreArmor: true,
+      ignoreArmorPercent: 50,
+    },
+    c77_monowire: {
+      damage: "3d6",
+      rof: 2,
+      weaponSkill: "Melee Weapon",
+      weaponType: "heavyMelee",
+      attackmod: 0,
+      canIgnoreArmor: true,
+      ignoreArmorPercent: 50,
+    },
+    c77_pls: {
+      damage: "6d6",
+      rof: 1,
+      weaponSkill: "Heavy Weapons",
+      weaponType: "grenadeLauncher",
+      attackmod: 0,
+      isRanged: true,
+    },
+  };
+  const cwExtra = cyberWeaponMap[item.id] || {};
+  const flags2077 = {};
+  if (item.id === "c77_neuroport") flags2077.isNeuroport2077 = true;
+  if (item.id === "c77_deckport") flags2077.isNeuroportDeckPort = true;
+  if (item.id === "c77_selfice") flags2077.isSelfIce2077 = true;
+
+  return {
+    name: item.name,
+    type: "cyberware",
+    img: `systems/${sysId}/icons/compendium/cyberware/neural_link.svg`,
+    ...(Object.keys(flags2077).length > 0
+      ? { flags: { [sysId]: flags2077 } }
+      : {}),
+    system: {
+      description: {
+        value: `<p><strong>${esc(item.cat || "Киберимплант")}</strong>${item.era === "2077" ? " (2077 CEMK)" : ""}</p><p>${esc(item.note || "")}</p>`,
+      },
+      type: meta.cwType,
+      isFoundational: meta.isFoundational,
+      core: false,
+      isWeapon: Boolean(meta.isWeapon),
+      size: meta.size,
+      humanityLoss: { static: hlStatic, roll: hlRoll },
+      price: { market: Number(item.cost) || 0 },
+      installedItems: {
+        allowed: meta.isFoundational && meta.slots > 0,
+        allowedTypes: ["cyberware", "itemUpgrade"],
+        slots: meta.slots,
+        list: [],
+      },
+      ...cwExtra,
+    },
+  };
+}
+
+function buildLifepathPayload(state) {
+  const lp = state.lifepath;
+  const cul = LIFEPATH.cultures[lp.cultureIdx] || LIFEPATH.cultures[0];
+  const rlp = ROLE_LIFEPATHS[state.role] || [];
+  const roleLpLines = rlp
+    .map(
+      (q) =>
+        `<p><strong>${esc(q.label)}:</strong> ${esc(lp.roleAnswers[q.key] || q.opts[0])}</p>`,
+    )
+    .join("");
+
+  const wrap = (txt) => (txt ? `<p>${esc(txt)}</p>` : "");
+
+  return {
+    culturalOrigin: wrap(cul.region),
+    languages: wrap(`${lp.nativeLang} (родной, ур. 4)`),
+    personality: wrap(lp.personality),
+    clothingStyle: wrap(lp.clothing),
+    hairStyle: wrap(lp.hairstyle),
+    affectations: wrap(lp.affectation),
+    valueMost: wrap(lp.valueMost),
+    aboutPeople: wrap(lp.feelPeople),
+    valuedPerson: wrap(lp.valuedPerson),
+    valuedPossession: wrap(lp.valuedPossession),
+    familyBackground: wrap(lp.familyBg),
+    childhoodEnvironment: wrap(lp.environment),
+    familyCrisis: wrap(lp.crisis),
+    lifeGoals: wrap(lp.lifeGoal),
+    friends: lp.friends.length
+      ? `<ul>${lp.friends.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
+      : "",
+    enemies: lp.enemies.length
+      ? `<ul>${lp.enemies.map((e) => `<li><strong>${esc(e.who)}</strong> — ${esc(e.cause)} (${esc(e.force)} → ${esc(e.revenge)})</li>`).join("")}</ul>`
+      : "",
+    tragicLoveAffairs: lp.loves.length
+      ? `<ul>${lp.loves.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`
+      : "",
+    roleLifepath: roleLpLines,
+  };
+}
+
+function buildCharacterNotesHtml(state, drv) {
+  const roleObj = getRoleObj(state.role);
+  const parts = [];
+  if (state.notes.trim()) {
+    parts.push(`<p><strong>Концепт:</strong> ${esc(state.notes.trim())}</p>`);
+  }
+  parts.push(
+    `<p><strong>Эпоха:</strong> Cyberpunk RED ${state.era2077 ? "2077 (CEMK)" : "2045"} • <strong>Роль:</strong> ${esc(roleObj.name)} (${esc(roleObj.ability)} Ранг 4)</p>`,
+  );
+  if (state.sellSoul) {
+    parts.push(
+      `<p><strong>Контракт «Продал душу» (+1 500 eb на хром):</strong> ${esc(state.soulPatron)}</p>`,
+    );
+  }
+  if (state.role === "tech") {
+    const tm = state.roleOptions.techMaker;
+    parts.push(
+      `<p><strong>Техник (Мастер, 8 очк.):</strong> Полевая ${tm.field}, Улучшение ${tm.upgrade}, Производство ${tm.fabrication}, Изобретательство ${tm.invention}.</p>`,
+    );
+  } else if (state.role === "medtech") {
+    const mp = state.roleOptions.medtechPts;
+    parts.push(
+      `<p><strong>Медтехник (4 очк.):</strong> Хирургия ${mp.surgery * 2}, Фармацевтика ${mp.pharma} (${esc(state.roleOptions.medtechRecipes.join(", ") || "—")}), Криосистемы ${mp.cryo}.</p>`,
+    );
+  } else if (state.role === "exec") {
+    parts.push(
+      `<p><strong>Команда Корпората:</strong> ${esc(state.roleOptions.execMemberName)} (${esc(state.roleOptions.execMemberRole)}).</p>`,
+    );
+  } else if (state.role === "nomad") {
+    parts.push(
+      `<p><strong>Автопарк Кочевника:</strong> ${esc(state.roleOptions.nomadPicks.join(" · "))}.</p>`,
+    );
+  } else if (state.role === "netrunner" && state.era2077) {
+    const qhList = QUICKHACKS_2077.map(
+      (q) =>
+        `<li><strong>СЛ ${q.dv} ${esc(q.name)}:</strong> ${esc(q.eff)}</li>`,
+    ).join("");
+    parts.push(
+      `<p><strong>Скрипты 2077 (Интерфейс 4, 3 СЕТ. действия, дальность ${drv.allChrome.c77_deckport ? "50 м" : "6 м"}):</strong></p><ul>${qhList}</ul>`,
+    );
+  }
+  return parts.join("");
+}
+
+/**
+ * Commit all wizard selections onto a Foundry VTT `CPRActor`.
+ *
+ * @param {Actor} actor - Target character actor
+ * @param {object} state - Wizard state
+ * @returns {Promise<object>} Summary of applied updates
+ */
+export async function applyWizardToActor(actor, state) {
+  if (!actor) throw new Error("CPRCharacterWizard: target actor is missing");
+
+  const drv = computeDerived(state);
+  const sysId = game?.system?.id || "cyberpunk-red-core";
+  const compCache = new Map();
+  const hObj =
+    HOUSING_LIST.find((h) => h.id === state.housing) || HOUSING_LIST[1];
+  const lObj =
+    LIFESTYLE_LIST.find((l) => l.id === state.lifestyle) || LIFESTYLE_LIST[0];
+
+  const finalName = state.name.trim() || actor.name || "V";
+
+  // 1. Update core actor fields, stats, lifepath, lifestyle, wealth, and notes
+  const cashLeft = Math.max(0, drv.mainLeft);
+  const actorUpdate = {
+    name: finalName,
+    "prototypeToken.name": finalName,
+    "system.stats.int.value": state.stats.INT,
+    "system.stats.ref.value": state.stats.REF,
+    "system.stats.dex.value": state.stats.DEX,
+    "system.stats.tech.value": state.stats.TECH,
+    "system.stats.cool.value": state.stats.COOL,
+    "system.stats.will.value": state.stats.WILL,
+    "system.stats.luck.max": state.stats.LUCK,
+    "system.stats.luck.value": state.stats.LUCK,
+    "system.stats.move.value": state.stats.MOVE,
+    "system.stats.body.value": state.stats.BODY,
+    "system.stats.emp.max": state.stats.EMP,
+    "system.stats.emp.value": drv.effEmp,
+    "system.derivedStats.hp.max": drv.hp,
+    "system.derivedStats.hp.value": drv.hp,
+    "system.derivedStats.humanity.max": drv.maxHum,
+    "system.derivedStats.humanity.value": drv.curHum,
+    "system.wealth.value": cashLeft,
+    "system.wealth.transactions": [
+      [
+        `Стартовый капитал (Мастер RED ${state.era2077 ? "2077" : "2045"})`,
+        `${cashLeft} eb`,
+      ],
+    ],
+    "system.lifestyle.housing.cost": hObj.rent,
+    "system.lifestyle.housing.description": hObj.name,
+    "system.lifestyle.lifeStyle.cost": lObj.cost,
+    "system.lifestyle.lifeStyle.description": lObj.name,
+    "system.lifepath": buildLifepathPayload(state),
+    "system.information.notes": buildCharacterNotesHtml(state, drv),
+    [`flags.${sysId}.charWizardDone`]: true,
+    [`flags.${sysId}.charWizardEra`]: state.era2077 ? "2077" : "2045",
+  };
+  await actor.update(actorUpdate);
+
+  // 2. Role Item (pull from core_roles compendium so native Role Abilities work!)
+  const fvttRoleName = FVTT_ROLE_NAMES[state.role] || "Solo";
+  const existingRoles = actor.itemTypes?.role ?? [];
+  const hasMatchingRole = existingRoles.some(
+    (r) => norm(getOriginalItemName(r)) === norm(fvttRoleName),
+  );
+  if (!hasMatchingRole) {
+    if (existingRoles.length > 0) {
+      await actor.deleteEmbeddedDocuments(
+        "Item",
+        existingRoles.map((r) => r.id),
+      );
+    }
+    let roleDoc = await resolveCompendiumItem(
+      "core_roles",
+      fvttRoleName,
+      compCache,
+    );
+    if (!roleDoc) {
+      const roleObj = getRoleObj(state.role);
+      roleDoc = {
+        name: fvttRoleName,
+        type: "role",
+        img: `systems/${sysId}/icons/compendium/roles/${state.role}.svg`,
+        system: {
+          rank: 4,
+          mainRoleAbility: roleObj.ability,
+          description: { value: `<p>${esc(roleObj.desc2045)}</p>` },
+        },
+      };
+    } else {
+      roleDoc.system = roleDoc.system || {};
+      roleDoc.system.rank = 4;
+      // Apply Tech Maker or Medtech sub-ability points when present
+      if (state.role === "tech" && Array.isArray(roleDoc.system.abilities)) {
+        const tm = state.roleOptions.techMaker;
+        const mapTech = {
+          "field expertise": tm.field,
+          "upgrade expertise": tm.upgrade,
+          "fabrication expertise": tm.fabrication,
+          "invention expertise": tm.invention,
+        };
+        for (const ab of roleDoc.system.abilities) {
+          const k = norm(ab.name);
+          if (k in mapTech) ab.rank = mapTech[k];
+        }
+      } else if (
+        state.role === "medtech" &&
+        Array.isArray(roleDoc.system.abilities)
+      ) {
+        const mp = state.roleOptions.medtechPts;
+        for (const ab of roleDoc.system.abilities) {
+          const k = norm(ab.name);
+          if (k.includes("surgery")) ab.rank = mp.surgery;
+          else if (k.includes("pharma")) ab.rank = mp.pharma;
+          else if (k.includes("cryo")) ab.rank = mp.cryo;
+        }
+      }
+    }
+    const createdRoles = await actor.createEmbeddedDocuments("Item", [roleDoc]);
+    if (createdRoles?.[0]) {
+      await actor.update({
+        "system.roleInfo.activeRole": createdRoles[0].name,
+        "system.roleInfo.activeNetRole": createdRoles[0].id,
+      });
+    }
+  }
+
+  // 3. Skills (update embedded core skills + create Native Language & trained specializations)
+  const existingSkills = actor.itemTypes?.skill ?? [];
+  const skillByOrig = new Map();
+  for (const skItem of existingSkills) {
+    skillByOrig.set(norm(getOriginalItemName(skItem)), skItem);
+    skillByOrig.set(norm(skItem.name), skItem);
+  }
+
+  const skillUpdates = [];
+  const skillsToCreate = [];
+
+  for (const sk of SKILLS) {
+    const lvl = Number(state.skills[sk.id] || 0);
+    const mapping = FVTT_SKILL_NAMES[sk.id];
+    if (!mapping) continue;
+
+    if (typeof mapping === "string") {
+      const existing = skillByOrig.get(norm(mapping));
+      if (existing) {
+        const upd = { _id: existing.id, "system.level": lvl };
+        if (
+          sk.id === "local_expert_home" &&
+          state.skillSpecs.local_expert_home?.trim()
+        ) {
+          upd.name = `Local Expert (${state.skillSpecs.local_expert_home.trim()})`;
+        }
+        skillUpdates.push(upd);
+      } else if (lvl > 0) {
+        skillsToCreate.push({
+          name: mapping,
+          type: "skill",
+          system: {
+            level: lvl,
+            stat: sk.stat.toLowerCase(),
+            difficulty: sk.x2 ? "difficult" : "typical",
+            basic: Boolean(sk.basic),
+          },
+        });
+      }
+    } else if (lvl > 0) {
+      const specText = (state.skillSpecs[sk.id] || mapping.defaultSpec).trim();
+      const fullName = `${mapping.prefix} (${specText})`;
+      const existing = skillByOrig.get(norm(fullName));
+      if (existing) {
+        skillUpdates.push({ _id: existing.id, "system.level": lvl });
+      } else {
+        skillsToCreate.push({
+          name: fullName,
+          type: "skill",
+          system: {
+            level: lvl,
+            stat: mapping.stat,
+            category: mapping.category,
+            difficulty: mapping.difficulty,
+            skillType: mapping.skillType,
+            core: false,
+            basic: false,
+          },
+        });
+      }
+    }
+  }
+
+  // Free Native Language (Level 4)
+  const nativeLang = (state.lifepath.nativeLang || "English").trim();
+  const nativeSkillName = `Language (${nativeLang})`;
+  const existingNative = skillByOrig.get(norm(nativeSkillName));
+  if (existingNative) {
+    skillUpdates.push({
+      _id: existingNative.id,
+      "system.level": Math.max(4, Number(existingNative.system?.level || 0)),
+    });
+  } else {
+    skillsToCreate.push({
+      name: nativeSkillName,
+      type: "skill",
+      system: {
+        level: 4,
+        stat: "int",
+        category: "educationSkills",
+        difficulty: "typical",
+        skillType: "language",
+        core: false,
+        basic: false,
+      },
+    });
+  }
+
+  if (skillUpdates.length > 0) {
+    await actor.updateEmbeddedDocuments("Item", skillUpdates);
+  }
+  if (skillsToCreate.length > 0) {
+    await actor.createEmbeddedDocuments("Item", skillsToCreate);
+  }
+
+  // 4. Weapons, Armor, Gear, and Fashion/Clothing
+  const itemsToCreate = [];
+
+  for (const [id, qty] of Object.entries(drv.allWeapons)) {
+    if (!qty) continue;
+    const item = findCatalogItem("weapons", id);
+    if (!item) continue;
+    const lookup = FVTT_COMPENDIUM_LOOKUP[id];
+    if (!item.skill) {
+      // Ammo / mods -> gear item with count
+      itemsToCreate.push(buildFallbackGearOrAmmo(item, qty));
+      continue;
+    }
+    for (let i = 0; i < qty; i += 1) {
+      let doc = lookup
+        ? await resolveCompendiumItem(lookup.pack, lookup.name, compCache)
+        : null;
+      if (doc) {
+        doc.system = doc.system || {};
+        doc.system.equipped = "equipped";
+      } else {
+        doc = buildFallbackWeapon(item);
+      }
+      itemsToCreate.push(doc);
+    }
+  }
+
+  for (const [id, qty] of Object.entries(drv.allArmor)) {
+    if (!qty) continue;
+    const item = findCatalogItem("armor", id);
+    if (!item) continue;
+    const lookup = FVTT_COMPENDIUM_LOOKUP[id];
+    for (let i = 0; i < qty; i += 1) {
+      let doc = lookup
+        ? await resolveCompendiumItem(lookup.pack, lookup.name, compCache)
+        : null;
+      if (doc) {
+        doc.system = doc.system || {};
+        doc.system.equipped = "equipped";
+      } else {
+        doc = buildFallbackArmor(item);
+      }
+      itemsToCreate.push(doc);
+    }
+  }
+
+  for (const [id, qty] of Object.entries(drv.allGear)) {
+    if (!qty) continue;
+    const item = findCatalogItem("gear", id);
+    if (!item) continue;
+    const lookup = FVTT_COMPENDIUM_LOOKUP[id];
+    let doc = lookup
+      ? await resolveCompendiumItem(lookup.pack, lookup.name, compCache)
+      : null;
+    if (doc) {
+      doc.system = doc.system || {};
+      if (typeof doc.system.amount === "number") doc.system.amount = qty;
+      doc.system.equipped = id === "g_deck" ? "equipped" : "carried";
+    } else {
+      doc = buildFallbackGearOrAmmo(item, qty);
+    }
+    itemsToCreate.push(doc);
+  }
+
+  for (const [id, qty] of Object.entries(state.cartFashion || {})) {
+    if (!qty) continue;
+    const item = findCatalogItem("fashion", id);
+    if (!item) continue;
+    itemsToCreate.push(buildFallbackClothing(item, qty));
+  }
+
+  if (itemsToCreate.length > 0) {
+    await actor.createEmbeddedDocuments("Item", itemsToCreate);
+  }
+
+  // 5. Cyberware creation & safe auto-installation into foundational slots
+  const existingNeuroport = (actor.itemTypes?.cyberware ?? []).find(
+    (cw) =>
+      cw.flags?.[sysId]?.isNeuroport2077 ||
+      (/\bneuroport\b|нейропорт/i.test(cw.name || "") &&
+        !/cyberdeck\s*port|порт.*кибердек/i.test(cw.name || "")),
+  );
+  if (!state.era2077 && existingNeuroport) {
+    await actor.deleteEmbeddedDocuments("Item", [existingNeuroport.id]);
+  }
+
+  const foundationalPayloads = [];
+  const optionPayloads = [];
+
+  for (const [id, qty] of Object.entries(drv.allChrome)) {
+    if (!qty) continue;
+    if (id === "c77_neuroport" && existingNeuroport) continue;
+    const item = findCatalogItem("cyberware", id);
+    if (!item) continue;
+    const lookup = FVTT_COMPENDIUM_LOOKUP[id];
+    const meta = mapWizardCyberwareMeta(item);
+
+    for (let i = 0; i < qty; i += 1) {
+      let doc = lookup
+        ? await resolveCompendiumItem(lookup.pack, lookup.name, compCache)
+        : null;
+      if (!doc) {
+        doc = buildFallbackCyberware(item);
+      }
+      const isFoundational =
+        Boolean(doc.system?.isFoundational) || meta.isFoundational;
+      if (isFoundational) foundationalPayloads.push(doc);
+      else optionPayloads.push(doc);
+    }
+  }
+
+  if (foundationalPayloads.length > 0) {
+    const createdFound = await actor.createEmbeddedDocuments(
+      "Item",
+      foundationalPayloads,
+    );
+    for (const cw of createdFound || []) {
+      try {
+        if (typeof actor.installItems === "function") {
+          await actor.installItems([cw]);
+        }
+      } catch (err) {
+        LOGGER.warn(`Wizard: failed installing foundational ${cw.name}`, err);
+      }
+    }
+  }
+
+  if (optionPayloads.length > 0) {
+    const createdOpts = await actor.createEmbeddedDocuments(
+      "Item",
+      optionPayloads,
+    );
+    for (const cw of createdOpts || []) {
+      try {
+        const target = (actor.itemTypes?.cyberware ?? []).find(
+          (host) =>
+            host.id !== cw.id &&
+            host.system?.isInstalled &&
+            host.system?.isFoundational &&
+            host.system?.type === cw.system?.type &&
+            typeof host.availableInstallSlots === "function" &&
+            host.availableInstallSlots() >= (cw.system?.size ?? 1),
+        );
+        if (target && typeof target.installItems === "function") {
+          await target.installItems([cw]);
+        }
+      } catch (err) {
+        LOGGER.warn(`Wizard: failed installing option ${cw.name}`, err);
+      }
+    }
+  }
+
+  // 6. Final atomic sync of exact HP, Humanity, Effective EMP, and BODY (respecting AE bonuses)
+  const aeBodyBonus =
+    Number(actor.system?.stats?.body?.value ?? state.stats.BODY) -
+    state.stats.BODY;
+  const targetBody = aeBodyBonus > 0 ? state.stats.BODY : drv.effBody;
+  await actor.update({
+    "system.stats.body.value": targetBody,
+    "system.stats.emp.max": state.stats.EMP,
+    "system.stats.emp.value": drv.effEmp,
+    "system.derivedStats.hp.max": drv.hp,
+    "system.derivedStats.hp.value": drv.hp,
+    "system.derivedStats.humanity.max": drv.maxHum,
+    "system.derivedStats.humanity.value": drv.curHum,
+  });
+
+  if (typeof actor.updateTrackedArmor === "function") {
+    try {
+      await actor.updateTrackedArmor();
+    } catch (err) {
+      LOGGER.warn("Wizard: updateTrackedArmor skipped", err);
+    }
+  }
+
+  return {
+    name: finalName,
+    hp: drv.hp,
+    humanity: drv.curHum,
+    maxHumanity: drv.maxHum,
+    cashLeft,
+  };
+}

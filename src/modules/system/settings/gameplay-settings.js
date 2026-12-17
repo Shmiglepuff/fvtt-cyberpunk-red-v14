@@ -95,6 +95,37 @@ export default function registerGameplaySettings() {
     default: [],
   });
 
+  game.settings.register(game.system.id, "eraMode", {
+    name: "CPR.settings.eraMode.name",
+    hint: "CPR.settings.eraMode.hint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      2077: "CPR.settings.eraMode.2077",
+      2045: "CPR.settings.eraMode.2045",
+    },
+    default: "2077",
+    onChange: (value) => {
+      LOGGER.log(`Changed eraMode to ${value}`);
+      for (const app of foundry.applications.instances.values()) {
+        if (app?.actor || app?.document) app.render();
+      }
+    },
+  });
+
+  game.settings.register(game.system.id, "autoOpenCharacterWizard", {
+    name: "CPR.settings.autoOpenCharacterWizard.name",
+    hint: "CPR.settings.autoOpenCharacterWizard.hint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: (value) => {
+      LOGGER.log(`Changed autoOpenCharacterWizard to ${value}`);
+    },
+  });
+
   game.settings.register(game.system.id, "criticalInitiative", {
     name: "CPR.settings.criticalInitiative.name",
     hint: "CPR.settings.criticalInitiative.hint",

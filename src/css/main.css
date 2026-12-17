@@ -17,7 +17,7 @@
   padding: 0;
 }
 
-/* Thin scrollbars inside our own windows and journal page content. */
+/* Thin themed scrollbars inside our own windows and journal page content. */
 :is(
     .active-effect-sheet,
     .actor-sheet,
@@ -33,8 +33,88 @@
     .journal-page-content,
     .journal-sheet-container
   )
-  :is(div, section) {
+  :is(div, section, ol) {
   scrollbar-width: thin;
+  scrollbar-color: var(--cpr-scrollbar-thumb) var(--cpr-scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  :is(
+      .active-effect-sheet,
+      .actor-sheet,
+      .blackice-sheet,
+      .container-sheet,
+      .demon-sheet,
+      .dialog-sheet,
+      .item-sheet,
+      .mook-sheet,
+      .cpr-migration-dialog,
+      .releasenotes,
+      .journal-entry-content,
+      .journal-page-content,
+      .journal-sheet-container
+    )
+    :is(div, section, ol) {
+    scrollbar-width: auto;
+  }
+
+  :is(
+      .active-effect-sheet,
+      .actor-sheet,
+      .blackice-sheet,
+      .container-sheet,
+      .demon-sheet,
+      .dialog-sheet,
+      .item-sheet,
+      .mook-sheet,
+      .cpr-migration-dialog,
+      .releasenotes,
+      .journal-entry-content,
+      .journal-page-content,
+      .journal-sheet-container
+    )
+    :is(div, section, ol)::-webkit-scrollbar {
+    width: 0.45rem;
+    height: 0.45rem;
+  }
+
+  :is(
+      .active-effect-sheet,
+      .actor-sheet,
+      .blackice-sheet,
+      .container-sheet,
+      .demon-sheet,
+      .dialog-sheet,
+      .item-sheet,
+      .mook-sheet,
+      .cpr-migration-dialog,
+      .releasenotes,
+      .journal-entry-content,
+      .journal-page-content,
+      .journal-sheet-container
+    )
+    :is(div, section, ol)::-webkit-scrollbar-thumb {
+    background: var(--cpr-scrollbar-thumb);
+  }
+
+  :is(
+      .active-effect-sheet,
+      .actor-sheet,
+      .blackice-sheet,
+      .container-sheet,
+      .demon-sheet,
+      .dialog-sheet,
+      .item-sheet,
+      .mook-sheet,
+      .cpr-migration-dialog,
+      .releasenotes,
+      .journal-entry-content,
+      .journal-page-content,
+      .journal-sheet-container
+    )
+    :is(div, section, ol)::-webkit-scrollbar-track {
+    background: var(--cpr-scrollbar-track);
+  }
 }
 
 /* Our font, only within our own windows. */

@@ -31,6 +31,9 @@
                        value="{{actor.system.derivedStats.hp.max}}"
                        data-dtype="Number"/>
               </div>
+              <div class="cpr-hud-meter cpr-hud-meter-hp is-{{actor.system.derivedStats.currentWoundState}}" aria-hidden="true">
+                <span class="cpr-hud-meter-fill" style="width: {{cprPercent actor.system.derivedStats.hp.value actor.system.derivedStats.hp.max}}%;"></span>
+              </div>
             </div>
             <div class="mook-wounded">
               <span class="text-padding-left-smallest text-semi">

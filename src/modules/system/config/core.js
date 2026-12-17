@@ -216,10 +216,16 @@ CPR.roleSpecialOptions = {
 
 
 
+CPR.eraModes = {
+  2077: "CPR.settings.eraMode.2077",
+  2045: "CPR.settings.eraMode.2045",
+};
+
 CPR.themes = {
   auto: "CPR.settings.theme.name.auto",
-  light: "CPR.settings.theme.name.light",
+  nightcity: "CPR.settings.theme.name.nightcity",
   dark: "CPR.settings.theme.name.dark",
+  light: "CPR.settings.theme.name.light",
 };
 
 CPR.migrationDocTypes = {

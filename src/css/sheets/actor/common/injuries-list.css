@@ -1,46 +1,160 @@
+/* Trauma Team Bio-Alert Critical Injury Cards (Cyberpunk 2077 Tactical Style) */
+
+.injuries-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.28rem;
+}
+
 .injuries-grid {
   display: grid;
-  grid-template-columns: 3.5rem 1fr 1.2rem;
-  grid-template-rows: 1.1rem 1.1rem 1.1rem;
+  grid-template-columns: 3.15rem minmax(0, 1fr) 1.35rem;
+  grid-template-rows: 1.2rem 1.05rem 1.25rem;
   grid-auto-rows: 1fr;
   grid-auto-flow: row;
   grid-template-areas:
-    "injuries-image injuries-name    injuries-name"
-    "injuries-image injuries-desc    injuries-actions"
+    "injuries-image injuries-name injuries-actions"
+    "injuries-image injuries-desc injuries-actions"
     "injuries-image injuries-effects injuries-effects";
-  height: 3.5rem;
-  margin: 0.15rem;
+  min-height: 3.9rem;
+  margin: 0;
+  padding: 0.24rem 0.3rem;
+  background-color: var(--cpr-ripper-surface);
+  background-image: linear-gradient(
+    90deg,
+    var(--cpr-ripper-red-soft) 0%,
+    transparent 72%
+  );
+  border: 0.0625rem solid var(--cpr-ripper-border-dim);
+  border-left: 0.2rem solid var(--cpr-ripper-red);
+  color: var(--cpr-ripper-text);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.45rem),
+    calc(100% - 0.45rem) 100%,
+    0 100%
+  );
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+
+  &:hover {
+    border-color: var(--cpr-ripper-red);
+    box-shadow: 0 0 0.55rem var(--cpr-ripper-red-glow);
+  }
 }
 
+/* Uses generated Cyberpunk 2077 Crimson Trauma Socket Plate */
 .injuries-image {
   grid-area: injuries-image;
   margin: auto;
-  height: 3.5rem;
-  width: 3.5rem;
-  padding-right: 0.15rem;
+  height: 3.05rem;
+  width: 3.05rem;
+  padding: 0.26rem 0.22rem 0.26rem 0.34rem;
+  background-color: var(--cpr-ripper-void);
+  background-image: url("../images/ripperdoc/ripperdoc-tile-borgware.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.4rem),
+    calc(100% - 0.4rem) 100%,
+    0 100%
+  );
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border: none;
+    filter: drop-shadow(0 0.08rem 0.22rem var(--cpr-ripper-void));
+  }
 }
 
 .injuries-name {
   grid-area: injuries-name;
   display: flex;
   align-items: center;
+  padding-left: 0.35rem;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
+
+  a.name {
+    font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--cpr-ripper-text);
+
+    &:hover {
+      color: var(--cpr-ripper-yellow);
+      text-shadow: 0 0 0.4rem var(--cpr-ripper-yellow-glow);
+    }
+  }
 }
 
 .injuries-desc {
   grid-area: injuries-desc;
   display: flex;
+  align-items: center;
+  padding-left: 0.35rem;
+  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--cpr-ripper-red);
 }
 
 .injuries-effects {
   grid-area: injuries-effects;
   display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding-left: 0.35rem;
   overflow: hidden;
+
+  .text-pill {
+    background-color: var(--cpr-ripper-void);
+    border: 0.0625rem solid var(--cpr-ripper-red);
+    color: var(--cpr-ripper-text);
+    font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+    font-size: 0.62rem;
+    padding: 0.04rem 0.28rem;
+    clip-path: polygon(
+      0.16rem 0,
+      100% 0,
+      100% calc(100% - 0.16rem),
+      calc(100% - 0.16rem) 100%,
+      0 100%,
+      0 0.16rem
+    );
+  }
 }
 
 .injuries-actions {
   grid-area: injuries-actions;
   display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-top: 0.08rem;
+
+  a {
+    color: var(--cpr-ripper-red);
+
+    &:hover {
+      color: var(--cpr-ripper-yellow);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .injuries-grid {
+    transition: none;
+  }
 }

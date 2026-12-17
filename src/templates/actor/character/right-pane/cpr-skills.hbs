@@ -1,4 +1,46 @@
 <div class="skills-tab">
+  <div class="cpr-hud-toolbar">
+    <div class="cpr-hud-filter-group">
+      <button type="button"
+              class="cpr-hud-filter-pill {{#if (cprCompare hudData.skillFilterMode "===" "all")}}is-active{{/if}}"
+              data-skill-filter="all"
+              aria-pressed="{{#if (cprCompare hudData.skillFilterMode "===" "all")}}true{{else}}false{{/if}}">
+        {{localize "CPR.characterSheet.hud.filterAll"}}
+      </button>
+      <button type="button"
+              class="cpr-hud-filter-pill {{#if (cprCompare hudData.skillFilterMode "===" "pinned")}}is-active{{/if}}"
+              data-skill-filter="pinned"
+              aria-pressed="{{#if (cprCompare hudData.skillFilterMode "===" "pinned")}}true{{else}}false{{/if}}">
+        <i class="fa-solid fa-thumbtack" aria-hidden="true"></i>
+        {{localize "CPR.characterSheet.hud.filterPinned"}}
+      </button>
+      <button type="button"
+              class="cpr-hud-filter-pill {{#if (cprCompare hudData.skillFilterMode "===" "trained")}}is-active{{/if}}"
+              data-skill-filter="trained"
+              aria-pressed="{{#if (cprCompare hudData.skillFilterMode "===" "trained")}}true{{else}}false{{/if}}">
+        <i class="fa-solid fa-arrow-up-right-dots" aria-hidden="true"></i>
+        {{localize "CPR.characterSheet.hud.filterTrained"}}
+      </button>
+    </div>
+    <div class="cpr-hud-toolbar-actions">
+      <button type="button"
+              class="cpr-hud-tool-btn cpr-hud-collapse-all"
+              data-section-prefix="skillTab"
+              data-expand="true"
+              data-tooltip="{{localize "CPR.characterSheet.hud.expandAll"}}"
+              aria-label="{{localize "CPR.characterSheet.hud.expandAll"}}">
+        <i class="fa-solid fa-angles-down" aria-hidden="true"></i>
+      </button>
+      <button type="button"
+              class="cpr-hud-tool-btn cpr-hud-collapse-all"
+              data-section-prefix="skillTab"
+              data-expand="false"
+              data-tooltip="{{localize "CPR.characterSheet.hud.collapseAll"}}"
+              aria-label="{{localize "CPR.characterSheet.hud.collapseAll"}}">
+        <i class="fa-solid fa-angles-up" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
   <div class="skills-container">
     <ol class="left-pane-skills items-list">
       {{#each (cprFindConfigObj "skillCategories") as |category c| }}

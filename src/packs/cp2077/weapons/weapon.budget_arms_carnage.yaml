@@ -1,0 +1,72 @@
+_id: 0Z75dddG7OhaGSOX
+_key: '!items!0Z75dddG7OhaGSOX'
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/weapons/Shotgun_poor.svg
+name: Budget Arms Carnage
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety:
+    - shotgunSlug
+    - shotgunShell
+  attackmod: 0
+  brand: Budget Arms
+  canIgnoreArmor: false
+  concealable:
+    concealable: false
+    isConcealed: false
+  critFailEffect: jammed
+  damage: 5d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>Power Shotgun (2077 CEMK).</strong> Poor Quality (jams on 1).
+      Deals +5 extra Critical Injury bonus damage and supports Ricochet shots
+      (-4). Firing without BODY 10+ inflicts Torn Muscle unless braced.</p>
+  dvTable: DV Shotgun (Slug)
+  equipped: owned
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  handsReq: 2
+  ignoreArmorPercent: 0
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installedItems:
+    allowed: true
+    allowedTypes:
+      - itemUpgrade
+      - ammo
+    list: []
+    slots: 3
+    usedSlots: 0
+  isRanged: true
+  magazine:
+    max: 5
+    value: 0
+  price:
+    market: 100
+  quality: poor
+  revealed: true
+  rof: 1
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 32
+  unarmedAutomaticCalculation: false
+  usage: equipped
+  usesType: magazine
+  weaponSkill: Shoulder Arms
+  weaponTechType: power
+  weaponType: shotgun
+type: weapon

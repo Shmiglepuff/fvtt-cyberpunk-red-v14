@@ -1,0 +1,1355 @@
+/*
+ * Native Foundry VTT v14 Character Creation Wizard (Cyberpunk RED 2077)
+ * Styled on system Night City 2077 HUD tokens (--cpr-hud-* / --cpr-ripper-*)
+ * with rem units and zero hardcoded colors so Stylelint stays 100% clean.
+ */
+
+.cpr-character-wizard .window-content.cpr-cw-window-content {
+  padding: 0;
+  overflow: hidden;
+  background: var(--cpr-hud-surface-void);
+  color: var(--cpr-text-window);
+  font-family: var(--cpr-font-primary);
+}
+
+.cpr-cw-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background:
+    radial-gradient(
+      ellipse 55% 28% at 15% 0%,
+      var(--cpr-hud-aura-red),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 55% 28% at 85% 0%,
+      var(--cpr-hud-aura-cyan),
+      transparent 72%
+    ),
+    linear-gradient(
+        to right,
+        var(--cpr-hud-grid-line) 0.0625rem,
+        transparent 0.0625rem
+      )
+      0 0 / 1.75rem 1.75rem,
+    linear-gradient(
+        to bottom,
+        var(--cpr-hud-grid-line) 0.0625rem,
+        transparent 0.0625rem
+      )
+      0 0 / 1.75rem 1.75rem,
+    var(--cpr-hud-surface-0);
+  color: var(--cpr-text-normal);
+}
+
+/* Row 1: Crimson Diagonal Breach Strip */
+.cpr-cw-breach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cpr-hud-accent-danger-soft) 0 0.45rem,
+    var(--cpr-hud-surface-void) 0.45rem 0.9rem
+  );
+  border-bottom: 0.0625rem solid var(--cpr-hud-accent-danger);
+  font-family: var(--cpr-font-display);
+  font-size: 0.72rem;
+}
+
+.cpr-cw-breach-left,
+.cpr-cw-breach-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cpr-cw-breach-title {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cpr-hud-accent-danger);
+}
+
+.cpr-cw-breach-port {
+  font-weight: 800;
+  color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-breach-root {
+  padding: 0.1rem 0.4rem;
+  border: 0.0625rem solid var(--cpr-hud-accent-danger);
+  background: var(--cpr-hud-surface-void);
+  color: var(--cpr-hud-accent-danger);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cpr-cw-hex-strip {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.cpr-cw-hex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45rem;
+  height: 1.15rem;
+  padding: 0 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  border: 0.0625rem solid var(--cpr-hud-accent-secondary);
+  background: var(--cpr-hud-accent-secondary-soft);
+  color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-hex.is-gold {
+  border-color: var(--cpr-hud-accent-primary);
+  background: var(--cpr-ripper-yellow-soft);
+  color: var(--cpr-hud-accent-primary);
+}
+
+.cpr-cw-hex.is-ok {
+  border-color: var(--cpr-hud-accent-success);
+  background: var(--cpr-hud-accent-success-soft);
+  color: var(--cpr-hud-accent-success);
+}
+
+.cpr-cw-hex.is-alert {
+  border-color: var(--cpr-hud-accent-danger);
+  background: var(--cpr-hud-accent-danger);
+  color: var(--cpr-ripper-text);
+}
+
+.cpr-cw-ice-pill {
+  padding: 0.15rem 0.55rem;
+  background: var(--cpr-hud-accent-danger);
+  color: var(--cpr-ripper-text);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cpr-cw-ice-pill.is-warn {
+  background: var(--cpr-hud-accent-warn);
+  color: var(--cpr-hud-accent-primary-ink);
+}
+
+/* Row 2: Tactical Telemetry & Controls Strip */
+.cpr-cw-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.875rem;
+  background: var(--cpr-hud-surface-1);
+  border-bottom: 0.0625rem solid var(--cpr-hud-border-strong);
+  border-left: 0.1875rem solid var(--cpr-hud-accent-primary);
+  border-right: 0.1875rem solid var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-topbar-left,
+.cpr-cw-topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cpr-cw-brand-pill {
+  padding: 0.2rem 0.45rem;
+  background: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-ink);
+  font-family: var(--cpr-font-display);
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.cpr-cw-tele-pill {
+  padding: 0.18rem 0.5rem;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  background: var(--cpr-hud-surface-void);
+  font-family: var(--cpr-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-tele-pill.is-ok {
+  border-color: var(--cpr-hud-accent-success);
+  color: var(--cpr-hud-accent-success);
+}
+
+.cpr-cw-tele-pill.is-warn {
+  border-color: var(--cpr-hud-accent-warn);
+  color: var(--cpr-hud-accent-warn);
+}
+
+.cpr-cw-tele-pill.is-error {
+  border-color: var(--cpr-hud-accent-danger);
+  color: var(--cpr-hud-accent-danger);
+}
+
+.cpr-cw-era-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  background: var(--cpr-hud-surface-void);
+  font-family: var(--cpr-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Main Split Grid: Left Tactical HUD + Right Step Workspace */
+.cpr-cw-body {
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.65rem 0.85rem;
+  overflow: hidden;
+}
+
+/* Left HUD Column */
+.cpr-cw-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
+.cpr-cw-bezel {
+  background: var(--cpr-hud-surface-1);
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-shadow: var(--cpr-hud-card-shadow);
+}
+
+.cpr-cw-map-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 0.0625rem solid var(--cpr-hud-accent-secondary);
+  background: var(--cpr-hud-surface-void);
+}
+
+.cpr-cw-map-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cpr-cw-map-tag {
+  position: absolute;
+  padding: 0.05rem 0.28rem;
+  background: var(--cpr-ripper-surface-scrim);
+  border: 0.0625rem solid var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary);
+  font-family: var(--cpr-font-display);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.cpr-cw-map-tag.is-tl {
+  top: 0.3rem;
+  left: 0.3rem;
+}
+
+.cpr-cw-map-tag.is-bc {
+  bottom: 0.3rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cpr-cw-map-tag.is-br {
+  bottom: 0.3rem;
+  right: 0.3rem;
+}
+
+.cpr-cw-map-link {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  padding: 0.05rem 0.3rem;
+  background: var(--cpr-hud-surface-void);
+  border: 0.0625rem solid var(--cpr-hud-accent-danger);
+  color: var(--cpr-hud-accent-danger);
+  font-family: var(--cpr-font-display);
+  font-size: 0.58rem;
+  font-weight: 900;
+}
+
+.cpr-cw-map-role-icon {
+  position: absolute;
+  bottom: 0.3rem;
+  left: 0.3rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--cpr-hud-surface-void);
+  border: 0.0625rem solid var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cpr-cw-map-role-icon svg,
+.cpr-cw-role-svg svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.cpr-cw-nameplate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  background: var(--cpr-hud-handle-bg);
+  color: var(--cpr-hud-handle-text);
+  font-family: var(--cpr-font-display);
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 0.75rem var(--cpr-hud-glow-yellow);
+}
+
+.cpr-cw-era-pill {
+  padding: 0.08rem 0.35rem;
+  background: var(--cpr-hud-accent-primary-ink);
+  color: var(--cpr-hud-accent-primary);
+  font-size: 0.65rem;
+  font-weight: 900;
+}
+
+.cpr-cw-rolebar {
+  border: 0.0625rem solid var(--cpr-hud-accent-secondary);
+  background: var(--cpr-hud-surface-void);
+  color: var(--cpr-hud-accent-secondary);
+  padding: 0.22rem 0.45rem;
+  text-align: center;
+  font-family: var(--cpr-font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cpr-cw-hud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.cpr-cw-well {
+  background: var(--cpr-hud-surface-void);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  padding: 0.35rem 0.4rem;
+  text-align: center;
+}
+
+.cpr-cw-well-label {
+  font-family: var(--cpr-font-display);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cpr-text-hint);
+}
+
+.cpr-cw-well-val {
+  font-family: var(--cpr-font-display);
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: var(--cpr-text-normal);
+  margin-top: 0.1rem;
+}
+
+.cpr-cw-well-val.is-cyan {
+  color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-well-val.is-red {
+  color: var(--cpr-hud-accent-danger);
+}
+
+.cpr-cw-well-val.is-gold {
+  color: var(--cpr-hud-accent-primary);
+}
+
+.cpr-cw-well-val.is-ok {
+  color: var(--cpr-hud-accent-success);
+}
+
+.cpr-cw-well-val.is-warn {
+  color: var(--cpr-hud-accent-warn);
+}
+
+.cpr-cw-wallet {
+  background: var(--cpr-hud-surface-void);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-top: 0.125rem solid var(--cpr-hud-accent-primary);
+  padding: 0.4rem 0.5rem;
+  text-align: center;
+}
+
+.cpr-cw-wallet-main {
+  font-family: var(--cpr-font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--cpr-hud-accent-primary);
+}
+
+.cpr-cw-wallet-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--cpr-font-display);
+  font-size: 0.68rem;
+  padding-top: 0.22rem;
+  margin-top: 0.22rem;
+  border-top: 0.0625rem solid var(--cpr-hud-border-subtle);
+}
+
+.cpr-cw-hp-bar,
+.cpr-cw-hum-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.12rem;
+  margin-top: 0.28rem;
+}
+
+.cpr-cw-hp-seg {
+  height: 0.28rem;
+  background: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-hum-cell {
+  height: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cpr-font-display);
+  font-size: 0.56rem;
+  font-weight: 800;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  background: var(--cpr-hud-surface-2);
+  color: var(--cpr-text-hint);
+}
+
+.cpr-cw-hum-cell.is-ok {
+  background: var(--cpr-hud-accent-secondary-soft);
+  border-color: var(--cpr-hud-accent-secondary);
+  color: var(--cpr-text-normal);
+}
+
+.cpr-cw-hum-cell.is-warn {
+  background: var(--cpr-hud-accent-warn-soft);
+  border-color: var(--cpr-hud-accent-warn);
+  color: var(--cpr-text-normal);
+}
+
+.cpr-cw-hum-cell.is-danger {
+  background: var(--cpr-hud-accent-danger-soft);
+  border-color: var(--cpr-hud-accent-danger);
+  color: var(--cpr-ripper-text);
+}
+
+.cpr-cw-hum-cell.is-locked {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cpr-hud-surface-void) 0 0.18rem,
+    var(--cpr-hud-border-subtle) 0.18rem 0.3rem
+  );
+  opacity: 0.5;
+}
+
+.cpr-cw-diag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.73rem;
+  line-height: 1.3;
+}
+
+.cpr-cw-diag-list li {
+  display: flex;
+  gap: 0.3rem;
+  align-items: flex-start;
+}
+
+.cpr-cw-diag-tag {
+  font-family: var(--cpr-font-display);
+  font-size: 0.65rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.cpr-cw-diag-tag.is-error {
+  color: var(--cpr-hud-accent-danger);
+}
+
+.cpr-cw-diag-tag.is-warn {
+  color: var(--cpr-hud-accent-warn);
+}
+
+.cpr-cw-diag-tag.is-ok {
+  color: var(--cpr-hud-accent-success);
+}
+
+.cpr-cw-diag-tag.is-info {
+  color: var(--cpr-hud-accent-secondary);
+}
+
+/* Right Main Panel */
+.cpr-cw-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 0.55rem;
+}
+
+/* Solid-Yellow Chamfered Step Tabs */
+.cpr-cw-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+  overflow-x: auto;
+  border-bottom: 0.125rem solid var(--cpr-hud-accent-secondary);
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cpr-cw-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.42rem 0.65rem;
+  line-height: 1.25;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-bottom: 0;
+  border-radius: 0.2rem 0.55rem 0 0;
+  background: var(--cpr-hud-tab-inactive-bg);
+  color: var(--cpr-hud-tab-inactive-text);
+  font-family: var(--cpr-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.cpr-cw-step-btn:hover {
+  background: var(--cpr-hud-tab-hover-bg);
+  border-color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-step-btn[aria-current="step"] {
+  background: var(--cpr-hud-tab-active-bg);
+  color: var(--cpr-hud-tab-active-text);
+  border-color: var(--cpr-hud-tab-active-bg);
+  font-weight: 900;
+  box-shadow: 0 -0.1rem 0.8rem var(--cpr-hud-glow-yellow);
+}
+
+.cpr-cw-progress-track {
+  height: 0.18rem;
+  background: var(--cpr-hud-bar-track);
+  flex-shrink: 0;
+}
+
+.cpr-cw-progress-fill {
+  height: 100%;
+  background: var(--cpr-hud-accent-primary);
+  box-shadow: 0 0 0.5rem var(--cpr-hud-glow-yellow);
+}
+
+/* Scrollable Step Content */
+.cpr-cw-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.cpr-cw-panel {
+  position: relative;
+  background: var(--cpr-hud-surface-1);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.cpr-cw-panel::before {
+  content: "";
+  position: absolute;
+  top: -0.0625rem;
+  left: -0.0625rem;
+  width: 3rem;
+  height: 0.15rem;
+  background: var(--cpr-hud-accent-danger);
+  pointer-events: none;
+}
+
+.cpr-cw-panel-hdr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 0.0625rem solid var(--cpr-hud-border-subtle);
+}
+
+.cpr-cw-kicker {
+  font-family: var(--cpr-font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-red-label {
+  font-family: var(--cpr-font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--cpr-hud-accent-danger);
+}
+
+.cpr-cw-title {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--cpr-font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cpr-text-normal);
+}
+
+.cpr-cw-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  color: var(--cpr-text-hint);
+  line-height: 1.4;
+}
+
+/* Grids & Cards */
+.cpr-cw-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.cpr-cw-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.cpr-cw-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.cpr-cw-card {
+  background: var(--cpr-hud-surface-void);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  padding: 0.6rem 0.7rem;
+}
+
+.cpr-cw-card.is-selected {
+  border-color: var(--cpr-hud-accent-primary);
+  background: var(--cpr-ripper-yellow-soft);
+  box-shadow: 0 0 0.75rem var(--cpr-hud-glow-yellow);
+}
+
+.cpr-cw-card.is-clickable {
+  cursor: pointer;
+}
+
+.cpr-cw-card.is-clickable:hover {
+  border-color: var(--cpr-hud-accent-secondary);
+}
+
+/* Form Controls */
+.cpr-cw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cpr-cw-field label {
+  font-family: var(--cpr-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-input,
+.cpr-cw-select {
+  width: 100%;
+  padding: 0.42rem 0.55rem;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  background: var(--cpr-hud-input-bg);
+  color: var(--cpr-text-normal);
+  font-size: 0.82rem;
+}
+
+.cpr-cw-input:focus,
+.cpr-cw-select:focus {
+  outline: 0.125rem solid var(--cpr-hud-accent-secondary);
+  background: var(--cpr-hud-input-focus-bg);
+}
+
+/* Buttons (explicitly override Foundry v14 global button height/line-height) */
+.cpr-cw-root button.cpr-cw-btn,
+.cpr-cw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-radius: 0;
+  background: var(--cpr-hud-surface-void);
+  color: var(--cpr-text-normal);
+  font-family: var(--cpr-font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.cpr-cw-root button.cpr-cw-btn:hover:not(:disabled),
+.cpr-cw-btn:hover:not(:disabled) {
+  border-color: var(--cpr-hud-accent-secondary);
+  background: var(--cpr-hud-surface-hover);
+}
+
+.cpr-cw-root button.cpr-cw-btn:disabled,
+.cpr-cw-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cpr-cw-root button.cpr-cw-btn.is-primary,
+.cpr-cw-btn.is-primary {
+  background: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-ink);
+  border-color: var(--cpr-hud-accent-primary);
+  box-shadow: 0 0 0.75rem var(--cpr-hud-glow-yellow);
+}
+
+.cpr-cw-root button.cpr-cw-btn.is-primary:hover:not(:disabled),
+.cpr-cw-btn.is-primary:hover:not(:disabled) {
+  background: var(--cpr-hud-accent-primary);
+  opacity: 0.94;
+}
+
+.cpr-cw-root button.cpr-cw-btn.is-danger,
+.cpr-cw-btn.is-danger {
+  color: var(--cpr-hud-accent-danger);
+  border-color: var(--cpr-hud-accent-danger);
+}
+
+.cpr-cw-root button.cpr-cw-btn.is-sq,
+.cpr-cw-btn.is-sq {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+}
+
+/* Badges & Segments */
+.cpr-cw-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.38rem;
+  font-family: var(--cpr-font-display);
+  font-size: 0.65rem;
+  font-weight: 800;
+  background: var(--cpr-hud-surface-2);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  color: var(--cpr-text-normal);
+}
+
+.cpr-cw-badge.is-gold {
+  background: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-ink);
+  border-color: var(--cpr-hud-accent-primary);
+}
+
+.cpr-cw-badge.is-cyan {
+  color: var(--cpr-hud-accent-secondary);
+  border-color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-badge.is-ok {
+  color: var(--cpr-hud-accent-success);
+  border-color: var(--cpr-hud-accent-success);
+}
+
+.cpr-cw-badge.is-danger {
+  background: var(--cpr-hud-accent-danger);
+  color: var(--cpr-ripper-text);
+  border-color: var(--cpr-hud-accent-danger);
+}
+
+.cpr-cw-badge.is-warn {
+  color: var(--cpr-hud-accent-warn);
+  border-color: var(--cpr-hud-accent-warn);
+}
+
+.cpr-cw-seg-row {
+  display: flex;
+  gap: 0.16rem;
+  margin-top: 0.3rem;
+}
+
+.cpr-cw-seg {
+  flex: 1;
+  height: 0.28rem;
+  background: var(--cpr-hud-bar-track);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+}
+
+.cpr-cw-seg.is-on {
+  background: var(--cpr-hud-accent-secondary);
+  border-color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-seg.is-peak {
+  background: var(--cpr-hud-accent-primary);
+  border-color: var(--cpr-hud-accent-primary);
+}
+
+/* Sub-tabs & Catalog Lists */
+.cpr-cw-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 0.0625rem solid var(--cpr-hud-border-subtle);
+  padding-bottom: 0.3rem;
+}
+
+.cpr-cw-subtab {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.28rem 0.6rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  border: 0.0625rem solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cpr-text-hint);
+  font-family: var(--cpr-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.cpr-cw-subtab[aria-selected="true"] {
+  color: var(--cpr-hud-accent-primary);
+  border-bottom: 0.125rem solid var(--cpr-hud-accent-primary);
+}
+
+.cpr-cw-list {
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  background: var(--cpr-hud-surface-void);
+}
+
+.cpr-cw-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 0.0625rem solid var(--cpr-hud-border-subtle);
+}
+
+.cpr-cw-row:last-child {
+  border-bottom: 0;
+}
+
+.cpr-cw-row:hover {
+  background: var(--cpr-hud-surface-1);
+}
+
+.cpr-cw-row-info {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.cpr-cw-row-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+/* Step 5: V // MERC Equipment Paperdoll Stage */
+.cpr-cw-paperdoll {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 0.9fr;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  background: var(--cpr-hud-surface-void);
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  border-top: 0.125rem solid var(--cpr-hud-accent-danger);
+}
+
+.cpr-cw-doll-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.45rem;
+  border: 0.0625rem solid var(--cpr-ripper-border-dim);
+  background:
+    radial-gradient(
+      ellipse 72% 62% at 50% 44%,
+      var(--cpr-hud-accent-danger-soft),
+      transparent 72%
+    ),
+    var(--cpr-ripper-void);
+}
+
+.cpr-cw-doll-img {
+  width: 100%;
+  max-height: 15.5rem;
+  object-fit: contain;
+  display: block;
+  margin: 0.25rem auto;
+}
+
+.cpr-cw-weap-card {
+  display: flex;
+  align-items: stretch;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  background: var(--cpr-hud-surface-1);
+}
+
+.cpr-cw-weap-dmg {
+  width: 3.4rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  background: var(--cpr-hud-surface-void);
+  border-right: 0.0625rem solid var(--cpr-hud-border-subtle);
+  font-family: var(--cpr-font-display);
+}
+
+.cpr-cw-slot-box {
+  background: var(--cpr-hud-surface-1);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-left: 0.15rem solid var(--cpr-hud-accent-danger);
+  padding: 0.4rem 0.5rem;
+}
+
+/* Step 6: Ripperdoc Diagnostic Schematic Banner */
+.cpr-cw-ripper-hero {
+  display: grid;
+  grid-template-columns: 0.95fr 1.35fr;
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  background: var(--cpr-hud-surface-void);
+  overflow: hidden;
+}
+
+.cpr-cw-ripper-img-wrap {
+  position: relative;
+  min-height: 11rem;
+  border-right: 0.0625rem solid var(--cpr-hud-border-subtle);
+  background: var(--cpr-ripper-void);
+}
+
+.cpr-cw-ripper-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cpr-cw-pips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cpr-cw-pip-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.45rem;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  background: var(--cpr-hud-surface-1);
+  font-family: var(--cpr-font-display);
+  font-size: 0.7rem;
+}
+
+.cpr-cw-pip {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  background: var(--cpr-hud-surface-void);
+}
+
+.cpr-cw-pip.is-on {
+  background: var(--cpr-hud-accent-secondary);
+  border-color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-pip.is-over {
+  background: var(--cpr-hud-accent-danger);
+  border-color: var(--cpr-hud-accent-danger);
+}
+
+/* Tables */
+.cpr-cw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.cpr-cw-table th,
+.cpr-cw-table td {
+  padding: 0.38rem 0.45rem;
+  border-bottom: 0.0625rem solid var(--cpr-hud-border-subtle);
+  text-align: left;
+}
+
+.cpr-cw-table th {
+  font-family: var(--cpr-font-display);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  background: var(--cpr-hud-surface-void);
+  color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cw-table tr.is-active {
+  background: var(--cpr-ripper-yellow-soft);
+  font-weight: 800;
+}
+
+/* Footer */
+.cpr-cw-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--cpr-hud-surface-1);
+  border-top: 0.0625rem solid var(--cpr-hud-border-strong);
+  flex-shrink: 0;
+}
+
+/* Sheet Re-launch button injected cleanly into Character Sheet HUD */
+.cpr-hud-wizard-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.16rem 0.5rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 0.0625rem solid var(--cpr-hud-accent-primary);
+  border-radius: 0;
+  background: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-ink);
+  font-family: var(--cpr-font-display);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.cpr-hud-wizard-btn:hover {
+  opacity: 0.9;
+}
+
+/* Directory button */
+.cpr-wizard-dir-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* Full-Sheet Opaque Night City Stub Overlay (covers empty sheet completely) */
+.cpr-cwp-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.cpr-cwp-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(
+      ellipse 60% 42% at 22% 18%,
+      var(--cpr-hud-aura-red),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 60% 42% at 80% 82%,
+      var(--cpr-hud-aura-cyan),
+      transparent 72%
+    ),
+    linear-gradient(
+        to right,
+        var(--cpr-hud-grid-line) 0.0625rem,
+        transparent 0.0625rem
+      )
+      0 0 / 1.75rem 1.75rem,
+    linear-gradient(
+        to bottom,
+        var(--cpr-hud-grid-line) 0.0625rem,
+        transparent 0.0625rem
+      )
+      0 0 / 1.75rem 1.75rem,
+    var(--cpr-hud-surface-void);
+}
+
+.cpr-cwp-card {
+  width: 100%;
+  max-width: 40rem;
+  background: var(--cpr-hud-surface-0);
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  box-shadow: var(--cpr-hud-card-shadow);
+  color: var(--cpr-text-normal);
+  font-family: var(--cpr-font-primary);
+}
+
+/* Standalone Creation Mode Choice Prompt */
+.cpr-character-creation-prompt .window-content.cpr-cw-prompt-window {
+  padding: 0;
+  overflow: hidden;
+  background: var(--cpr-hud-surface-void);
+  color: var(--cpr-text-window);
+  font-family: var(--cpr-font-primary);
+}
+
+.cpr-cwp-root {
+  display: flex;
+  flex-direction: column;
+  background: var(--cpr-hud-surface-0);
+  color: var(--cpr-text-normal);
+}
+
+.cpr-cwp-body {
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.cpr-cwp-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem;
+  background: var(--cpr-hud-surface-1);
+  border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  border-left: 0.1875rem solid var(--cpr-hud-accent-primary);
+}
+
+.cpr-cwp-img {
+  width: 4.5rem;
+  height: 5.8rem;
+  object-fit: cover;
+  object-position: top;
+  flex-shrink: 0;
+  border: 0.0625rem solid var(--cpr-hud-accent-danger);
+  background: var(--cpr-ripper-void);
+}
+
+.cpr-cwp-intro {
+  min-width: 0;
+  flex: 1;
+}
+
+.cpr-cwp-heading {
+  margin: 0.2rem 0 0.3rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--cpr-font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cpr-text-normal);
+}
+
+.cpr-cwp-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--cpr-text-hint);
+}
+
+.cpr-cwp-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.cpr-cwp-card button.cpr-cwp-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  height: auto;
+  min-height: 7.5rem;
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  gap: 0.45rem;
+  line-height: 1.38;
+  white-space: normal;
+  overflow: visible;
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  border-radius: 0;
+  background: var(--cpr-hud-surface-1);
+  color: var(--cpr-text-normal);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.cpr-cwp-card button.cpr-cwp-choice.is-wizard {
+  background: var(--cpr-hud-accent-primary);
+  border-color: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-ink);
+  box-shadow: 0 0 0.9rem var(--cpr-hud-glow-yellow);
+}
+
+.cpr-cwp-card button.cpr-cwp-choice.is-wizard:hover {
+  opacity: 0.94;
+}
+
+.cpr-cwp-card button.cpr-cwp-choice.is-manual {
+  background: var(--cpr-hud-surface-1);
+  border-color: var(--cpr-hud-accent-secondary);
+  color: var(--cpr-text-normal);
+}
+
+.cpr-cwp-card button.cpr-cwp-choice.is-manual:hover {
+  background: var(--cpr-hud-surface-hover);
+}
+
+.cpr-cwp-choice-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--cpr-font-display);
+  font-size: 0.84rem;
+  font-weight: 900;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cpr-cwp-card button.cpr-cwp-choice.is-manual .cpr-cwp-choice-top {
+  color: var(--cpr-hud-accent-secondary);
+}
+
+.cpr-cwp-choice-sub {
+  display: block;
+  font-family: var(--cpr-font-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  opacity: 0.92;
+}
+
+@media (width <= 60rem) {
+  .cpr-cw-body {
+    grid-template-columns: 1fr;
+  }
+
+  .cpr-cw-paperdoll,
+  .cpr-cw-ripper-hero,
+  .cpr-cw-grid-2,
+  .cpr-cw-grid-3,
+  .cpr-cwp-choices {
+    grid-template-columns: 1fr;
+  }
+}

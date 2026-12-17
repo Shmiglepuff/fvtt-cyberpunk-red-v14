@@ -15,9 +15,9 @@ export default function registerDisplaySettings() {
     type: new foundry.data.fields.StringField({
       required: true,
       choices: () => SystemUtils.GetThemes(CPR.themes),
-      initial: "auto",
+      initial: "nightcity",
     }),
-    default: "auto",
+    default: "nightcity",
     onChange: () => {
       SystemUtils.SetTheme();
     },

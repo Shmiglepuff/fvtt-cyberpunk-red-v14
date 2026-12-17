@@ -1,0 +1,52 @@
+_id: SNlaCzW2pKWPWoE8
+_key: '!items!SNlaCzW2pKWPWoE8'
+effects: []
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/ammo/pistolheavy_smart.svg
+name: Improved Smart Ammo (Heavy Pistol)
+ownership:
+  default: 0
+sort: 0
+system:
+  ablationValue: 1
+  amount: 10
+  brand: ''
+  concealable:
+    concealable: true
+    isConcealed: false
+  description:
+    value: >-
+      <p><strong>2077 Smart Weapon Gyrojet Ammo (x10).</strong> Ignores
+      smoke/darkness penalties. If a Single Shot misses by 5 or less, reroll
+      immediately at [[/r 1d10red+14#Smart Reroll]]!</p>
+  favorite: false
+  ignoredByBrowser: false
+  installLocation: mall
+  overrides:
+    autofire:
+      minimum: 3
+      mode: none
+      value: -1
+    crit:
+      bonus: 5
+      count: 2
+      override: false
+      threshold: 0
+    damage:
+      minimum: 1d6
+      mode: none
+      value: 3d6
+  price:
+    market: 50
+  size: 0
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 33
+  type: smart
+  variety: heavyPistol
+type: ammo

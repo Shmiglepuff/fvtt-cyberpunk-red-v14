@@ -1,0 +1,122 @@
+_id: TcGa14U2GvNhYfb1
+_key: '!items!TcGa14U2GvNhYfb1'
+effects:
+  - _id: 6oVmIClqxfL8pRYf
+    _key: '!items.effects!TcGa14U2GvNhYfb1.6oVmIClqxfL8pRYf'
+    _stats:
+      compendiumSource: null
+      coreVersion: '14.361'
+      createdTime: null
+      duplicateSource: null
+      exportSource: null
+      lastModifiedBy: null
+      modifiedTime: null
+      systemId: null
+      systemVersion: null
+    changes:
+      - key: bonuses.initiative
+        mode: 2
+        priority: null
+        value: '4'
+    description: ''
+    disabled: false
+    duration:
+      combat: null
+      rounds: null
+      seconds: null
+      startRound: null
+      startTime: null
+      startTurn: null
+      turns: null
+    flags:
+      cyberpunk-red-core:
+        changes:
+          cats:
+            '0': combat
+          situational:
+            '0':
+              isSituational: true
+              onByDefault: true
+    img: systems/cyberpunk-red-core/icons/compendium/cyberware/sandevistan.svg
+    name: Militech Falcon Sandevistan
+    origin: null
+    sort: 0
+    statuses: []
+    system: {}
+    tint: '#ffffff'
+    transfer: true
+    type: base
+flags:
+  cyberpunk-red-core:
+    _migration:
+      current: 50
+      previous: '50'
+folder: null
+img: systems/cyberpunk-red-core/icons/compendium/cyberware/sandevistan.svg
+name: Militech Falcon Sandevistan
+ownership:
+  default: 0
+sort: 0
+system:
+  ammoVariety: []
+  attackmod: 0
+  brand: ''
+  canIgnoreArmor: true
+  concealable:
+    concealable: false
+    isConcealed: false
+  core: false
+  critFailEffect: jammed
+  damage: 1d6
+  damageCrit:
+    bonus: 5
+    count: 2
+    threshold: 0
+  description:
+    value: >-
+      <p><strong>High-Grade 2077 Speedware.</strong> Activate with an Action for
+      60s (1 hr cooldown): +4 to Initiative and reflex acceleration.</p>
+  dvTable: ''
+  favorite: false
+  fireModes:
+    autoFire: 0
+    suppressiveFire: false
+  humanityLoss:
+    roll: 4d6
+    static: 14
+  ignoreArmorPercent: 50
+  ignoreBelowSP: 0
+  ignoredByBrowser: false
+  installLocation: clinic
+  installedItems:
+    allowed: false
+    allowedTypes:
+      - cyberware
+      - itemUpgrade
+    list: []
+    slots: 0
+    usedSlots: 0
+  isElectronic: true
+  isFoundational: false
+  isRanged: false
+  isWeapon: false
+  magazine:
+    max: 0
+    value: 0
+  price:
+    market: 1000
+  providesHardening: false
+  revealed: true
+  rof: 1
+  size: 1
+  sources:
+    - book: Cyberpunk 2077 (CEMK)
+      page: 35
+  type: neuralWare
+  unarmedAutomaticCalculation: false
+  usage: toggled
+  usesType: magazine
+  weaponSkill: Melee Weapon
+  weaponTechType: standard
+  weaponType: heavyMelee
+type: cyberware

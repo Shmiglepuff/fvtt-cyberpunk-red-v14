@@ -10,6 +10,7 @@
   --cpr-color-scheme: light;
 
   /* Fonts */
+  --cpr-font-display: "Tektur";
   --cpr-font-hero: "Rubik";
   --cpr-font-journal-header: "Rubik";
   --cpr-font-pause: "Tektur";
@@ -154,4 +155,89 @@
   /* Icon Colors */
   --cpr-icon-actor-image-overlay-border: var(--cpr-color-red);
   --cpr-icon-actor-image-overlay: var(--cpr-color-white);
+
+  /* Cyberpunk HUD Semantic Tokens (Light / Corp-DataPad Baseline) */
+  --cpr-hud-surface-void: #141820;
+  --cpr-hud-topbar-text: #f2f6fc;
+  --cpr-hud-topbar-muted: #a6b7cc;
+  --cpr-hud-topbar-btn-bg: #222b38;
+  --cpr-hud-surface-0: #eaeef2;
+  --cpr-hud-surface-1: #f5f7fa;
+  --cpr-hud-surface-2: #e2e7ee;
+  --cpr-hud-surface-elevated: #fff;
+  --cpr-hud-surface-hover: #dbe4ef;
+  --cpr-hud-surface-row-alt: #f8e9e6;
+  --cpr-hud-border-subtle: rgb(20 28 40 / 18%);
+  --cpr-hud-border-strong: rgb(185 2 2 / 55%);
+  --cpr-hud-border-accent: #b90202;
+  --cpr-hud-grid-line: rgb(15 24 38 / 5%);
+  --cpr-hud-accent-primary: #e2b800;
+  --cpr-hud-accent-primary-ink: #0a0e14;
+  --cpr-hud-accent-secondary: #00778a;
+  --cpr-hud-accent-secondary-soft: rgb(0 119 138 / 12%);
+  --cpr-hud-accent-danger: #b90202;
+  --cpr-hud-accent-danger-soft: rgb(185 2 2 / 12%);
+  --cpr-hud-accent-success: #1b7f52;
+  --cpr-hud-accent-success-soft: rgb(27 127 82 / 14%);
+  --cpr-hud-accent-warn: #b86c00;
+  --cpr-hud-accent-warn-soft: rgb(184 108 0 / 15%);
+  --cpr-hud-glow-cyan: rgb(0 119 138 / 20%);
+  --cpr-hud-glow-yellow: rgb(226 184 0 / 28%);
+  --cpr-hud-glow-red: rgb(185 2 2 / 24%);
+  --cpr-hud-tab-active-bg: #b90202;
+  --cpr-hud-tab-active-text: #fff;
+  --cpr-hud-tab-inactive-bg: #1e232c;
+  --cpr-hud-tab-inactive-text: #e2e8f0;
+  --cpr-hud-tab-hover-bg: #2e3644;
+  --cpr-hud-handle-bg: #141820;
+  --cpr-hud-handle-text: #fcee0a;
+  --cpr-hud-handle-accent: #b90202;
+  --cpr-hud-bar-track: rgb(15 23 36 / 16%);
+  --cpr-hud-badge-bg: #1c222d;
+  --cpr-hud-badge-border: rgb(185 2 2 / 45%);
+  --cpr-hud-badge-text: #f2f5f9;
+  --cpr-hud-stat-label: #b90202;
+  --cpr-hud-stat-value: #0d1117;
+  --cpr-hud-skill-base-bg: rgb(0 119 138 / 14%);
+  --cpr-hud-skill-base-text: #005866;
+  --cpr-hud-input-bg: #edf1f6;
+  --cpr-hud-input-focus-bg: #fff;
+  --cpr-hud-card-shadow: 0 0.125rem 0.45rem rgb(10 15 24 / 10%);
+  --cpr-hud-aura-red: rgb(185 2 2 / 6%);
+  --cpr-hud-aura-cyan: rgb(0 119 138 / 6%);
+  --cpr-hud-scanline: rgb(10 15 24 / 2%);
+  --cpr-hud-hazard-stripe: rgb(226 184 0 / 28%);
+  --cpr-hud-hazard-red: rgb(185 2 2 / 28%);
+  --cpr-hud-glitch-cyan: rgb(0 119 138 / 38%);
+  --cpr-hud-glitch-red: rgb(185 2 2 / 42%);
+  --cpr-hud-meter-tip: #fff;
+  --cpr-scrollbar-thumb: #8894a4;
+  --cpr-scrollbar-track: #dfe5ec;
+
+  /* Ripperdoc Scanner Display Tokens (Always-Backlit Kiroshi Surgical Viewport) */
+  --cpr-ripper-void: #050810;
+  --cpr-ripper-surface: #0b111c;
+  --cpr-ripper-surface-tile: #101724;
+  --cpr-ripper-surface-scrim: rgb(5 8 16 / 82%);
+  --cpr-ripper-border-dim: rgb(255 53 82 / 34%);
+  --cpr-ripper-border-cyan: rgb(53 244 232 / 55%);
+  --cpr-ripper-yellow: #fcee0a;
+  --cpr-ripper-yellow-soft: rgb(252 238 10 / 22%);
+  --cpr-ripper-yellow-glow: rgb(252 238 10 / 48%);
+  --cpr-ripper-yellow-ink: #070a12;
+  --cpr-ripper-cyan: #35f4e8;
+  --cpr-ripper-cyan-soft: rgb(53 244 232 / 18%);
+  --cpr-ripper-cyan-glow: rgb(53 244 232 / 46%);
+  --cpr-ripper-red: #ff3552;
+  --cpr-ripper-red-soft: rgb(255 53 82 / 22%);
+  --cpr-ripper-red-glow: rgb(255 53 82 / 50%);
+  --cpr-ripper-text: #f1f6ff;
+  --cpr-ripper-text-muted: #9eb7d2;
+  --cpr-ripper-bar-empty: rgb(255 255 255 / 10%);
+  --cpr-inv-purple: #c84bff;
+  --cpr-inv-purple-soft: rgb(200 75 255 / 22%);
+  --cpr-inv-purple-glow: rgb(200 75 255 / 48%);
+  --cpr-inv-amber: #ff8c1a;
+  --cpr-inv-amber-soft: rgb(255 140 26 / 22%);
+  --cpr-inv-amber-glow: rgb(255 140 26 / 48%);
 }

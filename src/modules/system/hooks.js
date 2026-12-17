@@ -1,4 +1,5 @@
 import checkEmpAndLuck from "../hooks/actor/check-emp-and-luck.js";
+import openCharacterWizard from "../hooks/actor/open-character-wizard.js";
 import setActorDefaultImage from "../hooks/actor/set-default-image.js";
 import updateTrackedArmor from "../hooks/actor/sheet/update-tracked-armor.js";
 import syncBlackIceWithProgram from "../hooks/actor/sync-black-ice-with-program.js";
@@ -33,6 +34,7 @@ import LOGGER from "../utils/cpr-logger.js";
 
 const HOOK_REGISTRARS = [
   checkEmpAndLuck,
+  openCharacterWizard,
   setActorDefaultImage,
   updateTrackedArmor,
   syncBlackIceWithProgram,

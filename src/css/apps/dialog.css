@@ -65,10 +65,8 @@
 }
 
 .dialog-list {
-  border-style: outset;
-  border-color: var(--cpr-background-dialog-border);
-  border-width: 0.125rem;
-  border-radius: 0.313rem;
+  border: 0.0625rem solid var(--cpr-hud-border-strong);
+  border-radius: 0;
 
   /*
   These are swapped due to the lack of header rows on dialogues.
@@ -94,9 +92,7 @@
   }
 
   .dialog-item.dialog-item-footer {
-    border-style: outset;
-    border-color: var(--cpr-background-dialog-border);
-    border-width: 0.125rem 0 0;
+    border-top: 0.0625rem solid var(--cpr-hud-border-strong);
   }
 }
 
@@ -187,11 +183,9 @@
   padding: 0.313rem;
 
   li {
-    border-style: outset;
-    border-color: var(--cpr-background-dialog-border);
-    border-width: 0.125rem;
-    border-radius: 0.313rem;
-    margin: 0.125rem 0;
+    border: 0.0625rem solid var(--cpr-hud-border-subtle);
+    border-radius: 0;
+    margin: 0.15rem 0;
   }
 }
 

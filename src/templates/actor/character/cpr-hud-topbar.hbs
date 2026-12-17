@@ -1,0 +1,160 @@
+<header class="cpr-hud-header">
+  {{!-- Row 1: Breached Netrunner Port Intrusion Strip --}}
+  <div class="cpr-hud-breach-bar is-{{hudData.breach.alertLevel}}">
+    <div class="cpr-hud-breach-left">
+      <span class="cpr-hud-breach-dot" aria-hidden="true"></span>
+      <span class="cpr-hud-breach-title">
+        {{localize "CPR.characterSheet.hud.breachPortLabel"}}
+        <span class="cpr-hud-breach-port">{{hudData.breach.portCode}}</span>
+      </span>
+      <span class="cpr-hud-breach-root">[{{localize "CPR.characterSheet.hud.breachRootTag"}}]</span>
+      <span class="cpr-2077-era-pill {{#if cp2077.is2077}}is-2077{{else}}is-2045{{/if}}"
+            data-tooltip="{{localize "CPR.settings.eraMode.hint"}}">
+        {{#if cp2077.is2077}}2077 CEMK{{else}}2045 RED{{/if}}
+      </span>
+      {{#if cp2077.is2077}}
+        {{#if cp2077.neuroport.hasNeuroport}}
+          <span class="cpr-2077-era-pill is-neuroport"
+                data-tooltip="{{localize "CPR.cp2077.hud.selfIceTooltip"}}">
+            NP · ICE {{cp2077.neuroport.selfIceCount}}
+          </span>
+        {{/if}}
+      {{/if}}
+      <div class="cpr-hud-hex-buffer"
+           data-tooltip="{{localize "CPR.characterSheet.hud.breachHexTooltip"}}">
+        {{#each hudData.breach.hexBuffer as |node|}}
+          <span class="cpr-hud-hex-node is-{{node.state}}" data-hex-key="{{node.key}}">{{node.hex}}</span>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="cpr-hud-breach-right">
+      <span class="cpr-hud-breach-status is-{{hudData.breach.alertLevel}}">
+        <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+        {{#if (cprCompare hudData.breach.alertLevel "===" "danger")}}
+          {{localize "CPR.characterSheet.hud.breachAlertDanger"}}
+        {{else if (cprCompare hudData.breach.alertLevel "===" "warn")}}
+          {{localize "CPR.characterSheet.hud.breachAlertWarn"}}
+        {{else}}
+          {{localize "CPR.characterSheet.hud.breachAlertNominal"}}
+        {{/if}}
+      </span>
+      <button type="button"
+              class="cpr-hud-fx-toggle {{#unless hudData.fxDisabled}}is-active{{/unless}}"
+              aria-pressed="{{#unless hudData.fxDisabled}}true{{else}}false{{/unless}}"
+              data-tooltip="{{localize "CPR.characterSheet.hud.fxToggle"}}">
+        FX
+      </button>
+      <button type="button"
+              class="cpr-hud-icon-btn cpr-hud-theme-cycle"
+              data-tooltip="{{localize "CPR.characterSheet.hud.themeCycle"}}"
+              aria-label="{{localize "CPR.characterSheet.hud.themeCycle"}}">
+        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  {{!-- Row 2: Tactical Telemetry & Quick Actions --}}
+  <div class="cpr-hud-topbar">
+    <div class="cpr-hud-topbar-left">
+      {{!-- Live Wound State & Penalty Telemetry Pill --}}
+      <div class="cpr-hud-chip cpr-hud-status-chip is-{{hudData.wound.severity}}"
+           data-tooltip="{{localize (cprFindConfigValue "woundState" hudData.wound.state)}}">
+        <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+        <span class="cpr-hud-chip-value">
+          {{localize (cprFindConfigValue "woundState" hudData.wound.state)}}
+        </span>
+        {{#if hudData.wound.hasPenalty}}
+          <span class="cpr-hud-penalty-tag">
+            {{hudData.wound.penalty}}
+          </span>
+        {{else if hudData.wound.hasPainSuppression}}
+          <span class="cpr-hud-supp-tag">
+            {{localize "CPR.characterSheet.hud.painSuppressed"}}
+          </span>
+        {{/if}}
+      </div>
+
+      {{!-- Live Tracked Armor SP Badges --}}
+      <div class="cpr-hud-chip cpr-hud-armor-chip"
+           data-tooltip="{{localize "CPR.characterSheet.hud.armorSpTooltip"}}">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <span class="cpr-hud-armor-slot {{#if hudData.armor.head.broken}}is-broken{{else if hudData.armor.head.ablated}}is-ablated{{/if}}">
+          <span class="cpr-hud-chip-label">{{localize "CPR.characterSheet.hud.armorHead"}}</span>
+          <span class="cpr-hud-chip-value">{{hudData.armor.head.value}}/{{hudData.armor.head.max}}</span>
+        </span>
+        <span class="cpr-hud-chip-sep" aria-hidden="true">|</span>
+        <span class="cpr-hud-armor-slot {{#if hudData.armor.body.broken}}is-broken{{else if hudData.armor.body.ablated}}is-ablated{{/if}}">
+          <span class="cpr-hud-chip-label">{{localize "CPR.characterSheet.hud.armorBody"}}</span>
+          <span class="cpr-hud-chip-value">{{hudData.armor.body.value}}/{{hudData.armor.body.max}}</span>
+        </span>
+        {{#if hudData.armor.shield.hasArmor}}
+          <span class="cpr-hud-chip-sep" aria-hidden="true">|</span>
+          <span class="cpr-hud-armor-slot {{#if hudData.armor.shield.broken}}is-broken{{else if hudData.armor.shield.ablated}}is-ablated{{/if}}">
+            <span class="cpr-hud-chip-label">{{localize "CPR.characterSheet.hud.armorShield"}}</span>
+            <span class="cpr-hud-chip-value">{{hudData.armor.shield.value}}/{{hudData.armor.shield.max}}</span>
+          </span>
+        {{/if}}
+      </div>
+
+      {{!-- Derived Movement Readout (Walk / Run) --}}
+      <div class="cpr-hud-chip cpr-hud-move-chip">
+        <i class="fa-solid fa-person-running" aria-hidden="true"></i>
+        <span class="cpr-hud-chip-label">{{localize "CPR.characterSheet.hud.moveWalk"}}</span>
+        <span class="cpr-hud-chip-value">{{hudData.movement.walk}}m</span>
+        <span class="cpr-hud-chip-sep" aria-hidden="true">/</span>
+        <span class="cpr-hud-chip-label">{{localize "CPR.characterSheet.hud.moveRun"}}</span>
+        <span class="cpr-hud-chip-value">{{hudData.movement.run}}m</span>
+      </div>
+    </div>
+
+    <div class="cpr-hud-topbar-right">
+      {{#if editable}}
+        {{!-- Quick HP Delta Cluster --}}
+        <div class="cpr-hud-action-group cpr-hud-hp-group">
+          <button type="button"
+                  class="cpr-hud-micro-btn is-danger cpr-hud-hp-adjust"
+                  data-delta="-5"
+                  data-tooltip="{{localize "CPR.characterSheet.hud.hpDamage5"}}">-5</button>
+          <button type="button"
+                  class="cpr-hud-micro-btn is-danger cpr-hud-hp-adjust"
+                  data-delta="-1"
+                  data-tooltip="{{localize "CPR.characterSheet.hud.hpDamage1"}}">-1</button>
+          <span class="cpr-hud-group-tag">{{localize "CPR.characterSheet.hud.hpShort"}}</span>
+          <button type="button"
+                  class="cpr-hud-micro-btn is-success cpr-hud-hp-adjust"
+                  data-delta="1"
+                  data-tooltip="{{localize "CPR.characterSheet.hud.hpHeal1"}}">+1</button>
+          <button type="button"
+                  class="cpr-hud-micro-btn is-success cpr-hud-hp-adjust"
+                  data-delta="5"
+                  data-tooltip="{{localize "CPR.characterSheet.hud.hpHeal5"}}">+5</button>
+        </div>
+
+        {{!-- Quick LUCK Burn / Restore --}}
+        <div class="cpr-hud-action-group cpr-hud-luck-group">
+          <button type="button"
+                  class="cpr-hud-micro-btn is-warn cpr-hud-luck-burn"
+                  {{#unless hudData.luck.canBurn}}disabled{{/unless}}
+                  data-tooltip="{{localize "CPR.characterSheet.hud.luckBurn"}}">
+            <i class="fa-solid fa-clover" aria-hidden="true"></i> -1
+          </button>
+          <button type="button"
+                  class="cpr-hud-micro-btn is-cyan cpr-hud-luck-restore"
+                  {{#unless hudData.luck.canRestore}}disabled{{/unless}}
+                  data-tooltip="{{localize "CPR.characterSheet.hud.luckRestore"}}">
+            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        {{!-- One-Click Initiative Roll --}}
+        <button type="button"
+                class="cpr-hud-action-btn cpr-hud-roll-initiative"
+                data-tooltip="{{localize "CPR.characterSheet.hud.rollInitiativeTooltip"}}">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          <span>{{localize "CPR.characterSheet.hud.rollInitiative"}}</span>
+        </button>
+      {{/if}}
+    </div>
+  </div>
+</header>
