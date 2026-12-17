@@ -165,7 +165,7 @@ export function applySkillQuickFilter(root, mode) {
         show = Number.isFinite(level) && level > 0;
       }
       row.classList.toggle("cpr-hud-filtered-out", !show);
-      if (show && !row.classList.contains("hide")) {
+      if (show) {
         visibleCount += 1;
       }
     }
@@ -213,7 +213,7 @@ export function applyGearQuickFilter(root, mode) {
               : "none");
       const show = resolvedMode === "all" || equipState === resolvedMode;
       row.classList.toggle("cpr-hud-filtered-out", !show);
-      if (show && !row.classList.contains("hide")) {
+      if (show) {
         visibleCount += 1;
       }
     }

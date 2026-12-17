@@ -22,7 +22,8 @@ export function GetThemes(themes) {
  * @param {HTMLElement|{ownerDocument: Document}} [node]
  */
 export function SetTheme(node) {
-  const themeSetting = game.settings.get(game.system.id, "theme") || "auto";
+  const rawSetting = game.settings.get(game.system.id, "theme") || "nightcity";
+  const themeSetting = rawSetting === "default" ? "light" : rawSetting;
   const themeFoundry =
     game.settings.get(game.system.id, "themeFoundry") || false;
   const uiConfig = game.settings.get("core", "uiConfig") || {};
@@ -53,7 +54,7 @@ export function SetTheme(node) {
   );
 
   const targetFoundryScheme =
-    themeSetting === "nightcity" ? "dark" : themeSetting;
+    themeSetting === "auto" ? "auto" : theme === "nightcity" ? "dark" : theme;
   const isFoundryVariant =
     targetFoundryScheme === "light" || targetFoundryScheme === "dark";
   const foundryThemeMatches =

@@ -18,6 +18,22 @@
     font-family: inherit;
   }
 
+  .message-metadata,
+  .message-sender {
+    color: var(--cpr-text-chat-normal);
+  }
+
+  .dice-roll .dice-formula,
+  .dice-roll .dice-total {
+    background: var(--cpr-hud-surface-1);
+    border-color: var(--cpr-background-chat-border);
+    color: var(--cpr-text-chat-normal);
+  }
+
+  .dice-tooltip {
+    color: var(--cpr-text-chat-normal);
+  }
+
   .message-header {
     color: var(--cpr-text-chat-normal) !important;
   }

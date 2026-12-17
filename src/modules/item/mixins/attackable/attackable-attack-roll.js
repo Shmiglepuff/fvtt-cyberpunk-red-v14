@@ -107,8 +107,22 @@ export function createAttackRoll(item, type, actor) {
     "allActionsHands",
   ]);
 
+  const weaponTechType = resolveWeaponTechType(cprWeaponData);
+  let effectiveType = type;
+  if (
+    effectiveType === CPRRolls.rollTypes.RICOCHET &&
+    (!cprWeaponData.isRanged || weaponTechType !== "power")
+  ) {
+    effectiveType = CPRRolls.rollTypes.ATTACK;
+  } else if (
+    effectiveType === CPRRolls.rollTypes.CHARGED &&
+    (!cprWeaponData.isRanged || weaponTechType !== "tech")
+  ) {
+    effectiveType = CPRRolls.rollTypes.ATTACK;
+  }
+
   let cprRoll;
-  switch (type) {
+  switch (effectiveType) {
     case CPRRolls.rollTypes.AIMED: {
       cprRoll = CPRRolls.CPRAimedAttackRoll.create(
         weaponName,
@@ -248,14 +262,18 @@ export function createAttackRoll(item, type, actor) {
   }
 
   // Official CEMK 2077 Smart Weapon targeting bonus (+1 to Attack & Autofire checks).
-  const weaponTechType = resolveWeaponTechType(cprWeaponData);
   if (weaponTechType !== "standard") {
     cprRoll.rollCardExtraArgs.weaponTechType = weaponTechType;
   }
-  if (
-    weaponTechType === "smart" &&
-    !relevantUpgradeMods.some((m) => m.type === "override")
-  ) {
+  const hasSmartRebuildAttackMod = relevantUpgradeMods.some(
+    (m) =>
+      m.type === "override" ||
+      (Number(m.value) > 0 &&
+        /smart\s*weapon\s*rebuild|переделка.*умн/i.test(
+          String(m.source || ""),
+        )),
+  );
+  if (weaponTechType === "smart" && !hasSmartRebuildAttackMod) {
     cprRoll.addMod([
       {
         value: WEAPON_TECH_RULES.smart.attackBonus,

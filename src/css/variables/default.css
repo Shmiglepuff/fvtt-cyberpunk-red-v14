@@ -15,6 +15,7 @@
   --cpr-font-journal-header: "Rubik";
   --cpr-font-pause: "Tektur";
   --cpr-font-primary: "Jost";
+  --cpr-font-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
   --cpr-font-smallest: 0.6rem;
   --cpr-font-smaller: 0.7rem;
   --cpr-font-small: 0.9rem;
@@ -100,6 +101,7 @@
   --cpr-background-window: var(--cpr-color-white);
 
   /* UI Colors */
+  --cpr-checkbox-checkmark-color: var(--cpr-color-white);
   --cpr-checkbox-disabled-color: var(--cpr-color-medium-grey);
   --cpr-checkbox-unchecked-color: var(--cpr-color-dark-grey);
   --cpr-item-dir-border: rgb(158 159 159 / 60%);
@@ -161,6 +163,8 @@
   --cpr-hud-topbar-text: #f2f6fc;
   --cpr-hud-topbar-muted: #a6b7cc;
   --cpr-hud-topbar-btn-bg: #222b38;
+  --cpr-hud-topbar-accent-cyan: #35f4e8;
+  --cpr-hud-topbar-accent-danger: #ff4d5a;
   --cpr-hud-surface-0: #eaeef2;
   --cpr-hud-surface-1: #f5f7fa;
   --cpr-hud-surface-2: #e2e7ee;
@@ -173,6 +177,7 @@
   --cpr-hud-grid-line: rgb(15 24 38 / 5%);
   --cpr-hud-accent-primary: #e2b800;
   --cpr-hud-accent-primary-ink: #0a0e14;
+  --cpr-hud-accent-primary-text: #8a6500;
   --cpr-hud-accent-secondary: #00778a;
   --cpr-hud-accent-secondary-soft: rgb(0 119 138 / 12%);
   --cpr-hud-accent-danger: #b90202;
@@ -231,6 +236,7 @@
   --cpr-ripper-red: #ff3552;
   --cpr-ripper-red-soft: rgb(255 53 82 / 22%);
   --cpr-ripper-red-glow: rgb(255 53 82 / 50%);
+  --cpr-ripper-green: #22f0a8;
   --cpr-ripper-text: #f1f6ff;
   --cpr-ripper-text-muted: #9eb7d2;
   --cpr-ripper-bar-empty: rgb(255 255 255 / 10%);

@@ -66,10 +66,9 @@
       "mook-gear"
       "mook-skills"
       "mook-special"
-      "mook-program"
       "mook-crit"
       "mook-notes";
-    grid-template-rows: auto auto auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto 1fr;
   }
 
   .mook-img-and-stats {
@@ -91,7 +90,6 @@
   }
 
   .mook-image-block {
-    grid-area: mook-image-block;
     clip-path: polygon(
       1.1rem 0,
       100% 0,
@@ -223,6 +221,7 @@
       background-color: var(--cpr-hud-surface-1);
       border: 0.0625rem solid var(--cpr-hud-border-subtle);
       padding: 0.18rem 0.3rem;
+      color: var(--cpr-text-normal);
     }
 
     > div > span {
@@ -230,6 +229,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: var(--cpr-hud-stat-label);
     }
 
     .mook-hp {
@@ -273,7 +273,7 @@
   .mook-gear {
     gap: 0.35rem;
     display: grid;
-    grid-template-columns: 1fr 0.55fr;
+    grid-template-columns: 1fr 0.66fr;
     grid-area: mook-gear;
     grid-template-areas: "mook-weapon-list mook-armor";
 
@@ -317,7 +317,7 @@
         display: block;
         padding: 0.2rem 0.4rem;
         background-color: var(--cpr-hud-surface-void);
-        color: var(--cpr-hud-accent-secondary);
+        color: var(--cpr-hud-topbar-accent-cyan);
         font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
         font-size: 0.74rem;
         letter-spacing: 0.07em;
@@ -390,7 +390,7 @@
       padding: 0.2rem 0.4rem;
       background-color: var(--cpr-hud-surface-void);
       border-left: 0.1875rem solid var(--cpr-hud-accent-danger);
-      color: var(--cpr-hud-accent-danger);
+      color: var(--cpr-hud-topbar-accent-danger);
       font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
       font-size: 0.74rem;
       letter-spacing: 0.07em;

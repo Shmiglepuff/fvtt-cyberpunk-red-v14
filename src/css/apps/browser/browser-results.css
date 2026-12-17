@@ -156,8 +156,9 @@
   font-weight: 500;
   letter-spacing: 0.06rem;
   text-transform: uppercase;
-  color: var(--cpr-color-white);
-  background-color: var(--cpr-background-border);
+  color: var(--cpr-text-normal);
+  background-color: var(--cpr-hud-surface-2);
+  border: 0.0625rem solid var(--cpr-background-border);
 }
 
 /* Indent nested install levels (more specific than the base li.item rule). */

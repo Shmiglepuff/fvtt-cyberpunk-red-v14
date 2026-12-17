@@ -7,6 +7,11 @@
       <div class="rollcard-subtitle">
         <div class="rollcard-subtitle-center text-small">
           {{localize "CPR.rolls.attack"}}
+          {{#if (cprCompare rollCardExtraArgs.cp2077Mode "===" "ricochet")}}
+            · {{localize "CPR.actorSheets.fireModes.ricochet"}}
+          {{else if (cprCompare rollCardExtraArgs.cp2077Mode "===" "charged")}}
+            · {{localize "CPR.actorSheets.fireModes.charged"}}
+          {{/if}}
         </div>
         <div class="rollcard-subtitle-right">
           <a class="clickable"
@@ -14,7 +19,8 @@
              data-actor-id="{{entityData.actor}}"
              data-damage-location="{{location}}"
              data-token-id="{{entityData.token}}"
-             data-item-id="{{entityData.item}}">
+             data-item-id="{{entityData.item}}"
+             {{#if rollCardExtraArgs.cp2077Mode}}data-attack-type="{{rollCardExtraArgs.cp2077Mode}}"{{/if}}>
             <i class="fas fa-droplet red-fg"
                data-tooltip="{{localize "CPR.actorSheets.commonActions.rollDamage"}}"></i>
           </a>

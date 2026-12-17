@@ -198,14 +198,14 @@
                    data-wardrobe-asset="{{layer.asset}}"
                    style="z-index:{{layer.zIndex}};"
                    data-tooltip="{{layer.title}}">
-                <img class="cpr-wd-garment" src="{{layer.asset}}" alt="" decoding="async" style="filter:{{layer.tintFilter}}" />
+                <img class="cpr-wd-garment" src="{{layer.asset}}" alt="" decoding="async" style="filter:{{layer.tintFilter}};{{#if layer.transformCss}}transform:{{layer.transformCss}};{{/if}}" />
               </div>
             {{/each}}
           </div>
           <img class="cpr-inv-hero-img cpr-inv-portrait-img is-portrait{{#unless gearLoadoutData.isHeroPortrait}} is-hidden{{/unless}}"
                src="{{gearLoadoutData.actorPortraitImg}}"
                alt="{{gearLoadoutData.characterName}}"
-               {{#if editable}}data-edit="img"{{/if}} />
+               {{#if editable}}data-action="editImage" data-edit="img"{{/if}} />
           <div class="cpr-inv-hero-pedestal" aria-hidden="true"></div>
         </div>
         <div class="cpr-inv-hero-footer">

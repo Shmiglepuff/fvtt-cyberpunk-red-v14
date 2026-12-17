@@ -1,3 +1,4 @@
+import { isEra2077 } from "../../system/era-2077.js";
 import {
   CATALOG,
   HOUSING_LIST,
@@ -54,13 +55,14 @@ export function defaultSkills() {
 
 export function createDefaultWizardState(initialName = "") {
   const defaultRole = "solo";
+  const era2077 = isEra2077();
   const roleAnswers = {};
   for (const q of ROLE_LIFEPATHS[defaultRole] || []) {
     roleAnswers[q.key] = q.opts[0];
   }
   return {
     step: 0,
-    era2077: true,
+    era2077,
     method: "complete",
     statBudget: 62,
     name: initialName,
@@ -97,7 +99,7 @@ export function createDefaultWizardState(initialName = "") {
       loves: [],
       roleAnswers,
     },
-    useNeuroport2077: true,
+    useNeuroport2077: era2077,
     sellSoul: false,
     soulPatron: "Секретная армия НСША / ФИА / Милитех",
     cartWeapons: {},
@@ -147,12 +149,62 @@ export function getKitCounts(state) {
     for (const id of arr || []) out[id] = (out[id] || 0) + 1;
     return out;
   };
+  let chromeArr = [...(k.chrome || [])];
+  const hasNeuroport = Boolean(state.era2077 && state.useNeuroport2077);
+  if (!hasNeuroport) {
+    // Era-aware 2045 / no-Neuroport starter kit fixes for Solo & Netrunner.
+    if (state.role === "solo" && !chromeArr.includes("cn_link")) {
+      chromeArr.unshift("cn_link");
+    }
+    if (state.role === "netrunner") {
+      chromeArr = chromeArr.filter((id) => id !== "c77_deckport");
+      if (!chromeArr.includes("cn_link")) chromeArr.push("cn_link");
+      if (!chromeArr.includes("cn_plugs")) chromeArr.push("cn_plugs");
+    }
+  }
   return {
     weapons: countArr(k.weapons),
     armor: countArr(k.armor),
     gear: countArr(k.gear),
-    chrome: countArr(k.chrome),
+    chrome: countArr(chromeArr),
   };
+}
+
+/**
+ * Remove cart items that are incompatible with the active era (`2077` vs `2045`)
+ * or rendered redundant by an active 2077 Neuroport (`cn_link`).
+ *
+ * @param {object} state
+ */
+export function pruneIncompatibleCartItems(state) {
+  const isItemAllowed = (type, id) => {
+    const it = findCatalogItem(type, id);
+    if (!it) return false;
+    if (!state.era2077 && it.era === "2077") return false;
+    if (state.era2077 && it.era === "2045") return false;
+    if (
+      state.era2077 &&
+      state.useNeuroport2077 &&
+      type === "cyberware" &&
+      id === "cn_link"
+    ) {
+      return false;
+    }
+    return true;
+  };
+  for (const [cartKey, catType] of [
+    ["cartWeapons", "weapons"],
+    ["cartArmor", "armor"],
+    ["cartGear", "gear"],
+    ["cartChrome", "cyberware"],
+  ]) {
+    const map = state[cartKey] || {};
+    for (const id of Object.keys(map)) {
+      if (!isItemAllowed(catType, id)) {
+        delete map[id];
+      }
+    }
+  }
 }
 
 export function getEffStat(state, statKey, drv) {
@@ -164,7 +216,12 @@ export function getEffStat(state, statKey, drv) {
   return state.stats[statKey] || 0;
 }
 
-export function applyMethodRules(state, newMethod) {
+export function applyMethodRules(
+  state,
+  newMethod,
+  { resetEdgerunnerSkills = false } = {},
+) {
+  const prevMethod = state.method;
   state.method = newMethod;
   if (newMethod === "streetrat") {
     const row =
@@ -181,11 +238,15 @@ export function applyMethodRules(state, newMethod) {
       state.stats[k] = tbl[r][i];
     });
     const tpl = ROLE_SKILL_TEMPLATES[state.role];
-    const next = {};
-    for (const id of Object.keys(tpl)) {
-      next[id] = Math.max(2, Math.min(6, state.skills[id] || tpl[id]));
+    if (prevMethod !== "edgerunner" || resetEdgerunnerSkills) {
+      state.skills = { ...tpl };
+    } else {
+      const next = {};
+      for (const id of Object.keys(tpl)) {
+        next[id] = Math.max(2, Math.min(6, state.skills[id] || tpl[id]));
+      }
+      state.skills = next;
     }
-    state.skills = next;
   } else {
     for (const id of BASIC_SKILL_IDS) {
       if ((state.skills[id] || 0) < 2) state.skills[id] = 2;
@@ -194,6 +255,7 @@ export function applyMethodRules(state, newMethod) {
 }
 
 export function switchRole(state, newRole) {
+  const roleChanged = state.role !== newRole;
   state.role = newRole;
   if (newRole === "exec") {
     state.housing = "corp_conapt";
@@ -203,7 +265,9 @@ export function switchRole(state, newRole) {
     state.lifestyle = "kibble";
   }
   if (state.method !== "complete") {
-    applyMethodRules(state, state.method);
+    applyMethodRules(state, state.method, {
+      resetEdgerunnerSkills: roleChanged,
+    });
   }
   const rlp = ROLE_LIFEPATHS[newRole] || [];
   state.lifepath.roleAnswers = {};
@@ -369,7 +433,10 @@ export function computeDerived(state) {
     let sum = 0;
     for (const [id, qty] of Object.entries(map)) {
       const it = findCatalogItem(type, id);
-      if (it && qty > 0) sum += (it.cost || 0) * qty;
+      if (!it || qty <= 0) continue;
+      if (!state.era2077 && it.era === "2077") continue;
+      if (state.era2077 && it.era === "2045") continue;
+      sum += (it.cost || 0) * qty;
     }
     return sum;
   };
@@ -384,6 +451,9 @@ export function computeDerived(state) {
   for (const [id, qty] of Object.entries(state.cartChrome)) {
     const it = findCatalogItem("cyberware", id);
     if (!it || qty <= 0 || it.free2077) continue;
+    if (!state.era2077 && it.era === "2077") continue;
+    if (state.era2077 && it.era === "2045") continue;
+    if (hasNeuroport && id === "cn_link") continue;
     if (it.fashion) spentFashionChrome += it.cost * qty;
     else spentRealChrome += it.cost * qty;
   }

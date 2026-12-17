@@ -1,4 +1,5 @@
 import LOGGER from "../../utils/cpr-logger.js";
+import { getEffectiveArmorMax } from "../../actor/blocks/actor-armor-queries.js";
 
 const SyncTrackedArmor = () => {
   /**
@@ -40,12 +41,8 @@ const SyncTrackedArmor = () => {
       if (itemType === "currentArmorBody" || itemType === "currentArmorHead") {
         const loc = itemType === "currentArmorBody" ? "body" : "head";
         const locField = `${loc}Location`;
-        const upgradeKey = `${loc}Sp`;
         const armorData = item.system[locField];
-        const maxSp =
-          typeof item.getTotalUpgradeValues === "function"
-            ? armorData.sp + item.getTotalUpgradeValues(upgradeKey)
-            : armorData.sp;
+        const maxSp = getEffectiveArmorMax(item, loc);
         const currentSp = Math.max(maxSp - armorData.ablation, 0);
         const diff = currentSp - currentValue;
         if (diff === 0) continue;
@@ -53,10 +50,7 @@ const SyncTrackedArmor = () => {
         const armorList = doc.getEquippedArmors?.(loc) ?? [];
         for (const a of armorList) {
           const aLoc = a.system[locField];
-          const aMaxSp =
-            typeof a.getTotalUpgradeValues === "function"
-              ? aLoc.sp + a.getTotalUpgradeValues(upgradeKey)
-              : aLoc.sp;
+          const aMaxSp = getEffectiveArmorMax(a, loc);
           let nextAblation = aLoc.ablation;
           if (diff > 0) {
             nextAblation = Math.min(aLoc.ablation + diff, aMaxSp);

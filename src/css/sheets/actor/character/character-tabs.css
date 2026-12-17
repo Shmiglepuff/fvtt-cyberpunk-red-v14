@@ -201,7 +201,15 @@
     padding: 0.42rem;
     min-height: 100%;
 
-    > div {
+    &:has(> .cpr-2077-neuroport-strip),
+    &:has(> .cpr-2077-qh-panel) {
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "banner banner banner"
+        "injuries armor weapon";
+    }
+
+    > div:not(.cpr-2077-neuroport-strip, .cpr-2077-qh-panel) {
       display: flex;
       flex-direction: column;
       min-width: 0;
@@ -239,6 +247,15 @@
       padding: 0;
       background-color: transparent;
       color: var(--cpr-ripper-text);
+
+      .text-float-right {
+        float: none;
+        margin-inline-start: auto;
+      }
+
+      .text-float-right + .text-float-right {
+        margin-inline-start: 0.25rem;
+      }
     }
 
     .injuries-section {
@@ -369,6 +386,7 @@
     .select-net-role {
       height: 1.35rem;
       max-width: 55%;
+      color-scheme: dark;
       background-color: var(--cpr-ripper-surface);
       color: var(--cpr-ripper-text);
       border: 0.0625rem solid var(--cpr-ripper-border-cyan);
@@ -478,7 +496,8 @@
             grid-area: program-rez;
           }
 
-          .rezzed-program-rez-decrement {
+          .rezzed-program-rez-decrement,
+          .rezzed-program-decrement-rez {
             grid-area: program-rez-decrement;
           }
         }

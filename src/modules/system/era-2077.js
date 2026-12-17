@@ -300,8 +300,17 @@ export function computeNeuroportProfile(actor) {
       const rRank = Number(role?.system?.rank) || 0;
       if (rRank > interfaceRank) {
         interfaceRank = rRank;
-        if (!netRoleId) netRoleId = role.id ?? role._id ?? "";
+        netRoleId = role.id ?? role._id ?? netRoleId;
       }
+    }
+  }
+  // Fallback to actor's explicitly selected activeNetRole (e.g. non-EN/RU custom role).
+  if (interfaceRank === 0 && netRoleId) {
+    const activeRole = roles.find(
+      (r) => (r.id ?? r._id) === netRoleId || r.name === netRoleId,
+    );
+    if (activeRole) {
+      interfaceRank = Number(activeRole?.system?.rank) || 0;
     }
   }
 
@@ -311,9 +320,20 @@ export function computeNeuroportProfile(actor) {
   );
 
   const willValue = Number(actor?.system?.stats?.will?.value) || 0;
-  const concentrationSkill = skills.find((s) =>
-    /\bconcentration\b|концентрация/i.test(getItemLabelForMatch(s)),
-  );
+  const localizedConc = String(
+    globalThis.game?.i18n?.localize?.(
+      "CPR.global.itemType.skill.concentration",
+    ) || "",
+  ).toLowerCase();
+  const concentrationSkill = skills.find((s) => {
+    const label = getItemLabelForMatch(s);
+    return (
+      /\bconcentration\b|концентрация/i.test(label) ||
+      (localizedConc &&
+        localizedConc !== "cpr.global.itemtype.skill.concentration" &&
+        label.includes(localizedConc))
+    );
+  });
   const concentrationLevel = Number(concentrationSkill?.system?.level) || 0;
 
   const selfIce = computeSelfIceDefense(selfIceCount);
@@ -361,9 +381,9 @@ export function computeImmunoblockerRestore({
   const cur = Number(currentHumanity) || 0;
   const max = Math.max(0, Number(maxHumanity) || 0);
   const roll = Math.max(0, Number(rollTotal) || 0);
-  const newHumanity = Math.min(max, cur + roll);
+  const newHumanity = cur >= max ? cur : Math.min(max, cur + roll);
   const restored = Math.max(0, newHumanity - cur);
-  const newEmp = Math.max(0, Math.floor(newHumanity / 10));
+  const newEmp = Math.floor(newHumanity / 10);
   return { newHumanity, restored, newEmp };
 }
 

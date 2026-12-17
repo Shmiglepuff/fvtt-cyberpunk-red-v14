@@ -1,5 +1,6 @@
 import CPRCharacterWizard from "./cpr-character-wizard.js";
 import { esc } from "./character-wizard-engine.js";
+import LOGGER from "../../utils/cpr-logger.js";
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -13,8 +14,6 @@ const { ApplicationV2 } = foundry.applications.api;
  */
 export function buildCreationChoiceHtml(actor) {
   const actorName = esc(actor?.name || "Новый Бегущий");
-  const sysId = game?.system?.id || "cyberpunk-red-core";
-  const holoSrc = `systems/${sysId}/images/wizard/merc-holo.jpg`;
 
   return `
     <div class="cpr-cwp-card">
@@ -29,7 +28,6 @@ export function buildCreationChoiceHtml(actor) {
 
       <div class="cpr-cwp-body">
         <div class="cpr-cwp-hero">
-          <img class="cpr-cwp-img" src="${holoSrc}" alt="" />
           <div class="cpr-cwp-intro">
             <div class="cpr-cw-kicker">NIGHT CITY // NEW EDGERUNNER</div>
             <h2 class="cpr-cwp-heading">Персонаж «${actorName}» создан</h2>
@@ -92,23 +90,36 @@ export function mountSheetCreationStub(sheetApp, element, onResolved) {
 
   overlay.addEventListener("click", async (event) => {
     const btn = event.target?.closest?.("[data-choice]");
-    if (!btn) return;
+    if (!btn || btn.disabled) return;
     event.preventDefault();
     event.stopPropagation();
 
     const choice = btn.dataset.choice;
     const sysId = game?.system?.id || "cyberpunk-red-core";
 
-    if (typeof onResolved === "function") onResolved();
-
     if (choice === "wizard") {
-      overlay.remove();
-      content.classList.remove("cpr-cwp-host");
-      if (sheetApp?.rendered) {
-        await sheetApp.close().catch(() => {});
+      btn.disabled = true;
+      try {
+        const wizard = CPRCharacterWizard.open(actor);
+        if (wizard?._renderPromise) await wizard._renderPromise;
+        if (typeof onResolved === "function") onResolved();
+        overlay.remove();
+        content.classList.remove("cpr-cwp-host");
+        if (sheetApp?.rendered) {
+          await sheetApp.close({ animate: false }).catch(() => {});
+        }
+      } catch (err) {
+        btn.disabled = false;
+        LOGGER.error(
+          "CPRCharacterCreationPrompt: failed to launch wizard",
+          err,
+        );
+        globalThis.ui?.notifications?.error(
+          `Не удалось открыть Мастер создания: ${err?.message || err}`,
+        );
       }
-      CPRCharacterWizard.open(actor);
     } else if (choice === "manual") {
+      if (typeof onResolved === "function") onResolved();
       overlay.remove();
       content.classList.remove("cpr-cwp-host");
       if (typeof actor.setFlag === "function") {
@@ -155,9 +166,10 @@ export default class CPRCharacterCreationPrompt extends ApplicationV2 {
   }
 
   constructor(options = {}) {
-    super(options);
-    this.actor = options.actor ?? null;
-    this._listenersBound = false;
+    const { actor = null, ...appOptions } = options;
+    super(appOptions);
+    this.actor = actor;
+    this._boundContent = null;
   }
 
   /** @override */
@@ -181,22 +193,39 @@ export default class CPRCharacterCreationPrompt extends ApplicationV2 {
 
   /** @override */
   _onRender() {
-    if (this._listenersBound || !this.element) return;
-    this._listenersBound = true;
+    if (!this.element) return;
+    const content =
+      this.element.querySelector(".window-content") || this.element;
+    if (this._boundContent === content) return;
+    this._boundContent = content;
 
-    this.element.addEventListener("click", async (event) => {
+    content.addEventListener("click", async (event) => {
       const btn = event.target?.closest?.("[data-choice]");
-      if (!btn) return;
+      if (!btn || btn.disabled) return;
+      event.preventDefault();
       const choice = btn.dataset.choice;
       const targetActor = this.actor;
       const sysId = game?.system?.id || "cyberpunk-red-core";
 
       if (choice === "wizard") {
-        await this.close();
-        if (targetActor?.sheet?.rendered) {
-          await targetActor.sheet.close().catch(() => {});
+        btn.disabled = true;
+        try {
+          const wizard = CPRCharacterWizard.open(targetActor);
+          if (wizard?._renderPromise) await wizard._renderPromise;
+          await this.close({ animate: false });
+          if (targetActor?.sheet?.rendered) {
+            await targetActor.sheet.close({ animate: false }).catch(() => {});
+          }
+        } catch (err) {
+          btn.disabled = false;
+          LOGGER.error(
+            "CPRCharacterCreationPrompt: failed to launch wizard from modal",
+            err,
+          );
+          globalThis.ui?.notifications?.error(
+            `Не удалось открыть Мастер создания: ${err?.message || err}`,
+          );
         }
-        CPRCharacterWizard.open(targetActor);
       } else if (choice === "manual") {
         if (targetActor && typeof targetActor.setFlag === "function") {
           await targetActor.setFlag(sysId, "charWizardDone", true);

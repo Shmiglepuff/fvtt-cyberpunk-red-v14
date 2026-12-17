@@ -100,6 +100,13 @@ export function bindChatListeners(html, damageHandler = applyChatDamage) {
         const { actorId, tokenId } = target.dataset;
         const actor = resolveChatActor({ actorId, tokenId });
         if (!actor) break;
+        if (!actor.isOwner) {
+          SystemUtils.DisplayMessage(
+            "warn",
+            SystemUtils.Localize("CPR.messages.insufficientPermissions"),
+          );
+          break;
+        }
         const tokenDoc = tokenId
           ? canvas?.tokens?.get?.(tokenId)?.document
           : null;

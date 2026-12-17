@@ -24,11 +24,11 @@
         {{!-- INSTALL ACTION --}}
         {{> "systems/cyberpunk-red-core/templates/actor/mixin/actions/cpr-uninstall-glyph.hbs" cyberware}}
         {{!-- ITEM MANAGEMENT --}}
-        {{#if isUpgraded }}
-          {{> "systems/cyberpunk-red-core/templates/actor/mixin/actions/cpr-upgrade-glyph.hbs"}}
+        {{#if cyberware.system.isUpgraded }}
+          {{> "systems/cyberpunk-red-core/templates/actor/mixin/actions/cpr-upgrade-glyph.hbs" cyberware}}
         {{else}}
-          {{#unless (cprIsEmpty (cprFilter (cprFilter actor.itemTypes.itemUpgrade "type" "cyberware") "system.isInstalled" false))}}
-            {{> "systems/cyberpunk-red-core/templates/actor/mixin/actions/cpr-upgrade-glyph.hbs"}}
+          {{#unless (cprIsEmpty (cprFilter (cprFilter actor.itemTypes.itemUpgrade "system.type" "cyberware") "system.isInstalled" false))}}
+            {{> "systems/cyberpunk-red-core/templates/actor/mixin/actions/cpr-upgrade-glyph.hbs" cyberware}}
           {{/unless}}
         {{/if}}
       {{/unless}}

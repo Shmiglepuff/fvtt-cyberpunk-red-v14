@@ -19,7 +19,9 @@
   --color-text-accent: var(--cpr-text-icon-highlight);
   --color-text-selection: var(--cpr-text-header);
   --color-text-selection-bg: var(--cpr-background-border);
-  --color-shadow-primary: var(--cpr-background-border);
+  --color-border-light-1: var(--cpr-background-chat-border);
+  --color-border-light-primary: var(--cpr-background-chat-border);
+  --color-shadow-primary: var(--cpr-hud-border-accent);
   --color-shadow-highlight: var(--cpr-background-foundry-hover);
   --color-scrollbar: var(--cpr-background-border);
   --fa-inverse: var(--cpr-background-window);
@@ -45,6 +47,8 @@
   --sidebar-separator: 0.063rem solid var(--cpr-background-border);
   --sidebar-entry-hover-bg: var(--cpr-background-row-odd);
   --sidebar-folder-color: var(--cpr-background-header);
+
+  color-scheme: var(--cpr-color-scheme);
 
   &.application,
   .application {
@@ -75,6 +79,12 @@
     --input-focus-outline-color: var(--cpr-background-border);
   }
 
+  select option,
+  select optgroup {
+    background-color: var(--cpr-background-window);
+    color: var(--cpr-text-normal);
+  }
+
   input:disabled,
   select:disabled,
   textarea:disabled,
@@ -91,7 +101,7 @@
   input[type="radio"] {
     --checkbox-background-color: var(--cpr-checkbox-unchecked-color);
     --checkbox-checked-color: var(--cpr-background-toggle-checked);
-    --checkbox-checkmark-color: var(--cpr-color-white);
+    --checkbox-checkmark-color: var(--cpr-checkbox-checkmark-color);
     --checkbox-disabled-color: var(--cpr-checkbox-disabled-color);
   }
 

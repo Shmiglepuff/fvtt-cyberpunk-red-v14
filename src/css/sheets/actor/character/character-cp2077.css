@@ -40,6 +40,7 @@
 .cpr-2077-tech-badge {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   margin-inline-start: 0.35rem;
   padding: 0.04rem 0.35rem;
   font-size: 0.62rem;
@@ -76,13 +77,13 @@
 
 /* Meatspace Neuroport Defense Strip */
 .cpr-2077-neuroport-strip {
-  grid-column: 1 / -1;
+  grid-area: banner;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.28rem 0.55rem;
-  margin-block-end: 0.35rem;
   background: linear-gradient(
     90deg,
     var(--cpr-ripper-surface) 0%,
@@ -107,12 +108,11 @@
 
 /* Netspace 2077 Quickhacking Deck */
 .cpr-2077-qh-panel {
-  grid-column: 1 / -1;
+  grid-area: banner;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
   padding: 0.55rem 0.65rem;
-  margin-block-end: 0.45rem;
   background: linear-gradient(
     145deg,
     var(--cpr-ripper-void) 0%,
@@ -183,6 +183,7 @@
   gap: 0.4rem;
 }
 
+.actor-sheet .cpr-2077-action-btn,
 .cpr-2077-action-btn {
   display: inline-flex;
   align-items: center;
@@ -199,17 +200,21 @@
   cursor: pointer;
 }
 
+.actor-sheet .cpr-2077-action-btn.is-jackin,
 .cpr-2077-action-btn.is-jackin {
   border-color: var(--cpr-ripper-yellow);
   background: var(--cpr-ripper-yellow-soft);
   color: var(--cpr-ripper-yellow);
 }
 
+.actor-sheet .cpr-2077-action-btn.is-eject,
 .cpr-2077-action-btn.is-eject {
   border-color: var(--cpr-ripper-border-cyan);
+  background: var(--cpr-ripper-surface-tile);
   color: var(--cpr-ripper-cyan);
 }
 
+.actor-sheet .cpr-2077-action-btn.is-compact,
 .cpr-2077-action-btn.is-compact {
   min-block-size: 1.5rem;
   padding: 0.14rem 0.5rem;
@@ -222,6 +227,7 @@
   gap: 0.3rem;
 }
 
+.actor-sheet .cpr-2077-qh-btn,
 .cpr-2077-qh-btn {
   display: flex;
   align-items: center;
@@ -237,25 +243,36 @@
   cursor: pointer;
 }
 
+.actor-sheet .cpr-2077-qh-btn.is-tier-simple,
 .cpr-2077-qh-btn.is-tier-simple {
-  border-inline-start: 0.1875rem solid var(--cpr-hud-accent-success);
+  border-inline-start: 0.1875rem solid var(--cpr-ripper-green);
 }
 
+.actor-sheet .cpr-2077-qh-btn.is-tier-standard,
 .cpr-2077-qh-btn.is-tier-standard {
   border-inline-start: 0.1875rem solid var(--cpr-ripper-cyan);
 }
 
+.actor-sheet .cpr-2077-qh-btn.is-tier-difficult,
 .cpr-2077-qh-btn.is-tier-difficult {
   border-inline-start: 0.1875rem solid var(--cpr-inv-amber);
 }
 
+.actor-sheet .cpr-2077-qh-btn.is-tier-advanced,
 .cpr-2077-qh-btn.is-tier-advanced {
   border-inline-start: 0.1875rem solid var(--cpr-inv-purple);
 }
 
+.actor-sheet .cpr-2077-qh-btn.is-locked,
 .cpr-2077-qh-btn.is-locked {
   opacity: 0.45;
   border-style: dashed;
+}
+
+.actor-sheet .cpr-2077-action-btn:disabled,
+.actor-sheet .cpr-2077-qh-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .cpr-2077-qh-icon {
@@ -301,7 +318,7 @@
 }
 
 .cpr-2077-chat-card.is-success {
-  border-inline-start-color: var(--cpr-hud-accent-success);
+  border-inline-start-color: var(--cpr-ripper-green);
 }
 
 .cpr-2077-chat-card.is-fail {
@@ -357,7 +374,7 @@
 }
 
 .cpr-2077-chat-outcome.is-success {
-  color: var(--cpr-hud-accent-success);
+  color: var(--cpr-ripper-green);
 }
 
 .cpr-2077-chat-outcome.is-fail {
@@ -408,10 +425,13 @@
 }
 
 @media (hover: hover) {
+  .actor-sheet .cpr-2077-action-btn:hover,
+  .actor-sheet .cpr-2077-qh-btn:hover,
   .cpr-2077-action-btn:hover,
   .cpr-2077-qh-btn:hover {
     border-color: var(--cpr-ripper-yellow);
     background: var(--cpr-ripper-yellow-soft);
+    color: var(--cpr-ripper-yellow);
   }
 
   .cpr-2077-chat-btn:hover {

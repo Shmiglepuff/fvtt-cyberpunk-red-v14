@@ -74,14 +74,14 @@
     </span>
 
     {{!-- Attack Modifier --}}
-    {{#if (cprCompare (cprApplyUpgrade weapon weapon.system.attackmod "weapon.attackmod") ">" "0")}}
+    {{#if (cprCompare (cprApplyUpgrade weapon weapon.system.attackmod "attackmod") ">" "0")}}
       <span class="text-pill">
-        +{{cprApplyUpgrade weapon weapon.system.attackmod "weapon.attackmod"}}
+        +{{cprApplyUpgrade weapon weapon.system.attackmod "attackmod"}}
         {{localize "CPR.actorSheets.fightWeaponStats.toAttack"}}
       </span>
-    {{else if (cprCompare (cprApplyUpgrade weapon weapon.system.attackmod "weapon.attackmod") "<" "0")}}
+    {{else if (cprCompare (cprApplyUpgrade weapon weapon.system.attackmod "attackmod") "<" "0")}}
       <span class="text-pill">
-        {{cprApplyUpgrade weapon weapon.system.attackmod "weapon.attackmod"}}
+        {{cprApplyUpgrade weapon weapon.system.attackmod "attackmod"}}
         {{localize "CPR.actorSheets.fightWeaponStats.toAttack"}}
       </span>
     {{/if}}
@@ -120,11 +120,11 @@
   </div>
 
   {{!-- Weapon Firing Modes --}}
-  <div class="weapon-mode text-padding-sides-small">
+  <div class="weapon-mode">
     <ul>
       {{!-- Aimed Shot --}}
       <li>
-        <span class="text-padding-sides-small">
+        <span>
           {{localize "CPR.actorSheets.fireModes.aim"}}
         </span>
         <a class="fire-checkbox" data-fire-mode="aimed" data-item-id="{{weapon.id}}">
@@ -157,34 +157,36 @@
         </li>
       {{/if}}
       {{!-- 2077 Power Weapon Ricochet (-4) --}}
-      {{#if (cprCompare weapon.system.weaponTechType "===" "power")}}
-        <li>
-          <span class="text-padding-right-small" data-tooltip="{{localize "CPR.cp2077.weaponTooltip.power"}}">
-            {{localize "CPR.actorSheets.fireModes.ricochet"}}
-          </span>
-          <a class="fire-checkbox" data-fire-mode="ricochet" data-item-id="{{weapon.id}}">
-            {{#if (cprFireMode actor "ricochet" weapon.id) }}
-              <i class="far fa-circle-dot text-padding-right-smallest"></i>
-            {{else}}
-              <i class="far fa-circle text-padding-right-smallest"></i>
-            {{/if}}
-          </a>
-        </li>
-      {{/if}}
-      {{!-- 2077 Tech Weapon Charged Shot (1/2 SP) --}}
-      {{#if (cprCompare weapon.system.weaponTechType "===" "tech")}}
-        <li>
-          <span class="text-padding-right-small" data-tooltip="{{localize "CPR.cp2077.weaponTooltip.tech"}}">
-            {{localize "CPR.actorSheets.fireModes.charged"}}
-          </span>
-          <a class="fire-checkbox" data-fire-mode="charged" data-item-id="{{weapon.id}}">
-            {{#if (cprFireMode actor "charged" weapon.id) }}
-              <i class="far fa-circle-dot text-padding-right-smallest"></i>
-            {{else}}
-              <i class="far fa-circle text-padding-right-smallest"></i>
-            {{/if}}
-          </a>
-        </li>
+      {{#if weapon.system.isRanged}}
+        {{#if (cprCompare weapon.system.weaponTechType "===" "power")}}
+          <li>
+            <span data-tooltip="{{localize "CPR.cp2077.weaponTooltip.power"}}">
+              {{localize "CPR.actorSheets.fireModes.ricochet"}}
+            </span>
+            <a class="fire-checkbox" data-fire-mode="ricochet" data-item-id="{{weapon.id}}">
+              {{#if (cprFireMode actor "ricochet" weapon.id) }}
+                <i class="far fa-circle-dot text-padding-right-smallest"></i>
+              {{else}}
+                <i class="far fa-circle text-padding-right-smallest"></i>
+              {{/if}}
+            </a>
+          </li>
+        {{/if}}
+        {{!-- 2077 Tech Weapon Charged Shot (1/2 SP) --}}
+        {{#if (cprCompare weapon.system.weaponTechType "===" "tech")}}
+          <li>
+            <span data-tooltip="{{localize "CPR.cp2077.weaponTooltip.tech"}}">
+              {{localize "CPR.actorSheets.fireModes.charged"}}
+            </span>
+            <a class="fire-checkbox" data-fire-mode="charged" data-item-id="{{weapon.id}}">
+              {{#if (cprFireMode actor "charged" weapon.id) }}
+                <i class="far fa-circle-dot text-padding-right-smallest"></i>
+              {{else}}
+                <i class="far fa-circle text-padding-right-smallest"></i>
+              {{/if}}
+            </a>
+          </li>
+        {{/if}}
       {{/if}}
       {{!-- Suppressive Fire --}}
       {{#if weapon.system.fireModes.suppressiveFire}}

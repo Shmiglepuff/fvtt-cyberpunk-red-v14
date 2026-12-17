@@ -125,4 +125,12 @@ export default function registerDevInternalSettings() {
     type: Boolean,
     default: false,
   });
+
+  game.settings.register(game.system.id, "customWardrobeTemplates", {
+    name: "Custom Wardrobe 2077 Templates",
+    scope: "world",
+    config: false,
+    type: Array,
+    default: [],
+  });
 }

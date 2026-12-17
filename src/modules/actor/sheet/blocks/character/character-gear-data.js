@@ -150,9 +150,12 @@ function mapWeaponSlot(weapon, index) {
     installedCount,
     Math.min(4, Number(sys.installedItems?.slots) || 3),
   );
-  const modDots = Array.from({ length: Math.min(4, Math.max(3, modSlots)) }, (_, idx) => ({
-    filled: idx < installedCount,
-  }));
+  const modDots = Array.from(
+    { length: Math.min(4, Math.max(3, modSlots)) },
+    (_, idx) => ({
+      filled: idx < installedCount,
+    }),
+  );
 
   return {
     index,
@@ -170,7 +173,9 @@ function mapWeaponSlot(weapon, index) {
     hasAmmoLoaded: isRanged && Boolean(sys.hasAmmoLoaded ?? magMax > 0),
     ammoValue: magVal,
     ammoMax: magMax,
-    ammoDisplay: isRanged ? `${magVal}/${magMax}` : `ROF ${Number(sys.rof) || 1}`,
+    ammoDisplay: isRanged
+      ? `${magVal}/${magMax}`
+      : `ROF ${Number(sys.rof) || 1}`,
     isEmpty: isRanged && magMax > 0 && magVal <= 0,
     isUpgraded: Boolean(sys.isUpgraded),
     modDots,
@@ -197,7 +202,10 @@ function mapArmorOrClothingTile(item, slotKey, fallbackIcon) {
         "headSp",
         sys.headLocation?.sp ?? 0,
       );
-      const curSp = Math.max(0, maxSp - (Number(sys.headLocation?.ablation) || 0));
+      const curSp = Math.max(
+        0,
+        maxSp - (Number(sys.headLocation?.ablation) || 0),
+      );
       badge = `${curSp}/${maxSp}`;
       tier = getArmorTier(maxSp);
       isAblated = curSp < maxSp;
@@ -207,7 +215,10 @@ function mapArmorOrClothingTile(item, slotKey, fallbackIcon) {
         "bodySp",
         sys.bodyLocation?.sp ?? 0,
       );
-      const curSp = Math.max(0, maxSp - (Number(sys.bodyLocation?.ablation) || 0));
+      const curSp = Math.max(
+        0,
+        maxSp - (Number(sys.bodyLocation?.ablation) || 0),
+      );
       badge = `${curSp}/${maxSp}`;
       tier = getArmorTier(maxSp);
       isAblated = curSp < maxSp;
@@ -313,7 +324,9 @@ export function buildGearLoadoutData(actor, options = {}) {
 
   // 1. Weapons (3 wide horizontal holsters by default, expanding if 4+ equipped)
   const equippedWeapons = allWeapons.filter(isEquipped);
-  const unequippedWeaponsCount = allWeapons.filter((w) => !isEquipped(w)).length;
+  const unequippedWeaponsCount = allWeapons.filter(
+    (w) => !isEquipped(w),
+  ).length;
   const weaponSlotCount = Math.max(3, Math.min(5, equippedWeapons.length));
   const weaponSlots = Array.from({ length: weaponSlotCount }, (_, idx) =>
     mapWeaponSlot(equippedWeapons[idx] ?? null, idx),
@@ -324,11 +337,15 @@ export function buildGearLoadoutData(actor, options = {}) {
   const equippedClothing = allClothing.filter(isEquipped);
 
   const headArmorItem =
-    equippedArmor.find((a) => a.system?.isHeadLocation && a.system?.isTracked) ??
+    equippedArmor.find(
+      (a) => a.system?.isHeadLocation && a.system?.isTracked,
+    ) ??
     equippedArmor.find((a) => a.system?.isHeadLocation) ??
     null;
   const bodyArmorItem =
-    equippedArmor.find((a) => a.system?.isBodyLocation && a.system?.isTracked) ??
+    equippedArmor.find(
+      (a) => a.system?.isBodyLocation && a.system?.isTracked,
+    ) ??
     equippedArmor.find((a) => a.system?.isBodyLocation) ??
     null;
   const shieldItem =
@@ -352,13 +369,19 @@ export function buildGearLoadoutData(actor, options = {}) {
     shieldItem ??
     findClothing(["jewelry"]) ??
     allVehicles.find(isEquipped) ??
-    equippedArmor.find(
-      (a) => a !== headArmorItem && a !== bodyArmorItem,
-    ) ??
+    equippedArmor.find((a) => a !== headArmorItem && a !== bodyArmorItem) ??
     null;
 
   const countAvailableForSlot = (slotKey, activeId) => {
-    const pool = [...allWeapons, ...allArmor, ...allClothing, ...allDrugs, ...allGear, ...allCyberdecks, ...allVehicles];
+    const pool = [
+      ...allWeapons,
+      ...allArmor,
+      ...allClothing,
+      ...allDrugs,
+      ...allGear,
+      ...allCyberdecks,
+      ...allVehicles,
+    ];
     return pool.filter(
       (it) =>
         (it.id ?? it._id) !== activeId &&
@@ -374,16 +397,28 @@ export function buildGearLoadoutData(actor, options = {}) {
 
   const paperDoll = {
     head: [
-      attachAvail(mapArmorOrClothingTile(headArmorItem, "headArmor", "fa-helmet-safety")),
-      attachAvail(mapArmorOrClothingTile(headWearItem, "headWear", "fa-glasses")),
+      attachAvail(
+        mapArmorOrClothingTile(headArmorItem, "headArmor", "fa-helmet-safety"),
+      ),
+      attachAvail(
+        mapArmorOrClothingTile(headWearItem, "headWear", "fa-glasses"),
+      ),
     ],
     upperBody: [
-      attachAvail(mapArmorOrClothingTile(bodyArmorItem, "bodyArmor", "fa-vest")),
-      attachAvail(mapArmorOrClothingTile(upperWearItem, "upperWear", "fa-shirt")),
+      attachAvail(
+        mapArmorOrClothingTile(bodyArmorItem, "bodyArmor", "fa-vest"),
+      ),
+      attachAvail(
+        mapArmorOrClothingTile(upperWearItem, "upperWear", "fa-shirt"),
+      ),
     ],
     lowerBody: [
-      attachAvail(mapArmorOrClothingTile(lowerWearItem, "lowerWear", "fa-socks")),
-      attachAvail(mapArmorOrClothingTile(footwearItem, "footwear", "fa-shoe-prints")),
+      attachAvail(
+        mapArmorOrClothingTile(lowerWearItem, "lowerWear", "fa-socks"),
+      ),
+      attachAvail(
+        mapArmorOrClothingTile(footwearItem, "footwear", "fa-shoe-prints"),
+      ),
     ],
     special: attachAvail(
       mapArmorOrClothingTile(specialItem, "special", "fa-shield-halved"),
@@ -438,7 +473,10 @@ export function buildGearLoadoutData(actor, options = {}) {
         usedSlots: deckUsed,
         maxSlots: deckMax,
         dots: deckDots,
-        availableCount: countAvailableForSlot("cyberdeck", activeDeck.id ?? activeDeck._id),
+        availableCount: countAvailableForSlot(
+          "cyberdeck",
+          activeDeck.id ?? activeDeck._id,
+        ),
       }
     : {
         filled: false,
@@ -511,7 +549,8 @@ export function buildGearLoadoutData(actor, options = {}) {
       hpMax: Number(derived.hp?.max) || 0,
       humanityCurrent: Number(derived.humanity?.value) || 0,
       humanityMax: Number(derived.humanity?.max) || 0,
-      moveMeters: (Number(stats.move?.value) || 0) * 2,
+      moveMeters:
+        Number(derived.walk?.value) || (Number(stats.move?.value) || 0) * 2,
       eurobucks: Number(actor?.system?.wealth?.value) || 0,
       equippedTotal,
       carriedTotal,

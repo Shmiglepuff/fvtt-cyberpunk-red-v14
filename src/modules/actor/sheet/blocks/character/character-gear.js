@@ -1,6 +1,7 @@
 import CPR from "../../../../system/config.js";
 import SystemUtils from "../../../../utils/cpr-systemUtils.js";
 import CPRDocumentBrowser from "../../../../apps/browser/cpr-document-browser.js";
+import { setItemEquipState } from "./character-equipment.js";
 import { GEAR_SLOT_META, itemMatchesGearSlot } from "./character-gear-data.js";
 
 export {
@@ -69,9 +70,10 @@ export function openGearCatalog(sheet, itemType = "") {
  */
 export async function unequipGearItem(sheet, itemId) {
   if (!sheet?.isEditable || !sheet.actor || !itemId) return;
-  const item = sheet.actor.getOwnedItem?.(itemId) ?? sheet.actor.items?.get(itemId);
+  const item =
+    sheet.actor.getOwnedItem?.(itemId) ?? sheet.actor.items?.get(itemId);
   if (!item) return;
-  await item.update({ "system.equipped": "carried" });
+  await setItemEquipState(sheet.actor, item, "carried");
 }
 
 /**
@@ -87,7 +89,7 @@ export async function createSlotGearItem(sheet, slotKey) {
 
   const itemType = def.browserType || def.itemTypes[0] || "gear";
   const label = SystemUtils.Localize(def.labelKey);
-  const system = { equipped: "equipped" };
+  const system = { equipped: "carried" };
 
   if (itemType === "armor") {
     system.isHeadLocation = def.armorLocation === "head";
@@ -99,13 +101,18 @@ export async function createSlotGearItem(sheet, slotKey) {
 
   const created = await sheet.actor.createEmbeddedDocuments("Item", [
     {
-      name: `${SystemUtils.Localize("CPR.global.generic.new")} ${label}`,
+      name: SystemUtils.Format("CPR.actorSheets.commonActions.new", {
+        item: label,
+      }),
       type: itemType,
       system,
     },
   ]);
   const item = created?.[0];
-  item?.sheet?.render({ force: true });
+  if (item) {
+    await setItemEquipState(sheet.actor, item, "equipped");
+    item.sheet?.render({ force: true });
+  }
   return item ?? null;
 }
 
@@ -116,8 +123,9 @@ export async function createSlotGearItem(sheet, slotKey) {
  *
  * @param {object} sheet
  * @param {string} slotKey
+ * @param {string} [replaceItemId=""]
  */
-export async function openGearSlotPicker(sheet, slotKey) {
+export async function openGearSlotPicker(sheet, slotKey, replaceItemId = "") {
   if (!sheet?.actor) return;
   const def = GEAR_SLOT_META[slotKey];
   if (!def) return;
@@ -125,7 +133,8 @@ export async function openGearSlotPicker(sheet, slotKey) {
   const actor = sheet.actor;
   const slotLabel = SystemUtils.Localize(def.labelKey);
   const candidates = Array.from(actor.items ?? []).filter(
-    (it) => it.system?.equipped !== "equipped" && itemMatchesGearSlot(it, slotKey),
+    (it) =>
+      it.system?.equipped !== "equipped" && itemMatchesGearSlot(it, slotKey),
   );
 
   const canCreate =
@@ -143,12 +152,22 @@ export async function openGearSlotPicker(sheet, slotKey) {
         const typeText = SystemUtils.Localize(
           CPR.objectTypes?.[it.type] ?? "CPR.global.itemTypes.gear",
         );
-        const detail =
-          it.type === "weapon"
-            ? `${it.system.damage ?? "1d6"} · ROF ${it.system.rof ?? 1}`
-            : it.type === "armor"
-              ? `SP ${it.system.isHeadLocation ? it.system.headLocation?.sp : it.system.bodyLocation?.sp}`
-              : `x${it.system.amount ?? 1}`;
+        let detail;
+        if (it.type === "weapon") {
+          detail = `${it.system.damage ?? "1d6"} · ROF ${it.system.rof ?? 1}`;
+        } else if (it.type === "armor") {
+          if (it.system.isShield) {
+            detail = `HP ${it.system.shieldHitPoints?.value ?? 0}/${it.system.shieldHitPoints?.max ?? 0}`;
+          } else if (def.armorLocation === "body" && it.system.isBodyLocation) {
+            detail = `SP ${it.system.bodyLocation?.sp ?? 0}`;
+          } else if (def.armorLocation === "head" && it.system.isHeadLocation) {
+            detail = `SP ${it.system.headLocation?.sp ?? 0}`;
+          } else {
+            detail = `SP ${it.system.isHeadLocation ? (it.system.headLocation?.sp ?? 0) : (it.system.bodyLocation?.sp ?? 0)}`;
+          }
+        } else {
+          detail = `x${it.system.amount ?? 1}`;
+        }
         return `
           <div class="cpr-ripper-picker-row">
             <img class="cpr-ripper-picker-img" src="${escapeHtml(it.img)}" alt="" />
@@ -224,9 +243,18 @@ export async function openGearSlotPicker(sheet, slotKey) {
 
   if (selectedEquipId) {
     const targetItem =
-      actor.getOwnedItem?.(selectedEquipId) ?? actor.items?.get(selectedEquipId);
+      actor.getOwnedItem?.(selectedEquipId) ??
+      actor.items?.get(selectedEquipId);
     if (targetItem) {
-      await targetItem.update({ "system.equipped": "equipped" });
+      if (replaceItemId && replaceItemId !== selectedEquipId) {
+        const prevItem =
+          actor.getOwnedItem?.(replaceItemId) ??
+          actor.items?.get(replaceItemId);
+        if (prevItem && prevItem.system?.equipped === "equipped") {
+          await setItemEquipState(actor, prevItem, "carried");
+        }
+      }
+      await setItemEquipState(actor, targetItem, "equipped");
     }
     return;
   }

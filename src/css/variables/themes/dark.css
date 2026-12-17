@@ -62,6 +62,7 @@ html[data-cpr-theme="dark"] {
   --cpr-background-window: var(--cpr-nc-chassis);
 
   /* UI Colors (>= 3:1 contrast on window, row-even, and row-odd surfaces) */
+  --cpr-checkbox-checkmark-color: var(--cpr-nc-yellow-ink);
   --cpr-checkbox-disabled-color: #7d95b0;
   --cpr-checkbox-unchecked-color: #93acc7;
   --cpr-pause-highlight1: var(--cpr-nc-cyan);
@@ -107,11 +108,6 @@ html[data-cpr-theme="dark"] {
   --cpr-text-tab-normal: var(--cpr-nc-text-main);
   --cpr-text-window: var(--cpr-nc-text-main);
 
-  /* Override Foundry defaults to match Night City palette */
-  --color-border-light-1: #2a4663;
-  --color-border-light-primary: #2a4663;
-  --color-shadow-primary: var(--cpr-nc-cyan);
-
   /* Icon Colors */
   --cpr-icon-actor-image-overlay-border: var(--cpr-nc-void);
   --cpr-icon-actor-image-overlay: var(--cpr-nc-yellow);
@@ -119,6 +115,8 @@ html[data-cpr-theme="dark"] {
   /* Cyberpunk 2077 Night City HUD Tokens */
   --cpr-hud-surface-void: var(--cpr-nc-void);
   --cpr-hud-topbar-btn-bg: #142236;
+  --cpr-hud-topbar-accent-cyan: var(--cpr-nc-cyan);
+  --cpr-hud-topbar-accent-danger: var(--cpr-nc-red);
   --cpr-hud-surface-0: var(--cpr-nc-chassis);
   --cpr-hud-surface-1: var(--cpr-nc-panel);
   --cpr-hud-surface-2: var(--cpr-nc-elevated);
@@ -131,6 +129,7 @@ html[data-cpr-theme="dark"] {
   --cpr-hud-grid-line: rgb(0 240 255 / 5%);
   --cpr-hud-accent-primary: var(--cpr-nc-yellow);
   --cpr-hud-accent-primary-ink: var(--cpr-nc-yellow-ink);
+  --cpr-hud-accent-primary-text: var(--cpr-nc-yellow);
   --cpr-hud-accent-secondary: var(--cpr-nc-cyan);
   --cpr-hud-accent-secondary-soft: rgb(0 240 255 / 14%);
   --cpr-hud-accent-danger: var(--cpr-nc-red);

@@ -153,6 +153,32 @@ function injectDirectoryWizardButton(html) {
 }
 
 /**
+ * Ensure the "character" (Персонаж) option sits at the very top of Foundry's
+ * Create Actor type dropdown while preserving any explicit pre-selected type.
+ *
+ * @param {HTMLElement} element
+ */
+export function prioritizeCharacterInCreateDialog(element) {
+  const root = element instanceof HTMLElement ? element : element?.[0];
+  const select = root?.querySelector?.('select[name="type"]');
+  if (!select) return;
+
+  const charOption = select.querySelector('option[value="character"]');
+  const mookOption = select.querySelector('option[value="mook"]');
+  if (!charOption || !mookOption) return;
+
+  const hasExplicitSelection = Boolean(
+    select.querySelector("option[selected]"),
+  );
+  const currentValue = select.value;
+  if (select.firstElementChild !== charOption) {
+    select.prepend(charOption);
+  }
+  select.value =
+    hasExplicitSelection && currentValue ? currentValue : "character";
+}
+
+/**
  * Register Foundry VTT v14 hooks so creating a new blank Character actor
  * presents the Manual-vs-Wizard choice prompt cleanly on top of the sheet,
  * while also providing 1-click relaunch buttons on character sheets and the
@@ -190,6 +216,10 @@ const OpenCharacterWizard = () => {
 
   Hooks.on("renderActorDirectory", (_app, html) => {
     injectDirectoryWizardButton(html);
+  });
+
+  Hooks.on("renderDialogV2", (_dialog, element) => {
+    prioritizeCharacterInCreateDialog(element);
   });
 };
 

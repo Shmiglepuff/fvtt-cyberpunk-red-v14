@@ -60,6 +60,7 @@ html[data-cpr-theme="nightcity"] {
   --cpr-background-window: var(--cpr-nc-chassis);
 
   /* UI Colors */
+  --cpr-checkbox-checkmark-color: var(--cpr-nc-yellow-ink);
   --cpr-checkbox-disabled-color: #7d96b3;
   --cpr-checkbox-unchecked-color: #96b0cc;
   --cpr-pause-highlight1: var(--cpr-nc-cyan);
@@ -95,6 +96,7 @@ html[data-cpr-theme="nightcity"] {
   --cpr-text-icon-dimmed: #6c85a3;
   --cpr-text-icon-highlight: var(--cpr-nc-red);
   --cpr-text-icon-normal: #c4dcf7;
+  --cpr-text-journal-table-header: var(--cpr-nc-yellow-ink);
   --cpr-text-mook-header: var(--cpr-nc-yellow);
   --cpr-text-mook-name: var(--cpr-nc-yellow-ink);
   --cpr-text-mook-normal: var(--cpr-nc-text-main);
@@ -105,11 +107,6 @@ html[data-cpr-theme="nightcity"] {
   --cpr-text-tab-normal: var(--cpr-nc-text-main);
   --cpr-text-window: var(--cpr-nc-text-main);
 
-  /* Override Foundry defaults */
-  --color-border-light-1: #1d5d73;
-  --color-border-light-primary: #1d5d73;
-  --color-shadow-primary: var(--cpr-nc-yellow);
-
   /* Icon Colors */
   --cpr-icon-actor-image-overlay-border: var(--cpr-nc-void);
   --cpr-icon-actor-image-overlay: var(--cpr-nc-yellow);
@@ -117,6 +114,8 @@ html[data-cpr-theme="nightcity"] {
   /* High-Volt Night City 2077 HUD Tokens */
   --cpr-hud-surface-void: var(--cpr-nc-void);
   --cpr-hud-topbar-btn-bg: #12223a;
+  --cpr-hud-topbar-accent-cyan: var(--cpr-nc-cyan);
+  --cpr-hud-topbar-accent-danger: var(--cpr-nc-red);
   --cpr-hud-surface-0: var(--cpr-nc-chassis);
   --cpr-hud-surface-1: var(--cpr-nc-panel);
   --cpr-hud-surface-2: var(--cpr-nc-elevated);
@@ -129,6 +128,7 @@ html[data-cpr-theme="nightcity"] {
   --cpr-hud-grid-line: rgb(36 247 228 / 7%);
   --cpr-hud-accent-primary: var(--cpr-nc-yellow);
   --cpr-hud-accent-primary-ink: var(--cpr-nc-yellow-ink);
+  --cpr-hud-accent-primary-text: var(--cpr-nc-yellow);
   --cpr-hud-accent-secondary: var(--cpr-nc-cyan);
   --cpr-hud-accent-secondary-soft: rgb(36 247 228 / 16%);
   --cpr-hud-accent-danger: var(--cpr-nc-red);

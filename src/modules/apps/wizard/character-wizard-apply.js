@@ -70,6 +70,18 @@ async function resolveCompendiumItem(packKey, targetName, cache) {
   return obj;
 }
 
+const WIZARD_SKILL_CAT_TO_CPR = {
+  Восприятие: "awarenessSkills",
+  Физические: "bodySkills",
+  Управление: "controlSkills",
+  Образование: "educationSkills",
+  "Ближний бой": "fightingSkills",
+  Сценические: "performanceSkills",
+  "Дальний бой": "rangedweaponSkills",
+  Социальные: "socialSkills",
+  Технические: "techniqueSkills",
+};
+
 function inferWeaponTypeAndDv(item) {
   const cls = norm(item.cls);
   const name = norm(item.name);
@@ -86,7 +98,7 @@ function inferWeaponTypeAndDv(item) {
   if (item.skill === "archery") {
     return {
       isRanged: true,
-      weaponType: "bowsAndCrossbows",
+      weaponType: "bow",
       dvTable: "DV Bows & Crossbows",
       handsReq: 2,
       ammoVariety: ["arrow"],
@@ -126,7 +138,7 @@ function inferWeaponTypeAndDv(item) {
         weaponType: "shotgun",
         dvTable: "DV Shotgun (Slug)",
         handsReq: 2,
-        ammoVariety: ["slug", "shell"],
+        ammoVariety: ["shotgunSlug", "shotgunShell"],
         img: "icons/compendium/weapons/Shotgun.svg",
       };
     }
@@ -149,7 +161,7 @@ function inferWeaponTypeAndDv(item) {
       weaponType: "smg",
       dvTable: "DV SMG",
       handsReq: 1,
-      ammoVariety: ["mediumPistol"],
+      ammoVariety: ["medPistol"],
       img: "icons/compendium/weapons/SMG.svg",
     };
   }
@@ -158,7 +170,7 @@ function inferWeaponTypeAndDv(item) {
     weaponType:
       cls.includes("умное") || name.includes("unity")
         ? "heavyPistol"
-        : "veryHeavyPistol",
+        : "vHeavyPistol",
     dvTable: "DV Pistol",
     handsReq: 1,
     ammoVariety: ["heavyPistol"],
@@ -217,10 +229,15 @@ function buildFallbackArmor(item) {
   const isShield = item.loc === "shield";
   const isBody = item.loc === "body" || item.loc === "both";
   const isHead = item.loc === "head" || item.loc === "both";
+  const armorIcon = isShield
+    ? "icons/compendium/armor/bullet_proof_shield.svg"
+    : isHead && !isBody
+      ? "icons/compendium/armor/light-armorjack_head.svg"
+      : "icons/compendium/armor/light-armorjack_body.svg";
   return {
     name: item.name,
     type: "armor",
-    img: `systems/${sysId}/icons/compendium/armor/light_armorjack.svg`,
+    img: `systems/${sysId}/${armorIcon}`,
     system: {
       description: { value: `<p>${esc(item.note || "")}</p>` },
       isBodyLocation: isBody,
@@ -242,7 +259,7 @@ function buildFallbackGearOrAmmo(item, qty) {
     return {
       name: item.name,
       type: "cyberdeck",
-      img: `systems/${sysId}/icons/compendium/gear/cyberdeck.svg`,
+      img: `systems/${sysId}/icons/compendium/cyberware/cyberdeck.svg`,
       system: {
         description: { value: `<p>${esc(item.note || "")}</p>` },
         price: { market: Number(item.cost) || 500 },
@@ -678,7 +695,9 @@ export async function applyWizardToActor(actor, state) {
         const mp = state.roleOptions.medtechPts;
         for (const ab of roleDoc.system.abilities) {
           const k = norm(ab.name);
-          if (k.includes("surgery")) ab.rank = mp.surgery;
+          if (k === "surgery skill") ab.rank = mp.surgery * 2;
+          else if (k === "surgery") ab.rank = mp.surgery;
+          else if (k === "medical tech skill") ab.rank = mp.pharma + mp.cryo;
           else if (k.includes("pharma")) ab.rank = mp.pharma;
           else if (k.includes("cryo")) ab.rank = mp.cryo;
         }
@@ -727,6 +746,7 @@ export async function applyWizardToActor(actor, state) {
           system: {
             level: lvl,
             stat: sk.stat.toLowerCase(),
+            category: WIZARD_SKILL_CAT_TO_CPR[sk.cat] || "awarenessSkills",
             difficulty: sk.x2 ? "difficult" : "typical",
             basic: Boolean(sk.basic),
           },
@@ -796,9 +816,42 @@ export async function applyWizardToActor(actor, state) {
     const item = findCatalogItem("weapons", id);
     if (!item) continue;
     const lookup = FVTT_COMPENDIUM_LOOKUP[id];
-    if (!item.skill) {
-      // Ammo / mods -> gear item with count
-      itemsToCreate.push(buildFallbackGearOrAmmo(item, qty));
+    const isGrenadeOrAmmo = id.startsWith("a_") || !item.skill;
+    if (isGrenadeOrAmmo) {
+      let doc = lookup
+        ? await resolveCompendiumItem(lookup.pack, lookup.name, compCache)
+        : null;
+      if (doc) {
+        doc.system = doc.system || {};
+        if (doc.type === "ammo") {
+          const packSize = Number(doc.system.amount) || 1;
+          doc.system.amount = packSize * qty;
+          itemsToCreate.push(doc);
+        } else if (doc.type === "itemUpgrade") {
+          itemsToCreate.push(doc);
+          for (let i = 1; i < qty; i += 1) {
+            itemsToCreate.push(foundry.utils.duplicate(doc));
+          }
+        } else {
+          if (typeof doc.system.amount === "number") doc.system.amount = qty;
+          itemsToCreate.push(doc);
+        }
+      } else if (id === "a_frag" || id === "a_flash") {
+        itemsToCreate.push({
+          name: item.name,
+          type: "ammo",
+          img: `systems/${sysId}/icons/compendium/ammo/grenade_${id === "a_flash" ? "flashbang" : "armorpiercing"}.svg`,
+          system: {
+            description: { value: `<p>${esc(item.note || "")}</p>` },
+            variety: "grenade",
+            type: id === "a_flash" ? "flashbang" : "armorPiercing",
+            amount: qty,
+            price: { market: Number(item.cost) || 100 },
+          },
+        });
+      } else {
+        itemsToCreate.push(buildFallbackGearOrAmmo(item, qty));
+      }
       continue;
     }
     for (let i = 0; i < qty; i += 1) {
@@ -859,6 +912,34 @@ export async function applyWizardToActor(actor, state) {
     itemsToCreate.push(buildFallbackClothing(item, qty));
   }
 
+  // Paired dermal armor items required by CPR for Subdermal Armor / Skin Weave SP tracking.
+  for (const [chromeId, armorName, fallbackSp] of [
+    ["ce_subdermal", "Subdermal Armor", 11],
+    ["ce_skinweave", "Skin Weave", 7],
+  ]) {
+    if ((drv.allChrome[chromeId] || 0) > 0) {
+      let dermalDoc = await resolveCompendiumItem(
+        "core_armor",
+        armorName,
+        compCache,
+      );
+      if (dermalDoc) {
+        dermalDoc.system = dermalDoc.system || {};
+        dermalDoc.system.equipped = "equipped";
+      } else {
+        dermalDoc = buildFallbackArmor({
+          name: armorName,
+          loc: "both",
+          sp: fallbackSp,
+          pen: 0,
+          cost: 0,
+          note: armorName,
+        });
+      }
+      itemsToCreate.push(dermalDoc);
+    }
+  }
+
   if (itemsToCreate.length > 0) {
     await actor.createEmbeddedDocuments("Item", itemsToCreate);
   }
@@ -870,7 +951,7 @@ export async function applyWizardToActor(actor, state) {
       (/\bneuroport\b|нейропорт/i.test(cw.name || "") &&
         !/cyberdeck\s*port|порт.*кибердек/i.test(cw.name || "")),
   );
-  if (!state.era2077 && existingNeuroport) {
+  if (!drv.hasNeuroport && existingNeuroport) {
     await actor.deleteEmbeddedDocuments("Item", [existingNeuroport.id]);
   }
 
@@ -933,6 +1014,15 @@ export async function applyWizardToActor(actor, state) {
         );
         if (target && typeof target.installItems === "function") {
           await target.installItems([cw]);
+        } else if (
+          cw.system?.type === "cyberArm" &&
+          /wolvers|tool\s*hand|subdermal\s*grip/i.test(
+            `${cw.flags?.babele?.originalName || ""} ${cw.name || ""}`,
+          ) &&
+          typeof actor.installItems === "function"
+        ) {
+          // Official CPR rule: Wolvers, Tool Hand, and Subdermal Grip can install in a meat arm.
+          await actor.installItems([cw]);
         }
       } catch (err) {
         LOGGER.warn(`Wizard: failed installing option ${cw.name}`, err);
@@ -956,10 +1046,45 @@ export async function applyWizardToActor(actor, state) {
   });
 
   if (typeof actor.updateTrackedArmor === "function") {
-    try {
-      await actor.updateTrackedArmor();
-    } catch (err) {
-      LOGGER.warn("Wizard: updateTrackedArmor skipped", err);
+    const equippedArmors = (actor.itemTypes?.armor ?? []).filter(
+      (a) => a.system?.equipped === "equipped",
+    );
+    const pickBest = (pred, scoreFn) => {
+      let best = null;
+      let bestScore = -1;
+      for (const a of equippedArmors) {
+        if (!pred(a)) continue;
+        const sc = Number(scoreFn(a)) || 0;
+        if (sc > bestScore) {
+          bestScore = sc;
+          best = a;
+        }
+      }
+      return best;
+    };
+    const bestHead = pickBest(
+      (a) => a.system?.isHeadLocation,
+      (a) => a.system?.headLocation?.sp,
+    );
+    const bestBody = pickBest(
+      (a) => a.system?.isBodyLocation,
+      (a) => a.system?.bodyLocation?.sp,
+    );
+    const bestShield = pickBest(
+      (a) => a.system?.isShield,
+      (a) => a.system?.shieldHitPoints?.max ?? a.system?.shieldHitPoints?.value,
+    );
+    for (const [loc, armorDoc] of [
+      ["head", bestHead],
+      ["body", bestBody],
+      ["shield", bestShield],
+    ]) {
+      if (!armorDoc) continue;
+      try {
+        await actor.updateTrackedArmor(loc, armorDoc.id);
+      } catch (err) {
+        LOGGER.warn(`Wizard: updateTrackedArmor(${loc}) skipped`, err);
+      }
     }
   }
 

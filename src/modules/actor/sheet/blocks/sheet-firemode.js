@@ -24,7 +24,7 @@ export async function handleFireCheckboxToggle(sheet, event) {
   const flag = sheet.actor.getFlag(game.system.id, `firetype-${weaponID}`);
 
   // `sheet.token` is already a TokenDocument in Foundry v14.
-  if (sheet.token && firemode === "autofire") {
+  if (sheet.token && (firemode === "autofire" || flag === "autofire")) {
     const weapon = sheet.actor.items.get(weaponID);
     const weaponDvTable = weapon?.system?.dvTable ?? "";
     const tokenDvFlag = sheet.token.getFlag(game.system.id, "cprDvTable");
@@ -38,9 +38,9 @@ export async function handleFireCheckboxToggle(sheet, event) {
           table.name.includes(dvTableName) && table.name.includes("Autofire"),
       );
 
-      let newDvTable = currentDvTable;
-      if (afTable) {
-        newDvTable = flag === firemode ? dvTableName : afTable.name;
+      let newDvTable = dvTableName;
+      if (afTable && firemode === "autofire" && flag !== "autofire") {
+        newDvTable = afTable.name;
       }
       if (sheet.token.object) {
         await SystemUtils.SetDvTable(sheet.token.object, newDvTable);

@@ -525,12 +525,44 @@ export function resolveGarmentAssetPath(archetype, gender = "female") {
 let cachedItems = null;
 let cachedItemMap = null;
 let cachedBySlot = null;
+let cachedDiverseBySlot = null;
+let cachedDiverseAll = null;
+let cachedArchCountsBySlot = null;
+
+function interleaveByKey(items, keyFn) {
+  const buckets = new Map();
+  for (let i = 0; i < items.length; i += 1) {
+    const it = items[i];
+    const k = keyFn(it);
+    let arr = buckets.get(k);
+    if (!arr) {
+      arr = [];
+      buckets.set(k, arr);
+    }
+    arr.push(it);
+  }
+  const lists = Array.from(buckets.values());
+  const out = [];
+  let maxLen = 0;
+  for (let i = 0; i < lists.length; i += 1) {
+    if (lists[i].length > maxLen) maxLen = lists[i].length;
+  }
+  for (let row = 0; row < maxLen; row += 1) {
+    for (let b = 0; b < lists.length; b += 1) {
+      if (row < lists[b].length) out.push(lists[b][row]);
+    }
+  }
+  return out;
+}
 
 function hydrateCatalog() {
   if (cachedItems) return;
   cachedItems = [];
   cachedItemMap = new Map();
   cachedBySlot = Object.fromEntries(WARDROBE_ALL_SLOTS.map((s) => [s, []]));
+  cachedArchCountsBySlot = Object.fromEntries(
+    WARDROBE_ALL_SLOTS.map((s) => [s, {}]),
+  );
 
   for (let i = 0; i < CP2077_RAW_ITEMS.length; i += 1) {
     const r = CP2077_RAW_ITEMS[i];
@@ -552,8 +584,23 @@ function hydrateCatalog() {
     };
     cachedItems.push(item);
     cachedItemMap.set(item.id, item);
-    if (cachedBySlot[slot]) cachedBySlot[slot].push(item);
+    if (cachedBySlot[slot]) {
+      cachedBySlot[slot].push(item);
+      cachedArchCountsBySlot[slot][archetype] =
+        (cachedArchCountsBySlot[slot][archetype] || 0) + 1;
+    }
   }
+
+  cachedDiverseBySlot = Object.fromEntries(
+    WARDROBE_ALL_SLOTS.map((s) => [
+      s,
+      interleaveByKey(cachedBySlot[s], (it) => it.archetype),
+    ]),
+  );
+  cachedDiverseAll = interleaveByKey(
+    WARDROBE_ALL_SLOTS.flatMap((s) => cachedDiverseBySlot[s]),
+    (it) => it.slot,
+  );
 }
 
 export function getAllWardrobeItems() {
@@ -579,14 +626,353 @@ export function getWardrobeSlotCounts() {
   );
 }
 
+export function getWardrobeArchetypeCounts(slot) {
+  hydrateCatalog();
+  return { ...(cachedArchCountsBySlot[slot] ?? {}) };
+}
+
 export function getWardrobeIconicSets() {
   return CP2077_ICONIC_SETS;
 }
 
+const DEFAULT_SLOT_ARCHETYPE = {
+  head: "head-helmet",
+  face: "face-glasses",
+  outerTorso: "outer-jacket",
+  innerTorso: "inner-tshirt",
+  legs: "legs-cargo",
+  feet: "feet-boots",
+  special: "special-netrunner",
+};
+
 /**
- * Search and filter the 1,600-item catalog by slot, text query, and optional archetype.
+ * Normalize a user-authored Custom Wardrobe Template (world-wide or actor-personal)
+ * so it merges cleanly with the 1,600 built-in CP2077 wiki entries.
  *
- * @param {{slot?: string, query?: string, archetype?: string, limit?: number}} [opts]
+ * @param {object} raw
+ * @param {"world"|"actor"} [fallbackScope="world"]
+ * @returns {object|null}
+ */
+export function normalizeCustomWardrobeTemplate(raw, fallbackScope = "world") {
+  if (!raw || typeof raw !== "object") return null;
+  const slot = WARDROBE_ALL_SLOTS.includes(raw.slot) ? raw.slot : "outerTorso";
+  const id = String(raw.id ?? "").trim();
+  const title = String(raw.title ?? "").trim();
+  if (!id || !title) return null;
+  const customImage = String(raw.customImage ?? "").trim();
+  const customImageMale = String(raw.customImageMale ?? "").trim();
+  const archetype =
+    String(raw.archetype ?? "").trim() || DEFAULT_SLOT_ARCHETYPE[slot];
+  const color = /^#[0-9a-f]{6}$/i.test(String(raw.color ?? ""))
+    ? String(raw.color).toUpperCase()
+    : "#94A3B8";
+  const bright = Number.isFinite(Number(raw.bright))
+    ? Math.max(0.5, Math.min(1.5, Number(raw.bright)))
+    : 1;
+  const price = Number.isFinite(Number(raw.price))
+    ? Math.max(0, Math.round(Number(raw.price)))
+    : 100;
+  const offsetX = Number.isFinite(Number(raw.offsetX))
+    ? Math.max(-45, Math.min(45, Number(raw.offsetX)))
+    : 0;
+  const offsetY = Number.isFinite(Number(raw.offsetY))
+    ? Math.max(-45, Math.min(45, Number(raw.offsetY)))
+    : 0;
+  const scale = Number.isFinite(Number(raw.scale))
+    ? Math.max(40, Math.min(200, Number(raw.scale)))
+    : 100;
+  const tintable =
+    typeof raw.tintable === "boolean" ? raw.tintable : !customImage;
+  const intrinsic = String(raw.intrinsic ?? "").trim();
+  const style = String(raw.style ?? "genericChic").trim() || "genericChic";
+  const scope = raw.scope === "actor" || raw.scope === "world"
+    ? raw.scope
+    : fallbackScope;
+
+  return {
+    id,
+    title,
+    slot,
+    archetype,
+    customImage,
+    customImageMale,
+    tintable,
+    color,
+    glow: "",
+    bright,
+    price,
+    style,
+    intrinsic,
+    offsetX,
+    offsetY,
+    scale,
+    scope,
+    isCustom: true,
+    baseId: id,
+    searchText: `${title} ${intrinsic} ${archetype} custom шаблон`.toLowerCase(),
+  };
+}
+
+/**
+ * Safely read GM world-wide custom wardrobe templates from Foundry settings.
+ *
+ * @returns {Array<object>}
+ */
+export function readWorldCustomTemplates() {
+  try {
+    const sysId = globalThis.game?.system?.id || "cyberpunk-red-core";
+    const raw = globalThis.game?.settings?.get?.(
+      sysId,
+      "customWardrobeTemplates",
+    );
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .map((item) => normalizeCustomWardrobeTemplate(item, "world"))
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Safely read actor-personal custom wardrobe templates from actor flags.
+ *
+ * @param {object} actor
+ * @param {object} [overrideState]
+ * @returns {Array<object>}
+ */
+export function readActorCustomTemplates(actor, overrideState = null) {
+  const raw =
+    overrideState?.customTemplates ??
+    (typeof actor?.getFlag === "function"
+      ? actor.getFlag("cyberpunk-red-core", "wardrobe2077")?.customTemplates
+      : actor?.flags?.["cyberpunk-red-core"]?.wardrobe2077?.customTemplates);
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((item) => normalizeCustomWardrobeTemplate(item, "actor"))
+    .filter(Boolean);
+}
+
+/**
+ * Merge world custom templates + actor custom templates (deduplicated by ID).
+ *
+ * @param {object} actor
+ * @param {object} [overrideState]
+ * @param {Array<object>} [extraTemplates]
+ * @returns {Array<object>}
+ */
+export function getAllCustomWardrobeTemplates(
+  actor = null,
+  overrideState = null,
+  extraTemplates = null,
+) {
+  const map = new Map();
+  for (const t of readWorldCustomTemplates()) {
+    map.set(t.id, t);
+  }
+  for (const t of readActorCustomTemplates(actor, overrideState)) {
+    map.set(t.id, t);
+  }
+  if (Array.isArray(extraTemplates)) {
+    for (const raw of extraTemplates) {
+      const norm = normalizeCustomWardrobeTemplate(raw, raw?.scope || "world");
+      if (norm) map.set(norm.id, norm);
+    }
+  }
+  return Array.from(map.values());
+}
+
+/**
+ * Look up any wardrobe entry (built-in 1,600 catalog OR custom template).
+ *
+ * @param {string} id
+ * @param {Array<object>} [customTemplates]
+ * @returns {object|null}
+ */
+export function resolveWardrobeEntryById(id, customTemplates = []) {
+  if (!id) return null;
+  if (Array.isArray(customTemplates)) {
+    const found = customTemplates.find((t) => t.id === id);
+    if (found) return found;
+  }
+  return getWardrobeItemById(id);
+}
+
+/**
+ * Resolve final WebP / custom PNG asset path for any catalog or custom entry.
+ *
+ * @param {object} entry
+ * @param {"female"|"male"} gender
+ * @returns {string}
+ */
+export function resolveEntryAssetPath(entry, gender = "female") {
+  const safeGender = gender === "male" ? "male" : "female";
+  if (entry?.customImage) {
+    if (safeGender === "male" && entry.customImageMale) {
+      return entry.customImageMale;
+    }
+    return entry.customImage;
+  }
+  return resolveGarmentAssetPath(entry?.archetype, safeGender);
+}
+
+/**
+ * Build CSS transform for custom-uploaded overlay positioning & scale.
+ *
+ * @param {object} entry
+ * @returns {string}
+ */
+export function buildEntryTransformCss(entry) {
+  if (!entry?.customImage) return "";
+  const ox = Number(entry.offsetX) || 0;
+  const oy = Number(entry.offsetY) || 0;
+  const sc = Number(entry.scale) || 100;
+  if (ox === 0 && oy === 0 && sc === 100) return "";
+  return `translate(${ox}%, ${oy}%) scale(${(sc / 100).toFixed(3)})`;
+}
+
+/**
+ * Deterministic Cyberpunk RED Eurobucks price for any clothing item or custom template.
+ *
+ * @param {object} entry
+ * @returns {number}
+ */
+export function getWardrobeItemPrice(entry) {
+  if (!entry) return 100;
+  if (Number.isFinite(Number(entry.price)) && Number(entry.price) >= 0) {
+    return Math.round(Number(entry.price));
+  }
+  if (entry.slot === "special") {
+    return /prison|hospital|diving/i.test(String(entry.archetype ?? ""))
+      ? 500
+      : 1000;
+  }
+  if (
+    entry.intrinsic ||
+    entry.style === "highFashion" ||
+    entry.style === "businesswear"
+  ) {
+    return 500;
+  }
+  if (
+    entry.slot === "outerTorso" ||
+    entry.style === "urbanFlash" ||
+    entry.style === "gangColors" ||
+    entry.style === "nomadLeathers"
+  ) {
+    return 100;
+  }
+  return 50;
+}
+
+/**
+ * Collect the complete set of Wardrobe catalog & custom template IDs owned/purchased
+ * by a character (from permanent `unlockedIds`, inventory `cp2077WardrobeId` items,
+ * and actor-personal custom templates).
+ *
+ * @param {object} actor
+ * @param {object} [overrideState]
+ * @returns {Set<string>}
+ */
+export function getActorUnlockedWardrobeIds(actor, overrideState = null) {
+  const unlocked = new Set();
+  const state = readActorWardrobeState(actor, overrideState);
+  for (const id of state.unlockedIds) {
+    if (id) unlocked.add(String(id));
+  }
+  for (const tpl of state.customTemplates) {
+    if (tpl?.id) unlocked.add(String(tpl.id));
+  }
+  const ownedItems = [
+    ...(actor?.itemTypes?.clothing ?? []),
+    ...(actor?.itemTypes?.armor ?? []),
+  ];
+  if (ownedItems.length === 0 && actor?.items) {
+    for (const it of actor.items) {
+      if (it?.type === "clothing" || it?.type === "armor") ownedItems.push(it);
+    }
+  }
+  for (const it of ownedItems) {
+    const linkedId =
+      typeof it?.getFlag === "function"
+        ? it.getFlag("cyberpunk-red-core", "cp2077WardrobeId")
+        : it?.flags?.["cyberpunk-red-core"]?.cp2077WardrobeId;
+    if (linkedId) unlocked.add(String(linkedId));
+  }
+  return unlocked;
+}
+
+/**
+ * Check whether an actor is allowed to equip a wardrobe entry in the current user role.
+ * GMs can freely equip any item; Players can only equip purchased/owned items.
+ *
+ * @param {object|string} entryOrId
+ * @param {Set<string>} unlockedIds
+ * @param {boolean} [isGM=false]
+ * @returns {boolean}
+ */
+export function canActorEquipWardrobeItem(
+  entryOrId,
+  unlockedIds,
+  isGM = false,
+) {
+  if (isGM) return true;
+  const id = typeof entryOrId === "string" ? entryOrId : entryOrId?.id;
+  if (!id || id === "__NONE__") return true;
+  return Boolean(unlockedIds?.has?.(String(id)));
+}
+
+/**
+ * Evaluate how many pieces of an Iconic Set the character owns and missing cost.
+ *
+ * @param {object} setDef
+ * @param {Set<string>} unlockedIds
+ * @param {boolean} [isGM=false]
+ * @returns {{total: number, owned: number, missingIds: string[], unlocked: boolean, missingPrice: number}}
+ */
+export function getIconicSetOwnership(setDef, unlockedIds, isGM = false) {
+  const ids = Object.values(setDef?.slots ?? {}).filter(Boolean);
+  const missingIds = ids.filter((id) => !unlockedIds?.has?.(id));
+  const missingPrice = missingIds.reduce(
+    (sum, id) => sum + getWardrobeItemPrice(getWardrobeItemById(id)),
+    0,
+  );
+  return {
+    total: ids.length,
+    owned: ids.length - missingIds.length,
+    missingIds,
+    unlocked: Boolean(isGM || missingIds.length === 0),
+    missingPrice,
+  };
+}
+
+/**
+ * Filter saved outfit preset slots for Players so unowned items cannot be equipped via presets.
+ *
+ * @param {Record<string, string>} presetSlots
+ * @param {Set<string>} unlockedIds
+ * @param {boolean} [isGM=false]
+ * @returns {Record<string, string>}
+ */
+export function filterPresetSlotsForActor(
+  presetSlots,
+  unlockedIds,
+  isGM = false,
+) {
+  const out = {};
+  for (const [slot, val] of Object.entries(presetSlots ?? {})) {
+    if (isGM || val === "__NONE__" || !val || unlockedIds?.has?.(val)) {
+      out[slot] = val;
+    }
+  }
+  return out;
+}
+
+/**
+ * Search and filter the 1,600-item catalog + custom templates by slot, text query,
+ * archetype, and optional player ownership filter.
+ *
+ * @param {{slot?: string, query?: string, archetype?: string, limit?: number, customTemplates?: Array<object>, onlyOwned?: boolean, unlockedIds?: Set<string>}} [opts]
  * @returns {Array<object>}
  */
 export function queryWardrobeCatalog({
@@ -594,16 +980,30 @@ export function queryWardrobeCatalog({
   query = "",
   archetype = "",
   limit = 1600,
+  customTemplates = [],
+  onlyOwned = false,
+  unlockedIds = null,
 } = {}) {
   hydrateCatalog();
-  const pool =
-    slot && slot !== "all" ? (cachedBySlot[slot] ?? []) : cachedItems;
   const q = String(query ?? "").trim().toLowerCase();
+  const useDiverse = !archetype && !q;
+  const basePool =
+    slot && slot !== "all"
+      ? (useDiverse ? cachedDiverseBySlot[slot] : cachedBySlot[slot]) ?? []
+      : useDiverse
+        ? cachedDiverseAll
+        : cachedItems;
+  const customPool = Array.isArray(customTemplates)
+    ? customTemplates.filter((t) => !slot || slot === "all" || t.slot === slot)
+    : [];
+  const pool =
+    customPool.length > 0 ? [...customPool, ...basePool] : basePool;
   const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
   const results = [];
 
   for (let i = 0; i < pool.length; i += 1) {
     const it = pool[i];
+    if (onlyOwned && unlockedIds && !unlockedIds.has(it.id)) continue;
     if (archetype && it.archetype !== archetype) continue;
     if (tokens.length > 0 && !tokens.every((tk) => it.searchText.includes(tk))) {
       continue;
@@ -662,7 +1062,7 @@ function inferColorFromCprItem(item, fallbackStyle = "genericChic") {
  * @param {object} actor
  * @returns {Record<string, object>}
  */
-export function deriveAutoWardrobeFromActor(actor) {
+export function deriveAutoWardrobeFromActor(actor, customTemplates = []) {
   hydrateCatalog();
   const autoSlots = {};
   const isEq = (it) => it?.system?.equipped === "equipped";
@@ -676,7 +1076,7 @@ export function deriveAutoWardrobeFromActor(actor) {
         ? it.getFlag("cyberpunk-red-core", "cp2077WardrobeId")
         : it.flags?.["cyberpunk-red-core"]?.cp2077WardrobeId;
     if (linkedId) {
-      const catItem = getWardrobeItemById(linkedId);
+      const catItem = resolveWardrobeEntryById(linkedId, customTemplates);
       if (catItem && !autoSlots[catItem.slot]) {
         const customTint =
           typeof it.getFlag === "function"
@@ -841,6 +1241,14 @@ export function readActorWardrobeState(actor, overrideState = null) {
     tints: { ...(raw.tints ?? {}) },
     syncEquipped: raw.syncEquipped !== false,
     presets: Array.isArray(raw.presets) ? raw.presets : [],
+    unlockedIds: Array.isArray(raw.unlockedIds)
+      ? Array.from(new Set(raw.unlockedIds.map((v) => String(v)).filter(Boolean)))
+      : [],
+    customTemplates: Array.isArray(raw.customTemplates)
+      ? raw.customTemplates
+          .map((t) => normalizeCustomWardrobeTemplate(t, "actor"))
+          .filter(Boolean)
+      : [],
   };
 }
 
@@ -851,17 +1259,24 @@ export function readActorWardrobeState(actor, overrideState = null) {
  * @param {object} actor
  * @param {"female"|"male"} gender
  * @param {object} [overrideWardrobe]
+ * @param {Array<object>} [extraCustomTemplates]
  * @returns {object}
  */
 export function buildHologramWardrobeData(
   actor,
   gender = "female",
   overrideWardrobe = null,
+  extraCustomTemplates = null,
 ) {
   const safeGender = gender === "male" ? "male" : "female";
   const state = readActorWardrobeState(actor, overrideWardrobe);
+  const customTemplates = getAllCustomWardrobeTemplates(
+    actor,
+    state,
+    extraCustomTemplates,
+  );
   const autoSlots = state.syncEquipped
-    ? deriveAutoWardrobeFromActor(actor)
+    ? deriveAutoWardrobeFromActor(actor, customTemplates)
     : {};
 
   // Resolve active item per slot: explicit Wardrobe pick overrides auto-synced equipped item.
@@ -873,12 +1288,13 @@ export function buildHologramWardrobeData(
       continue;
     }
     if (manualId) {
-      const catItem = getWardrobeItemById(manualId);
+      const catItem = resolveWardrobeEntryById(manualId, customTemplates);
       if (catItem) {
         const customTint = state.tints[slot];
         activeBySlot[slot] = {
           ...catItem,
           color: customTint || catItem.color,
+          hasExplicitTint: Boolean(customTint),
           source: "wardrobe",
         };
         continue;
@@ -889,28 +1305,36 @@ export function buildHologramWardrobeData(
       activeBySlot[slot] = {
         ...autoSlots[slot],
         color: customTint || autoSlots[slot].color,
+        hasExplicitTint: Boolean(customTint),
       };
     }
   }
 
+  const buildLayer = (slot, item, zIndex) => {
+    const asset = resolveEntryAssetPath(item, safeGender);
+    const bright = item.bright ?? 1;
+    const useTint =
+      item.tintable !== false || Boolean(item.hasExplicitTint);
+    return {
+      slot,
+      id: item.id,
+      title: item.title,
+      archetype: item.archetype,
+      asset,
+      color: item.color,
+      glow: item.glow || "",
+      bright,
+      tintFilter: useTint ? buildWardrobeTintFilter(item.color, bright) : "none",
+      transformCss: buildEntryTransformCss(item),
+      zIndex,
+      source: item.source,
+    };
+  };
+
   const layers = [];
   const special = activeBySlot.special;
   if (special) {
-    const asset = resolveGarmentAssetPath(special.archetype, safeGender);
-    const bright = special.bright ?? 1;
-    layers.push({
-      slot: "special",
-      id: special.id,
-      title: special.title,
-      archetype: special.archetype,
-      asset,
-      color: special.color,
-      glow: special.glow || "",
-      bright,
-      tintFilter: buildWardrobeTintFilter(special.color, bright),
-      zIndex: 8,
-      source: special.source,
-    });
+    layers.push(buildLayer("special", special, 8));
   } else {
     const headUnderFace =
       activeBySlot.head?.archetype === "head-balaclava" ||
@@ -922,21 +1346,7 @@ export function buildHologramWardrobeData(
     orderedSlots.forEach((slot, idx) => {
       const item = activeBySlot[slot];
       if (!item) return;
-      const asset = resolveGarmentAssetPath(item.archetype, safeGender);
-      const bright = item.bright ?? 1;
-      layers.push({
-        slot,
-        id: item.id,
-        title: item.title,
-        archetype: item.archetype,
-        asset,
-        color: item.color,
-        glow: item.glow || "",
-        bright,
-        tintFilter: buildWardrobeTintFilter(item.color, bright),
-        zIndex: idx + 2,
-        source: item.source,
-      });
+      layers.push(buildLayer(slot, item, idx + 2));
     });
   }
 
@@ -949,7 +1359,9 @@ export function buildHologramWardrobeData(
     hasSpecialOverride: Boolean(special),
     syncEquipped: state.syncEquipped,
     presets: state.presets,
-    catalogTotal: CP2077_RAW_ITEMS.length,
+    unlockedIds: Array.from(getActorUnlockedWardrobeIds(actor, state)),
+    customTemplates,
+    catalogTotal: CP2077_RAW_ITEMS.length + customTemplates.length,
     slotCounts: getWardrobeSlotCounts(),
   };
 }

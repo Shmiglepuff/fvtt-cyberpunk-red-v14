@@ -11,25 +11,31 @@
       <span class="cpr-2077-qh-stat" data-tooltip="{{localize "CPR.cp2077.hud.netActionsTooltip"}}">
         <i class="fa-solid fa-bolt" aria-hidden="true"></i> {{cp2077.neuroport.netActions}} {{localize "CPR.cp2077.hud.netActionsShort"}}
       </span>
-      <span class="cpr-2077-qh-stat is-ice" data-tooltip="{{localize "CPR.cp2077.hud.selfIceTooltip"}}">
-        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ICE {{cp2077.neuroport.selfIceCount}} · DV {{cp2077.neuroport.firewallDv}}
-      </span>
+      {{#if cp2077.neuroport.hasNeuroport}}
+        <span class="cpr-2077-qh-stat is-ice" data-tooltip="{{localize "CPR.cp2077.hud.selfIceTooltip"}}">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> ICE {{cp2077.neuroport.selfIceCount}} · DV {{cp2077.neuroport.firewallDv}}
+        </span>
+      {{/if}}
     </div>
   </header>
 
   <div class="cpr-2077-qh-actions">
     <button type="button"
             class="cpr-2077-action-btn is-jackin cpr-2077-jackin-btn"
+            {{#unless editable}}disabled{{/unless}}
             data-tooltip="{{localize "CPR.cp2077.actions.jackInTooltip"}}">
       <i class="fa-solid fa-plug-circle-bolt" aria-hidden="true"></i>
       <span>{{localize "CPR.cp2077.actions.jackIn"}}</span>
     </button>
-    <button type="button"
-            class="cpr-2077-action-btn is-eject cpr-2077-eject-btn"
-            data-tooltip="{{localize "CPR.cp2077.actions.ejectTooltip"}}">
-      <i class="fa-solid fa-shield-virus" aria-hidden="true"></i>
-      <span>{{localize "CPR.cp2077.actions.ejectNetrunner"}} (+{{cp2077.neuroport.ejectTotalBase}})</span>
-    </button>
+    {{#if cp2077.neuroport.hasNeuroport}}
+      <button type="button"
+              class="cpr-2077-action-btn is-eject cpr-2077-eject-btn"
+              {{#unless editable}}disabled{{/unless}}
+              data-tooltip="{{localize "CPR.cp2077.actions.ejectTooltip"}}">
+        <i class="fa-solid fa-shield-virus" aria-hidden="true"></i>
+        <span>{{localize "CPR.cp2077.actions.ejectNetrunner"}} (+{{cp2077.neuroport.ejectTotalBase}})</span>
+      </button>
+    {{/if}}
   </div>
 
   <div class="cpr-2077-qh-grid">
@@ -37,6 +43,7 @@
       <button type="button"
               class="cpr-2077-qh-btn is-tier-{{qh.tier}}{{#unless qh.unlocked}} is-locked{{/unless}}"
               data-quickhack-id="{{qh.id}}"
+              {{#unless ../editable}}disabled{{/unless}}
               data-tooltip="{{localize qh.effectKey}}">
         <span class="cpr-2077-qh-icon" aria-hidden="true">
           <i class="fa-solid {{qh.icon}}"></i>

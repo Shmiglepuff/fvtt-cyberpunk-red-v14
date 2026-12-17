@@ -1,9 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "js-yaml";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import CPR from "../../src/modules/system/config.js";
+import { FVTT_COMPENDIUM_LOOKUP } from "../../src/modules/apps/wizard/character-wizard-data.js";
+import { buildRipperdocData } from "../../src/modules/actor/sheet/blocks/character/character-ripperdoc-data.js";
+import { saveActorWardrobeState } from "../../src/modules/actor/sheet/blocks/character/character-wardrobe.js";
+import { getEffectiveArmorMax } from "../../src/modules/actor/blocks/actor-armor-queries.js";
 import {
   QUICKHACKS_2077_CATALOG,
   WEAPON_TECH_RULES,
@@ -201,5 +205,124 @@ describe("Cyberpunk 2077 (CEMK) Ruleset Adaptation", () => {
     }
 
     expect(count).toBe(55);
+  });
+
+  it("verifies v0.101.1 audit regression fixes (Ripperdoc uninstall, Wardrobe atomic replace, negative EMP, armor upgrade max, all Wizard compendium lookups)", async () => {
+    // 1. Ripperdoc allows uninstalling installed fashionware, internal, and external cyberware
+    const cwActor = {
+      id: "a1",
+      system: {
+        stats: { emp: { value: 6, max: 6 } },
+        derivedStats: { humanity: { value: 60, max: 60 } },
+        externalData: {},
+        installedItems: { list: ["core-int"] },
+      },
+      items: new Map([
+        [
+          "core-int",
+          {
+            id: "core-int",
+            type: "cyberware",
+            name: "Internal Cyberware",
+            system: {
+              core: true,
+              type: "cyberwareInternal",
+              installedItems: { list: ["cw-biomon"] },
+            },
+          },
+        ],
+        [
+          "cw-biomon",
+          {
+            id: "cw-biomon",
+            type: "cyberware",
+            name: "Biomonitor",
+            system: {
+              core: false,
+              type: "cyberwareInternal",
+              isInstalled: true,
+              isInstalledInActor: true,
+              humanityLoss: { static: 0, roll: "0" },
+            },
+          },
+        ],
+      ]),
+      itemTypes: {
+        cyberware: [],
+        itemUpgrade: [],
+      },
+    };
+    cwActor.itemTypes.cyberware = Array.from(cwActor.items.values());
+    const ripper = buildRipperdocData(cwActor);
+    const internalZone = [...ripper.leftZones, ...ripper.rightZones].find(
+      (z) => z.type === "cyberwareInternal",
+    );
+    expect(internalZone.tiles).toHaveLength(1);
+    expect(internalZone.tiles[0].canUninstall).toBe(true);
+
+    // 2. Wardrobe save uses atomic `==wardrobe2077` replace so deleted slots/tints stay deleted
+    const mockWardrobeActor = { update: vi.fn(async () => {}) };
+    await saveActorWardrobeState(mockWardrobeActor, {
+      slots: {},
+      tints: {},
+      syncEquipped: true,
+      presets: [],
+    });
+    expect(mockWardrobeActor.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        "flags.cyberpunk-red-core.==wardrobe2077": expect.objectContaining({
+          slots: {},
+          tints: {},
+        }),
+      }),
+    );
+
+    // 3. Immunoblocker preserves negative EMP and never reduces humanity when cur >= max
+    expect(
+      computeImmunoblockerRestore({
+        currentHumanity: -18,
+        maxHumanity: 40,
+        rollTotal: 5,
+      }),
+    ).toEqual({ newHumanity: -13, restored: 5, newEmp: -2 });
+    expect(
+      computeImmunoblockerRestore({
+        currentHumanity: 45,
+        maxHumanity: 40,
+        rollTotal: 8,
+      }),
+    ).toEqual({ newHumanity: 45, restored: 0, newEmp: 4 });
+
+    // 4. Armor upgrade helper handles `{ type, value }` objects cleanly without NaN
+    const upgradedArmor = {
+      system: { bodyLocation: { sp: 11, ablation: 2 } },
+      getTotalUpgradeValues: () => ({ type: "modifier", value: 2 }),
+    };
+    expect(getEffectiveArmorMax(upgradedArmor, "body")).toBe(13);
+
+    // 5. Every entry in FVTT_COMPENDIUM_LOOKUP matches an exact YAML name on disk
+    const sysJson = JSON.parse(
+      fs.readFileSync(path.join(rootDir, "src", "system.json"), "utf8"),
+    );
+    const packNames = new Map();
+    for (const p of sysJson.packs) {
+      const dir = path.join(rootDir, "src", p.path);
+      const names = new Set();
+      if (fs.existsSync(dir)) {
+        for (const f of fs.readdirSync(dir)) {
+          if (!f.endsWith(".yaml")) continue;
+          const doc = YAML.load(fs.readFileSync(path.join(dir, f), "utf8"));
+          if (doc?.name) names.add(doc.name);
+        }
+      }
+      packNames.set(p.name, names);
+    }
+    for (const [id, entry] of Object.entries(FVTT_COMPENDIUM_LOOKUP)) {
+      const names = packNames.get(entry.pack);
+      expect(
+        names?.has(entry.name),
+        `${id} -> ${entry.pack}:${entry.name}`,
+      ).toBe(true);
+    }
   });
 });

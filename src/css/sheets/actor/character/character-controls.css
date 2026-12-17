@@ -68,7 +68,7 @@
     color: var(--cpr-hud-tab-active-text);
     font-weight: 700;
     text-shadow: none;
-    box-shadow: 0 0 0.8rem var(--cpr-hud-glow-yellow);
+    box-shadow: inset 0 0 0.55rem var(--cpr-hud-glow-yellow);
 
     .cpr-tab-icon {
       color: var(--cpr-hud-tab-active-text);
@@ -98,6 +98,11 @@
       text-decoration-thickness: 0.11rem;
       padding: 0;
     }
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 0.125rem var(--cpr-hud-accent-secondary);
   }
 
   .tab-highlight {
@@ -167,7 +172,7 @@
 }
 
 .button-active {
-  color: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-text);
 }
 
 .button-disabled {
@@ -180,7 +185,7 @@
 }
 
 .pinned {
-  color: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-text);
 }
 
 .unpinned {

@@ -5,6 +5,7 @@ import {
   installUninstallCyberwareAction,
   repairCharacterArmor,
   setCharacterMaxHp,
+  setItemEquipState,
 } from "./blocks/character/character-equipment.js";
 import {
   promptSetLifepath,
@@ -111,6 +112,15 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
 
   #gearHeroOverride = "";
 
+  get bodyVariantOverride() {
+    return this.#ripperBodyOverride;
+  }
+
+  setLocalBodyVariant(variant) {
+    if (variant !== "female" && variant !== "male") return;
+    this.#ripperBodyOverride = variant;
+  }
+
   async _prepareContext(options) {
     const actorSheetData = await super._prepareContext(options);
     const netRoleSelectOptions = {};
@@ -120,7 +130,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
     const activeTheme =
       document?.documentElement?.getAttribute("data-cpr-theme") ||
       game.settings.get(game.system.id, "theme") ||
-      "dark";
+      "nightcity";
     const hudData = buildCharacterHudData(this.actor, {
       skillFilterMode: this.#skillFilterMode,
       gearFilterMode: this.#gearFilterMode,
@@ -155,6 +165,12 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
     super._attachPartListeners(partId, htmlElement, options);
     const root = htmlElement;
     if (!root) return;
+    const sheetEl = root.matches?.(".actor-sheet")
+      ? root
+      : (root.querySelector(".actor-sheet") ??
+        root.closest?.(".actor-sheet") ??
+        this.element?.querySelector?.(".actor-sheet") ??
+        root);
 
     new Tabs({
       navSelector: ".navtabs-right",
@@ -164,9 +180,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
         this.#rightTab = active;
         if (active !== "cyberware" && this.#ripperFocusMode) {
           this.#ripperFocusMode = false;
-          root
-            .querySelector(".actor-sheet")
-            ?.classList.remove("is-ripper-focus");
+          sheetEl.classList.remove("is-ripper-focus");
           const focusBtn = root.querySelector(".cpr-ripper-focus-btn");
           focusBtn?.classList.remove("is-active");
           focusBtn?.setAttribute("aria-pressed", "false");
@@ -175,7 +189,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
         }
         if (active !== "gear" && this.#gearFocusMode) {
           this.#gearFocusMode = false;
-          root.querySelector(".actor-sheet")?.classList.remove("is-gear-focus");
+          sheetEl.classList.remove("is-gear-focus");
           const gearFocusBtn = root.querySelector(".cpr-inv-focus-btn");
           gearFocusBtn?.classList.remove("is-active");
           gearFocusBtn?.setAttribute("aria-pressed", "false");
@@ -237,7 +251,6 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       "click",
       (event) => {
         this.#fxDisabled = !this.#fxDisabled;
-        const sheetEl = root.querySelector(".actor-sheet") ?? root;
         sheetEl.classList.toggle("cpr-fx-off", this.#fxDisabled);
         event.currentTarget?.classList.toggle("is-active", !this.#fxDisabled);
         event.currentTarget?.setAttribute(
@@ -258,7 +271,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
 
     // Re-apply Ripperdoc / Inventory full-focus states after sheet re-render.
     if (this.#ripperFocusMode && this.#rightTab === "cyberware") {
-      root.querySelector(".actor-sheet")?.classList.add("is-ripper-focus");
+      sheetEl.classList.add("is-ripper-focus");
       const focusBtn = root.querySelector(".cpr-ripper-focus-btn");
       focusBtn?.classList.add("is-active");
       focusBtn?.setAttribute("aria-pressed", "true");
@@ -266,7 +279,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       if (icon) icon.className = "fa-solid fa-compress";
     }
     if (this.#gearFocusMode && this.#rightTab === "gear") {
-      root.querySelector(".actor-sheet")?.classList.add("is-gear-focus");
+      sheetEl.classList.add("is-gear-focus");
       const gearFocusBtn = root.querySelector(".cpr-inv-focus-btn");
       gearFocusBtn?.classList.add("is-active");
       gearFocusBtn?.setAttribute("aria-pressed", "true");
@@ -280,8 +293,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       "click",
       (event) => {
         this.#gearFocusMode = !this.#gearFocusMode;
-        const sheetEl = root.querySelector(".actor-sheet");
-        sheetEl?.classList.toggle("is-gear-focus", this.#gearFocusMode);
+        sheetEl.classList.toggle("is-gear-focus", this.#gearFocusMode);
         const btn = event.currentTarget;
         btn?.classList.toggle("is-active", this.#gearFocusMode);
         btn?.setAttribute("aria-pressed", String(this.#gearFocusMode));
@@ -355,7 +367,9 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
           patchWardrobeDollInPlace(dollEl, wdData);
           dollEl.classList.remove("is-hidden");
         }
-        invStage?.querySelector(".cpr-wd-zoom-hud.is-sheet-hud")?.classList.remove("is-hidden");
+        invStage
+          ?.querySelector(".cpr-wd-zoom-hud.is-sheet-hud")
+          ?.classList.remove("is-hidden");
         portraitEl?.classList.add("is-hidden");
         invStage
           ?.querySelectorAll(".cpr-inv-hero-switch[data-hero-mode]")
@@ -374,7 +388,8 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
     if (invZoomStage && invZoomDoll) {
       const sheetZoom = attachHologramZoomPan(invZoomStage, invZoomDoll, {
         onZoomChange: (s) => {
-          if (invZoomReadout) invZoomReadout.textContent = `${Math.round(s * 100)}%`;
+          if (invZoomReadout)
+            invZoomReadout.textContent = `${Math.round(s * 100)}%`;
         },
         onCleanClick: () => {
           if (sheetZoom.getScale() <= 1.01) {
@@ -406,7 +421,9 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
           this.#gearHeroOverride = "portrait";
           const invStage = root.querySelector(".cpr-inv-stage");
           invStage?.querySelector(".cpr-wd-doll")?.classList.add("is-hidden");
-          invStage?.querySelector(".cpr-wd-zoom-hud.is-sheet-hud")?.classList.add("is-hidden");
+          invStage
+            ?.querySelector(".cpr-wd-zoom-hud.is-sheet-hud")
+            ?.classList.add("is-hidden");
           const portraitEl = invStage?.querySelector(".cpr-inv-portrait-img");
           if (portraitEl) {
             portraitEl.src = this.actor.img || "icons/svg/mystery-man.svg";
@@ -454,8 +471,12 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       ".cpr-inv-slot-pick",
       "click",
       (event) => {
-        const slotKey = event.currentTarget?.dataset?.slotKey;
-        if (slotKey) openGearSlotPicker(this, slotKey);
+        const btn = event.currentTarget;
+        const slotKey = btn?.dataset?.slotKey;
+        if (!slotKey) return;
+        const replaceItemId =
+          btn.closest?.("[data-item-id]")?.dataset?.itemId || "";
+        openGearSlotPicker(this, slotKey, replaceItemId);
       },
       root,
     );
@@ -479,8 +500,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       "click",
       (event) => {
         this.#ripperFocusMode = !this.#ripperFocusMode;
-        const sheetEl = root.querySelector(".actor-sheet");
-        sheetEl?.classList.toggle("is-ripper-focus", this.#ripperFocusMode);
+        sheetEl.classList.toggle("is-ripper-focus", this.#ripperFocusMode);
         const btn = event.currentTarget;
         btn?.classList.toggle("is-active", this.#ripperFocusMode);
         btn?.setAttribute("aria-pressed", String(this.#ripperFocusMode));
@@ -510,7 +530,9 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       (event) => {
         const scroller = root.querySelector(".right-content-section");
         const bar = event.currentTarget;
-        const tab = root.querySelector(".cyberware-tab");
+        const tab = root.querySelector(
+          ".right-content-section .tab.cyberware-tab > .cyberware-tab",
+        );
         if (this.#ripperManifestCollapsed) {
           this.#ripperManifestCollapsed = false;
           tab?.classList.remove("is-manifest-collapsed");
@@ -754,6 +776,43 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
     const droppedOnInventory = Boolean(
       event.target?.closest?.(".cpr-inv-stage"),
     );
+
+    // Support dragging already-owned items from Backpack onto Ripperdoc or Paper-Doll.
+    if (this.isEditable && (droppedOnRipperdoc || droppedOnInventory)) {
+      const TextEditorImpl =
+        foundry?.applications?.ux?.TextEditor?.implementation ??
+        globalThis.TextEditor;
+      const dragData = TextEditorImpl?.getDragEventData?.(event);
+      if (dragData?.type === "Item" && dragData.uuid) {
+        const sourceItem = await fromUuid(dragData.uuid);
+        if (sourceItem?.parent?.uuid === this.actor.uuid) {
+          if (
+            droppedOnRipperdoc &&
+            sourceItem.type === "cyberware" &&
+            !sourceItem.system?.isInstalled
+          ) {
+            await this.actor.installCyberware(sourceItem.id);
+            return sourceItem;
+          }
+          if (
+            droppedOnInventory &&
+            [
+              "weapon",
+              "armor",
+              "clothing",
+              "cyberdeck",
+              "drug",
+              "gear",
+            ].includes(sourceItem.type) &&
+            sourceItem.system?.equipped !== "equipped"
+          ) {
+            await setItemEquipState(this.actor, sourceItem, "equipped");
+            return sourceItem;
+          }
+        }
+      }
+    }
+
     const created = await super._onDrop(event);
     const item = Array.isArray(created) ? created[0] : created;
     if (!this.isEditable || !item) return created;
@@ -771,7 +830,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       ) &&
       item.system?.equipped !== "equipped"
     ) {
-      await item.update({ "system.equipped": "equipped" });
+      await setItemEquipState(this.actor, item, "equipped");
     }
     return created;
   }

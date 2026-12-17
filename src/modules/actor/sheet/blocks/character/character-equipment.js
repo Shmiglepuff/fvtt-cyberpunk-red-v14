@@ -18,83 +18,87 @@ export function setCharacterMaxHp(sheet) {
   });
 }
 
-export async function cycleEquipState(sheet, event, getObjProp) {
-  const item = sheet.actor.getOwnedItem(getItemIdFromEvent(event));
-  if (!item) return;
-  const prop = getObjProp(event);
-  let newValue;
+/**
+ * Set an item's equipped state (`"owned" | "carried" | "equipped"`) while
+ * keeping tracked armor (head/body/shield), cyberdeck exclusivity, weapon hand
+ * warnings, and installed container children synchronized.
+ *
+ * @param {CPRActor} actor
+ * @param {CPRItem} item
+ * @param {"owned"|"carried"|"equipped"} desiredState
+ * @param {string} [prop="system.equipped"]
+ * @returns {Promise<string>} Resolved equipped state written to the item.
+ */
+export async function setItemEquipState(
+  actor,
+  item,
+  desiredState,
+  prop = "system.equipped",
+) {
+  if (!actor || !item) return desiredState;
+  const currentState = item.system?.equipped;
+  let newValue = desiredState;
 
-  switch (item.system.equipped) {
-    case "owned": {
-      newValue = "carried";
-      break;
+  if (newValue === "equipped" && currentState !== "equipped") {
+    if (item.type === "weapon" && typeof actor.canHoldWeapon === "function") {
+      Rules.lawyer(
+        actor.canHoldWeapon(item),
+        "CPR.messages.warningTooManyHands",
+      );
     }
-    case "carried": {
-      if (item.type === "weapon") {
-        Rules.lawyer(
-          sheet.actor.canHoldWeapon(item),
-          "CPR.messages.warningTooManyHands",
-        );
+    if (
+      item.type === "cyberdeck" &&
+      typeof actor.hasItemTypeEquipped === "function" &&
+      actor.hasItemTypeEquipped("cyberdeck")
+    ) {
+      Rules.lawyer(false, "CPR.messages.errorTooManyCyberdecks");
+      newValue = currentState === "carried" ? "carried" : "owned";
+    } else if (item.type === "armor") {
+      const trackPayload = {};
+      const addSlot = (loc, extKey) => {
+        const { value, max } = getTrackedArmorMetrics(item, loc);
+        const base = `system.externalData.${extKey}`;
+        trackPayload[`${base}.id`] = item.id;
+        trackPayload[`${base}.value`] = value;
+        trackPayload[`${base}.max`] = max;
+      };
+      if (item.system.isHeadLocation) addSlot("head", "currentArmorHead");
+      if (item.system.isBodyLocation) addSlot("body", "currentArmorBody");
+      if (item.system.isShield) addSlot("shield", "currentArmorShield");
+      if (Object.keys(trackPayload).length > 0) {
+        await actor.update(trackPayload, { cprSkipArmorSync: true });
       }
-      if (item.type === "armor") {
-        // Batch all applicable tracked armor slots into a single actor update.
-        const trackPayload = {};
-        const addSlot = (loc, extKey) => {
-          const { value, max } = getTrackedArmorMetrics(item, loc);
-          const base = `system.externalData.${extKey}`;
-          trackPayload[`${base}.id`] = item.id;
-          trackPayload[`${base}.value`] = value;
-          trackPayload[`${base}.max`] = max;
-        };
-        if (item.system.isHeadLocation) addSlot("head", "currentArmorHead");
-        if (item.system.isBodyLocation) addSlot("body", "currentArmorBody");
-        if (item.system.isShield) addSlot("shield", "currentArmorShield");
-        if (Object.keys(trackPayload).length > 0) {
-          await sheet.actor.update(trackPayload, { cprSkipArmorSync: true });
-        }
-      }
-      newValue = "equipped";
-      if (item.type === "cyberdeck" && sheet.actor.hasItemTypeEquipped(item.type)) {
-        Rules.lawyer(false, "CPR.messages.errorTooManyCyberdecks");
-        newValue = "owned";
-      }
-      break;
     }
-    case "equipped": {
-      // Untrack ONLY the slots actually tracking THIS armor item, batched into one write.
-      if (item.type === "armor" && item.system.isTracked) {
-        const ext = sheet.actor.system.externalData;
-        const clearPayload = {};
-        if (ext?.currentArmorHead?.id === item.id) {
-          clearPayload["system.externalData.currentArmorHead.id"] = null;
-          clearPayload["system.externalData.currentArmorHead.value"] = 0;
-          clearPayload["system.externalData.currentArmorHead.max"] = 0;
-        }
-        if (ext?.currentArmorBody?.id === item.id) {
-          clearPayload["system.externalData.currentArmorBody.id"] = null;
-          clearPayload["system.externalData.currentArmorBody.value"] = 0;
-          clearPayload["system.externalData.currentArmorBody.max"] = 0;
-        }
-        if (ext?.currentArmorShield?.id === item.id) {
-          clearPayload["system.externalData.currentArmorShield.id"] = null;
-          clearPayload["system.externalData.currentArmorShield.value"] = 0;
-          clearPayload["system.externalData.currentArmorShield.max"] = 0;
-        }
-        if (Object.keys(clearPayload).length > 0) {
-          await sheet.actor.update(clearPayload, { cprSkipArmorSync: true });
-        }
+  } else if (newValue !== "equipped" && currentState === "equipped") {
+    if (item.type === "armor") {
+      const ext = actor.system?.externalData;
+      const clearPayload = {};
+      if (ext?.currentArmorHead?.id === item.id) {
+        clearPayload["system.externalData.currentArmorHead.id"] = null;
+        clearPayload["system.externalData.currentArmorHead.value"] = 0;
+        clearPayload["system.externalData.currentArmorHead.max"] = 0;
       }
-      newValue = "owned";
-      break;
-    }
-    default: {
-      newValue = "carried";
-      break;
+      if (ext?.currentArmorBody?.id === item.id) {
+        clearPayload["system.externalData.currentArmorBody.id"] = null;
+        clearPayload["system.externalData.currentArmorBody.value"] = 0;
+        clearPayload["system.externalData.currentArmorBody.max"] = 0;
+      }
+      if (ext?.currentArmorShield?.id === item.id) {
+        clearPayload["system.externalData.currentArmorShield.id"] = null;
+        clearPayload["system.externalData.currentArmorShield.value"] = 0;
+        clearPayload["system.externalData.currentArmorShield.max"] = 0;
+      }
+      if (Object.keys(clearPayload).length > 0) {
+        await actor.update(clearPayload, { cprSkipArmorSync: true });
+      }
     }
   }
 
   const updates = [{ _id: item.id, [prop]: newValue }];
-  if (SystemUtils.hasMixin(item.type, "container")) {
+  if (
+    SystemUtils.hasMixin(item.type, "container") &&
+    typeof item.recursiveGetAllInstalledItems === "function"
+  ) {
     const equippableTypes = SystemUtils.getDocTypesFromMixin("equippable");
     for (const installedItem of item.recursiveGetAllInstalledItems()) {
       if (equippableTypes.includes(installedItem.type)) {
@@ -102,7 +106,32 @@ export async function cycleEquipState(sheet, event, getObjProp) {
       }
     }
   }
-  await sheet.actor.updateEmbeddedDocuments("Item", updates);
+  await actor.updateEmbeddedDocuments("Item", updates);
+  return newValue;
+}
+
+export async function cycleEquipState(sheet, event, getObjProp) {
+  const item = sheet.actor.getOwnedItem(getItemIdFromEvent(event));
+  if (!item) return;
+  const prop = getObjProp(event);
+  let nextState;
+
+  switch (item.system.equipped) {
+    case "owned":
+      nextState = "carried";
+      break;
+    case "carried":
+      nextState = "equipped";
+      break;
+    case "equipped":
+      nextState = "owned";
+      break;
+    default:
+      nextState = "carried";
+      break;
+  }
+
+  await setItemEquipState(sheet.actor, item, nextState, prop);
 }
 
 export async function repairCharacterArmor(sheet, event) {

@@ -8,8 +8,16 @@ const VALID_ROLL_TYPES = new Set([
   "aimed",
   "autofire",
   "suppressive",
+  "ricochet",
+  "charged",
 ]);
-const FIRE_MODES = new Set(["aimed", "autofire", "suppressive"]);
+const FIRE_MODES = new Set([
+  "aimed",
+  "autofire",
+  "suppressive",
+  "ricochet",
+  "charged",
+]);
 
 export default class CPRMacro {
   static async rollItemMacro(itemName, extraRollArgs = {}) {

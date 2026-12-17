@@ -5,16 +5,24 @@ import {
   WARDROBE_ALL_SLOTS,
   WARDROBE_BASE_MANNEQUINS,
   applyColorToWardrobeState,
+  buildEntryTransformCss,
   buildHologramWardrobeData,
   buildWardrobeTintFilter,
+  canActorEquipWardrobeItem,
   deriveAutoWardrobeFromActor,
+  filterPresetSlotsForActor,
+  getActorUnlockedWardrobeIds,
   getAllWardrobeItems,
+  getIconicSetOwnership,
+  getWardrobeArchetypeCounts,
   getWardrobeColorPresets,
   getWardrobeIconicSets,
   getWardrobeItemById,
+  getWardrobeItemPrice,
   getWardrobeSlotCounts,
   hexToHsv,
   hsvToHex,
+  normalizeCustomWardrobeTemplate,
   queryWardrobeCatalog,
   resolveGarmentAssetPath,
 } from "../../src/modules/actor/sheet/blocks/character/character-wardrobe-data.js";
@@ -68,6 +76,13 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
     const david = queryWardrobeCatalog({ query: "David's Jacket" });
     expect(david).toHaveLength(1);
     expect(david[0].archetype).toBe("outer-jacket");
+
+    // Round-robin interleaving surfaces all 6 footwear silhouettes on the very first page
+    const firstSixFeet = queryWardrobeCatalog({ slot: "feet", limit: 6 });
+    expect(new Set(firstSixFeet.map((it) => it.archetype)).size).toBe(6);
+    const feetArchCounts = getWardrobeArchetypeCounts("feet");
+    expect(Object.keys(feetArchCounts)).toHaveLength(6);
+    expect(Object.values(feetArchCounts).reduce((a, b) => a + b, 0)).toBe(169);
 
     const sets = getWardrobeIconicSets();
     expect(sets).toHaveLength(14);
@@ -241,5 +256,96 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
     expect(f1).toContain("data:image/svg+xml");
     expect(f1).toBe(f2);
     expect(f1).not.toBe(f3);
+  });
+
+  it("enforces player ownership vs GM unrestricted access and supports custom wardrobe templates (silhouette & custom PNG)", () => {
+    const davidSet = getWardrobeIconicSets().find((s) => s.id === "set_david_martinez");
+    const davidJacketId = davidSet.slots.outerTorso;
+    const davidPantsId = davidSet.slots.legs;
+
+    const customPng = normalizeCustomWardrobeTemplate({
+      id: "custom_netwatch_coat",
+      title: "NetWatch Custom Coat",
+      slot: "outerTorso",
+      customImage: "modules/my-art/netwatch-coat.webp",
+      tintable: false,
+      price: 750,
+      offsetX: 2,
+      offsetY: -5,
+      scale: 110,
+      scope: "actor",
+    });
+    expect(customPng.isCustom).toBe(true);
+    expect(customPng.tintable).toBe(false);
+    expect(getWardrobeItemPrice(customPng)).toBe(750);
+    expect(buildEntryTransformCss(customPng)).toBe("translate(2%, -5%) scale(1.100)");
+
+    const playerActor = {
+      itemTypes: {
+        armor: [],
+        clothing: [
+          {
+            id: "inv-1",
+            name: "Bought David Pants",
+            type: "clothing",
+            system: { equipped: "carried", type: "bottoms" },
+            flags: { "cyberpunk-red-core": { cp2077WardrobeId: davidPantsId } },
+          },
+        ],
+      },
+      flags: {
+        "cyberpunk-red-core": {
+          wardrobe2077: {
+            slots: { outerTorso: customPng.id },
+            unlockedIds: [davidJacketId],
+            customTemplates: [customPng],
+            syncEquipped: false,
+          },
+        },
+      },
+    };
+
+    const unlocked = getActorUnlockedWardrobeIds(playerActor);
+    expect(unlocked.has(davidJacketId)).toBe(true);
+    expect(unlocked.has(davidPantsId)).toBe(true);
+    expect(unlocked.has(customPng.id)).toBe(true);
+
+    const lockedBootsId = davidSet.slots.feet;
+    expect(canActorEquipWardrobeItem(davidJacketId, unlocked, false)).toBe(true);
+    expect(canActorEquipWardrobeItem(lockedBootsId, unlocked, false)).toBe(false);
+    expect(canActorEquipWardrobeItem(lockedBootsId, unlocked, true)).toBe(true);
+
+    // Iconic Set ownership & preset filtering
+    const setOwnPlayer = getIconicSetOwnership(davidSet, unlocked, false);
+    const setOwnGm = getIconicSetOwnership(davidSet, unlocked, true);
+    expect(setOwnPlayer.unlocked).toBe(false);
+    expect(setOwnPlayer.owned).toBe(2);
+    expect(setOwnPlayer.missingPrice).toBeGreaterThan(0);
+    expect(setOwnGm.unlocked).toBe(true);
+
+    const filteredPreset = filterPresetSlotsForActor(
+      { outerTorso: davidJacketId, feet: lockedBootsId, head: "__NONE__" },
+      unlocked,
+      false,
+    );
+    expect(filteredPreset).toEqual({ outerTorso: davidJacketId, head: "__NONE__" });
+
+    // Only-owned query returns strictly unlocked items + custom templates
+    const ownedQuery = queryWardrobeCatalog({
+      slot: "all",
+      customTemplates: [customPng],
+      onlyOwned: true,
+      unlockedIds: unlocked,
+    });
+    expect(ownedQuery.map((x) => x.id).sort()).toEqual(
+      [customPng.id, davidJacketId, davidPantsId].sort(),
+    );
+
+    // Custom full-color PNG renders with exact asset, transformCss, and tintFilter: "none"
+    const wdData = buildHologramWardrobeData(playerActor, "female");
+    expect(wdData.layers).toHaveLength(1);
+    expect(wdData.layers[0].asset).toBe("modules/my-art/netwatch-coat.webp");
+    expect(wdData.layers[0].tintFilter).toBe("none");
+    expect(wdData.layers[0].transformCss).toBe("translate(2%, -5%) scale(1.100)");
   });
 });

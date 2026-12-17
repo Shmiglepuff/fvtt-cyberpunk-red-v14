@@ -10,9 +10,9 @@
 
 .weapon-grid {
   display: grid;
-  grid-template-columns: 3.35rem minmax(0, 1fr) 5.5rem 1.3rem 2.35rem 2.35rem;
-  grid-template-rows: 1.25rem 1.25rem 1.3rem;
-  grid-auto-rows: 1fr;
+  grid-template-columns: 3.35rem minmax(0, 1fr) minmax(6.8rem, auto) 1.3rem 2.35rem 2.35rem;
+  grid-template-rows: minmax(1.25rem, auto) minmax(1.25rem, auto) minmax(1.3rem, auto);
+  grid-auto-rows: auto;
   grid-auto-flow: row;
   grid-template-areas:
     "weapon-image weapon-name weapon-mode weapon-actions weapon-attack weapon-damage"
@@ -102,12 +102,16 @@
   grid-area: weapon-name;
   display: flex;
   align-items: center;
+  min-width: 0;
   padding-left: 0.42rem;
-  text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
 
   a.name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
     font-size: 0.84rem;
     font-weight: 700;

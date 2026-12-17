@@ -8,6 +8,9 @@
         <div class="rollcard-subtitle-center text-small">
           {{#if isAutofire }}
             {{localize "CPR.global.itemType.skill.autofire"}} {{/if}}{{localize "CPR.global.generic.damage"}}
+          {{#if (cprCompare rollCardExtraArgs.cp2077Mode "===" "charged")}}
+            · {{localize "CPR.actorSheets.fireModes.charged"}}
+          {{/if}}
           </div>
           <div class="rollcard-subtitle-right">
           <a class="clickable"

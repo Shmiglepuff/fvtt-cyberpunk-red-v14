@@ -50,15 +50,21 @@ export async function createBootstrappedActor(data, options, superCreate) {
     !options?.cprSkipWizard;
   const sysId = game?.system?.id || "cyberpunk-red-core";
 
-  // In Cyberpunk 2077 (CEMK) era mode, every brand-new character starts with
-  // a free Gen-3 Neuroport (0 eb, 0 HL, 5 neuralware slots) pre-installed.
-  const hasExistingNeuroport = existingItems.some(
-    (it) =>
-      it?.flags?.[sysId]?.isNeuroport2077 ||
-      /\bneuroport\b|нейропорт/i.test(String(it?.name || "")),
-  );
+  // In Cyberpunk 2077 (CEMK) era mode, every brand-new character and mook starts
+  // with a free Gen-3 Neuroport (0 eb, 0 HL, 5 neuralware slots) pre-installed.
+  const hasExistingNeuroport = existingItems.some((it) => {
+    const flags = it?.flags?.[sysId] ?? {};
+    const name = String(it?.name || "");
+    if (
+      flags.isNeuroportDeckPort ||
+      /cyberdeck\s*port|порт.*кибердек/i.test(name)
+    ) {
+      return false;
+    }
+    return flags.isNeuroport2077 || /\bneuroport\b|нейропорт/i.test(name);
+  });
   if (
-    createData.type === "character" &&
+    (createData.type === "character" || createData.type === "mook") &&
     !options?.fromCompendium &&
     !options?.pack &&
     !options?.keepId &&
@@ -85,15 +91,6 @@ export async function createBootstrappedActor(data, options, superCreate) {
       (cw) => cw.system?.core || cw.flags?.[sysId]?.isNeuroport2077 === true,
     )
     .map((cw) => cw.id);
-  const neuroportItem = actor.itemTypes.cyberware.find(
-    (cw) => cw.flags?.[sysId]?.isNeuroport2077 === true,
-  );
-  if (neuroportItem) {
-    await neuroportItem.update({
-      "system.isInstalled": true,
-      "system.installedIn": [actor.id],
-    });
-  }
   await actor.update({ "system.installedItems.list": installedItems });
   return actor;
 }

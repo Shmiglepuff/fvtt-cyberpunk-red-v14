@@ -118,8 +118,15 @@ export function createDamageRoll(item, type, actor) {
           count: weaponCrit.count ?? 2,
           bonus: weaponCrit.bonus ?? 5,
         };
-  // Official CEMK 2077 Power Weapon rule: +5 bonus damage on Critical Injuries.
-  if (weaponTechType === "power" && (critConfig.count ?? 2) > 0) {
+  // Official CEMK 2077 Power Weapon rule: +5 bonus damage on Critical Injuries
+  // (skipped only if loaded ammo explicitly suppresses critical bonus to 0).
+  const ammoZeroesCrit =
+    ammoCrit?.override === true && Number(ammoCrit.bonus) === 0;
+  if (
+    weaponTechType === "power" &&
+    (critConfig.count ?? 2) > 0 &&
+    !ammoZeroesCrit
+  ) {
     critConfig.bonus =
       (critConfig.bonus ?? 5) + WEAPON_TECH_RULES.power.critBonusDelta;
   }
@@ -174,10 +181,18 @@ export function createDamageRoll(item, type, actor) {
     }
   }
 
-  let effectiveIgnoreArmorPercent =
-    Number(cprWeaponData.ignoreArmorPercent) || 0;
+  let effectiveIgnoreArmorPercent = cprWeaponData.canIgnoreArmor
+    ? Number(cprWeaponData.ignoreArmorPercent) || 0
+    : 0;
+  const effectiveIgnoreBelowSP = cprWeaponData.canIgnoreArmor
+    ? Number(cprWeaponData.ignoreBelowSP) || 0
+    : 0;
   // Official CEMK 2077 Tech Weapon Charged Shot: halves target personal armor SP & pierces thin cover.
-  if (weaponTechType === "tech" && type === CPRRolls.rollTypes.CHARGED) {
+  if (
+    cprWeaponData.isRanged &&
+    weaponTechType === "tech" &&
+    type === CPRRolls.rollTypes.CHARGED
+  ) {
     effectiveIgnoreArmorPercent = Math.max(
       effectiveIgnoreArmorPercent,
       WEAPON_TECH_RULES.tech.chargedIgnoreArmorPercent,
@@ -189,7 +204,7 @@ export function createDamageRoll(item, type, actor) {
   }
 
   cprRoll.rollCardExtraArgs.ignoreArmorPercent = effectiveIgnoreArmorPercent;
-  cprRoll.rollCardExtraArgs.ignoreBelowSP = cprWeaponData.ignoreBelowSP;
+  cprRoll.rollCardExtraArgs.ignoreBelowSP = effectiveIgnoreBelowSP;
 
   let roleMods = [];
   for (const r of actor.itemTypes.role ?? []) {

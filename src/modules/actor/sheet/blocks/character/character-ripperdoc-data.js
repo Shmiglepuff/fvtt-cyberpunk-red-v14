@@ -7,7 +7,8 @@ import CPR from "../../../../system/config.js";
  */
 
 export const RIPPERDOC_BODY_VARIANTS = {
-  female: "systems/cyberpunk-red-core/images/ripperdoc/ripperdoc-body-female.webp",
+  female:
+    "systems/cyberpunk-red-core/images/ripperdoc/ripperdoc-body-female.webp",
   male: "systems/cyberpunk-red-core/images/ripperdoc/ripperdoc-body.webp",
 };
 
@@ -71,12 +72,6 @@ export const RIPPERDOC_ZONES = {
     },
   ],
 };
-
-const CORE_CONTAINER_TYPES = new Set([
-  "fashionware",
-  "cyberwareInternal",
-  "cyberwareExternal",
-]);
 
 const LADDER_SEGMENTS = 22;
 
@@ -148,12 +143,7 @@ export function resolveBodyVariant(actor, overrideVariant = "") {
  * @param {{current: number, max: number, baseMax: number, chromePenalty: number}} params
  * @returns {Array<{index: number, state: "locked"|"lost"|"active"|"danger"}>}
  */
-export function buildHumanityLadder({
-  current,
-  max,
-  baseMax,
-  chromePenalty,
-}) {
+export function buildHumanityLadder({ current, max, baseMax, chromePenalty }) {
   const safeMax = Math.max(0, Number(max) || 0);
   const safePenalty = Math.max(0, Number(chromePenalty) || 0);
   const scaleMax = Math.max(
@@ -240,7 +230,10 @@ function collectZoneInstalledTiles(actor, zoneType, hasUninstalledUpgrades) {
         openOptionSlots += Math.max(0, maxSlots - usedSlots);
       }
 
-      const canUninstall = depth > 0 || !CORE_CONTAINER_TYPES.has(sys.type);
+      // Core placeholder containers already skip pushing themselves above, so
+      // every rendered implant tile (including Fashionware, Internal, External)
+      // can be uninstalled by the player.
+      const canUninstall = !isCore;
 
       tiles.push({
         id,

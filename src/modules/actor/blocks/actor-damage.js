@@ -77,15 +77,18 @@ export async function applyActorDamage(
     );
   }
 
-  const { intercepted, shieldAblation } = await tryInterceptWithShield(actor, {
-    targetName,
-    damage,
-    bonusDamage,
-    location,
-    ammoVariety,
-    armorData,
-    safeFormData,
-  });
+  const bypassShield = ignoreArmorEntirely || ignoreArmorPercent >= 100;
+  const { intercepted, shieldAblation } = bypassShield
+    ? { intercepted: false, shieldAblation: 0 }
+    : await tryInterceptWithShield(actor, {
+        targetName,
+        damage,
+        bonusDamage,
+        location,
+        ammoVariety,
+        armorData,
+        safeFormData,
+      });
   if (intercepted) return;
 
   totalDamageDealt += bonusDamage;

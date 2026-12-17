@@ -106,6 +106,7 @@ export default function registerDocumentsAndSheets(systemId) {
     { makeDefault: true },
   );
   CONFIG.Actor.documentClass = actorConstructor;
+  CONFIG.Actor.defaultType = "character";
   CONFIG.Combat.documentClass = CPRCombat;
   CONFIG.Item.documentClass = itemConstructor;
   CONFIG.Combatant.documentClass = CPRCombatant;

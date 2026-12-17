@@ -323,10 +323,11 @@
     .actor-details-hp-title {
       grid-area: actor-details-hp-title;
       overflow: hidden;
-      text-overflow: clip;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-      font-size: 0.66rem;
-      letter-spacing: 0.07em;
+      font-size: 0.58rem;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--cpr-text-hint);
       align-items: center;
@@ -691,7 +692,7 @@
       font-weight: 700;
       font-size: 0.98rem;
       font-variant-numeric: tabular-nums;
-      color: var(--cpr-hud-accent-primary);
+      color: var(--cpr-hud-accent-primary-text);
     }
 
     .actor-details-eurobucks-ledger {

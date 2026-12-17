@@ -191,9 +191,9 @@
 .cpr-ripper-grid {
   flex: 1 1 auto;
   display: grid;
-  grid-template-columns: 4.3rem minmax(0, 1fr) 10.6rem minmax(0, 1fr) 4rem;
+  grid-template-columns: 4.8rem minmax(0, 1fr) 10.2rem minmax(0, 1fr) 4.4rem;
   align-items: stretch;
-  gap: 0.4rem;
+  gap: 0.36rem;
   padding: 0.46rem 0.44rem 0.44rem;
 }
 
@@ -318,12 +318,12 @@
   position: absolute;
   z-index: 3;
   transform: translateY(-50%);
-  padding: 0.05rem 0.22rem;
+  padding: 0.04rem 0.16rem;
   font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-  font-size: 0.62rem;
+  font-size: 0.56rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  line-height: 1.15;
   white-space: nowrap;
   transition: top 0.25s ease;
 
@@ -639,9 +639,9 @@
   right: 0.1rem;
   padding: 0 0.16rem;
   font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-  font-size: 0.48rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--cpr-ripper-cyan);
   background-color: var(--cpr-ripper-surface-scrim);
   border: 0.0625rem solid var(--cpr-ripper-border-cyan);
@@ -651,7 +651,7 @@
   position: absolute;
   top: 0.12rem;
   left: 0.22rem;
-  font-size: 0.52rem;
+  font-size: 0.58rem;
   color: var(--cpr-ripper-yellow);
   text-shadow: 0 0 0.3rem var(--cpr-ripper-void);
 }
@@ -662,7 +662,7 @@
   right: 0;
   bottom: 0;
   padding: 0.06rem 0.16rem;
-  font-size: 0.48rem;
+  font-size: 0.58rem;
   font-weight: 600;
   line-height: 1.15;
   color: var(--cpr-ripper-text);
@@ -778,6 +778,10 @@
 .actor-sheet.cpr-fx-off .cpr-ripper-body-img.is-glitch {
   animation: none;
   filter: contrast(1.14) saturate(1.35) hue-rotate(-22deg);
+}
+
+.actor-sheet.cpr-fx-off .cpr-ripper-stage.is-cyberpsychosis {
+  animation: none;
 }
 
 /* Live Kiroshi Zone Telemetry Readout under Body */
@@ -942,7 +946,7 @@
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-text);
   border-bottom: 0.0625rem solid var(--cpr-hud-border-strong);
 }
 
@@ -1044,7 +1048,7 @@
   border: 0.0625rem solid var(--cpr-hud-border-subtle);
 
   strong {
-    color: var(--cpr-hud-accent-primary);
+    color: var(--cpr-hud-accent-primary-text);
     font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
   }
 }
@@ -1106,7 +1110,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--cpr-hud-accent-primary);
+  color: var(--cpr-hud-accent-primary-text);
 }
 
 .cpr-ripper-therapy-card-body {

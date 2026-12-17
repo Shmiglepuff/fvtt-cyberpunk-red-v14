@@ -12,8 +12,8 @@ export {
   valueToLadderTopPct,
 } from "./character-ripperdoc-data.js";
 
-const { DialogV2 } = foundry.applications.api;
-const { Roll } = foundry.dice;
+const DialogV2 = foundry?.applications?.api?.DialogV2;
+const Roll = foundry?.dice?.Roll ?? globalThis.Roll;
 
 /**
  * Interactive Ripperdoc Body-Map mechanics for CPRCharacterActorSheet:
@@ -70,7 +70,9 @@ export async function createZoneCyberware(sheet, zoneType) {
   ].includes(zoneType);
   const created = await sheet.actor.createEmbeddedDocuments("Item", [
     {
-      name: `${SystemUtils.Localize("CPR.global.generic.new")} ${typeLabel}`,
+      name: SystemUtils.Format("CPR.actorSheets.commonActions.new", {
+        item: typeLabel,
+      }),
       type: "cyberware",
       system: {
         type: zoneType,

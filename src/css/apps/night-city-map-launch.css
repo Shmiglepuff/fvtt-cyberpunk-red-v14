@@ -50,7 +50,11 @@
 @media (hover: hover) {
   .cpr-ncm-topbar-btn:hover {
     border-color: var(--cpr-pause-highlight1);
-    background: var(--cpr-background-tab-active);
-    color: var(--cpr-text-tab-normal);
+    background: var(--cpr-hud-tab-active-bg);
+    color: var(--cpr-hud-tab-active-text);
+
+    i {
+      color: var(--cpr-hud-tab-active-text);
+    }
   }
 }

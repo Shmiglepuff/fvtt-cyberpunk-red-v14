@@ -16,6 +16,7 @@
           </div>
           <button type="button"
                   class="cpr-2077-action-btn is-eject is-compact cpr-2077-eject-btn"
+                  {{#unless editable}}disabled{{/unless}}
                   data-tooltip="{{localize "CPR.cp2077.actions.ejectTooltip"}}">
             <i class="fa-solid fa-shield-virus" aria-hidden="true"></i>
             <span>{{localize "CPR.cp2077.actions.ejectNetrunner"}}</span>

@@ -8,12 +8,12 @@
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 0.45rem var(--cpr-hud-glow-red);
+    transform: scale(1);
   }
 
   50% {
-    opacity: 0.45;
-    box-shadow: 0 0 0.15rem var(--cpr-hud-glow-red);
+    opacity: 0.42;
+    transform: scale(0.82);
   }
 }
 
@@ -151,7 +151,7 @@
 }
 
 .cpr-hud-breach-port {
-  color: var(--cpr-hud-accent-secondary);
+  color: var(--cpr-hud-topbar-accent-cyan);
   margin-left: 0.2rem;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 0.45rem var(--cpr-hud-glow-cyan);
@@ -160,8 +160,8 @@
 .cpr-hud-breach-root {
   padding: 0.04rem 0.38rem;
   background-color: var(--cpr-hud-surface-void);
-  border: 0.0625rem solid var(--cpr-hud-accent-danger);
-  color: var(--cpr-hud-accent-danger);
+  border: 0.0625rem solid var(--cpr-hud-topbar-accent-danger);
+  color: var(--cpr-hud-topbar-accent-danger);
   font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
   font-size: 0.6rem;
   font-weight: 700;
@@ -195,7 +195,7 @@
   color: var(--cpr-hud-topbar-muted);
 
   &.is-cyan {
-    color: var(--cpr-hud-accent-secondary);
+    color: var(--cpr-hud-topbar-accent-cyan);
     border-color: var(--cpr-hud-border-strong);
     background-color: var(--cpr-hud-accent-secondary-soft);
     text-shadow: 0 0 0.35rem var(--cpr-hud-glow-cyan);
@@ -242,7 +242,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border: 0.0625rem solid var(--cpr-hud-border-strong);
-  color: var(--cpr-hud-accent-secondary);
+  color: var(--cpr-hud-topbar-accent-cyan);
   background-color: var(--cpr-hud-accent-secondary-soft);
 
   &.is-warn {
@@ -280,8 +280,8 @@
     background-color 120ms ease;
 
   &.is-active {
-    border-color: var(--cpr-hud-accent-secondary);
-    color: var(--cpr-hud-accent-secondary);
+    border-color: var(--cpr-hud-topbar-accent-cyan);
+    color: var(--cpr-hud-topbar-accent-cyan);
     background-color: var(--cpr-hud-accent-secondary-soft);
   }
 
@@ -304,12 +304,21 @@
   overflow: hidden;
 }
 
-.cpr-hud-topbar-left,
-.cpr-hud-topbar-right {
+.cpr-hud-topbar-left {
   display: flex;
   align-items: center;
   gap: 0.35rem;
   min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  flex-wrap: nowrap;
+}
+
+.cpr-hud-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
   flex-wrap: nowrap;
 }
 
@@ -541,10 +550,7 @@
 
   &:hover {
     filter: brightness(1.07);
-    box-shadow:
-      0 0 0.85rem var(--cpr-hud-glow-yellow),
-      -0.125rem 0 0.45rem var(--cpr-hud-glitch-cyan),
-      0.125rem 0 0.45rem var(--cpr-hud-glitch-red);
+    box-shadow: inset 0 0 0.65rem var(--cpr-hud-glow-yellow);
   }
 
   &:active {
@@ -552,8 +558,8 @@
   }
 
   &:focus-visible {
-    outline: 0.125rem solid var(--cpr-hud-accent-secondary);
-    outline-offset: 0.0625rem;
+    outline: none;
+    box-shadow: inset 0 0 0 0.125rem var(--cpr-hud-topbar-accent-cyan);
   }
 }
 
@@ -568,7 +574,7 @@
   border: 0.0625rem solid var(--cpr-hud-border-subtle);
   border-radius: 0;
   background-color: var(--cpr-hud-topbar-btn-bg);
-  color: var(--cpr-hud-accent-secondary);
+  color: var(--cpr-hud-topbar-accent-cyan);
   font-size: 0.72rem;
   cursor: pointer;
   transition:
@@ -636,7 +642,7 @@
   padding: 0.05rem 0.32rem;
   background-color: var(--cpr-hud-surface-void);
   border: 0.0625rem solid var(--cpr-hud-border-strong);
-  color: var(--cpr-hud-accent-secondary);
+  color: var(--cpr-hud-topbar-accent-cyan);
   font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
   font-size: 0.56rem;
   font-weight: 700;
@@ -872,8 +878,8 @@
   }
 
   &:focus-visible {
-    outline: 0.125rem solid var(--cpr-hud-accent-secondary);
-    outline-offset: 0.0625rem;
+    outline: none;
+    box-shadow: inset 0 0 0 0.125rem var(--cpr-hud-topbar-accent-cyan);
   }
 }
 
@@ -895,81 +901,6 @@
 .cpr-hud-filtered-out,
 .cpr-hud-section-empty {
   display: none !important;
-}
-
-/* Ripperdoc Cyberware Telemetry Banner */
-.cpr-hud-cyber-banner {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.45rem 0.65rem;
-  background-color: var(--cpr-hud-surface-void);
-  background-image: linear-gradient(
-    90deg,
-    var(--cpr-hud-aura-cyan) 0%,
-    transparent 60%,
-    var(--cpr-hud-aura-red) 100%
-  );
-  border-bottom: 0.0625rem solid var(--cpr-hud-border-strong);
-  border-left: 0.25rem solid var(--cpr-hud-accent-secondary);
-
-  &.is-critical {
-    border-left-color: var(--cpr-hud-accent-danger);
-    box-shadow: inset 0 0 1.4rem var(--cpr-hud-accent-danger-soft);
-  }
-}
-
-.cpr-hud-cyber-metric {
-  display: flex;
-  flex-direction: column;
-  gap: 0.0625rem;
-  padding-right: 0.65rem;
-  border-right: 0.0625rem solid var(--cpr-hud-border-subtle);
-}
-
-.cpr-hud-cyber-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--cpr-hud-topbar-muted);
-
-  i {
-    color: var(--cpr-hud-accent-secondary);
-  }
-}
-
-.cpr-hud-cyber-val {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
-  font-size: 0.92rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--cpr-hud-topbar-text);
-
-  &.is-warn {
-    color: var(--cpr-hud-accent-primary);
-  }
-}
-
-.cpr-hud-cyber-meter-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
-  min-width: 0;
-}
-
-.cpr-hud-cyber-meter-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
 }
 
 /* Weapon Ammo & Armor SP Segmented Neon Micro-Gauges */
