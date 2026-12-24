@@ -14,11 +14,21 @@ import {
 } from "../../src/modules/actor/sheet/blocks/character/character-hud-data.js";
 
 describe("Character HUD telemetry & theme invariants", () => {
-  it("registers nightcity alongside auto, dark, and light themes", () => {
+  it("registers the original themes and all ten additional HUD palettes", () => {
     expect(CPR.themes.nightcity).toBe("CPR.settings.theme.name.nightcity");
     expect(Object.keys(CPR.themes)).toEqual([
       "auto",
       "nightcity",
+      "silverhand",
+      "blackwall",
+      "afterlife",
+      "aldecaldos",
+      "valentinos",
+      "trauma",
+      "arasaka",
+      "militech",
+      "kiroshi",
+      "street",
       "dark",
       "light",
     ]);

@@ -490,10 +490,8 @@ test.describe("Character sheet Cyberware tab", () => {
           el.innerHTML = game.messages.get(id).content;
           return el.querySelector(".item-card-name")?.textContent?.trim();
         }, messageId);
-        // RenderItemCard (src/modules/chat/cpr-chat.js) truncates names longer
-        // than 16 chars to the first 15 plus an ellipsis.
-        const expectedName = name.length > 16 ? `${name.slice(0, 15)}…` : name;
-        expect(cardName).toBe(expectedName);
+        // A shared item keeps the full name, including distinguishing suffixes.
+        expect(cardName).toBe(name);
       });
     } finally {
       await closeDocSheet(page, { collection: "actors", id: actorId });

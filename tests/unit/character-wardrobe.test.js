@@ -9,6 +9,7 @@ import {
   buildHologramWardrobeData,
   buildWardrobeTintFilter,
   canActorEquipWardrobeItem,
+  deleteWardrobeOutfitPreset,
   deriveAutoWardrobeFromActor,
   filterPresetSlotsForActor,
   getActorUnlockedWardrobeIds,
@@ -25,6 +26,7 @@ import {
   normalizeCustomWardrobeTemplate,
   queryWardrobeCatalog,
   resolveGarmentAssetPath,
+  saveWardrobeOutfitPreset,
 } from "../../src/modules/actor/sheet/blocks/character/character-wardrobe-data.js";
 
 describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)", () => {
@@ -68,10 +70,17 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
   });
 
   it("supports fast search & filtering across all 1,600 items and resolves all 14 iconic sets", () => {
-    const samuraiOuter = queryWardrobeCatalog({ slot: "outerTorso", query: "samurai" });
+    const samuraiOuter = queryWardrobeCatalog({
+      slot: "outerTorso",
+      query: "samurai",
+    });
     expect(samuraiOuter.length).toBeGreaterThanOrEqual(1);
-    expect(samuraiOuter.some((it) => it.baseId === "SQ031_Samurai_Jacket")).toBe(true);
-    expect(queryWardrobeCatalog({ query: "samurai" }).length).toBeGreaterThanOrEqual(3);
+    expect(
+      samuraiOuter.some((it) => it.baseId === "SQ031_Samurai_Jacket"),
+    ).toBe(true);
+    expect(
+      queryWardrobeCatalog({ query: "samurai" }).length,
+    ).toBeGreaterThanOrEqual(3);
 
     const david = queryWardrobeCatalog({ query: "David's Jacket" });
     expect(david).toHaveLength(1);
@@ -90,14 +99,20 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
       const slotIds = Object.values(s.slots);
       expect(slotIds.length).toBeGreaterThanOrEqual(1);
       for (const id of slotIds) {
-        expect(getWardrobeItemById(id), `Missing item ${id} in set ${s.id}`).toBeTruthy();
+        expect(
+          getWardrobeItemById(id),
+          `Missing item ${id} in set ${s.id}`,
+        ).toBeTruthy();
       }
     }
   });
 
   it("auto-syncs equipped CPR armor/clothing and respects Wardrobe overrides, custom tints, and Special full-body lock", () => {
     const davidId = queryWardrobeCatalog({ query: "David's Jacket" })[0].id;
-    const traumaId = queryWardrobeCatalog({ slot: "special", query: "Trauma Team" })[0].id;
+    const traumaId = queryWardrobeCatalog({
+      slot: "special",
+      query: "Trauma Team",
+    })[0].id;
 
     const actor = {
       itemTypes: {
@@ -118,13 +133,21 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
             id: "cl-1",
             name: "Nomad Cargo Pants",
             type: "clothing",
-            system: { equipped: "equipped", type: "bottoms", style: "nomadLeathers" },
+            system: {
+              equipped: "equipped",
+              type: "bottoms",
+              style: "nomadLeathers",
+            },
           },
           {
             id: "cl-2",
             name: "Spawned David Jacket",
             type: "clothing",
-            system: { equipped: "equipped", type: "jacket", style: "urbanFlash" },
+            system: {
+              equipped: "equipped",
+              type: "jacket",
+              style: "urbanFlash",
+            },
             flags: {
               "cyberpunk-red-core": {
                 cp2077WardrobeId: davidId,
@@ -157,7 +180,9 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
       syncEquipped: true,
     });
     expect(stripped.layers.map((l) => l.slot)).toEqual(["outerTorso", "head"]);
-    expect(stripped.layers.find((l) => l.slot === "head").color).toBe("#00FFAA");
+    expect(stripped.layers.find((l) => l.slot === "head").color).toBe(
+      "#00FFAA",
+    );
     expect(stripped.baseMannequinImg).toBe(WARDROBE_BASE_MANNEQUINS.male);
 
     // Special full-body suit locks/replaces individual layers cleanly
@@ -170,8 +195,14 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
     expect(specialData.layers[0].archetype).toBe("special-trauma");
 
     // Balaclava / Bandana renders UNDER Face Mask / Glasses / Visor
-    const balaclavaId = queryWardrobeCatalog({ slot: "head", archetype: "head-balaclava" })[0].id;
-    const maskId = queryWardrobeCatalog({ slot: "face", archetype: "face-mask" })[0].id;
+    const balaclavaId = queryWardrobeCatalog({
+      slot: "head",
+      archetype: "head-balaclava",
+    })[0].id;
+    const maskId = queryWardrobeCatalog({
+      slot: "face",
+      archetype: "face-mask",
+    })[0].id;
     const masked = buildHologramWardrobeData(actor, "female", {
       slots: { head: balaclavaId, face: maskId },
       syncEquipped: false,
@@ -190,7 +221,14 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
     expect(hsvToHex(60, 0, 0)).toBe("#000000");
     expect(hsvToHex(0, 0, 1)).toBe("#FFFFFF");
 
-    const samples = ["#FF1744", "#00F0FF", "#FCEE0A", "#7D3FD6", "#5EC4B2", "#232833"];
+    const samples = [
+      "#FF1744",
+      "#00F0FF",
+      "#FCEE0A",
+      "#7D3FD6",
+      "#5EC4B2",
+      "#232833",
+    ];
     for (const hex of samples) {
       const hsv = hexToHsv(hex);
       const roundTripped = hsvToHex(hsv.h, hsv.s, hsv.v);
@@ -207,7 +245,10 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
       expect(preset.secondary).toMatch(hexRe);
       expect(preset.accent).toMatch(hexRe);
       for (const slot of WARDROBE_ALL_SLOTS) {
-        expect(preset.slots[slot], `Missing slot ${slot} in ${preset.id}`).toMatch(hexRe);
+        expect(
+          preset.slots[slot],
+          `Missing slot ${slot} in ${preset.id}`,
+        ).toMatch(hexRe);
       }
     }
 
@@ -230,24 +271,26 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
 
     // Whole-outfit preset paints every worn slot according to preset definition
     const arasaka = presets.find((p) => p.id === "arasaka_obsidian");
-    const styled = applyColorToWardrobeState(
-      { tints: {} },
-      activeBySlot,
-      { presetId: "arasaka_obsidian", scope: "all" },
-    );
+    const styled = applyColorToWardrobeState({ tints: {} }, activeBySlot, {
+      presetId: "arasaka_obsidian",
+      scope: "all",
+    });
     for (const sk of Object.keys(activeBySlot)) {
       expect(styled.tints[sk]).toBe(arasaka.slots[sk]);
     }
 
     // Whole-outfit raw hex applies harmonious monochrome tonal shading across layers
-    const mono = applyColorToWardrobeState(
-      { tints: {} },
-      activeBySlot,
-      { hex: "#E0388E", scope: "all" },
-    );
+    const mono = applyColorToWardrobeState({ tints: {} }, activeBySlot, {
+      hex: "#E0388E",
+      scope: "all",
+    });
     expect(mono.tints.outerTorso).toBe("#E0388E");
-    expect(hexToHsv(mono.tints.legs).v).toBeLessThan(hexToHsv(mono.tints.outerTorso).v);
-    expect(hexToHsv(mono.tints.feet).v).toBeLessThan(hexToHsv(mono.tints.legs).v);
+    expect(hexToHsv(mono.tints.legs).v).toBeLessThan(
+      hexToHsv(mono.tints.outerTorso).v,
+    );
+    expect(hexToHsv(mono.tints.feet).v).toBeLessThan(
+      hexToHsv(mono.tints.legs).v,
+    );
 
     // Memoized tint filter returns stable SVG data-URI filter string
     const f1 = buildWardrobeTintFilter("#00F0FF", 1.05);
@@ -259,7 +302,9 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
   });
 
   it("enforces player ownership vs GM unrestricted access and supports custom wardrobe templates (silhouette & custom PNG)", () => {
-    const davidSet = getWardrobeIconicSets().find((s) => s.id === "set_david_martinez");
+    const davidSet = getWardrobeIconicSets().find(
+      (s) => s.id === "set_david_martinez",
+    );
     const davidJacketId = davidSet.slots.outerTorso;
     const davidPantsId = davidSet.slots.legs;
 
@@ -278,7 +323,9 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
     expect(customPng.isCustom).toBe(true);
     expect(customPng.tintable).toBe(false);
     expect(getWardrobeItemPrice(customPng)).toBe(750);
-    expect(buildEntryTransformCss(customPng)).toBe("translate(2%, -5%) scale(1.100)");
+    expect(buildEntryTransformCss(customPng)).toBe(
+      "translate(2%, -5%) scale(1.100)",
+    );
 
     const playerActor = {
       itemTypes: {
@@ -311,8 +358,12 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
     expect(unlocked.has(customPng.id)).toBe(true);
 
     const lockedBootsId = davidSet.slots.feet;
-    expect(canActorEquipWardrobeItem(davidJacketId, unlocked, false)).toBe(true);
-    expect(canActorEquipWardrobeItem(lockedBootsId, unlocked, false)).toBe(false);
+    expect(canActorEquipWardrobeItem(davidJacketId, unlocked, false)).toBe(
+      true,
+    );
+    expect(canActorEquipWardrobeItem(lockedBootsId, unlocked, false)).toBe(
+      false,
+    );
     expect(canActorEquipWardrobeItem(lockedBootsId, unlocked, true)).toBe(true);
 
     // Iconic Set ownership & preset filtering
@@ -328,7 +379,10 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
       unlocked,
       false,
     );
-    expect(filteredPreset).toEqual({ outerTorso: davidJacketId, head: "__NONE__" });
+    expect(filteredPreset).toEqual({
+      outerTorso: davidJacketId,
+      head: "__NONE__",
+    });
 
     // Only-owned query returns strictly unlocked items + custom templates
     const ownedQuery = queryWardrobeCatalog({
@@ -346,6 +400,55 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
     expect(wdData.layers).toHaveLength(1);
     expect(wdData.layers[0].asset).toBe("modules/my-art/netwatch-coat.webp");
     expect(wdData.layers[0].tintFilter).toBe("none");
-    expect(wdData.layers[0].transformCss).toBe("translate(2%, -5%) scale(1.100)");
+    expect(wdData.layers[0].transformCss).toBe(
+      "translate(2%, -5%) scale(1.100)",
+    );
+  });
+
+  it("saves named outfit presets including active auto-synced slots and tints, and clears preset slots cleanly", () => {
+    const davidId = queryWardrobeCatalog({ query: "David's Jacket" })[0].id;
+    const baseState = {
+      slots: { outerTorso: davidId },
+      tints: { outerTorso: "#EBD418" },
+      syncEquipped: true,
+      presets: [],
+    };
+    const activeBySlot = {
+      outerTorso: { id: davidId },
+      legs: { id: "l_pants_11_old_03" },
+    };
+
+    // Refuses empty outfit
+    expect(
+      saveWardrobeOutfitPreset(
+        { slots: {}, tints: {}, presets: [] },
+        {},
+        0,
+        "Пустой",
+      ),
+    ).toBeNull();
+
+    // Snapshots both explicit and auto-synced worn slots with custom name into slot 3
+    const saved = saveWardrobeOutfitPreset(
+      baseState,
+      activeBySlot,
+      3,
+      "Эджраннер Ви",
+    );
+    expect(saved).toBeTruthy();
+    expect(saved.slotIdx).toBe(3);
+    expect(saved.preset.name).toBe("Эджраннер Ви");
+    expect(saved.preset.slots).toEqual({
+      outerTorso: davidId,
+      legs: "l_pants_11_old_03",
+    });
+    expect(saved.preset.tints).toEqual({ outerTorso: "#EBD418" });
+    expect(saved.state.presets).toHaveLength(6);
+    expect(saved.state.presets[3].name).toBe("Эджраннер Ви");
+
+    // Clearing slot 3 resets only that slot
+    const cleared = deleteWardrobeOutfitPreset(saved.state, 3);
+    expect(cleared.presets[3]).toBeNull();
+    expect(cleared.presets).toHaveLength(6);
   });
 });

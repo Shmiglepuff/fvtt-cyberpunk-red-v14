@@ -163,6 +163,33 @@ describe("CPRSystemUtils.SetTheme", () => {
     });
   });
 
+  it.each([
+    "silverhand",
+    "blackwall",
+    "afterlife",
+    "aldecaldos",
+    "valentinos",
+    "trauma",
+  ])("keeps the %s palette while syncing Foundry to dark", async (theme) => {
+    const themeDocument = makeThemeDocument();
+    vi.stubGlobal("document", themeDocument);
+    const setSetting = mockThemeSettings({
+      theme,
+      themeFoundry: true,
+      uiConfig: { uiScale: 1.1, colorScheme: { applications: "light" } },
+    });
+
+    await SystemUtils.SetTheme();
+
+    expect(themeDocument.documentElement.getAttribute("data-cpr-theme")).toBe(
+      theme,
+    );
+    expect(setSetting).toHaveBeenCalledWith("core", "uiConfig", {
+      uiScale: 1.1,
+      colorScheme: { applications: "dark", interface: "dark" },
+    });
+  });
+
   it("does not rewrite an already-matching Foundry variant", () => {
     const themeDocument = makeThemeDocument();
     vi.stubGlobal("document", themeDocument);

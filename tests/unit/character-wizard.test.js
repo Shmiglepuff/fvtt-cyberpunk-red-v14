@@ -13,6 +13,16 @@ import {
 } from "../../src/modules/apps/wizard/character-wizard-engine.js";
 import { renderWizardShellHtml } from "../../src/modules/apps/wizard/character-wizard-views.js";
 import { applyWizardToActor } from "../../src/modules/apps/wizard/character-wizard-apply.js";
+import {
+  WIZARD_FASHION_WARDROBE_MAP,
+  applySavedClothingPresetToWizardState,
+  buildActorWardrobeUpdateFromWizard,
+  deleteWizardClothingPreset,
+  readSavedWizardClothingPresets,
+  resolveWizardFashionToWardrobe,
+  saveWizardClothingPreset,
+} from "../../src/modules/apps/wizard/character-wizard-presets.js";
+import { getWardrobeItemById } from "../../src/modules/actor/sheet/blocks/character/character-wardrobe-data.js";
 
 function makeFlaggedActor(type, flags = {}) {
   return {
@@ -185,6 +195,41 @@ describe("CPRCharacterWizard rules engine & views", () => {
     expect(md).toContain("43 / 68");
   });
 
+  it("keeps all role and method choices and a single main navigation action", () => {
+    const state = createDefaultWizardState("Скай");
+    switchRole(state, "netrunner");
+    const render = (hasActor) =>
+      renderWizardShellHtml(state, computeDerived(state), {
+        hasActor,
+        isApplying: false,
+      });
+    const setup = render(true);
+    expect(setup.match(/name="cw_role"/g)).toHaveLength(10);
+    expect(setup.match(/name="cw_method"/g)).toHaveLength(3);
+    expect(setup).toContain('value="netrunner" checked');
+    expect(setup).toContain("role-atlas.png");
+    expect(setup.match(/data-action="goto-step"/g)).toHaveLength(8);
+    expect(setup.match(/data-action="next-step"/g)).toHaveLength(1);
+    expect(setup).not.toContain('data-action="apply-actor"');
+    state.step = 7;
+    const final = render(true);
+    expect(final.match(/data-action="apply-actor"/g)).toHaveLength(1);
+    expect(final).toContain("Проверьте перед переносом");
+    expect(render(false)).not.toContain('data-action="apply-actor"');
+  });
+
+  it("switches the edition from the year selector while keeping the role", async () => {
+    const wizard = new CPRCharacterWizard();
+    wizard.render = vi.fn(async () => wizard);
+    switchRole(wizard.wizardState, "tech");
+    for (const value of ["2045", "2077"]) {
+      await wizard._handleChange({ target: { name: "cw_era", value } });
+      expect(wizard.wizardState.era2077).toBe(value === "2077");
+      expect(wizard.wizardState.role).toBe("tech");
+      expect(await wizard._renderHTML()).toContain(`value="${value}" checked`);
+    }
+  });
+
   it("renders all 8 steps across methods with Night City artworks", () => {
     const state = createDefaultWizardState("Ви");
     switchRole(state, "netrunner");
@@ -321,5 +366,190 @@ describe("applyWizardToActor", () => {
     expect(pr.cartWeapons.w77_unity).toBeUndefined();
     expect(pr.cartWeapons.w_ar).toBe(1);
     expect(pr.cartChrome.c77_selfice).toBeUndefined();
+  });
+
+  it("maps every wizard fashion item to real Wardrobe 2077 catalog IDs, saves/loads reusable presets, and writes exact Wardrobe 2077 presets on apply", async () => {
+    // 1. Every mapped Wardrobe ID must resolve in the 1,600-item catalog
+    for (const [fashionId, entry] of Object.entries(
+      WIZARD_FASHION_WARDROBE_MAP,
+    )) {
+      for (const [slotKey, wardId] of Object.entries(entry.slots)) {
+        expect(
+          getWardrobeItemById(wardId),
+          `Invalid Wardrobe ID ${wardId} for ${fashionId}.${slotKey}`,
+        ).toBeTruthy();
+      }
+    }
+
+    // 2. Clean in-memory localStorage mock for deterministic preset persistence
+    const store = new Map();
+    const prevStorage = globalThis.localStorage;
+    globalThis.localStorage = {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k),
+    };
+
+    try {
+      const state = createDefaultWizardState("Ви");
+      state.step = 4;
+      state.ui.gearTab = "fashion";
+      state.cartFashion = { f_nomad_set: 1, f_mirror: 1, f_hat: 1 };
+      state.fashionPreset.name = "Ночной Номад";
+      state.fashionPreset.wardrobeSlotIdx = 2;
+      state.fashionPreset.bodyGender = "male";
+      state.fashionPreset.paletteId = "edgerunners_yellow";
+
+      // View renders preset studio & hologram layers after choosing clothing
+      const htmlBeforeSave = renderWizardShellHtml(
+        state,
+        computeDerived(state),
+        {
+          hasActor: true,
+          isApplying: false,
+          savedClothingPresets: [],
+        },
+      );
+      expect(htmlBeforeSave).toContain("Сохранить именно этот пресет одежды");
+      expect(htmlBeforeSave).toContain("Ночной Номад");
+      expect(htmlBeforeSave).toContain('data-action="save-fashion-preset"');
+
+      // Save preset to library (and updating same-name preset deduplicates cleanly)
+      const { preset, presets } = await saveWizardClothingPreset(state);
+      expect(preset).toBeTruthy();
+      expect(preset.name).toBe("Ночной Номад");
+      expect(preset.wardrobeSlotIdx).toBe(2);
+      expect(preset.bodyGender).toBe("male");
+      expect(preset.paletteId).toBe("edgerunners_yellow");
+      expect(presets).toHaveLength(1);
+      expect(state.fashionPreset.savedPresetId).toBe(preset.id);
+
+      const secondSave = await saveWizardClothingPreset(state, "ночной номад");
+      expect(secondSave.presets).toHaveLength(1);
+      expect(readSavedWizardClothingPresets()).toHaveLength(1);
+
+      // Load saved preset into a brand-new character wizard state
+      const freshState = createDefaultWizardState("Джек");
+      expect(applySavedClothingPresetToWizardState(freshState, preset)).toBe(
+        true,
+      );
+      expect(freshState.cartFashion).toEqual({
+        f_nomad_set: 1,
+        f_mirror: 1,
+        f_hat: 1,
+      });
+      expect(freshState.fashionPreset.wardrobeSlotIdx).toBe(2);
+      expect(freshState.fashionPreset.bodyGender).toBe("male");
+      expect(freshState.fashionPreset.paletteId).toBe("edgerunners_yellow");
+
+      // Resolved Wardrobe outfit has head (nomad hat), face (glasses), outer/inner/legs/feet + tints
+      const resolved = resolveWizardFashionToWardrobe(freshState);
+      expect(resolved.slots.head).toBe("h_hat_02_basic_01");
+      expect(resolved.slots.face).toBe("f_corporate_01_set_glasses");
+      expect(resolved.slots.outerTorso).toBe("o_jacket_01_basic_02");
+      expect(resolved.tints.outerTorso).toBe("#EBD418");
+      expect(resolved.preview.layers.length).toBeGreaterThanOrEqual(5);
+
+      // Apply to actor writes atomic ==wardrobe2077 flag with named preset & unlocked IDs
+      const actorUpdates = [];
+      const createdClothing = [];
+      const mockActor = {
+        id: "actor-wardrobe-1",
+        name: "Новый",
+        type: "character",
+        system: { stats: { body: { value: 6 } } },
+        flags: {
+          "cyberpunk-red-core": {
+            wardrobe2077: {
+              presets: [
+                {
+                  name: "Старый образ",
+                  slots: { head: "h_cap_01_old_03" },
+                  tints: {},
+                },
+              ],
+              unlockedIds: ["h_cap_01_old_03"],
+            },
+          },
+        },
+        itemTypes: { role: [], skill: [], cyberware: [], armor: [] },
+        update: vi.fn(async (upd) => actorUpdates.push(upd)),
+        updateEmbeddedDocuments: vi.fn(async () => {}),
+        deleteEmbeddedDocuments: vi.fn(async () => {}),
+        installItems: vi.fn(async () => {}),
+        updateTrackedArmor: vi.fn(async () => {}),
+        createEmbeddedDocuments: vi.fn(async (_t, docs) => {
+          for (const d of docs) {
+            if (d.type === "clothing") createdClothing.push(d);
+          }
+          return docs.map((d, i) => ({
+            id: `it-${i}`,
+            name: d.name,
+            type: d.type,
+            system: { ...d.system },
+            availableInstallSlots: () => 0,
+          }));
+        }),
+      };
+
+      const summary = await applyWizardToActor(mockActor, freshState);
+      expect(summary.fashionPresetName).toBe("Ночной Номад");
+      expect(summary.fashionPresetSlot).toBe(2);
+
+      const lastUpdate = actorUpdates[actorUpdates.length - 1];
+      const wb = lastUpdate["flags.cyberpunk-red-core.==wardrobe2077"];
+      expect(wb).toBeTruthy();
+      expect(lastUpdate["flags.cyberpunk-red-core.ripperdocBodyVariant"]).toBe(
+        "male",
+      );
+      expect(wb.presets[0].name).toBe("Старый образ");
+      expect(wb.presets[2].name).toBe("Ночной Номад");
+      expect(wb.presets[2].slots.outerTorso).toBe("o_jacket_01_basic_02");
+      expect(wb.presets[2].tints.outerTorso).toBe("#EBD418");
+      expect(wb.unlockedIds).toContain("o_jacket_01_basic_02");
+      expect(wb.unlockedIds).toContain("h_cap_01_old_03");
+      expect(
+        createdClothing.some((c) => c.system.style === "nomadLeathers"),
+      ).toBe(true);
+
+      // Disabling saveToWardrobe skips Wardrobe flag generation cleanly
+      freshState.fashionPreset.saveToWardrobe = false;
+      expect(
+        buildActorWardrobeUpdateFromWizard(mockActor, freshState),
+      ).toBeNull();
+
+      // IME-safe Enter handling on preset input
+      const wizard = new CPRCharacterWizard({
+        actor: makeFlaggedActor("character", {}),
+      });
+      wizard.wizardState.cartFashion = { f_gen_set: 1 };
+      wizard.wizardState.fashionPreset.name = "IME Тест";
+      wizard.render = vi.fn(async () => wizard);
+      const saveSpy = vi.spyOn(wizard, "_saveCurrentFashionPreset");
+      await wizard._handleKeydown({
+        target: { id: "cw-fashion-preset-name" },
+        key: "Enter",
+        isComposing: true,
+        keyCode: 229,
+        preventDefault() {},
+      });
+      expect(saveSpy).not.toHaveBeenCalled();
+      await wizard._handleKeydown({
+        target: { id: "cw-fashion-preset-name" },
+        key: "Enter",
+        isComposing: false,
+        keyCode: 13,
+        preventDefault() {},
+      });
+      expect(saveSpy).toHaveBeenCalledTimes(1);
+
+      // Delete saved preset removes it from storage
+      await deleteWizardClothingPreset(preset.id, state);
+      expect(
+        readSavedWizardClothingPresets().some((p) => p.id === preset.id),
+      ).toBe(false);
+    } finally {
+      globalThis.localStorage = prevStorage;
+    }
   });
 });
