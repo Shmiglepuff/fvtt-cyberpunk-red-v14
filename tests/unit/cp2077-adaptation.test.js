@@ -260,14 +260,32 @@ describe("Cyberpunk 2077 (CEMK) Ruleset Adaptation", () => {
     expect(internalZone.tiles).toHaveLength(1);
     expect(internalZone.tiles[0].canUninstall).toBe(true);
 
-    // 2. Wardrobe save uses atomic `==wardrobe2077` replace so deleted slots/tints stay deleted
+    // 2. Atomic replacement clears slots/tints without rewriting a player's ownership.
     const mockWardrobeActor = { update: vi.fn(async () => {}) };
-    await saveActorWardrobeState(mockWardrobeActor, {
+    const outfit = {
       slots: {},
       tints: {},
       syncEquipped: true,
       presets: [],
-    });
+    };
+    vi.stubGlobal("game", { ...game, user: { isGM: false } });
+    try {
+      await saveActorWardrobeState(mockWardrobeActor, {
+        ...outfit,
+        unlockedIds: ["unowned"],
+      });
+      expect(mockWardrobeActor.update).toHaveBeenCalledWith({
+        "flags.cyberpunk-red-core.wardrobe2077.==slots": {},
+        "flags.cyberpunk-red-core.wardrobe2077.==tints": {},
+        "flags.cyberpunk-red-core.wardrobe2077.==itemTints": {},
+        "flags.cyberpunk-red-core.wardrobe2077.syncEquipped": true,
+        "flags.cyberpunk-red-core.wardrobe2077.presets": [],
+      });
+      game.user.isGM = true;
+      await saveActorWardrobeState(mockWardrobeActor, outfit);
+    } finally {
+      vi.unstubAllGlobals();
+    }
     expect(mockWardrobeActor.update).toHaveBeenCalledWith(
       expect.objectContaining({
         "flags.cyberpunk-red-core.==wardrobe2077": expect.objectContaining({

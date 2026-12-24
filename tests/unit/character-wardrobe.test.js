@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { addItemToCart } from "../../src/modules/apps/browser/cart/cart-state.js";
+import { prepareCartCopies } from "../../src/modules/apps/browser/cart/cart-validation.js";
+import Rules from "../../src/modules/utils/cpr-rules.js";
 import {
   WARDROBE_ALL_SLOTS,
   WARDROBE_BASE_MANNEQUINS,
@@ -15,6 +18,8 @@ import {
   getActorUnlockedWardrobeIds,
   getAllWardrobeItems,
   getIconicSetOwnership,
+  getOwnedWardrobeCollection,
+  readSheetWardrobeState,
   getWardrobeArchetypeCounts,
   getWardrobeColorPresets,
   getWardrobeIconicSets,
@@ -301,6 +306,118 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
     expect(f1).not.toBe(f3);
   });
 
+  it("keeps the color of each jacket across outfit changes, preset snapshots and resets", () => {
+    const [a, b] = getAllWardrobeItems().filter((i) => i.slot === "outerTorso");
+    const slot = a.slot;
+    const active = { [slot]: a };
+    const start = {
+      slots: { [slot]: a.id },
+      tints: {},
+      unlockedIds: [a.id, b.id],
+    };
+    const paint = (state, turn) =>
+      applyColorToWardrobeState(state, active, turn);
+    const one = paint(start, { item: a, hex: "#123a45" });
+    const two = paint(one, { item: b, hex: "#FE619C" });
+    expect(two.slots).toEqual(start.slots);
+    expect(two.tints).toEqual({ [slot]: "#123A45" });
+    expect(two.itemTints).toEqual({ [a.id]: "#123A45", [b.id]: "#FE619C" });
+    const wear = (state, id) =>
+      buildHologramWardrobeData(null, "female", {
+        ...state,
+        tints: {},
+        slots: { [slot]: id },
+      }).activeBySlot[slot];
+    expect(wear(two, a.id).color).toBe("#123A45");
+    expect(wear(two, b.id).color).toBe("#FE619C");
+    const saved = saveWardrobeOutfitPreset({ ...two, tints: {} }, active, 0);
+    expect(saved.preset.tints[slot]).toBe("#123A45");
+    const reset = paint(two, { item: b, reset: true });
+    expect(wear(reset, b.id).color).toBe(b.color);
+    expect(wear(reset, a.id).color).toBe("#123A45");
+    expect(paint(reset, { item: a, reset: true }).tints).toEqual({});
+    expect(paint(reset, { item: b, hex: "invalid" })).toBe(reset);
+    expect(start.tints).toEqual({});
+  });
+
+  it("never moves a linked item's color to a different equipped piece or paints empty slots", () => {
+    const coat = { id: "coat", source: "equipped", slot: "outerTorso" };
+    const colored = applyColorToWardrobeState(
+      { tints: {} },
+      { outerTorso: coat },
+      { item: coat, hex: "#C0FFEE" },
+    );
+    expect(colored.itemTints.coat).toBe("#C0FFEE");
+    expect(colored.tints).toEqual({});
+    expect(
+      applyColorToWardrobeState({ tints: {} }, {}, { hex: "#123456" }).tints,
+    ).toEqual({});
+  });
+
+  it("blocks clothing in new and saved carts without dropping unrelated gear", async () => {
+    const clothing = { uuid: "Item.coat", type: "clothing" };
+    const gear = { uuid: "Item.bag", type: "gear" };
+    const browser = { _results: [clothing, gear], cart: [], render: vi.fn() };
+    const add = (entry) =>
+      addItemToCart(browser, { closest: () => ({ dataset: entry }) });
+    add(clothing);
+    expect(browser.cart).toHaveLength(0);
+    add(gear);
+    expect(browser.cart[0].uuid).toBe(gear.uuid);
+    browser.cart.push({ uuid: clothing.uuid, quantity: 1 });
+    add(clothing);
+    expect(browser.cart[1].quantity).toBe(1);
+    const warn = vi.spyOn(Rules, "lawyer").mockImplementation(() => {});
+    vi.stubGlobal("game", { ...game, user: { isGM: false } });
+    vi.stubGlobal("foundry", {
+      ...foundry,
+      utils: {
+        ...foundry.utils,
+        fromUuid: async (uuid) => {
+          const entry = browser._results.find((r) => r.uuid === uuid);
+          return { ...entry, toObject: () => entry };
+        },
+      },
+    });
+    try {
+      const result = await prepareCartCopies({ items: [] }, browser.cart);
+      expect(result.allCopies).toEqual([gear]);
+      expect(result.lineMeta).toHaveLength(1);
+      expect(warn).toHaveBeenCalledWith(
+        false,
+        "CPR.characterSheet.wardrobe.mapOnly",
+      );
+    } finally {
+      warn.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("shows only owned items, silhouettes and complete sets in a player's wardrobe", () => {
+    const set = getWardrobeIconicSets().find(
+      (s) => s.id === "set_david_martinez",
+    );
+    const state = { unlockedIds: [], customTemplates: [] };
+    const actor = { flags: { "cyberpunk-red-core": { wardrobe2077: state } } };
+    const empty = getOwnedWardrobeCollection(actor);
+    expect(empty.sets).toEqual([]);
+    expect(Object.values(empty.counts).every((n) => n === 0)).toBe(true);
+    const jacket = getWardrobeItemById(set.slots.outerTorso);
+    state.unlockedIds.push(jacket.id);
+    state.slots = { outerTorso: jacket.id, feet: set.slots.feet };
+    expect(readSheetWardrobeState(actor).slots).toEqual({
+      outerTorso: jacket.id,
+    });
+    expect(readSheetWardrobeState(actor, true).slots).toEqual(state.slots);
+    const partial = getOwnedWardrobeCollection(actor);
+    expect(partial.counts.outerTorso).toBe(1);
+    expect(partial.archetypes.outerTorso).toEqual({ [jacket.archetype]: 1 });
+    expect(partial.sets).not.toContain(set);
+    state.unlockedIds = Object.values(set.slots);
+    expect(getOwnedWardrobeCollection(actor).sets).toContain(set);
+    expect(getAllWardrobeItems()).toHaveLength(1600);
+  });
+
   it("enforces player ownership vs GM unrestricted access and supports custom wardrobe templates (silhouette & custom PNG)", () => {
     const davidSet = getWardrobeIconicSets().find(
       (s) => s.id === "set_david_martinez",
@@ -352,6 +469,12 @@ describe("character-wardrobe-data (Cyberpunk 2077 1,600-item Hologram Wardrobe)"
       },
     };
 
+    const owned = getOwnedWardrobeCollection(playerActor);
+    expect(owned.counts.outerTorso).toBe(2);
+    expect(owned.counts.legs).toBe(1);
+    expect(owned.customTemplates.map((entry) => entry.id)).toEqual([
+      customPng.id,
+    ]);
     const unlocked = getActorUnlockedWardrobeIds(playerActor);
     expect(unlocked.has(davidJacketId)).toBe(true);
     expect(unlocked.has(davidPantsId)).toBe(true);
