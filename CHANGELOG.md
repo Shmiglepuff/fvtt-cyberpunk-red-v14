@@ -2,6 +2,21 @@
 
 # Changelog
 
+## Version 0.102.1
+
+### New Features
+
+- Save individual clothing colors in the wardrobe, including unworn items.
+
+### Changes
+
+- Show owned items and complete sets to players. Buy clothes in Night City 3D boutiques with map version 4.17.1 or later.
+
+### Bug Fixes
+
+- Save the final color on quick wheel and brightness changes.
+- Preserve purchases and GM grants when saving an outfit.
+
 ## Version 0.99.0
 
 ### Wave 5 Full-Stack Modular Block Architecture (JS + CSS)

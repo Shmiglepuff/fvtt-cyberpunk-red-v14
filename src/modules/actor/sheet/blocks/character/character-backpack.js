@@ -123,8 +123,8 @@ export function bindBackpack(sheet, root, state, catalog) {
     state.query = search.value;
     show();
   };
-  pack.querySelector("[data-catalog]").onclick = () =>
-    catalog(sheet, state.type);
+  const catalogBtn = pack.querySelector("[data-catalog]");
+  if (catalogBtn) catalogBtn.onclick = () => catalog(sheet, state.type);
   scroller.onscroll = () => {
     if (scroller.clientHeight) state.scroll = scroller.scrollTop;
   };

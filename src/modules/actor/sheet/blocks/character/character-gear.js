@@ -52,6 +52,7 @@ export async function setInventoryHeroMode(sheet, mode) {
  * @param {string} [itemType]
  */
 export function openGearCatalog(sheet, itemType = "") {
+  if (itemType === "clothing" && !game.user.isGM) return;
   const browser = new CPRDocumentBrowser({ mode: "item" });
   if (itemType && CPR.inventoryCategories?.[itemType]) {
     browser.filterState.types[itemType] = "only";
@@ -137,7 +138,9 @@ export async function openGearSlotPicker(sheet, slotKey, replaceItemId = "") {
       it.system?.equipped !== "equipped" && itemMatchesGearSlot(it, slotKey),
   );
 
+  const mapOnly = !game.user.isGM && def.browserType === "clothing";
   const canCreate =
+    !mapOnly &&
     sheet.isEditable &&
     (game.user.isGM ||
       Boolean(game.settings.get(game.system.id, "playersCreateInventory")));
@@ -187,7 +190,11 @@ export async function openGearSlotPicker(sheet, slotKey, replaceItemId = "") {
     listHtml = `<div class="cpr-ripper-picker-list">${rows}</div>`;
   } else {
     listHtml = `<p class="cpr-ripper-picker-empty">${escapeHtml(
-      SystemUtils.Localize("CPR.characterSheet.inventory.noMatchingInBag"),
+      SystemUtils.Localize(
+        mapOnly
+          ? "CPR.characterSheet.wardrobe.emptyOwnedHint"
+          : "CPR.characterSheet.inventory.noMatchingInBag",
+      ),
     )}</p>`;
   }
 
@@ -199,13 +206,17 @@ export async function openGearSlotPicker(sheet, slotKey, replaceItemId = "") {
       ${listHtml}
     </div>`;
 
-  const buttons = [
-    {
-      action: "browser",
-      icon: "fa-solid fa-store",
-      label: SystemUtils.Localize("CPR.characterSheet.inventory.openCatalog"),
-    },
-  ];
+  const buttons = mapOnly
+    ? []
+    : [
+        {
+          action: "browser",
+          icon: "fa-solid fa-store",
+          label: SystemUtils.Localize(
+            "CPR.characterSheet.inventory.openCatalog",
+          ),
+        },
+      ];
   if (canCreate) {
     buttons.push({
       action: "create",

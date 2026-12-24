@@ -21,6 +21,10 @@ export async function prepareCartCopies(character, cartSnapshot) {
 
   for (const { line, doc } of resolvedDocs) {
     if (!doc) continue;
+    if (doc.type === "clothing" && !game.user.isGM) {
+      Rules.lawyer(false, "CPR.characterSheet.wardrobe.mapOnly");
+      continue;
+    }
     if (doc.system?.core) {
       Rules.lawyer(false, "CPR.messages.dontAddCoreItems");
       continue;

@@ -1,5 +1,6 @@
 {{!-- Item purchase or take. Zero-count stacks may only exist as references for installed items. --}}
 {{#unless (cprCompare item.system.amount "<=" 0)}}
+  {{#if (cprCompare (cprCompare isGM "||" actor.flags.cyberpunk-red-core.items-free) "||" (cprCompare item.type "!==" "clothing"))}}
   {{#if (cprCompare item.system.amount ">" "1") }}
     <a class="item-action" data-action-type="purchaseFraction">
       {{#if actor.flags.cyberpunk-red-core.items-free }}
@@ -20,6 +21,9 @@
          data-tooltip="{{localize "CPR.containerSheet.action.purchaseItemAll"}}"></i>
     {{/if}}
   </a>
+  {{else}}
+    <i class="fas fa-map-location-dot" data-tooltip="{{localize "CPR.characterSheet.wardrobe.mapOnly"}}"></i>
+  {{/if}}
 {{/unless}}
 {{!-- Item deletion --}}
 {{#if (cprCompare isGM "||" actor.flags.cyberpunk-red-core.players-delete) }}

@@ -390,60 +390,64 @@ export function hexToHsv(hex) {
   return { h, s, v: max };
 }
 
-/**
- * Apply a single unified color OR a curated monochrome/style color preset across
- * either a single slot or all currently worn slots of an outfit.
- *
- * @param {object} state
- * @param {Record<string, object>} activeBySlot
- * @param {{presetId?: string, hex?: string, scope?: "slot"|"all", targetSlot?: string}} opts
- * @returns {object}
- */
+/** Store colors by wardrobe ID. Slot overrides keep existing outfits and presets compatible. */
 export function applyColorToWardrobeState(
   state,
   activeBySlot,
-  { presetId = "", hex = "", scope = "all", targetSlot = "outerTorso" } = {},
+  {
+    presetId = "",
+    hex = "",
+    scope = "all",
+    targetSlot = "outerTorso",
+    item = null,
+    reset = false,
+  } = {},
 ) {
-  const nextTints = { ...(state.tints ?? {}) };
-  const preset = presetId
-    ? WARDROBE_COLOR_PRESETS.find((p) => p.id === presetId)
-    : null;
-  const wornSlots = Object.keys(activeBySlot ?? {});
-
-  if (scope === "slot") {
-    const sk = targetSlot || wornSlots[0] || "outerTorso";
-    const chosen = preset ? preset.slots[sk] || preset.primary : hex;
-    if (chosen) nextTints[sk] = chosen;
-    return { ...state, tints: nextTints };
+  const preset = WARDROBE_COLOR_PRESETS.find((p) => p.id === presetId);
+  if (!reset && !preset && !/^#[0-9a-f]{6}$/i.test(hex)) return state;
+  const tints = { ...state.tints };
+  const itemTints = { ...state.itemTints };
+  const slots = item
+    ? [item.slot]
+    : scope === "slot"
+      ? [targetSlot]
+      : Object.keys(activeBySlot ?? {});
+  const base =
+    !item && scope === "all" && slots.length > 1 && !preset && !reset
+      ? hexToHsv(hex)
+      : null;
+  const scale = {
+    head: 0.96,
+    face: 1.06,
+    innerTorso: 0.84,
+    legs: 0.78,
+    feet: 0.68,
+  };
+  for (const slot of slots) {
+    const worn = activeBySlot?.[slot];
+    const garment = item ?? worn;
+    if (
+      !garment?.id ||
+      !WARDROBE_ALL_SLOTS.includes(slot) ||
+      (garment.tintable === false && !reset)
+    )
+      continue;
+    const value = preset
+      ? preset.slots[slot] || preset.primary
+      : base
+        ? hsvToHex(
+            base.h,
+            base.s,
+            Math.max(0.12, Math.min(1, base.v * (scale[slot] ?? 1))),
+          )
+        : hex.toUpperCase();
+    if (reset) delete itemTints[garment.id];
+    else itemTints[garment.id] = value;
+    if (worn?.id !== garment.id) continue;
+    if (reset || worn.source === "equipped") delete tints[slot];
+    else tints[slot] = value;
   }
-
-  // Apply across all worn slots (or all 7 slots if applying a theme before picking clothes)
-  const slotsToPaint = wornSlots.length > 0 ? wornSlots : WARDROBE_ALL_SLOTS;
-  if (preset) {
-    for (const sk of slotsToPaint) {
-      nextTints[sk] = preset.slots[sk] || preset.primary;
-    }
-    return { ...state, tints: nextTints };
-  }
-
-  if (hex) {
-    // Harmonious monochrome shading: slightly vary value across layers so clothes keep natural depth!
-    const base = hexToHsv(hex);
-    const valScale = {
-      head: 0.96,
-      face: 1.06,
-      outerTorso: 1.0,
-      innerTorso: 0.84,
-      legs: 0.78,
-      feet: 0.68,
-      special: 1.0,
-    };
-    for (const sk of slotsToPaint) {
-      const vAdj = Math.max(0.12, Math.min(1, base.v * (valScale[sk] ?? 1)));
-      nextTints[sk] = hsvToHex(base.h, base.s, vAdj);
-    }
-  }
-  return { ...state, tints: nextTints };
+  return { ...state, tints, itemTints };
 }
 
 const TINT_FILTER_CACHE = new Map();
@@ -1012,10 +1016,15 @@ export function saveWardrobeOutfitPreset(
     existingName ||
     `${fallbackPrefix} ${safeIdx + 1}`;
 
+  const tints = { ...state.tints };
+  for (const [slot, entry] of Object.entries(active)) {
+    const color = state.itemTints?.[entry?.id];
+    if (color && !tints[slot]) tints[slot] = color;
+  }
   const preset = {
     name: finalName,
     slots: snapshotSlots,
-    tints: { ...(state?.tints ?? {}) },
+    tints,
   };
   presets[safeIdx] = preset;
 
@@ -1367,7 +1376,7 @@ export function deriveAutoWardrobeFromActor(actor, customTemplates = []) {
  *
  * @param {object} actor
  * @param {object} [overrideState]
- * @returns {{slots: Record<string, string>, tints: Record<string, string>, syncEquipped: boolean, presets: Array<object>}}
+ * @returns {{slots: Record<string, string>, tints: Record<string, string>, itemTints: Record<string, string>, syncEquipped: boolean, presets: Array<object>}}
  */
 export function readActorWardrobeState(actor, overrideState = null) {
   const raw =
@@ -1377,7 +1386,30 @@ export function readActorWardrobeState(actor, overrideState = null) {
       : actor?.flags?.["cyberpunk-red-core"]?.wardrobe2077) ??
     {};
 
+  const itemTints = Object.fromEntries(
+    Object.entries(raw.itemTints ?? {}).filter(
+      ([id, color]) =>
+        id &&
+        !Object.hasOwn(Object.prototype, id) &&
+        typeof color === "string" &&
+        /^#[0-9a-f]{6}$/i.test(color),
+    ),
+  );
+  // Preserve the currently worn colors of pre-existing wardrobes when changing outfits.
+  if (!raw.itemTints) {
+    for (const [slot, id] of Object.entries(raw.slots ?? {})) {
+      const color = raw.tints?.[slot];
+      if (
+        id &&
+        id !== "__NONE__" &&
+        !Object.hasOwn(Object.prototype, id) &&
+        /^#[0-9a-f]{6}$/i.test(color)
+      )
+        itemTints[id] = color;
+    }
+  }
   return {
+    itemTints,
     slots: { ...(raw.slots ?? {}) },
     tints: { ...(raw.tints ?? {}) },
     syncEquipped: raw.syncEquipped !== false,
@@ -1433,7 +1465,7 @@ export function buildHologramWardrobeData(
     if (manualId) {
       const catItem = resolveWardrobeEntryById(manualId, customTemplates);
       if (catItem) {
-        const customTint = state.tints[slot];
+        const customTint = state.tints[slot] || state.itemTints[manualId];
         activeBySlot[slot] = {
           ...catItem,
           color: customTint || catItem.color,
@@ -1444,7 +1476,8 @@ export function buildHologramWardrobeData(
       }
     }
     if (autoSlots[slot]) {
-      const customTint = state.tints[slot];
+      const customTint =
+        state.tints[slot] || state.itemTints[autoSlots[slot].id];
       activeBySlot[slot] = {
         ...autoSlots[slot],
         color: customTint || autoSlots[slot].color,
@@ -1503,9 +1536,52 @@ export function buildHologramWardrobeData(
     hasSpecialOverride: Boolean(special),
     syncEquipped: state.syncEquipped,
     presets: state.presets,
+    itemTints: state.itemTints,
     unlockedIds: Array.from(getActorUnlockedWardrobeIds(actor, state)),
     customTemplates,
     catalogTotal: CP2077_RAW_ITEMS.length + customTemplates.length,
     slotCounts: getWardrobeSlotCounts(),
   };
+}
+
+/** Keep revoked pieces out of the sheet without restricting boutique or wizard previews. */
+export function readSheetWardrobeState(actor, isGM = false) {
+  const state = readActorWardrobeState(actor);
+  if (!isGM)
+    state.slots = filterPresetSlotsForActor(
+      state.slots,
+      getActorUnlockedWardrobeIds(actor, state),
+    );
+  return state;
+}
+
+/** Restrict every part of the player wardrobe, including filters and set previews, to owned items.
+ * The map and character creator can still use the full catalog for previews.
+ */
+export function getOwnedWardrobeCollection(actor, state = null) {
+  const unlocked = getActorUnlockedWardrobeIds(actor, state);
+  const customTemplates = getAllCustomWardrobeTemplates(actor, state).filter(
+    (entry) => unlocked.has(entry.id),
+  );
+  const counts = Object.fromEntries(
+    WARDROBE_ALL_SLOTS.map((slot) => [slot, 0]),
+  );
+  const archetypes = Object.fromEntries(
+    WARDROBE_ALL_SLOTS.map((slot) => [slot, {}]),
+  );
+  const items = queryWardrobeCatalog({
+    customTemplates,
+    onlyOwned: true,
+    unlockedIds: unlocked,
+    limit: Infinity,
+  });
+  for (const { slot, archetype } of items) {
+    counts[slot] += 1;
+    const group = archetypes[slot];
+    group[archetype] = (group[archetype] ?? 0) + 1;
+  }
+  const sets = getWardrobeIconicSets().filter(
+    (set) => getIconicSetOwnership(set, unlocked).unlocked,
+  );
+  return { unlocked, customTemplates, counts, archetypes, sets };
 }

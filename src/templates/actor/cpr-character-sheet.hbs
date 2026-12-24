@@ -137,11 +137,15 @@
           <div class="cp-selection"></div>
           <div class="cp-choices"></div>
           <div class="cp-tints"></div>
-          <button type="button" class="cp-more" data-library="slot"><i class="fa-solid fa-shirt"></i> {{localize "CPR.characterSheet.wardrobe.title"}}</button>
+          <button type="button" class="cp-more" data-library="{{#if isGM}}slot{{else}}all{{/if}}"><i class="fa-solid fa-shirt"></i> {{localize "CPR.characterSheet.wardrobe.title"}}</button>
           <div class="cp-tools">
-            <button type="button" data-library="sets">{{localize "CPR.characterSheet.wardrobe.tabSets"}}</button>
-            <button type="button" data-library="color">{{localize "CPR.characterSheet.wardrobe.tabColor"}}</button>
-            <button type="button" data-library="templates">{{localize "CPR.characterSheet.wardrobe.tabTemplates"}}</button>
+            {{#if showWardrobeSets}}
+              <button type="button" data-library="sets">{{localize "CPR.characterSheet.wardrobe.tabSets"}}</button>
+            {{/if}}
+            <button type="button" data-library="color"><i class="fa-solid fa-palette"></i> {{localize "CPR.characterSheet.wardrobe.recolorClothes"}}</button>
+            {{#if isGM}}
+              <button type="button" data-library="templates">{{localize "CPR.characterSheet.wardrobe.tabTemplates"}}</button>
+            {{/if}}
           </div>
           <div class="cp-pockets"></div>
         </div>
@@ -289,7 +293,9 @@
         <header class="cp-pack-heading">
           <h2><i class="fa-solid fa-briefcase"></i> {{localize "CPR.characterSheet.inventory.backpackBtn"}}</h2>
           <span>{{localize "CPR.characterSheet.hud.inventoryValue"}} <b>{{cprNumberFormat hudData.inventory.totalValue}} €$</b></span>
-          <button type="button" data-catalog><i class="fa-solid fa-store"></i> {{localize "CPR.characterSheet.inventory.openCatalog"}}</button>
+          {{#if isGM}}
+            <button type="button" data-catalog><i class="fa-solid fa-store"></i> {{localize "CPR.characterSheet.inventory.openCatalog"}}</button>
+          {{/if}}
           <button type="button" data-pack-close aria-label="{{localize "CPR.dialog.common.close"}}" data-tooltip="{{localize "CPR.dialog.common.close"}}"><i class="fa-solid fa-xmark"></i></button>
         </header>
         <div class="cp-pack-types">

@@ -10,10 +10,7 @@ import { getItemQuantity, getUnitMarketCost } from "./container-pricing.js";
  */
 
 export async function purchaseContainerItem(sheet, item, all) {
-  if (
-    SystemUtils.hasMixin(item.type, "stackable") &&
-    item.system.amount < 1
-  ) {
+  if (SystemUtils.hasMixin(item.type, "stackable") && item.system.amount < 1) {
     return;
   }
 
@@ -80,8 +77,18 @@ export async function purchaseContainerItem(sheet, item, all) {
   }
 
   const itemsFree = Boolean(
-    foundry.utils.getProperty(sheet.actor, `flags.${game.system.id}.items-free`),
+    foundry.utils.getProperty(
+      sheet.actor,
+      `flags.${game.system.id}.items-free`,
+    ),
   );
+  if (!itemsFree && !game.user.isGM && item.type === "clothing") {
+    SystemUtils.DisplayMessage(
+      "warn",
+      SystemUtils.Localize("CPR.characterSheet.wardrobe.mapOnly"),
+    );
+    return;
+  }
   if (!itemsFree && tradePartnerActor.system.wealth.value < cost) {
     SystemUtils.DisplayMessage(
       "warn",
@@ -172,8 +179,7 @@ export async function purchaseContainerItem(sheet, item, all) {
         deleteInstalled: true,
       });
     } else {
-      const keepAmount =
-        item.system.amount - transferredItemData.system.amount;
+      const keepAmount = item.system.amount - transferredItemData.system.amount;
       await sheet.actor.updateEmbeddedDocuments("Item", [
         { _id: item.id, "system.amount": keepAmount },
       ]);

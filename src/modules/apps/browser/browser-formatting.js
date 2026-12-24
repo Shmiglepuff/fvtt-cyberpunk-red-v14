@@ -98,6 +98,7 @@ export function toResultRow(entry) {
     priceCategoryLabel: entry.priceCategory
       ? (CPR.itemPriceCategory[entry.priceCategory] ?? "")
       : "",
-    canBuy: shop && isItem && typeof market === "number",
+    canBuy:
+      shop && isItem && entry.type !== "clothing" && typeof market === "number",
   };
 }

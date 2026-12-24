@@ -56,6 +56,9 @@ import {
   attachHologramZoomPan,
   buildHologramWardrobeData,
   openWardrobe2077Modal,
+  readSheetWardrobeState,
+  getWardrobeIconicSets,
+  getIconicSetOwnership,
   saveActorWardrobeState,
   patchWardrobeDollInPlace,
 } from "./blocks/character/character-wardrobe.js";
@@ -154,9 +157,16 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       manifestCollapsed: this.#ripperManifestCollapsed,
     });
     const gearLoadoutData = buildGearLoadoutData(this.actor, {
+      wardrobe: readSheetWardrobeState(this.actor, game.user.isGM),
       heroMode: this.#gearHeroOverride,
       bodyVariant: this.#ripperBodyOverride,
     });
+    const ownedClothes = new Set(gearLoadoutData.wardrobe.unlockedIds);
+    const showWardrobeSets =
+      game.user.isGM ||
+      getWardrobeIconicSets().some(
+        (set) => getIconicSetOwnership(set, ownedClothes).unlocked,
+      );
     const eraMode = getWorldEraMode();
     const neuroport = computeNeuroportProfile(this.actor);
     const cp2077 = {
@@ -177,6 +187,7 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
     };
     return {
       ...actorSheetData,
+      showWardrobeSets,
       canCreatePackItems:
         this.isEditable &&
         (game.user.isGM ||
@@ -391,7 +402,11 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
           (portraitEl && !portraitEl.classList.contains("is-hidden")));
       if (!isPortraitActive) {
         if (dollEl) {
-          const wdData = buildHologramWardrobeData(this.actor, variant);
+          const wdData = buildHologramWardrobeData(
+            this.actor,
+            variant,
+            readSheetWardrobeState(this.actor, game.user.isGM),
+          );
           patchWardrobeDollInPlace(dollEl, wdData);
           dollEl.classList.remove("is-hidden");
         }

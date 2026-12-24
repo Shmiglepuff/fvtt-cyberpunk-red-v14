@@ -13,6 +13,7 @@ import {
   getActorUnlockedWardrobeIds,
   getAllCustomWardrobeTemplates,
   getIconicSetOwnership,
+  getOwnedWardrobeCollection,
   getWardrobeArchetypeCounts,
   getWardrobeColorPresets,
   getWardrobeIconicSets,
@@ -53,6 +54,7 @@ export {
   getActorUnlockedWardrobeIds,
   getAllCustomWardrobeTemplates,
   getAllWardrobeItems,
+  readSheetWardrobeState,
   getIconicSetOwnership,
   getWardrobeArchetypeCounts,
   getWardrobeColorPresets,
@@ -536,23 +538,43 @@ export function drawRgbWheelCanvas(canvas, valueLevel = 1) {
 export async function saveActorWardrobeState(actor, nextState) {
   if (!actor) return;
   const sysId = game?.system?.id || "cyberpunk-red-core";
+  // Player outfit changes must never overwrite purchases or grants made while the dialog is open.
+  const isGM = Boolean(game.user?.isGM);
+  const ownership = isGM ? nextState : readActorWardrobeState(actor);
   const payload = {
-    slots: { ...(nextState.slots ?? {}) },
+    slots: isGM
+      ? { ...(nextState.slots ?? {}) }
+      : filterPresetSlotsForActor(
+          nextState.slots,
+          getActorUnlockedWardrobeIds(actor, ownership),
+        ),
     tints: { ...(nextState.tints ?? {}) },
+    itemTints: { ...nextState.itemTints },
     syncEquipped: nextState.syncEquipped !== false,
     presets: Array.isArray(nextState.presets) ? nextState.presets : [],
-    unlockedIds: Array.isArray(nextState.unlockedIds)
+    unlockedIds: Array.isArray(ownership.unlockedIds)
       ? Array.from(
-          new Set(nextState.unlockedIds.map((v) => String(v)).filter(Boolean)),
+          new Set(ownership.unlockedIds.map((v) => String(v)).filter(Boolean)),
         )
       : [],
-    customTemplates: Array.isArray(nextState.customTemplates)
-      ? nextState.customTemplates
+    customTemplates: Array.isArray(ownership.customTemplates)
+      ? ownership.customTemplates
       : [],
   };
   // Atomic replacement (`==`) avoids Foundry deep-merge resurrecting cleared slots/tints.
   if (typeof actor.update === "function") {
-    await actor.update({ [`flags.${sysId}.==wardrobe2077`]: payload });
+    if (isGM) {
+      await actor.update({ [`flags.${sysId}.==wardrobe2077`]: payload });
+    } else {
+      const prefix = `flags.${sysId}.wardrobe2077`;
+      await actor.update({
+        [`${prefix}.==slots`]: payload.slots,
+        [`${prefix}.==tints`]: payload.tints,
+        [`${prefix}.==itemTints`]: payload.itemTints,
+        [`${prefix}.syncEquipped`]: payload.syncEquipped,
+        [`${prefix}.presets`]: payload.presets,
+      });
+    }
     return;
   }
   if (typeof actor.setFlag === "function") {
@@ -566,14 +588,6 @@ async function saveWorldCustomTemplates(list) {
   if (typeof game.settings?.set === "function") {
     await game.settings.set(sysId, "customWardrobeTemplates", list);
   }
-}
-
-function getActorWealth(actor) {
-  return Math.max(0, Math.round(Number(actor?.system?.wealth?.value) || 0));
-}
-
-function formatEb(amount) {
-  return `${Math.round(Number(amount) || 0).toLocaleString("ru-RU")} eb`;
 }
 
 function openFoundryImagePicker(currentPath, onPicked) {
@@ -672,83 +686,6 @@ export async function addWardrobeItemToInventory(
 }
 
 /**
- * Purchase one or more unowned wardrobe entries using the actor's Eurobucks wallet,
- * record permanent ownership in `unlockedIds`, and spawn corresponding CPR clothing items.
- *
- * @param {object} sheet
- * @param {object} state
- * @param {Array<object>} entries
- * @param {{autoEquip?: boolean, reasonLabel?: string, customTemplates?: Array<object>}} [opts]
- * @returns {Promise<object|null>}
- */
-async function purchaseWardrobeEntries(sheet, state, entries, opts = {}) {
-  const actor = sheet?.actor;
-  if (!actor || !sheet.isEditable) return null;
-  const unlocked = getActorUnlockedWardrobeIds(actor, state);
-  const toBuy = entries.filter((e) => e && !unlocked.has(e.id));
-  if (toBuy.length === 0) return state;
-
-  const totalCost = toBuy.reduce((sum, e) => sum + getWardrobeItemPrice(e), 0);
-  const wealth = getActorWealth(actor);
-  if (wealth < totalCost) {
-    ui?.notifications?.warn?.(
-      `${SystemUtils.Localize("CPR.characterSheet.wardrobe.insufficientEb")} (${formatEb(totalCost)} / ${formatEb(wealth)})`,
-    );
-    return null;
-  }
-
-  const reason =
-    opts.reasonLabel ||
-    `${SystemUtils.Localize("CPR.characterSheet.wardrobe.title")}: ${toBuy.map((e) => e.title).join(", ")}`;
-
-  if (totalCost > 0) {
-    if (typeof actor.deltaLedgerProperty === "function") {
-      await actor.deltaLedgerProperty("wealth", -totalCost, reason);
-    } else if (typeof actor.update === "function") {
-      await actor.update({ "system.wealth.value": wealth - totalCost });
-    } else if (actor.system?.wealth) {
-      actor.system.wealth.value = wealth - totalCost;
-    }
-  }
-
-  const nextUnlocked = new Set(state.unlockedIds ?? []);
-  const nextSlots = { ...(state.slots ?? {}) };
-  const nextTints = { ...(state.tints ?? {}) };
-  for (const entry of toBuy) {
-    nextUnlocked.add(entry.id);
-    if (typeof actor.createEmbeddedDocuments === "function") {
-      await addWardrobeItemToInventory(sheet, entry.id, "", {
-        equipped: "carried",
-        silent: true,
-        customTemplates: opts.customTemplates,
-      });
-    }
-    if (opts.autoEquip !== false) {
-      nextSlots[entry.slot] = entry.id;
-      delete nextTints[entry.slot];
-      if (
-        entry.slot !== "special" &&
-        nextSlots.special &&
-        nextSlots.special !== "__NONE__"
-      ) {
-        delete nextSlots.special;
-      }
-    }
-  }
-
-  ui?.notifications?.info?.(
-    `${SystemUtils.Localize("CPR.characterSheet.wardrobe.purchasedToast")}: ${toBuy.length === 1 ? toBuy[0].title : `${toBuy.length} шт.`} (−${formatEb(totalCost)})`,
-  );
-
-  return {
-    ...state,
-    slots: nextSlots,
-    tints: nextTints,
-    unlockedIds: Array.from(nextUnlocked),
-  };
-}
-
-/**
  * Update the Character Sheet's live hologram DOM in-place without flicker or full re-render.
  *
  * @param {object} sheet
@@ -770,23 +707,17 @@ function syncSheetHologramDom(sheet, wardrobeData) {
  * - Interactive RGB Color Wheel + Brightness slider + 12 Monochrome/Style Presets
  * - Smooth GPU Zoom & Drag Pan (`1.0x..3.2x`) + Body-Zone focus shortcuts
  * - Zero-freeze in-place filter patching & non-destructive catalog state toggling
- * - All 1,600 CP2077 Wiki clothing items across 61 bespoke silhouettes + 14 Iconic Sets
+ * - Owned items and complete sets for players, full catalog and grants for GMs
  *
  * @param {object} sheet
  * @param {{initialSlot?: string}} [options]
  */
-export async function openWardrobe2077Modal(
-  sheet,
-  { initialSlot = "sets" } = {},
-) {
+export async function openWardrobe2077Modal(sheet, { initialSlot } = {}) {
   if (!sheet?.actor) return;
   const actor = sheet.actor;
   const isEditable = Boolean(sheet.isEditable);
   const isGM = Boolean(game.user?.isGM);
-  const canCreateItems =
-    isEditable &&
-    (isGM ||
-      Boolean(game.settings?.get?.(game.system.id, "playersCreateInventory")));
+  const canCreateItems = isGM && isEditable;
 
   let gender = resolveBodyVariant(actor, sheet.bodyVariantOverride);
   let state = readActorWardrobeState(actor);
@@ -794,7 +725,6 @@ export async function openWardrobe2077Modal(
   let activeArchetype = "";
   let searchQuery = "";
   let visibleLimit = 48;
-  // Players start in their Owned Wardrobe ("owned"); GMs start with unrestricted full access ("all").
   let accessFilter = isGM ? "all" : "owned";
 
   // Custom Template Studio editor state
@@ -815,15 +745,27 @@ export async function openWardrobe2077Modal(
   let colorScope = "all"; // "slot" | "all"
   let colorTargetSlot = "outerTorso";
   let currentHsv = { h: 52, s: 0.9, v: 0.92 };
-  let colorRafId = 0;
+  let colorItem = null;
+  let returnToCatalog = null;
 
-  const counts = getWardrobeSlotCounts();
+  const owned = isGM ? null : getOwnedWardrobeCollection(actor, state);
+  const counts = owned?.counts ?? getWardrobeSlotCounts();
   const baseTotalCount = Object.values(counts).reduce((a, b) => a + b, 0);
-  const iconicSets = getWardrobeIconicSets();
+  const iconicSets = owned?.sets ?? getWardrobeIconicSets();
   const colorPresets = getWardrobeColorPresets();
 
-  const getCustomList = () => getAllCustomWardrobeTemplates(actor, state);
-  const getUnlockedSet = () => getActorUnlockedWardrobeIds(actor, state);
+  const getCustomList = () =>
+    owned?.customTemplates ?? getAllCustomWardrobeTemplates(actor, state);
+  const getUnlockedSet = () =>
+    getActorUnlockedWardrobeIds(actor, isGM ? state : null);
+  if (owned) {
+    state.slots = filterPresetSlotsForActor(state.slots, owned.unlocked);
+    if (
+      activeTab === "templates" ||
+      (activeTab === "sets" && !iconicSets.length)
+    )
+      activeTab = "all";
+  }
 
   const makeBlankTemplate = (slot = "outerTorso") => {
     const safeSlot = WARDROBE_ALL_SLOTS.includes(slot) ? slot : "outerTorso";
@@ -849,7 +791,9 @@ export async function openWardrobe2077Modal(
   };
 
   const initialCustomCount = getCustomList().length;
-  const totalCount = baseTotalCount + initialCustomCount;
+  const totalCount = isGM
+    ? baseTotalCount + initialCustomCount
+    : baseTotalCount;
 
   const modeTabs = [
     {
@@ -861,7 +805,7 @@ export async function openWardrobe2077Modal(
     {
       key: "color",
       icon: "fa-palette",
-      label: SystemUtils.Localize("CPR.characterSheet.wardrobe.tabColor"),
+      label: SystemUtils.Localize("CPR.characterSheet.wardrobe.recolorTab"),
       count: colorPresets.length,
       isColor: true,
     },
@@ -878,7 +822,12 @@ export async function openWardrobe2077Modal(
       label: SystemUtils.Localize("CPR.characterSheet.wardrobe.tabAll"),
       count: totalCount,
     },
-  ];
+  ].filter(
+    (tab) =>
+      isGM ||
+      (tab.key !== "templates" &&
+        (tab.key !== "sets" || iconicSets.length > 0)),
+  );
 
   const slotTabs = WARDROBE_ALL_SLOTS.map((s) => ({
     key: s,
@@ -980,7 +929,7 @@ export async function openWardrobe2077Modal(
           </div>
         </div>
 
-        <div class="cpr-wd-access-bar" data-wd-access-bar></div>
+        ${isGM ? '<div class="cpr-wd-access-bar" data-wd-access-bar></div>' : ""}
 
         <nav class="cpr-wd-slot-tabs" data-wd-tabs>
           ${slotTabs
@@ -1063,6 +1012,7 @@ export async function openWardrobe2077Modal(
         const isColorTarget =
           activeTab === "color" &&
           colorScope === "slot" &&
+          (!colorItem || active?.id === colorItem.id) &&
           colorTargetSlot === slotKey;
         return `
           <div class="cpr-wd-slot-pill${active ? " is-worn" : ""}${locked ? " is-locked" : ""}${isColorTarget ? " is-color-target" : ""}" data-wd-jump-slot="${slotKey}">
@@ -1071,7 +1021,7 @@ export async function openWardrobe2077Modal(
             <span class="cpr-wd-slot-pill-val" title="${escapeHtml(active?.title ?? "")}">${escapeHtml(active ? active.title : "—")}</span>
             ${
               active && isEditable
-                ? `<button type="button" class="cpr-wd-slot-color-btn" data-wd-pick-color-slot="${slotKey}" title="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.customTint"))}"><span class="cpr-wd-slot-swatch" data-wd-slot-swatch="${slotKey}" style="background-color:${escapeHtml(active.color)}"></span></button>
+                ? `<button type="button" class="cpr-wd-slot-color-btn" ${active.tintable === false ? "disabled" : ""} data-wd-pick-color-slot="${slotKey}" title="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.customTint"))}"><span class="cpr-wd-slot-swatch" data-wd-slot-swatch="${slotKey}" style="background-color:${escapeHtml(active.color)}"></span></button>
                    <button type="button" class="cpr-wd-slot-clear" data-wd-clear-slot="${slotKey}" title="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.removeSlot"))}"><i class="fa-solid fa-xmark"></i></button>`
                 : ""
             }
@@ -1132,7 +1082,7 @@ export async function openWardrobe2077Modal(
 
   function renderAccessBar(rootEl) {
     const bar = rootEl.querySelector("[data-wd-access-bar]");
-    if (!bar) return;
+    if (!isGM || !bar) return;
     const unlocked = getUnlockedSet();
     const customList = getCustomList();
     const ownedCount = unlocked.size;
@@ -1143,8 +1093,7 @@ export async function openWardrobe2077Modal(
     const allBadge = rootEl.querySelector('[data-wd-mode-count="all"]');
     if (allBadge) allBadge.textContent = String(allTotal);
 
-    if (isGM) {
-      bar.innerHTML = `
+    bar.innerHTML = `
         <div class="cpr-wd-access-pills">
           <span class="cpr-wd-role-badge is-gm">
             <i class="fa-solid fa-crown"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.gmModeBadge"))}
@@ -1159,26 +1108,6 @@ export async function openWardrobe2077Modal(
         <button type="button" class="cpr-wd-new-tpl-btn" data-wd-new-template ${isEditable ? "" : "disabled"}>
           <i class="fa-solid fa-plus"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.newTemplateBtn"))}
         </button>`;
-      return;
-    }
-
-    bar.innerHTML = `
-      <div class="cpr-wd-access-pills">
-        <button type="button" class="cpr-wd-access-btn${accessFilter === "owned" ? " is-active" : ""}" data-wd-access="owned">
-          <i class="fa-solid fa-bag-shopping"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.playerOwnedFilter"))} <small>${ownedCount}</small>
-        </button>
-        <button type="button" class="cpr-wd-access-btn${accessFilter === "shop" ? " is-active" : ""}" data-wd-access="shop">
-          <i class="fa-solid fa-cart-shopping"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.playerShopFilter"))} <small>${allTotal}</small>
-        </button>
-      </div>
-      <div class="cpr-wd-access-right">
-        <span class="cpr-wd-wallet-pill">
-          <i class="fa-solid fa-coins"></i> ${escapeHtml(formatEb(getActorWealth(actor)))}
-        </span>
-        <button type="button" class="cpr-wd-new-tpl-btn" data-wd-new-template ${isEditable ? "" : "disabled"}>
-          <i class="fa-solid fa-plus"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.newTemplateBtn"))}
-        </button>
-      </div>`;
   }
 
   function renderArchBar(rootEl) {
@@ -1190,13 +1119,15 @@ export async function openWardrobe2077Modal(
       activeTab === "sets" ||
       activeTab === "all" ||
       activeTab === "color" ||
-      activeTab === "templates"
+      activeTab === "templates" ||
+      (owned && !counts[activeTab])
     ) {
       bar.innerHTML = "";
       bar.hidden = true;
       return;
     }
-    const archCounts = getWardrobeArchetypeCounts(activeTab);
+    const archCounts =
+      owned?.archetypes[activeTab] ?? getWardrobeArchetypeCounts(activeTab);
     const slotTotal = counts[activeTab] ?? 0;
     bar.hidden = false;
     bar.innerHTML = [
@@ -1205,10 +1136,12 @@ export async function openWardrobe2077Modal(
          <span class="cpr-wd-arch-card-label">${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.tabAll"))}</span>
          <small>${slotTotal}</small>
        </button>`,
-      ...archList.map((arch) => {
-        const asset = resolveGarmentAssetPath(arch, gender);
-        const cnt = archCounts[arch] ?? 0;
-        return `
+      ...archList
+        .filter((arch) => isGM || archCounts[arch])
+        .map((arch) => {
+          const asset = resolveGarmentAssetPath(arch, gender);
+          const cnt = archCounts[arch] ?? 0;
+          return `
           <button type="button" class="cpr-wd-arch-card${activeArchetype === arch ? " is-active" : ""}" data-wd-arch="${arch}">
             <span class="cpr-wd-arch-thumb" data-wd-thumb-slot="${escapeHtml(activeTab)}">
               <span class="cpr-wd-thumb-zoom">
@@ -1220,8 +1153,41 @@ export async function openWardrobe2077Modal(
               <small>${cnt}</small>
             </span>
           </button>`;
-      }),
+        }),
     ].join("");
+  }
+
+  function garmentColor(item, wdData) {
+    const worn = wdData.activeBySlot[item.slot];
+    return worn?.id === item.id
+      ? worn.color
+      : state.itemTints?.[item.id] || item.color;
+  }
+
+  function colorStudioHex(wdData) {
+    if (colorItem) return garmentColor(colorItem, wdData);
+    const target =
+      colorScope === "slot"
+        ? wdData.activeBySlot[colorTargetSlot]
+        : Object.values(wdData.activeBySlot).find(
+            (entry) => entry.tintable !== false,
+          );
+    return target?.color || "#EBD418";
+  }
+
+  function applyStudioTint(options) {
+    const current = buildHologramWardrobeData(actor, gender, state);
+    if (
+      colorItem &&
+      !canActorEquipWardrobeItem(colorItem, getUnlockedSet(), isGM)
+    )
+      return;
+    state = applyColorToWardrobeState(state, current.activeBySlot, {
+      ...options,
+      scope: colorScope,
+      targetSlot: colorTargetSlot,
+      item: colorItem,
+    });
   }
 
   function updateColorWheelUi(rootEl) {
@@ -1239,6 +1205,9 @@ export async function openWardrobe2077Modal(
     }
     const swatch = rootEl.querySelector("[data-wd-color-live-swatch]");
     if (swatch) swatch.style.backgroundColor = hex;
+    const preview = rootEl.querySelector("[data-wd-color-preview]");
+    if (preview && colorItem)
+      preview.style.filter = buildWardrobeTintFilter(hex, colorItem.bright);
     const hexInput = rootEl.querySelector("[data-wd-hex-input]");
     if (hexInput && document.activeElement !== hexInput) hexInput.value = hex;
     const valSlider = rootEl.querySelector("[data-wd-val-slider]");
@@ -1255,20 +1224,33 @@ export async function openWardrobe2077Modal(
     grid.classList.remove("is-sets-grid");
     grid.classList.add("is-color-studio");
 
-    const activeColorHex =
-      (colorScope === "slot"
-        ? wdData.activeBySlot[colorTargetSlot]?.color
-        : Object.values(wdData.activeBySlot)[0]?.color) || "#EBD418";
+    const targets = WARDROBE_ALL_SLOTS.filter((sk) => {
+      const entry = wdData.activeBySlot[sk];
+      return entry && entry.tintable !== false;
+    });
+    if (!colorItem && !targets.length) {
+      if (countEl) countEl.textContent = "0";
+      grid.innerHTML = `<div class="cpr-wd-empty">
+        <i class="fa-solid fa-palette"></i>
+        <p>${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.pickGarment"))}</p>
+        <button type="button" class="cpr-wd-scope-btn" data-wd-tab="all">${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.btnShort"))}</button>
+      </div>`;
+      return;
+    }
+    if (!colorItem && !targets.includes(colorTargetSlot))
+      colorTargetSlot = targets[0];
+    const activeColorHex = colorStudioHex(wdData);
     currentHsv = hexToHsv(activeColorHex);
 
-    const slotButtonsHtml = WARDROBE_ALL_SLOTS.map((sk) => {
-      const worn = Boolean(wdData.activeBySlot[sk]);
-      return `
-        <button type="button" class="cpr-wd-target-pill${colorScope === "slot" && colorTargetSlot === sk ? " is-active" : ""}${worn ? " has-item" : ""}" data-wd-color-target="${sk}">
+    const slotButtonsHtml = targets
+      .map((sk) => {
+        return `
+        <button type="button" class="cpr-wd-target-pill${colorScope === "slot" && colorTargetSlot === sk ? " is-active" : ""} has-item" data-wd-color-target="${sk}">
           <i class="fa-solid ${WARDROBE_SLOT_META[sk].icon}"></i>
           <span>${escapeHtml(slotLabel(sk))}</span>
         </button>`;
-    }).join("");
+      })
+      .join("");
 
     const presetsHtml = colorPresets
       .map(
@@ -1284,15 +1266,21 @@ export async function openWardrobe2077Modal(
       )
       .join("");
 
-    grid.innerHTML = `
-      <div class="cpr-wd-color-panel">
-        <div class="cpr-wd-wheel-card">
-          <div class="cpr-wd-wheel-wrap" data-wd-wheel-wrap>
-            <canvas class="cpr-wd-wheel-canvas" data-wd-rgb-wheel width="184" height="184"></canvas>
-            <span class="cpr-wd-wheel-puck" data-wd-wheel-puck></span>
+    const selection = colorItem
+      ? `<div class="cpr-wd-paint-selection">
+          <div class="cpr-wd-item-thumb" data-wd-thumb-slot="${escapeHtml(colorItem.customImage ? "special" : colorItem.slot)}">
+            <div class="cpr-wd-thumb-zoom">
+              <img class="cpr-wd-garment" data-wd-color-preview src="${escapeHtml(resolveEntryAssetPath(colorItem, gender))}" alt="" style="transform:${escapeHtml(buildEntryTransformCss(colorItem) || "none")}" />
+            </div>
           </div>
-          <div class="cpr-wd-wheel-controls">
-            <div class="cpr-wd-scope-row">
+          <div>
+            <strong class="cpr-wd-item-name">${escapeHtml(colorItem.title)}</strong>
+            <button type="button" data-wd-paint-done class="cpr-wd-paint-btn">
+              <i class="fa-solid fa-check"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.paintDone"))}
+            </button>
+          </div>
+        </div>`
+      : `            <div class="cpr-wd-scope-row">
               <button type="button" class="cpr-wd-scope-btn${colorScope === "all" ? " is-active" : ""}" data-wd-color-scope="all">
                 <i class="fa-solid fa-layer-group"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.scopeWholeOutfit"))}
               </button>
@@ -1301,7 +1289,16 @@ export async function openWardrobe2077Modal(
               </button>
             </div>
 
-            <div class="cpr-wd-target-bar">${slotButtonsHtml}</div>
+            <div class="cpr-wd-target-bar">${slotButtonsHtml}</div>`;
+    grid.innerHTML = `
+      <div class="cpr-wd-color-panel">
+        <div class="cpr-wd-wheel-card">
+          <div class="cpr-wd-wheel-wrap" data-wd-wheel-wrap>
+            <canvas class="cpr-wd-wheel-canvas" data-wd-rgb-wheel width="184" height="184"></canvas>
+            <span class="cpr-wd-wheel-puck" data-wd-wheel-puck></span>
+          </div>
+          <div class="cpr-wd-wheel-controls">
+            ${selection}
 
             <label class="cpr-wd-val-row">
               <span>${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.brightnessLabel"))}</span>
@@ -1322,7 +1319,7 @@ export async function openWardrobe2077Modal(
         <div class="cpr-wd-palette-section">
           <div class="cpr-wd-palette-head">
             <span><i class="fa-solid fa-swatchbook"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.stylePalettesTitle"))}</span>
-            <small>${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.stylePalettesHint"))}</small>
+            <small>${escapeHtml(SystemUtils.Localize(colorItem || colorScope === "slot" ? "CPR.characterSheet.wardrobe.paintSingle" : "CPR.characterSheet.wardrobe.paintAll"))}</small>
           </div>
           <div class="cpr-wd-palette-grid">${presetsHtml}</div>
         </div>
@@ -1337,20 +1334,26 @@ export async function openWardrobe2077Modal(
     if (wrapEl && isEditable) {
       let wheelDragging = false;
 
-      const scheduleLiveTint = () => {
-        if (colorRafId) return;
-        colorRafId = requestAnimationFrame(() => {
-          colorRafId = 0;
-          const hex = hsvToHex(currentHsv.h, currentHsv.s, currentHsv.v);
-          const curWd = buildHologramWardrobeData(actor, gender, state);
-          state = applyColorToWardrobeState(state, curWd.activeBySlot, {
-            hex,
-            scope: colorScope,
-            targetSlot: colorTargetSlot,
-          });
-          updateColorWheelUi(rootEl);
-          persistAndRefresh(rootEl, { rebuildSlots: false, commitFlag: false });
+      let colorRafId = 0;
+      const paintFrame = () => {
+        colorRafId = 0;
+        if (!wrapEl.isConnected) return;
+        applyStudioTint({
+          hex: hsvToHex(currentHsv.h, currentHsv.s, currentHsv.v),
         });
+        updateColorWheelUi(rootEl);
+        persistAndRefresh(rootEl, { rebuildSlots: false, commitFlag: false });
+      };
+      const scheduleLiveTint = () => {
+        if (!colorRafId) colorRafId = requestAnimationFrame(paintFrame);
+      };
+      // A quick click or keyboard step can end before the scheduled preview frame.
+      const commitTint = async () => {
+        if (colorRafId) {
+          cancelAnimationFrame(colorRafId);
+          paintFrame();
+        }
+        await saveActorWardrobeState(actor, state);
       };
 
       const sampleWheelPoint = (ev) => {
@@ -1386,7 +1389,7 @@ export async function openWardrobe2077Modal(
         } catch {
           // Ignore
         }
-        await saveActorWardrobeState(actor, state);
+        await commitTint();
       };
       wrapEl.addEventListener("pointerup", finishWheel);
       wrapEl.addEventListener("pointercancel", finishWheel);
@@ -1401,27 +1404,26 @@ export async function openWardrobe2077Modal(
         drawRgbWheelCanvas(canvas, currentHsv.v);
         scheduleLiveTint();
       });
-      valSlider?.addEventListener("change", () =>
-        saveActorWardrobeState(actor, state),
-      );
+      valSlider?.addEventListener("change", commitTint);
 
       // Direct HEX input
       const hexInput = grid.querySelector("[data-wd-hex-input]");
+      hexInput?.addEventListener("keydown", (ev) => {
+        if (ev.key !== "Enter") return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        hexInput.blur();
+      });
       hexInput?.addEventListener("change", async () => {
         const val = hexInput.value.trim();
         const normalized = val.startsWith("#") ? val : `#${val}`;
         if (!/^#[0-9a-f]{6}$/i.test(normalized)) {
-          updateColorWheelUi(rootEl);
+          hexInput.value = hsvToHex(currentHsv.h, currentHsv.s, currentHsv.v);
           return;
         }
         currentHsv = hexToHsv(normalized);
         drawRgbWheelCanvas(canvas, currentHsv.v);
-        const curWd = buildHologramWardrobeData(actor, gender, state);
-        state = applyColorToWardrobeState(state, curWd.activeBySlot, {
-          hex: normalized.toUpperCase(),
-          scope: colorScope,
-          targetSlot: colorTargetSlot,
-        });
+        applyStudioTint({ hex: normalized });
         updateColorWheelUi(rootEl);
         await persistAndRefresh(rootEl, {
           rebuildSlots: false,
@@ -1434,7 +1436,7 @@ export async function openWardrobe2077Modal(
   function renderTemplateStudio(rootEl, wdData) {
     const grid = rootEl.querySelector("[data-wd-grid]");
     const countEl = rootEl.querySelector("[data-wd-result-count]");
-    if (!grid) return;
+    if (!isGM || !grid) return;
 
     const customList = getCustomList();
     if (countEl) countEl.textContent = String(customList.length);
@@ -1597,8 +1599,6 @@ export async function openWardrobe2077Modal(
     const wornText = escapeHtml(
       SystemUtils.Localize("CPR.characterSheet.wardrobe.wornBadge"),
     );
-    const unlocked = getUnlockedSet();
-
     const listHtml =
       customList.length === 0 && !draft
         ? `<div class="cpr-wd-empty">
@@ -1612,10 +1612,7 @@ export async function openWardrobe2077Modal(
             ${customList
               .map((item) => {
                 const isWorn = wdData.activeBySlot[item.slot]?.id === item.id;
-                const isOwned = unlocked.has(item.id);
-                const canEquip = isGM || isOwned;
-                const canEditTpl =
-                  isEditable && (isGM || item.scope === "actor");
+                const canEditTpl = isEditable;
                 const asset = resolveEntryAssetPath(item, gender);
                 const filterCss = escapeHtml(
                   item.tintable !== false
@@ -1632,7 +1629,7 @@ export async function openWardrobe2077Modal(
                         "CPR.characterSheet.wardrobe.tplScopeActorShort",
                       );
                 return `
-                  <article class="cpr-wd-item-card${isWorn ? " is-worn" : ""}${!canEquip ? " is-locked" : ""}" data-wd-item-id="${escapeHtml(item.id)}" data-wd-item-slot="${escapeHtml(item.slot)}">
+                  <article class="cpr-wd-item-card${isWorn ? " is-worn" : ""}" data-wd-item-id="${escapeHtml(item.id)}" data-wd-item-slot="${escapeHtml(item.slot)}">
                     <div class="cpr-wd-item-thumb" data-wd-thumb-slot="${escapeHtml(item.customImage ? "special" : item.slot)}">
                       <div class="cpr-wd-thumb-zoom">
                         <img class="cpr-wd-garment" src="${escapeHtml(asset)}" alt="" loading="lazy" decoding="async" style="filter:${filterCss}${transformCss ? `;transform:${escapeHtml(transformCss)}` : ""}" />
@@ -1654,16 +1651,9 @@ export async function openWardrobe2077Modal(
                       </div>
                     </div>
                     <div class="cpr-wd-item-info">
-                      ${
-                        canEquip
-                          ? `<button type="button" class="cpr-wd-card-trigger" data-wd-wear="${escapeHtml(item.id)}" aria-pressed="${isWorn ? "true" : "false"}" ${isEditable ? "" : "disabled"}>
+                          <button type="button" class="cpr-wd-card-trigger" data-wd-wear="${escapeHtml(item.id)}" aria-pressed="${isWorn ? "true" : "false"}" ${isEditable ? "" : "disabled"}>
                                <span class="cpr-wd-item-name" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
-                             </button>`
-                          : `<span class="cpr-wd-item-name" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
-                             <button type="button" class="cpr-wd-buy-btn" data-wd-buy-item="${escapeHtml(item.id)}" ${isEditable ? "" : "disabled"}>
-                               <i class="fa-solid fa-cart-shopping"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.buyBtn"))} · ${escapeHtml(formatEb(getWardrobeItemPrice(item)))}
-                             </button>`
-                      }
+                             </button>
                     </div>
                   </article>`;
               })
@@ -1747,7 +1737,7 @@ export async function openWardrobe2077Modal(
       return;
     }
 
-    if (activeTab === "templates" && !searchQuery.trim()) {
+    if (isGM && activeTab === "templates" && !searchQuery.trim()) {
       renderTemplateStudio(rootEl, wdData);
       return;
     }
@@ -1770,7 +1760,7 @@ export async function openWardrobe2077Modal(
             .map((it) => {
               const asset = resolveGarmentAssetPath(it.archetype, gender);
               const filt = escapeHtml(
-                buildWardrobeTintFilter(it.color, it.bright),
+                buildWardrobeTintFilter(garmentColor(it, wdData), it.bright),
               );
               const pieceOwned = isGM || unlocked.has(it.id);
               return `
@@ -1784,7 +1774,7 @@ export async function openWardrobe2077Modal(
           const slotPills = previewItems
             .map((it) => {
               const pieceOwned = unlocked.has(it.id);
-              return `<span class="cpr-wd-set-piece${pieceOwned ? " is-owned" : ""}"><i class="cpr-wd-swatch-dot" style="background-color:${escapeHtml(it.color)}"></i>${escapeHtml(it.title)}${pieceOwned ? ' <i class="fa-solid fa-check cpr-wd-piece-check"></i>' : ""}</span>`;
+              return `<span class="cpr-wd-set-piece${pieceOwned ? " is-owned" : ""}"><i class="cpr-wd-swatch-dot" style="background-color:${escapeHtml(garmentColor(it, wdData))}"></i>${escapeHtml(it.title)}${pieceOwned ? ' <i class="fa-solid fa-check cpr-wd-piece-check"></i>' : ""}</span>`;
             })
             .join("");
 
@@ -1799,15 +1789,10 @@ export async function openWardrobe2077Modal(
                   <i class="fa-solid fa-key"></i>
                 </button>
               </div>`;
-          } else if (ownInfo.unlocked) {
+          } else {
             actionsHtml = `
               <button type="button" class="cpr-wd-equip-btn is-set-btn" data-wd-apply-set="${escapeHtml(set.id)}" ${isEditable ? "" : "disabled"}>
                 <i class="fa-solid fa-bolt"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.wearSet"))}
-              </button>`;
-          } else {
-            actionsHtml = `
-              <button type="button" class="cpr-wd-buy-btn is-set-buy" data-wd-buy-set="${escapeHtml(set.id)}" ${isEditable ? "" : "disabled"}>
-                <i class="fa-solid fa-cart-shopping"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.buyMissingSet"))} (${escapeHtml(formatEb(ownInfo.missingPrice))})
               </button>`;
           }
 
@@ -1832,12 +1817,12 @@ export async function openWardrobe2077Modal(
       activeTab === "sets" || activeTab === "color" || activeTab === "templates"
         ? "all"
         : activeTab;
-    const onlyOwned = accessFilter === "owned";
+    const onlyOwned = !isGM || accessFilter === "owned";
     const allMatches = queryWardrobeCatalog({
       slot: effectiveSlot,
       query: searchQuery,
       archetype: activeArchetype,
-      limit: 1650,
+      limit: Infinity,
       customTemplates: getCustomList(),
       onlyOwned,
       unlockedIds: unlocked,
@@ -1848,11 +1833,8 @@ export async function openWardrobe2077Modal(
       if (onlyOwned && !searchQuery.trim()) {
         grid.innerHTML = `
           <div class="cpr-wd-empty">
-            <i class="fa-solid fa-bag-shopping"></i>
+            <i class="fa-solid fa-shirt"></i>
             <p>${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.emptyOwnedHint"))}</p>
-            <button type="button" class="cpr-wd-equip-btn is-set-btn" data-wd-access="${isGM ? "all" : "shop"}">
-              <i class="fa-solid fa-cart-shopping"></i> ${escapeHtml(SystemUtils.Localize(isGM ? "CPR.characterSheet.wardrobe.gmFilterAll" : "CPR.characterSheet.wardrobe.openShopBtn"))}
-            </button>
           </div>`;
       } else {
         grid.innerHTML = `<div class="cpr-wd-empty"><i class="fa-solid fa-magnifying-glass"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.noResults"))}</div>`;
@@ -1863,9 +1845,6 @@ export async function openWardrobe2077Modal(
     const wornText = escapeHtml(
       SystemUtils.Localize("CPR.characterSheet.wardrobe.wornBadge"),
     );
-    const buyText = escapeHtml(
-      SystemUtils.Localize("CPR.characterSheet.wardrobe.buyBtn"),
-    );
     const ownedText = escapeHtml(
       SystemUtils.Localize("CPR.characterSheet.wardrobe.ownedBadge"),
     );
@@ -1874,12 +1853,11 @@ export async function openWardrobe2077Modal(
       .map((item) => {
         const isWorn = wdData.activeBySlot[item.slot]?.id === item.id;
         const isOwned = unlocked.has(item.id);
-        const canEquip = canActorEquipWardrobeItem(item, unlocked, isGM);
-        const price = getWardrobeItemPrice(item);
         const asset = resolveEntryAssetPath(item, gender);
+        const color = garmentColor(item, wdData);
         const filterCss = escapeHtml(
           item.tintable !== false
-            ? buildWardrobeTintFilter(item.color, item.bright)
+            ? buildWardrobeTintFilter(color, item.bright)
             : "none",
         );
         const transformCss = buildEntryTransformCss(item);
@@ -1889,24 +1867,22 @@ export async function openWardrobe2077Modal(
           : (ARCHETYPE_LABELS_RU[item.archetype] ?? item.archetype);
 
         return `
-          <article class="cpr-wd-item-card${isWorn ? " is-worn" : ""}${!canEquip ? " is-locked" : ""}" data-wd-item-id="${escapeHtml(item.id)}" data-wd-item-slot="${escapeHtml(item.slot)}">
+          <article class="cpr-wd-item-card${isWorn ? " is-worn" : ""}" data-wd-item-id="${escapeHtml(item.id)}" data-wd-item-slot="${escapeHtml(item.slot)}">
             <div class="cpr-wd-item-thumb" data-wd-thumb-slot="${escapeHtml(thumbSlot)}">
               <div class="cpr-wd-thumb-zoom">
                 <img class="cpr-wd-garment" src="${escapeHtml(asset)}" alt="" loading="lazy" decoding="async" style="filter:${filterCss}${transformCss ? `;transform:${escapeHtml(transformCss)}` : ""}" />
               </div>
               <span class="cpr-wd-card-type-pill">
-                <span class="cpr-wd-swatch-dot" style="background-color:${escapeHtml(item.color)}"></span>
+                <span class="cpr-wd-swatch-dot" style="background-color:${escapeHtml(color)}"></span>
                 <span>${escapeHtml(archTag)}</span>
               </span>
               <span class="cpr-wd-worn-badge" data-wd-worn-badge${isWorn ? "" : " hidden"}>
                 <i class="fa-solid fa-check"></i> ${wornText}
               </span>
               ${
-                !canEquip
-                  ? `<span class="cpr-wd-lock-badge"><i class="fa-solid fa-lock"></i> ${escapeHtml(formatEb(price))}</span>`
-                  : isOwned && !isWorn
-                    ? `<span class="cpr-wd-owned-badge"><i class="fa-solid fa-bag-shopping"></i> ${ownedText}</span>`
-                    : ""
+                isGM && isOwned && !isWorn
+                  ? `<span class="cpr-wd-owned-badge"><i class="fa-solid fa-check"></i> ${ownedText}</span>`
+                  : ""
               }
               <div class="cpr-wd-card-top-actions">
                 ${
@@ -1915,23 +1891,23 @@ export async function openWardrobe2077Modal(
                     : ""
                 }
                 ${
-                  canCreateItems && canEquip
+                  canCreateItems
                     ? `<button type="button" class="cpr-wd-mini-btn" data-wd-add-item="${escapeHtml(item.id)}" title="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.addToBag"))}"><i class="fa-solid fa-plus"></i></button>`
                     : ""
                 }
               </div>
             </div>
             <div class="cpr-wd-item-info">
-              ${
-                canEquip
-                  ? `<button type="button" class="cpr-wd-card-trigger" data-wd-wear="${escapeHtml(item.id)}" aria-pressed="${isWorn ? "true" : "false"}" ${isEditable ? "" : "disabled"}>
+                  <button type="button" class="cpr-wd-card-trigger" data-wd-wear="${escapeHtml(item.id)}" aria-pressed="${isWorn ? "true" : "false"}" ${isEditable ? "" : "disabled"}>
                        <span class="cpr-wd-item-name" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
                      </button>
-                     ${item.intrinsic ? `<span class="cpr-wd-meta-stat"><i class="fa-solid fa-shield-halved"></i> ${escapeHtml(item.intrinsic)}</span>` : ""}`
-                  : `<span class="cpr-wd-item-name" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
-                     <button type="button" class="cpr-wd-buy-btn" data-wd-buy-item="${escapeHtml(item.id)}" ${isEditable ? "" : "disabled"}>
-                       <i class="fa-solid fa-cart-shopping"></i> ${buyText} · ${escapeHtml(formatEb(price))}
-                     </button>`
+                     ${item.intrinsic ? `<span class="cpr-wd-meta-stat"><i class="fa-solid fa-shield-halved"></i> ${escapeHtml(item.intrinsic)}</span>` : ""}
+              ${
+                isEditable && item.tintable !== false && (isOwned || isGM)
+                  ? `<button type="button" class="cpr-wd-paint-btn" data-wd-recolor="${escapeHtml(item.id)}" aria-label="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.recolor"))} · ${escapeHtml(item.title)}">
+                     <i class="fa-solid fa-palette"></i> ${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.recolor"))}
+                   </button>`
+                  : ""
               }
             </div>
           </article>`;
@@ -1995,6 +1971,8 @@ export async function openWardrobe2077Modal(
       const searchInput = rootEl.querySelector("[data-wd-search]");
       let debounceTimer = null;
       searchInput?.addEventListener("input", (ev) => {
+        colorItem = null;
+        returnToCatalog = null;
         searchQuery = ev.currentTarget.value || "";
         visibleLimit = 48;
         clearTimeout(debounceTimer);
@@ -2061,7 +2039,14 @@ export async function openWardrobe2077Modal(
           );
         });
 
-      const switchToTab = (nextTab) => {
+      const switchToTab = (nextTab, item = null) => {
+        if (!isGM && nextTab === "templates") return;
+        colorItem = item;
+        if (nextTab === "color") {
+          clearTimeout(debounceTimer);
+          searchQuery = "";
+          if (searchInput) searchInput.value = "";
+        }
         activeTab = nextTab;
         activeArchetype = "";
         visibleLimit = 48;
@@ -2072,6 +2057,8 @@ export async function openWardrobe2077Modal(
         renderActiveSlotsAndPresets(rootEl, wdData);
         renderArchBar(rootEl);
         renderCatalogGrid(rootEl, wdData);
+        const grid = rootEl.querySelector("[data-wd-grid]");
+        if (grid) grid.scrollTop = 0;
       };
 
       // Delegated click handling across the entire Wardrobe studio
@@ -2116,7 +2103,7 @@ export async function openWardrobe2077Modal(
             const wdData = buildHologramWardrobeData(actor, gender, state);
             patchWardrobeDollInPlace(dollEl, wdData);
             renderArchBar(rootEl);
-            if (activeTab !== "color") {
+            if (activeTab !== "color" || colorItem) {
               renderCatalogGrid(rootEl, wdData);
             }
             syncSheetHologramDom(sheet, wdData);
@@ -2132,10 +2119,10 @@ export async function openWardrobe2077Modal(
           return;
         }
 
-        // Player/GM access filter ("owned" vs "shop" vs "all")
         const accessBtn = target.closest("[data-wd-access]");
-        if (accessBtn) {
-          accessFilter = accessBtn.dataset.wdAccess || (isGM ? "all" : "owned");
+        if (isGM && accessBtn) {
+          accessFilter =
+            accessBtn.dataset.wdAccess === "owned" ? "owned" : "all";
           visibleLimit = 48;
           if (activeTab === "color" || activeTab === "templates") {
             activeTab = "all";
@@ -2153,7 +2140,7 @@ export async function openWardrobe2077Modal(
         }
 
         // Open Custom Template Creator Studio
-        if (target.closest("[data-wd-new-template]") && isEditable) {
+        if (target.closest("[data-wd-new-template]") && isGM && isEditable) {
           const preferredSlot = WARDROBE_ALL_SLOTS.includes(activeTab)
             ? activeTab
             : "outerTorso";
@@ -2221,6 +2208,7 @@ export async function openWardrobe2077Modal(
         // Custom Template Editor: save & equip
         if (
           target.closest("[data-tpl-save]") &&
+          isGM &&
           editingTemplate &&
           isEditable
         ) {
@@ -2315,7 +2303,7 @@ export async function openWardrobe2077Modal(
 
         // Custom Template: edit existing
         const editTplBtn = target.closest("[data-tpl-edit]");
-        if (editTplBtn && isEditable) {
+        if (editTplBtn && isGM && isEditable) {
           ev.stopPropagation();
           const tplId = editTplBtn.dataset.tplEdit;
           const found = getCustomList().find((t) => t.id === tplId);
@@ -2334,7 +2322,7 @@ export async function openWardrobe2077Modal(
 
         // Custom Template: delete
         const delTplBtn = target.closest("[data-tpl-delete]");
-        if (delTplBtn && isEditable) {
+        if (delTplBtn && isGM && isEditable) {
           ev.stopPropagation();
           const tplId = delTplBtn.dataset.tplDelete;
           const scope = delTplBtn.dataset.tplScope;
@@ -2366,7 +2354,62 @@ export async function openWardrobe2077Modal(
           return;
         }
 
-        // Open RGB Color Studio focused on a specific worn slot from the left slot swatch
+        const recolor = target.closest("[data-wd-recolor]");
+        if (recolor && isEditable) {
+          const entry = resolveWardrobeEntryById(
+            recolor.dataset.wdRecolor,
+            getCustomList(),
+          );
+          if (
+            !entry ||
+            entry.tintable === false ||
+            !canActorEquipWardrobeItem(entry, getUnlockedSet(), isGM)
+          )
+            return;
+          returnToCatalog = {
+            activeTab,
+            activeArchetype,
+            searchQuery,
+            visibleLimit,
+            scroll: rootEl.querySelector("[data-wd-grid]").scrollTop,
+          };
+          colorScope = "slot";
+          colorTargetSlot = entry.slot;
+          switchToTab("color", entry);
+          return;
+        }
+        if (
+          target.closest("[data-wd-paint-done]") &&
+          colorItem &&
+          returnToCatalog
+        ) {
+          const back = returnToCatalog;
+          returnToCatalog = null;
+          const previousItem = colorItem;
+          colorItem = null;
+          activeTab = back.activeTab;
+          activeArchetype = back.activeArchetype;
+          visibleLimit = back.visibleLimit;
+          searchQuery = back.searchQuery;
+          if (searchInput) searchInput.value = searchQuery;
+          rootEl
+            .querySelectorAll("[data-wd-tab]")
+            .forEach((b) =>
+              b.classList.toggle("is-active", b.dataset.wdTab === activeTab),
+            );
+          const wdData = buildHologramWardrobeData(actor, gender, state);
+          renderActiveSlotsAndPresets(rootEl, wdData);
+          renderArchBar(rootEl);
+          renderCatalogGrid(rootEl, wdData);
+          const grid = rootEl.querySelector("[data-wd-grid]");
+          grid.scrollTop = back.scroll;
+          Array.from(grid.querySelectorAll("[data-wd-recolor]"))
+            .find((b) => b.dataset.wdRecolor === previousItem.id)
+            ?.focus({ preventScroll: true });
+          return;
+        }
+
+        // Open the color wheel on a worn slot.
         const pickColorBtn = target.closest("[data-wd-pick-color-slot]");
         if (pickColorBtn) {
           ev.stopPropagation();
@@ -2400,51 +2443,17 @@ export async function openWardrobe2077Modal(
           return;
         }
 
-        // Apply 1-click Cyberpunk Monochrome / Style Color Preset
         const paletteBtn = target.closest("[data-wd-color-preset]");
-        if (paletteBtn && isEditable) {
-          const presetId = paletteBtn.dataset.wdColorPreset;
-          const curWd = buildHologramWardrobeData(actor, gender, state);
-          state = applyColorToWardrobeState(state, curWd.activeBySlot, {
-            presetId,
-            scope: colorScope,
-            targetSlot: colorTargetSlot,
+        const resetTint = target.closest("[data-wd-reset-tint]");
+        if (isEditable && (paletteBtn || resetTint)) {
+          applyStudioTint({
+            presetId: paletteBtn?.dataset.wdColorPreset,
+            reset: Boolean(resetTint),
           });
           const nextWd = await persistAndRefresh(rootEl, {
             rebuildSlots: false,
-            commitFlag: true,
           });
-          const activeHex =
-            (colorScope === "slot"
-              ? nextWd.activeBySlot[colorTargetSlot]?.color
-              : Object.values(nextWd.activeBySlot)[0]?.color) || "#EBD418";
-          currentHsv = hexToHsv(activeHex);
-          drawRgbWheelCanvas(
-            rootEl.querySelector("[data-wd-rgb-wheel]"),
-            currentHsv.v,
-          );
-          updateColorWheelUi(rootEl);
-          return;
-        }
-
-        // Reset custom tint(s) back to original item colors
-        if (target.closest("[data-wd-reset-tint]") && isEditable) {
-          const nextTints = { ...state.tints };
-          if (colorScope === "slot") {
-            delete nextTints[colorTargetSlot];
-          } else {
-            for (const sk of WARDROBE_ALL_SLOTS) delete nextTints[sk];
-          }
-          state = { ...state, tints: nextTints };
-          const nextWd = await persistAndRefresh(rootEl, {
-            rebuildSlots: false,
-            commitFlag: true,
-          });
-          const activeHex =
-            (colorScope === "slot"
-              ? nextWd.activeBySlot[colorTargetSlot]?.color
-              : Object.values(nextWd.activeBySlot)[0]?.color) || "#EBD418";
-          currentHsv = hexToHsv(activeHex);
+          currentHsv = hexToHsv(colorStudioHex(nextWd));
           drawRgbWheelCanvas(
             rootEl.querySelector("[data-wd-rgb-wheel]"),
             currentHsv.v,
@@ -2527,31 +2536,6 @@ export async function openWardrobe2077Modal(
           return;
         }
 
-        // Player purchase single item with Eurobucks -> unlocks permanently, spawns in inventory, equips!
-        const buyItemBtn = target.closest("[data-wd-buy-item]");
-        if (buyItemBtn && isEditable) {
-          ev.stopPropagation();
-          const itemId = buyItemBtn.dataset.wdBuyItem;
-          const customList = getCustomList();
-          const entry = resolveWardrobeEntryById(itemId, customList);
-          if (!entry) return;
-          const boughtState = await purchaseWardrobeEntries(
-            sheet,
-            state,
-            [entry],
-            {
-              autoEquip: true,
-              customTemplates: customList,
-            },
-          );
-          if (!boughtState) return;
-          state = boughtState;
-          const wdData = await persistAndRefresh(rootEl);
-          renderAccessBar(rootEl);
-          renderCatalogGrid(rootEl, wdData);
-          return;
-        }
-
         // GM 1-click grant / revoke player ownership for an item
         const gmUnlockBtn = target.closest("[data-wd-gm-toggle-unlock]");
         if (gmUnlockBtn && isGM && isEditable) {
@@ -2619,39 +2603,6 @@ export async function openWardrobe2077Modal(
           ui?.notifications?.info?.(
             `${SystemUtils.Localize("CPR.characterSheet.wardrobe.gmGrantedSetToast")}: ${setDef.name}`,
           );
-          return;
-        }
-
-        // Player buy missing pieces of an Iconic Set with Eurobucks -> unlocks & equips full set!
-        const buySetBtn = target.closest("[data-wd-buy-set]");
-        if (buySetBtn && isEditable) {
-          const setDef = iconicSets.find(
-            (s) => s.id === buySetBtn.dataset.wdBuySet,
-          );
-          if (!setDef) return;
-          const entries = Object.values(setDef.slots)
-            .map((id) => getWardrobeItemById(id))
-            .filter(Boolean);
-          const boughtState = await purchaseWardrobeEntries(
-            sheet,
-            state,
-            entries,
-            {
-              autoEquip: false,
-              reasonLabel: `${SystemUtils.Localize("CPR.characterSheet.wardrobe.title")}: ${setDef.name}`,
-            },
-          );
-          if (!boughtState) return;
-          const nextSlots = Object.fromEntries(
-            WARDROBE_ALL_SLOTS.map((s) => [s, "__NONE__"]),
-          );
-          for (const [k, v] of Object.entries(setDef.slots)) {
-            if (v) nextSlots[k] = v;
-          }
-          state = { ...boughtState, slots: nextSlots, tints: {} };
-          const wdData = await persistAndRefresh(rootEl);
-          renderAccessBar(rootEl);
-          renderCatalogGrid(rootEl, wdData);
           return;
         }
 

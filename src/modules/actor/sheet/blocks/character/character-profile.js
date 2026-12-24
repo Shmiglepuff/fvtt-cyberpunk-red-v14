@@ -10,9 +10,11 @@ import { bindSkillMap } from "./character-skill-map.js";
 import {
   WARDROBE_ALL_SLOTS,
   WARDROBE_SLOT_META,
+  applyColorToWardrobeState,
   getActorUnlockedWardrobeIds,
   canActorEquipWardrobeItem,
   readActorWardrobeState,
+  readSheetWardrobeState,
   buildHologramWardrobeData,
   buildWardrobeTintFilter,
   queryWardrobeCatalog,
@@ -176,7 +178,7 @@ function drawOutfit(sheet, panel, state, outfit, actions) {
     const img = image(thumb, resolveEntryAssetPath(entry, outfit.gender));
     if (entry.tintable !== false || entry.hasExplicitTint)
       img.style.filter = buildWardrobeTintFilter(
-        current ? active.color : entry.color,
+        current ? active.color : outfit.itemTints?.[entry.id] || entry.color,
         entry.bright,
       );
     hint(
@@ -200,16 +202,18 @@ function drawOutfit(sheet, panel, state, outfit, actions) {
   }
   if (!entries.length) {
     const add = node(choices, "button", "cp-card");
-    icon(add, "fa-plus");
+    icon(add, game.user.isGM ? "fa-plus" : "fa-shirt");
     node(
       add,
       "span",
       "",
-      label("ext.catalog") + " · " + tr(WARDROBE_SLOT_META[slot].labelKey),
+      label(game.user.isGM ? "ext.catalog" : "wardrobe.btnShort") +
+        " · " +
+        tr(WARDROBE_SLOT_META[slot].labelKey),
     );
     add.onclick = () => actions.wardrobe(sheet, { initialSlot: slot });
   }
-  if (visible) {
+  if (visible && active.tintable !== false) {
     node(tones, "small", "", label("wardrobe.tabColor"));
     for (const hex of ["#FF4358", "#37E4ED", "#FCEE0A", "#B5C3D7", "#454F5F"]) {
       const b = node(tones, "button", "");
@@ -217,9 +221,17 @@ function drawOutfit(sheet, panel, state, outfit, actions) {
       hint(b, label("wardrobe.tabColor") + " " + hex);
       pressed(b, active.color?.toUpperCase() === hex);
       b.onclick = () => {
-        const next = readActorWardrobeState(actor);
-        next.tints[slot] = hex;
-        return commit(next);
+        return commit(
+          applyColorToWardrobeState(
+            readActorWardrobeState(actor),
+            outfit.activeBySlot,
+            {
+              hex,
+              scope: "slot",
+              targetSlot: slot,
+            },
+          ),
+        );
       };
     }
   }
@@ -560,7 +572,11 @@ export function bindCharacterProfile(
       sheet,
       panel,
       state,
-      buildHologramWardrobeData(sheet.actor, gender),
+      buildHologramWardrobeData(
+        sheet.actor,
+        gender,
+        readSheetWardrobeState(sheet.actor, game.user.isGM),
+      ),
       actions,
     );
   }

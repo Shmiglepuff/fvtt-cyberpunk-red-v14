@@ -32,6 +32,8 @@ export function addItemToCart(browser, target) {
   if (!row) return;
   const { uuid } = row.dataset;
 
+  const entry = browser._results.find((result) => result.uuid === uuid);
+  if (!entry || entry.type === "clothing") return;
   const existing = browser.cart.find((item) => item.uuid === uuid);
   if (existing) {
     existing.quantity += 1;
@@ -39,8 +41,6 @@ export function addItemToCart(browser, target) {
     return;
   }
 
-  const entry = browser._results.find((result) => result.uuid === uuid);
-  if (!entry) return;
   browser.cart.push({
     uuid,
     name: entry.name,

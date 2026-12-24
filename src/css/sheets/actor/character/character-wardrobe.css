@@ -43,8 +43,7 @@
   &:focus-visible {
     transform: scale(1.015);
     outline: none;
-    filter:
-      drop-shadow(0 0.35rem 1rem var(--cpr-ripper-void))
+    filter: drop-shadow(0 0.35rem 1rem var(--cpr-ripper-void))
       drop-shadow(0 0 0.6rem var(--cpr-ripper-cyan-glow));
   }
 }
@@ -1385,6 +1384,51 @@
   &[hidden] {
     display: none;
   }
+}
+
+.cpr-wd-paint-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 1.8rem;
+  margin-top: 0.28rem;
+  padding: 0.24rem 0.4rem;
+  font: 700 0.74rem var(--cpr-font-display, sans-serif);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cpr-ripper-cyan);
+  background: var(--cpr-ripper-cyan-soft);
+  border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.cpr-wd-paint-btn:hover,
+.cpr-wd-paint-btn:focus-visible {
+  color: var(--cpr-ripper-yellow-ink);
+  background: var(--cpr-ripper-cyan);
+  border-color: var(--cpr-ripper-cyan);
+}
+
+.cpr-wd-paint-selection {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.cpr-wd-paint-selection .cpr-wd-item-thumb {
+  height: 6.4rem;
+  border: 0.0625rem solid var(--cpr-ripper-border-cyan);
+}
+
+.cpr-wd-paint-selection .cpr-wd-item-name {
+  line-height: 1.3;
+  font-size: 0.86rem;
 }
 
 .cpr-wd-item-info {
