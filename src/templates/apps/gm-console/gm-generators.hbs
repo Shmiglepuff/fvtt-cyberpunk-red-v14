@@ -1,0 +1,142 @@
+<div class="gmc-body" style="height: 100%; overflow: hidden;">
+  <div class="gmc-toolbar">
+    <div class="gmc-tabs">
+      <button type="button" class="gmc-tab {{#if isLoot}}active{{/if}}" data-action="switchTab" data-tab="loot">
+        <i class="fa-solid fa-box-open" aria-hidden="true"></i> Кузница лута
+      </button>
+      <button type="button" class="gmc-tab {{#if isScaler}}active{{/if}}" data-action="switchTab" data-tab="scaler">
+        <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> Скейлер мобов
+      </button>
+      <button type="button" class="gmc-tab {{#if isGig}}active{{/if}}" data-action="switchTab" data-tab="gig">
+        <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Контракт (Гиг)
+      </button>
+      <button type="button" class="gmc-tab {{#if isNet}}active{{/if}}" data-action="switchTab" data-tab="net">
+        <i class="fa-solid fa-network-wired" aria-hidden="true"></i> NET-Архитектура
+      </button>
+    </div>
+  </div>
+
+  <div class="gmc-scroll">
+    {{#if isLoot}}
+      <section class="gmc-hub-section">
+        <div class="gmc-grid-2">
+          <label>Макс. цена предмета (eb)
+            <select data-gen="lootTier">
+              <option value="100" {{#if (eq lootTier 100)}}selected{{/if}}>Уличный (до 100 eb)</option>
+              <option value="500" {{#if (eq lootTier 500)}}selected{{/if}}>Стандартный (до 500 eb)</option>
+              <option value="1000" {{#if (eq lootTier 1000)}}selected{{/if}}>Дорогой (до 1 000 eb)</option>
+              <option value="5000" {{#if (eq lootTier 5000)}}selected{{/if}}>Люкс / Корпо (до 5 000 eb)</option>
+            </select>
+          </label>
+          <label>Количество предметов
+            <input type="number" data-gen="lootCount" value="{{lootCount}}" min="1" max="12">
+          </label>
+        </div>
+        <button type="button" class="gmc-btn primary" data-action="rollLoot">
+          <i class="fa-solid fa-dice" aria-hidden="true"></i> Собрать лут из компендиумов CPR
+        </button>
+      </section>
+
+      {{#if lootResult}}
+        <div class="gmc-preview-box">
+          <strong>{{lootResult.title}}</strong>
+          <div class="gmc-muted">Наличные: <strong>{{lootResult.coinsText}}</strong></div>
+          {{#each lootResult.items}}
+            <div class="gmc-list-row">
+              <span>{{this.name}}</span>
+              <span class="gmc-mono">{{this.priceText}}</span>
+            </div>
+          {{/each}}
+          <div class="gmc-row-inline" style="margin-top: 0.35rem;">
+            <button type="button" class="gmc-btn primary" data-action="postLootTable">
+              <i class="fa-solid fa-coins" aria-hidden="true"></i> Выложить в чат (Добыча на стол)
+            </button>
+            <button type="button" class="gmc-btn" data-action="createLootContainer">
+              <i class="fa-solid fa-box" aria-hidden="true"></i> Создать Контейнер на сцене
+            </button>
+          </div>
+        </div>
+      {{/if}}
+    {{/if}}
+
+    {{#if isScaler}}
+      <section class="gmc-hub-section">
+        <label>Исходный моб / НИП мира
+          <select data-gen="scalerActor">
+            {{#each mooks}}
+              <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
+            {{/each}}
+          </select>
+        </label>
+        <label>Уровень угрозы
+          <select data-gen="scalerTier">
+            <option value="rookie" {{#if (eq scalerTier "rookie")}}selected{{/if}}>Новичок (−1 к статам, ×0.75 ПЗ)</option>
+            <option value="standard" {{#if (eq scalerTier "standard")}}selected{{/if}}>Боец (без изменений)</option>
+            <option value="hardened" {{#if (eq scalerTier "hardened")}}selected{{/if}}>Закалённый (+1 к статам, ×1.25 ПЗ, флаг Hardened)</option>
+            <option value="boss" {{#if (eq scalerTier "boss")}}selected{{/if}}>Киберпсих / Босс (+2 к статам, ×1.6 ПЗ, Hardened)</option>
+          </select>
+        </label>
+        <button type="button" class="gmc-btn primary" data-action="scaleMook">
+          <i class="fa-solid fa-clone" aria-hidden="true"></i> Создать масштабированного врага и выставить токен
+        </button>
+      </section>
+    {{/if}}
+
+    {{#if isGig}}
+      <section class="gmc-hub-section">
+        <button type="button" class="gmc-btn primary" data-action="rollGig">
+          <i class="fa-solid fa-dice" aria-hidden="true"></i> Сгенерировать контракт в Найт-Сити
+        </button>
+      </section>
+      {{#if gigResult}}
+        <div class="gmc-preview-box">
+          <div><strong>Заказчик:</strong> {{gigResult.fixer}}</div>
+          <div><strong>Задача:</strong> {{gigResult.objective}}</div>
+          <div><strong>Поворот:</strong> {{gigResult.twist}}</div>
+          <div><strong>Оплата:</strong> {{gigResult.payout}}</div>
+          <div class="gmc-row-inline" style="margin-top: 0.35rem;">
+            <button type="button" class="gmc-btn" data-action="sendGigWhisper">Шёпот ГМ в чат</button>
+            <button type="button" class="gmc-btn primary" data-action="addGigBeat">Добавить в План сессии</button>
+          </div>
+        </div>
+      {{/if}}
+    {{/if}}
+
+    {{#if isNet}}
+      <section class="gmc-hub-section">
+        <div class="gmc-grid-2">
+          <label>Количество этажей (3–12)
+            <input type="number" data-gen="netFloors" value="{{netFloors}}" min="3" max="12">
+          </label>
+          <label>Сложность узла
+            <select data-gen="netDiff">
+              <option value="basic" {{#if (eq netDiff "basic")}}selected{{/if}}>Базовая (DV 6)</option>
+              <option value="standard" {{#if (eq netDiff "standard")}}selected{{/if}}>Стандартная (DV 8)</option>
+              <option value="uncommon" {{#if (eq netDiff "uncommon")}}selected{{/if}}>Необычная (DV 10)</option>
+              <option value="advanced" {{#if (eq netDiff "advanced")}}selected{{/if}}>Корпоративная (DV 12)</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="gmc-btn primary" data-action="rollNet">
+          <i class="fa-solid fa-network-wired" aria-hidden="true"></i> Сгенерировать NET-Архитектуру
+        </button>
+      </section>
+
+      {{#if netResult}}
+        <div class="gmc-preview-box">
+          <strong>NET-Архитектура ({{netResult.floors.length}} этажей · базовый DV {{netResult.dv}})</strong>
+          {{#each netResult.floors}}
+            <div class="gmc-list-row">
+              <strong>Этаж {{this.floor}}</strong>
+              <span>{{this.desc}}</span>
+            </div>
+          {{/each}}
+          <div class="gmc-row-inline" style="margin-top: 0.35rem;">
+            <button type="button" class="gmc-btn" data-action="sendNetWhisper">Шёпот ГМ</button>
+            <button type="button" class="gmc-btn primary" data-action="copyNetSceneNotes">В заметки сцены</button>
+          </div>
+        </div>
+      {{/if}}
+    {{/if}}
+  </div>
+</div>

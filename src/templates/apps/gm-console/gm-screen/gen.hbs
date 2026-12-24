@@ -1,0 +1,51 @@
+<section class="gs-col gs-col-gen">
+  <div class="gs-col-head">
+    <h3><i class="fa-solid fa-dice" aria-hidden="true"></i> Генераторы (RollTables)</h3>
+    <button type="button" class="gmc-mini-btn" data-action="quickTable" data-kind="district" data-tooltip="Случайная встреча по району">
+      <i class="fa-solid fa-map-pin" aria-hidden="true"></i> Район
+    </button>
+  </div>
+
+  <div class="gs-gen-search">
+    <input
+      type="search"
+      data-gs="gen-search"
+      value="{{genQuery}}"
+      placeholder="Поиск по 100+ таблицам Найт-Сити..."
+      aria-label="Поиск таблиц генераторов"
+    >
+  </div>
+
+  <div class="gs-scroll">
+    {{#each groups}}
+      <details class="gs-gen-group" {{#if this.open}}open{{/if}}>
+        <summary>{{this.title}} ({{this.tables.length}})</summary>
+        <div class="gs-gen-list">
+          {{#each this.tables}}
+            <div class="gs-gen" data-search="{{this.search}}">
+              <button
+                type="button"
+                class="gmc-mini-btn gs-gen-roll"
+                data-action="rollGen"
+                data-uuid="{{this.uuid}}"
+                data-tooltip="Бросить таблицу рекурсивно (шёпот ГМ)"
+              >
+                <i class="fa-solid fa-dice-d10" aria-hidden="true"></i>
+                <span>{{this.name}}</span>
+              </button>
+              <button
+                type="button"
+                class="gs-gen-fav {{#if this.fav}}on{{/if}}"
+                data-action="toggleGenFav"
+                data-uuid="{{this.uuid}}"
+                data-tooltip="В избранное"
+              >
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+              </button>
+            </div>
+          {{/each}}
+        </div>
+      </details>
+    {{/each}}
+  </div>
+</section>

@@ -155,6 +155,15 @@
           <span>{{localize "CPR.characterSheet.hud.rollInitiative"}}</span>
         </button>
       {{/if}}
+      {{#if cp2077.canOpenNetDeck}}
+        {{!-- Netrunning 2070s Cyberdeck OS Launcher (strictly Owner Netrunner & GM only) --}}
+        <button type="button"
+                class="cpr-hud-netdeck-btn cpr-2077-open-netdeck-btn"
+                data-tooltip="{{localize "CPR.cp2077.netDeck.launchTooltip"}}">
+          <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+          <span>{{localize "CPR.cp2077.netDeck.launchShort"}}</span>
+        </button>
+      {{/if}}
     </div>
   </div>
 </header>

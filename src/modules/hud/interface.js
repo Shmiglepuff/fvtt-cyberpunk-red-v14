@@ -1,3 +1,4 @@
+import { bindDvPreview, dvTableLabel } from "./dv-display.js";
 import { cprFormPrompt } from "../dialog/cpr-dialog.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 
@@ -23,10 +24,15 @@ export default class HudInterface {
 
     const formData = await cprFormPrompt({
       data: {
-        dvTables,
+        dvTables: dvTables.map(({ name }) => ({
+          name,
+          label: dvTableLabel(name),
+        })),
         dvTable: currentDvName,
       },
       title: SystemUtils.Localize("CPR.dialog.dv.hudPromptTitle"),
+      width: 440,
+      render: (_event, dialog) => bindDvPreview(dialog, dvTables),
       template: `systems/${game.system.id}/templates/dialog/hud/cpr-dv-prompt.hbs`,
     });
     if (!formData) return;

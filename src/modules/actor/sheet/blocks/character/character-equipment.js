@@ -139,6 +139,12 @@ export async function repairCharacterArmor(sheet, event) {
   const item = sheet.actor.getOwnedItem(itemId);
   if (!item) return;
 
+  return restoreArmor(sheet.actor, item);
+}
+
+export async function restoreArmor(actor, item) {
+  if (item?.type !== "armor" || item.parent !== actor) return;
+  const itemId = item.id;
   const resolveEffectiveSp = (baseSp, upgradeKey) => {
     const upg = item.getTotalUpgradeValues(upgradeKey);
     return upg.type === "override" ? upg.value : baseSp + upg.value;
@@ -168,7 +174,7 @@ export async function repairCharacterArmor(sheet, event) {
   );
 
   const actorUpdates = {};
-  const ext = sheet.actor.system.externalData;
+  const ext = actor.system.externalData;
   if (itemId === ext?.currentArmorBody?.id) {
     actorUpdates["system.externalData.currentArmorBody.value"] =
       currentArmorBodyValue;
@@ -182,7 +188,7 @@ export async function repairCharacterArmor(sheet, event) {
       currentArmorShieldValue;
   }
   if (Object.keys(actorUpdates).length > 0) {
-    await sheet.actor.update(actorUpdates, { cprSkipArmorSync: true });
+    await actor.update(actorUpdates, { cprSkipArmorSync: true });
   }
 }
 

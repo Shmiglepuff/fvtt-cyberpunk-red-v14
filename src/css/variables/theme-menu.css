@@ -1,0 +1,354 @@
+/* Surfaces shared by the six additional palettes. Preserve state colors. */
+html:is(
+  [data-cpr-theme="silverhand"],
+  [data-cpr-theme="blackwall"],
+  [data-cpr-theme="afterlife"],
+  [data-cpr-theme="aldecaldos"],
+  [data-cpr-theme="valentinos"],
+  [data-cpr-theme="trauma"]
+) {
+  --cpr-nc-text-main: color-mix(in srgb, #fff 87%, var(--cpr-nc-cyan));
+  --cpr-nc-text-muted: color-mix(
+    in srgb,
+    var(--cpr-nc-text-main) 70%,
+    var(--cpr-nc-panel)
+  );
+  --cpr-nc-text-placeholder: var(--cpr-nc-text-muted);
+  --cpr-background-chat-border: var(--cpr-nc-cyan-dim);
+  --cpr-background-chat-card-block-before: var(--cpr-nc-elevated);
+  --cpr-background-chat-card-block: var(--cpr-nc-cyan-dim);
+  --cpr-background-chat-card: var(--cpr-nc-panel);
+  --cpr-background-code: var(--cpr-nc-elevated);
+  --cpr-background-content-link: var(--cpr-nc-elevated);
+  --cpr-background-cyberdeck-section-header: var(--cpr-nc-elevated);
+  --cpr-background-dialog-selected: var(--cpr-nc-elevated);
+  --cpr-background-editor-button-active: var(--cpr-nc-elevated);
+  --cpr-background-editor-button-hover: var(--cpr-nc-hover);
+  --cpr-background-editor-button-selected: var(--cpr-nc-elevated);
+  --cpr-background-editor-button: var(--cpr-nc-panel);
+  --cpr-background-foundry-hover: var(--cpr-nc-elevated);
+  --cpr-background-journal-blockquote: var(--cpr-nc-panel);
+  --cpr-background-pill: var(--cpr-nc-void);
+  --cpr-background-tab-inactive: var(--cpr-nc-panel);
+  --cpr-background-tab-underlay: var(--cpr-nc-chassis);
+  --cpr-text-icon-dimmed: var(--cpr-nc-text-muted);
+  --cpr-text-icon-normal: var(--cpr-nc-text-main);
+  --cpr-hud-grid-line: color-mix(in srgb, var(--cpr-nc-cyan) 7%, transparent);
+  --cpr-hud-tab-inactive-text: var(--cpr-nc-text-main);
+  --cpr-hud-bar-track: var(--cpr-hud-accent-secondary-soft);
+  --cpr-hud-badge-bg: var(--cpr-nc-void);
+  --cpr-hud-badge-border: var(--cpr-hud-border-strong);
+  --cpr-hud-input-bg: var(--cpr-nc-void);
+  --cpr-hud-input-focus-bg: var(--cpr-nc-chassis);
+  --cpr-hud-scanline: color-mix(in srgb, var(--cpr-nc-cyan) 5%, transparent);
+  --cpr-hud-hazard-stripe: var(--cpr-hud-glow-yellow);
+  --cpr-hud-glitch-cyan: var(--cpr-hud-border-strong);
+  --cpr-scrollbar-thumb: var(--cpr-nc-cyan-dim);
+  --cpr-scrollbar-track: var(--cpr-nc-void);
+
+  .actor-sheet.character[data-profile][data-skill-map]:has(
+      .cpr-profile .cp-stage
+    ) {
+    --ca-trim: color-mix(in srgb, var(--cp-gold) 79%, var(--cp-ink));
+    --ct-halo: color-mix(in srgb, var(--cp-gold) 10%, transparent);
+
+    &:not(.cp-scanning) .cp-stage {
+      --beam: var(--cp-gold);
+    }
+  }
+
+  .chat-message:has(
+    .message-content :is(.rollcard, .item-card-grid-container, .dice-roll)
+  ) {
+    background:
+      var(--cpr-theme-trim) bottom / 100% 0.1875rem no-repeat,
+      var(--cc-panel);
+  }
+
+  .actor-sheet.character[data-profile]:has(.cpr-profile .cp-stage)
+    .cpr-profile
+    .cp-nav
+    [data-view][aria-pressed="true"] {
+    background:
+      var(--cpr-theme-trim) bottom / 100% 0.25rem no-repeat,
+      linear-gradient(0deg, var(--cpr-hud-aura-red), transparent),
+      var(--cpr-nc-chassis);
+    box-shadow: inset 0 0 0 0.0625rem var(--cpr-hud-aura-red);
+    color: var(--cpr-nc-yellow);
+  }
+}
+
+/* Use the same primary action in the top dock, title bar and settings. */
+:is(.window-header, .settings, :where(#ui-top)) button.cpr-theme-launch,
+#sidebar-content #settings .settings button.cpr-theme-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: none;
+  border: 0;
+  border-radius: 0.18rem;
+  height: 2rem;
+  width: 100%;
+  padding: 0 0.625rem;
+  color: var(--cpr-hud-accent-primary-ink);
+  background: var(--cpr-hud-accent-primary);
+  font:
+    700 0.875rem/1.05 var(--cpr-font-hero),
+    sans-serif;
+  text-shadow: none;
+  box-shadow: inset 0 -0.125rem rgb(0 0 0 / 20%);
+  cursor: pointer;
+
+  > i {
+    color: inherit;
+    margin: 0;
+  }
+
+  .cpr-theme-short {
+    display: none;
+  }
+
+  .fa-chevron-down {
+    font-size: 0.72em;
+  }
+
+  &:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--cpr-hud-accent-primary) 78%, #fff);
+    outline: 0.125rem solid var(--cpr-hud-accent-secondary);
+    outline-offset: 0.0625rem;
+  }
+}
+
+.cpr-theme-dock {
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  margin-block-start: 0.2rem;
+  z-index: 5;
+}
+
+#ui-top button.cpr-theme-launch {
+  order: 10;
+  width: auto;
+  margin-inline-start: 0.3rem;
+  padding: 0 0.85rem;
+  white-space: nowrap;
+  pointer-events: auto;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.45rem),
+    calc(100% - 0.45rem) 100%,
+    0.45rem 100%,
+    0 calc(100% - 0.45rem)
+  );
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 0.17rem var(--cpr-hud-accent-primary-ink);
+  }
+}
+
+@media (width <= 80rem) {
+  #ui-top button.cpr-theme-launch {
+    .cpr-theme-short {
+      display: inline;
+    }
+
+    .cpr-theme-label {
+      display: none;
+    }
+  }
+}
+
+.window-header button.cpr-theme-launch {
+  margin: 0 0.375rem 0 auto;
+  height: 1.5rem;
+  min-height: 0;
+  width: auto;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.application.minimized .window-header button.cpr-theme-launch {
+  display: none;
+}
+
+dialog.cpr-theme-menu {
+  --cpr-theme-edge: color-mix(
+    in srgb,
+    var(--cpr-hud-accent-secondary) 43%,
+    var(--cpr-hud-surface-1)
+  );
+
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(41rem, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0 1rem 1rem;
+  font:
+    500 1rem/1.25 var(--cpr-font-hero),
+    sans-serif;
+  border: 0.0625rem solid var(--cpr-theme-edge);
+  border-top: 0.1875rem solid var(--cpr-hud-accent-primary);
+  border-radius: 0.25rem;
+  color: var(--cpr-text-normal);
+  background: var(--cpr-hud-surface-0);
+  box-shadow: 0 1rem 5rem rgb(0 0 0 / 62%);
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+
+  &::backdrop {
+    background: rgb(3 5 10 / 72%);
+  }
+
+  .cpr-theme-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    font-size: 1.25rem;
+    color: var(--cpr-text-normal);
+  }
+
+  .cpr-theme-heading > i {
+    color: var(--cpr-hud-accent-primary-text);
+  }
+
+  button {
+    margin: 0;
+    height: auto;
+    border-radius: 0.18rem;
+    border: 0.0625rem solid var(--cpr-theme-edge);
+    font: inherit;
+    text-shadow: none;
+    box-shadow: none;
+    cursor: pointer;
+    color: inherit;
+    white-space: normal;
+
+    i {
+      margin: 0;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--cpr-text-normal);
+      outline-offset: 0.125rem;
+    }
+  }
+
+  .cpr-theme-close {
+    width: 2.15rem;
+    height: 2.15rem;
+    flex: none;
+    margin-left: auto;
+    background: var(--cpr-hud-surface-1);
+
+    &:hover {
+      color: var(--cpr-hud-accent-danger);
+    }
+  }
+
+  .cpr-theme-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.55rem;
+  }
+
+  .cpr-theme-card {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    position: relative;
+    justify-content: flex-start;
+    min-height: 3.75rem;
+    text-align: left;
+    padding: 0.7rem 0.875rem;
+    background: linear-gradient(
+      110deg,
+      var(--cpr-nc-panel, #142037),
+      var(--cpr-nc-void, #0a0a11)
+    );
+    color: var(--cpr-nc-cyan, #def);
+    border-color: var(--cpr-nc-elevated, #333);
+
+    > i:first-child {
+      width: 1.25rem;
+      color: var(--cpr-nc-yellow, #fff);
+      font-size: 1.14rem;
+      text-align: center;
+    }
+
+    .fa-check {
+      margin-left: auto;
+      color: var(--cpr-nc-yellow, #fff);
+    }
+
+    &:is(:hover, [aria-pressed="true"]) {
+      border-color: var(--cpr-nc-yellow, #fff);
+      box-shadow: inset 0 0 0 0.0625rem var(--cpr-nc-yellow, #fff);
+    }
+
+    &[aria-pressed="true"] .cpr-theme-name {
+      font-weight: 700;
+    }
+  }
+
+  .cpr-theme-name {
+    overflow-wrap: anywhere;
+  }
+
+  .cpr-theme-sample {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0.25rem;
+    background: var(
+      --cpr-theme-trim,
+      linear-gradient(90deg, var(--cpr-nc-yellow) 67%, var(--cpr-nc-cyan) 67%)
+    );
+  }
+}
+
+/* Keep samples independent of the currently selected theme. */
+:where(.cpr-theme-card) {
+  --cpr-theme-trim: initial;
+}
+
+.cpr-theme-card[data-preview="nightcity"] {
+  --cpr-nc-void: #050911;
+  --cpr-nc-panel: #0d1626;
+  --cpr-nc-elevated: #132138;
+  --cpr-nc-yellow: #fcee0a;
+  --cpr-nc-cyan: #24f7e4;
+}
+
+.cpr-theme-card[data-preview="dark"] {
+  --cpr-nc-void: #060b12;
+  --cpr-nc-panel: #0f1826;
+  --cpr-nc-elevated: #152236;
+  --cpr-nc-yellow: #fcee0a;
+  --cpr-nc-cyan: #00f0ff;
+}
+
+.cpr-theme-card[data-preview="light"] {
+  --cpr-nc-void: #eaeef2;
+  --cpr-nc-panel: #f5f7fa;
+  --cpr-nc-elevated: #eaeef2;
+  --cpr-nc-yellow: #9c6900;
+  --cpr-nc-cyan: #067;
+}
+
+.cpr-theme-card[data-preview="auto"] {
+  --cpr-nc-void: #15151c;
+  --cpr-nc-panel: #252531;
+  --cpr-nc-elevated: #363640;
+  --cpr-nc-yellow: #fff;
+  --cpr-nc-cyan: #edeaf0;
+  --cpr-theme-trim: linear-gradient(90deg, #fff 50%, #585766 50%);
+}

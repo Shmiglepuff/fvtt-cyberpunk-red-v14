@@ -1,0 +1,317 @@
+/* No changes to the resting layout, except for the quick-access trigger. */
+.actor-sheet.character {
+  .cpr-shortcut,
+  .cpr-bio-point,
+  .cpr-bio-detail,
+  .cpr-bio-detail button {
+    font-family: var(--cpr-font-primary), sans-serif;
+  }
+
+  &:has(.cpr-shortcuts:not([hidden])):not(
+      .is-gear-focus,
+      .is-ripper-focus,
+      .is-net-focus
+    ) {
+    grid-template-rows: auto 32.35rem minmax(0, 1fr);
+  }
+
+  .actor-details-image.cpr-wounded {
+    border-color: var(--cpr-hud-accent-danger);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 1.5rem var(--cpr-hud-glow-red);
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0 0.6rem,
+        var(--cpr-hud-accent-danger-soft) 0.6rem 0.68rem
+      );
+    }
+  }
+
+  .actor-details-image.cpr-unstable {
+    .profile-img {
+      filter: contrast(1.35) saturate(0.55) hue-rotate(-32deg);
+    }
+
+    .cpr-hud-portrait-tag {
+      color: var(--cpr-hud-topbar-accent-danger);
+      border-color: currentcolor;
+    }
+  }
+
+  .cpr-shortcuts:not([hidden]) {
+    background: var(--cpr-hud-surface-void);
+    color: var(--cpr-hud-topbar-muted);
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 0.3rem;
+    padding: 0.25rem 0.5rem;
+    align-items: center;
+    overflow-x: auto;
+    font-size: 0.78rem;
+    scrollbar-width: thin;
+    contain: inline-size;
+  }
+
+  .cpr-shortcut {
+    flex: none;
+    display: inline-flex;
+    width: auto;
+    height: 1.75rem;
+    font-size: 0.76rem;
+    gap: 0.4rem;
+    background: var(--cpr-hud-topbar-btn-bg);
+    color: var(--cpr-hud-topbar-text);
+    border: 0.0625rem solid var(--cpr-hud-border-strong);
+    white-space: nowrap;
+
+    i {
+      color: var(--cpr-hud-topbar-accent-cyan);
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--cpr-hud-topbar-accent-cyan);
+    }
+  }
+
+  .cpr-shortcuts-toggle[aria-expanded="true"] {
+    color: var(--cpr-hud-topbar-accent-cyan);
+  }
+
+  .cpr-ripper-zone.cpr-injured {
+    border-color: var(--cpr-ripper-red);
+  }
+
+  .cpr-ripper-body-figure .cpr-bio-point {
+    position: absolute;
+    translate: -50% -50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 1.12rem;
+    height: 1.12rem;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+    font-size: 0.75rem;
+    line-height: 1;
+    border-radius: 50%;
+    color: var(--cpr-ripper-text-muted);
+    background: var(--cpr-ripper-surface-scrim);
+    border: 0.0625rem solid currentcolor;
+    opacity: 0.66;
+
+    &.wired {
+      opacity: 1;
+      color: var(--cpr-ripper-cyan);
+      box-shadow: 0 0 0.55rem currentcolor;
+    }
+
+    &.hurt {
+      opacity: 1;
+      color: var(--cpr-ripper-red);
+      font-weight: bold;
+      box-shadow: 0 0 0.6rem currentcolor;
+    }
+
+    &.is-selected,
+    &:focus-visible {
+      opacity: 1;
+      outline: 0.1rem solid var(--cpr-ripper-yellow);
+      outline-offset: 0.12rem;
+    }
+  }
+
+  .cpr-bio-detail {
+    position: absolute;
+    inset: auto 0 0;
+    max-height: 72%;
+    overflow: auto;
+    padding: 0.4rem;
+    z-index: 3;
+    background: var(--cpr-ripper-void);
+    color: var(--cpr-ripper-cyan);
+    font-size: 0.75rem;
+    border: 0.0625rem solid currentcolor;
+    overflow-wrap: anywhere;
+
+    button {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 0.3rem;
+      margin-top: 0.25rem;
+      font-size: inherit;
+      text-align: left;
+      white-space: normal;
+      color: var(--cpr-ripper-text);
+      background: var(--cpr-ripper-surface-tile);
+
+      &:hover {
+        color: var(--cpr-ripper-yellow);
+      }
+
+      &.cpr-bio-injury {
+        color: var(--cpr-hud-topbar-accent-danger);
+      }
+
+      &.cpr-bio-close {
+        float: right;
+        width: auto;
+        margin: 0;
+      }
+    }
+  }
+}
+
+@keyframes cpr-impact {
+  from {
+    filter: brightness(1.45);
+    box-shadow: inset 0 0 1.6rem var(--cpr-hud-accent-danger);
+  }
+
+  to {
+    filter: brightness(1);
+  }
+}
+
+@keyframes cpr-online {
+  from {
+    filter: brightness(1.7);
+    box-shadow: 0 0 1.4rem var(--cpr-ripper-cyan);
+  }
+
+  to {
+    filter: brightness(1);
+  }
+}
+
+@keyframes cpr-signal-loss {
+  0%,
+  86%,
+  91%,
+  100% {
+    transform: none;
+  }
+
+  87% {
+    transform: translateX(-1.6%) skewX(2deg);
+  }
+
+  89% {
+    transform: translateX(1.2%);
+  }
+}
+
+@keyframes cpr-emp-drift {
+  0%,
+  100% {
+    filter: contrast(1.2) saturate(0.6);
+  }
+
+  50% {
+    filter: contrast(1.55) saturate(0.55) hue-rotate(-45deg)
+      drop-shadow(0.18rem 0 var(--cpr-hud-glitch-cyan));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .actor-sheet.character:not(.cpr-fx-off) {
+    .cpr-wounded .profile-img {
+      animation: cpr-signal-loss 4.5s steps(2, end) infinite;
+    }
+
+    .cpr-unstable .profile-img {
+      animation: cpr-emp-drift 4s ease-in-out infinite;
+    }
+
+    .cpr-unstable.cpr-wounded .profile-img {
+      animation:
+        cpr-emp-drift 4s ease-in-out infinite,
+        cpr-signal-loss 4.5s steps(2, end) infinite;
+    }
+
+    .cpr-hit-pulse {
+      animation: cpr-impact 420ms ease-out;
+    }
+
+    .cpr-implant-pulse {
+      animation: cpr-online 550ms ease-out;
+    }
+  }
+}
+
+/* Foundry keeps the previous inline geometry. Removing the class restores it. */
+.application:not(.minimized):has(
+    .actor-sheet.character:not(.cpr-local-only):is(
+        .is-gear-focus,
+        .is-ripper-focus,
+        .is-net-focus
+      )
+  ),
+.application.cpr-deck-wide:not(.minimized) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100dvw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  transform: none !important;
+  border-radius: 0;
+
+  .window-resize-handle {
+    display: none;
+  }
+}
+
+.actor-sheet.character.is-net-focus {
+  /* The selected inventory or cyberware tab otherwise reserves its stat column. */
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "hud-topbar" "pane-bottom";
+
+  .left-pane,
+  .right-pane {
+    display: none;
+  }
+
+  .bottom-pane {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .bottom-content-section {
+    border-color: var(--cpr-ripper-cyan);
+  }
+
+  .cpr-2077-qh-grid {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
+
+.cpr-deck-wide .cpr-nd-app {
+  padding: clamp(0.5rem, 1.3vw, 1.6rem);
+  gap: 0.65rem;
+}
+
+.cpr-deck-wide .cpr-nd-root {
+  box-shadow: inset 0 0 2rem var(--nd-border);
+}
+
+.cpr-netrunning-deck-app .window-header .cpr-deck-expand {
+  flex: none;
+  width: 1.7rem;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: none;
+}

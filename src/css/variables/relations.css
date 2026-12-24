@@ -1,0 +1,36 @@
+/* Shared with the character HUD and the selected Night City theme. */
+.rb-window,
+.cp-relations,
+.rb-dialog {
+  --rb-font: var(--cpr-font-hero), sans-serif;
+  --rb-num: var(--cpr-font-display), sans-serif;
+  --rb-bg: var(--cpr-hud-surface-0);
+  --rb-dark: var(--cpr-hud-surface-void);
+  --rb-panel: var(--cpr-hud-surface-1);
+  --rb-line: color-mix(in srgb, var(--rb-ink) 15%, transparent);
+  --rb-ink: var(--cpr-hud-stat-value);
+  --rb-sub: color-mix(in srgb, var(--rb-ink) 72%, var(--rb-cyan) 16%);
+  --rb-cyan: var(--cpr-hud-accent-secondary);
+  --rb-gold: var(--cpr-hud-accent-primary);
+  --rb-red: var(--cpr-hud-accent-danger);
+  --rb-input: color-mix(in srgb, var(--rb-panel) 75%, var(--rb-dark));
+  --rb-button-ink: var(--cpr-hud-accent-primary-ink);
+  --rb-hover: color-mix(in srgb, var(--rb-cyan) 13%, var(--rb-panel));
+  --rb-grid: color-mix(in srgb, var(--rb-cyan) 7%, transparent);
+  --rb-teal: rgb(70 247 197);
+  --rb-crimson: rgb(255 94 109);
+  --rb-purple: rgb(203 155 255);
+  --rb-pink: rgb(255 128 200);
+  --rb-blue: rgb(107 193 255);
+  --rb-amber: rgb(255 187 97);
+  --rb-portrait: color-mix(in srgb, var(--rb-panel) 90%, var(--rb-cyan));
+  --rb-glow: color-mix(in srgb, var(--rb-cyan) 18%, transparent);
+  --rb-cut: polygon(
+    0 0.46rem,
+    0.46rem 0,
+    100% 0,
+    100% calc(100% - 0.46rem),
+    calc(100% - 0.46rem) 100%,
+    0 100%
+  );
+}

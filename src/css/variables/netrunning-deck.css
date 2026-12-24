@@ -1,0 +1,82 @@
+/* ==========================================================================
+ * CYBERDECK OS // NETRUNNING 2070s — Theme Color Tokens
+ * Dual themes: BLACKWALL RED (default) and BLUEPRINT CYAN.
+ * All color literals live strictly inside src/css/variables/ per stylelint.
+ * ========================================================================== */
+
+.cpr-nd-root,
+.cpr-nd-root[data-net-theme="red"] {
+  --nd-bg-void: #050508;
+  --nd-bg-panel: rgb(14 3 6 / 94%);
+  --nd-bg-card: rgb(20 4 9 / 95%);
+  --nd-bg-inset: #080204;
+  --nd-border: #660a18;
+  --nd-border-strong: #ff1a35;
+  --nd-accent: #ff1a35;
+  --nd-accent-soft: rgb(255 26 53 / 20%);
+  --nd-accent-hover: rgb(255 26 53 / 34%);
+  --nd-accent-ink: #050508;
+  --nd-text: #ffb3be;
+  --nd-text-bright: #ff7588;
+  --nd-text-muted: #e05a70;
+  --nd-disabled-primary-bg: rgb(255 26 53 / 18%);
+  --nd-disabled-primary-border: rgb(255 26 53 / 45%);
+  --nd-disabled-primary-text: #ffb3be;
+  --nd-scrollbar-thumb: rgb(255 26 53 / 52%);
+  --nd-scrollbar-track: rgb(14 3 6 / 85%);
+  --nd-ok: #ff7588;
+  --nd-ok-soft: rgb(255 117 136 / 16%);
+  --nd-warn: #ffb800;
+  --nd-warn-soft: rgb(255 184 0 / 18%);
+  --nd-danger: #ff1a35;
+  --nd-danger-soft: rgb(255 26 53 / 24%);
+  --nd-purple: #ff4d88;
+  --nd-purple-soft: rgb(255 77 136 / 18%);
+  --nd-tier-simple: #ff7588;
+  --nd-tier-standard: #ff4d63;
+  --nd-tier-difficult: #ff1a35;
+  --nd-tier-advanced: #ffb3be;
+  --nd-grid-line: rgb(255 26 53 / 8%);
+  --nd-scanline: rgb(0 0 0 / 22%);
+  --nd-vignette: rgb(5 0 2 / 65%);
+  --nd-shadow: rgb(255 26 53 / 22%);
+  --nd-backdrop: rgb(5 5 8 / 85%);
+}
+
+.cpr-nd-root[data-net-theme="cyan"] {
+  --nd-bg-void: #070d14;
+  --nd-bg-panel: rgb(11 19 30 / 94%);
+  --nd-bg-card: rgb(15 25 38 / 96%);
+  --nd-bg-inset: #070d14;
+  --nd-border: rgb(0 229 255 / 25%);
+  --nd-border-strong: #00e5ff;
+  --nd-accent: #00e5ff;
+  --nd-accent-soft: rgb(0 229 255 / 18%);
+  --nd-accent-hover: rgb(0 229 255 / 30%);
+  --nd-accent-ink: #070d14;
+  --nd-text: #d7e7f5;
+  --nd-text-bright: #7cefff;
+  --nd-text-muted: #84a2bf;
+  --nd-disabled-primary-bg: rgb(0 229 255 / 14%);
+  --nd-disabled-primary-border: rgb(0 229 255 / 38%);
+  --nd-disabled-primary-text: #7cefff;
+  --nd-scrollbar-thumb: rgb(0 229 255 / 45%);
+  --nd-scrollbar-track: rgb(7 13 20 / 85%);
+  --nd-ok: #00f090;
+  --nd-ok-soft: rgb(0 240 144 / 18%);
+  --nd-warn: #ffb800;
+  --nd-warn-soft: rgb(255 184 0 / 20%);
+  --nd-danger: #ff2a55;
+  --nd-danger-soft: rgb(255 42 85 / 24%);
+  --nd-purple: #b366ff;
+  --nd-purple-soft: rgb(179 102 255 / 20%);
+  --nd-tier-simple: #00f090;
+  --nd-tier-standard: #00e5ff;
+  --nd-tier-difficult: #ffb800;
+  --nd-tier-advanced: #ff2a55;
+  --nd-grid-line: rgb(0 229 255 / 8%);
+  --nd-scanline: rgb(255 255 255 / 2.5%);
+  --nd-vignette: rgb(7 13 20 / 65%);
+  --nd-shadow: rgb(0 229 255 / 24%);
+  --nd-backdrop: rgb(7 13 20 / 84%);
+}

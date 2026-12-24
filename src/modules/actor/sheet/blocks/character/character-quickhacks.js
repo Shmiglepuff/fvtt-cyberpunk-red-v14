@@ -42,7 +42,7 @@ function getFirstTargetedActor() {
  * @param {string[]} keys
  * @returns {{ totalMod: number, woundMod: number, aeMod: number }}
  */
-function computeCheckModifiers(actor, keys) {
+export function computeCheckModifiers(actor, keys) {
   const woundMod =
     typeof actor?.getWoundStateMods === "function"
       ? Number(actor.getWoundStateMods()) || 0

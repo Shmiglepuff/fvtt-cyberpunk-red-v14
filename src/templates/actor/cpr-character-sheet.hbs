@@ -4,4 +4,331 @@
   {{> "systems/cyberpunk-red-core/templates/actor/character/cpr-left-pane.hbs"}}
   {{> "systems/cyberpunk-red-core/templates/actor/character/cpr-right-pane.hbs"}}
   {{> "systems/cyberpunk-red-core/templates/actor/character/cpr-bottom-pane.hbs"}}
+  {{#if editable}}
+    <div class="cpr-profile">
+      <div class="cp-nav">
+        <div class="cp-identity">
+          <button type="button" data-portrait aria-label="{{actor.name}}" data-tooltip="{{actor.name}}"><img src="{{actor.img}}" alt=""/></button>
+          <div class="cp-persona" title="{{actor.name}}">
+            <b>{{actor.name}}</b>
+            <small>{{#each actor.itemTypes.role as |role|}}{{role.name}} {{role.system.rank}} {{else}}{{localize "TYPES.Actor.character"}}{{/each}}</small>
+          </div>
+        </div>
+        <button type="button" data-view="skills"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> {{localize "CPR.characterSheet.rightPane.skills.title"}}</button>
+        <button type="button" data-view="fight"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> {{localize "CPR.characterSheet.bottomPane.fight.title"}}</button>
+        <button type="button" data-view="outfit"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> {{localize "CPR.play.gear"}}</button>
+        <button type="button" data-view="chrome"><i class="fa-solid fa-microchip" aria-hidden="true"></i> {{localize "CPR.characterSheet.inventory.cyberwareBtn"}}</button>
+        <button type="button" data-view="effects"><i class="fa-solid fa-bolt" aria-hidden="true"></i> {{localize "CPR.characterSheet.rightPane.effects.title"}}</button>
+        <button type="button" data-view="relations"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i> <span class="cp-rel-label"></span></button>
+        <span>{{cprNumberFormat gearLoadoutData.stats.eurobucks}} €$</span>
+      </div>
+      <div class="cp-id">
+        <div class="cp-kit">
+          <div class="cp-caption">{{localize "CPR.characterSheet.inventory.weaponsTitle"}}</div>
+          <div class="cp-holsters"></div>
+          <div class="cp-caption">{{localize "CPR.characterSheet.inventory.statsTitle"}}</div>
+        </div>
+        <div class="cp-vitals">
+          <div>{{localize "CPR.characterSheet.inventory.healthStat"}} <b>{{hudData.hp.value}} <small>/ {{hudData.hp.max}}</small></b></div>
+          <div class="cp-meter"><div style="width:{{hudData.hp.percent}}%"></div></div>
+          <div>{{localize "CPR.play.humanity"}} <b>{{hudData.humanity.value}} <small>/ {{hudData.humanity.max}}</small></b></div>
+          <div class="cp-meter cp-hum"><div style="width:{{hudData.humanity.percent}}%"></div></div>
+        </div>
+        <div class="cp-heal">
+          <button type="button" class="cpr-hud-hp-adjust" data-delta="-5" data-tooltip="{{localize "CPR.characterSheet.hud.hpDamage5"}}">−5</button>
+          <button type="button" class="cpr-hud-hp-adjust" data-delta="-1" data-tooltip="{{localize "CPR.characterSheet.hud.hpDamage1"}}">−1</button>
+          <small>{{localize "CPR.characterSheet.hud.hpShort"}}</small>
+          <button type="button" class="cpr-hud-hp-adjust" data-delta="1" data-tooltip="{{localize "CPR.characterSheet.hud.hpHeal1"}}">+1</button>
+          <button type="button" class="cpr-hud-hp-adjust" data-delta="5" data-tooltip="{{localize "CPR.characterSheet.hud.hpHeal5"}}">+5</button>
+        </div>
+        <div class="cpr-play-emp">{{localize "CPR.play.emp"}} <b>{{actor.system.stats.emp.value}} / {{actor.system.stats.emp.max}}</b></div>
+        <div class="cp-armor">
+          <span>{{localize "CPR.characterSheet.inventory.slotHeadArmor"}} <b>{{gearLoadoutData.stats.headSp}}</b></span>
+          <span>{{localize "CPR.characterSheet.inventory.slotBodyArmor"}} <b>{{gearLoadoutData.stats.bodySp}}</b></span>
+        </div>
+        <div class="cp-attrs">
+          {{#each actor.system.stats as |stat key|}}
+            <button type="button" data-roll-type="stat" data-roll-title="{{key}}" data-tooltip="{{cprGetStatToolTip key}}">
+              {{localize (cprFindConfigValue "statList" key)}} <b>{{stat.value}}</b>
+            </button>
+          {{/each}}
+        </div>
+      </div>
+      <div class="cp-stage">
+        <div class="cp-target" aria-hidden="true"></div>
+        <div class="ca-nodes" role="group" aria-label="{{localize "CPR.itemSheet.skills.category"}}"></div>
+        <div class="cp-figure">
+          <div class="cp-wear"></div>
+          <div class="cp-scan"><img src="{{ripperdocData.body.img}}" alt="{{localize "CPR.characterSheet.inventory.cyberwareBtn"}}"/></div>
+        </div>
+        <div class="cpr-play-location cpr-play-head">{{localize "CPR.play.head"}}<b>{{hudData.armor.head.value}}</b></div>
+        <div class="cpr-play-location cpr-play-body">{{localize "CPR.play.body"}}<b>{{hudData.armor.body.value}}</b></div>
+        <div class="cpr-play-motion">
+          <span>{{localize "cprDragRuler.speeds.walk"}} <b>{{hudData.movement.walk}} {{localize "CPR.play.m"}}</b></span>
+          <span>{{localize "cprDragRuler.speeds.run"}} <b>{{hudData.movement.run}} {{localize "CPR.play.m"}}</b></span>
+        </div>
+      </div>
+
+      {{!-- Separate profile view. The complete skill collection remains available even
+            while the full sheet has a content filter or collapsed categories. --}}
+      <section class="cp-atlas" aria-label="{{localize "CPR.characterSheet.rightPane.skills.title"}}">
+        <div class="ca-tools">
+          <label class="ca-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" autocomplete="off" placeholder="{{localize "CPR.characterSheet.rightPane.skills.title"}}" aria-label="{{localize "CPR.characterSheet.rightPane.skills.title"}}"/>
+          </label>
+          <button type="button" data-mode="all">{{localize "CPR.characterSheet.hud.filterAll"}}</button>
+          <button type="button" data-mode="trained">{{localize "CPR.play.trained"}}</button>
+          <button type="button" data-mode="pinned">{{localize "CPR.nexus.pin"}}</button>
+        </div>
+        <div class="ca-title"><div><small></small><strong></strong></div></div>
+        <div class="ca-columns">
+          <span>{{localize "CPR.global.generic.skill"}}</span>
+          <span>{{localize "CPR.play.stat"}}</span>
+          <span>{{localize "CPR.itemSheet.skill.level"}}</span>
+          <span>{{localize "CPR.characterSheet.rightPanke.skills.base"}}</span>
+        </div>
+        <div class="ca-scroll">
+          <div class="ca-empty">{{localize "CPR.characterSheet.wardrobe.noResults"}}</div>
+          {{#each (cprSortCoreSkills actor.itemTypes.skill) as |skill|}}
+            <div class="ca-row item" draggable="true" data-item-id="{{skill._id}}" data-category="{{skill.system.category}}" data-skill-key="{{cprGetLocalizedlNameKey skill}}"
+                 data-stat="{{skill.system.stat}}" data-level="{{skill.system.level}}" data-mod="{{cprGetSkillModInfo skill.name ../actor "modTotal"}}">
+              <button type="button" class="ca-pin item-action" data-action-type="favorite" aria-pressed="{{#if skill.system.favorite}}true{{else}}false{{/if}}"
+                      aria-label="{{localize "CPR.actorSheets.commonActions.togglePin"}} · {{localize (cprGetLocalizedlNameKey skill)}}"
+                      data-tooltip="{{localize "CPR.actorSheets.commonActions.togglePin"}}"><i class="{{#if skill.system.favorite}}fa-solid{{else}}fa-regular{{/if}} fa-star"></i></button>
+              <button type="button" class="ca-name" data-tooltip="{{cprGetSkillToolTipKey skill}}">
+                <span><b>{{localize (cprGetLocalizedlNameKey skill)}}</b>{{#if (cprCompare skill.system.difficulty "===" "difficult")}}<sup>×2</sup>{{/if}}</span>
+                <small><span>{{localize (cprFindConfigValue "statList" skill.system.stat)}}</span> <b>{{lookup (cprGetProp ../actor.system.stats skill.system.stat) 'value'}}</b></small>
+              </button>
+              <span class="ca-bonus" {{#if (cprGetSkillModInfo skill.name ../actor "hasSituational")}}data-situational="true"{{/if}}
+                    data-sources="{{#each (cprGetSkillModInfo skill.name ../actor "modList") as |mod|}}{{mod.source}} {{cprEffectModMode mod.changeMode mod.value}}{{#unless @last}} · {{/unless}}{{/each}}"
+                    data-tooltip="{{#each (cprGetSkillModInfo skill.name ../actor "modList" keepSituational=true) as |mod|}}{{mod.source}} ({{cprGetChangeNameByKey ../actor mod.category mod.key}}) {{cprEffectModMode mod.changeMode mod.value}}{{#if mod.isSituational}}*{{/if}}{{#unless @last}}<br/>{{/unless}}{{/each}}{{#if (cprGetSkillModInfo skill.name ../actor "hasSituational")}}<hr/>*{{localize "CPR.characterSheet.rightPane.skills.situationalModWarning"}}{{/if}}"></span>
+              <label class="ca-rank">
+                <span class="ca-meter"><span style="width:calc({{skill.system.level}} * 10%)"></span></span>
+                <input class="number skill-input" aria-label="{{localize (cprGetLocalizedlNameKey skill)}} · {{localize "CPR.itemSheet.skill.level"}}"
+                       value="{{skill.system.level}}" type="text" inputmode="numeric" data-item-prop="system.level" data-dtype="Number"/>
+              </label>
+              <button type="button" class="ca-roll rollable" data-roll-type="skill" data-roll-title="{{skill.name}}"
+                      aria-label="{{localize "CPR.rolls.roll"}} · {{localize (cprGetLocalizedlNameKey skill)}}"
+                      data-tooltip="{{localize "CPR.rolls.roll"}} · {{localize (cprGetLocalizedlNameKey skill)}}">
+                <i class="fa-solid fa-dice-d10"></i><b>{{cprMath "sum" skill.system.level (cprGetSkillModInfo skill.name ../actor "modTotal") (lookup (cprGetProp ../actor.system.stats skill.system.stat) 'value')}}</b>
+              </button>
+              {{#unless skill.system.core}}
+                <div class="ca-options">
+                  <button type="button" class="ca-options-btn" aria-expanded="false" aria-label="{{localize "CPR.global.generic.actions"}}"><i class="fa-solid fa-ellipsis"></i></button>
+                </div>
+                <div class="ca-edit" hidden>
+                  <button type="button" class="item-edit" data-tooltip="{{localize "CPR.actorSheets.commonActions.editCustomSkill"}}" aria-label="{{localize "CPR.actorSheets.commonActions.editCustomSkill"}}"><i class="fa-solid fa-pen-to-square"></i></button>
+                  <button type="button" class="item-action" data-action-type="delete" data-tooltip="{{localize "CPR.characterSheet.rightPane.skills.editCustomSkill"}}" aria-label="{{localize "CPR.characterSheet.rightPane.skills.editCustomSkill"}}"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+              {{/unless}}
+            </div>
+          {{/each}}
+        </div>
+      </section>
+      <div class="ca-detail">
+        <div class="ca-selected" aria-live="polite"><div><strong></strong><small></small></div></div>
+        <div class="ca-math"></div>
+        <button type="button" class="ca-throw rollable" data-roll-type="skill"><i class="fa-solid fa-dice-d10"></i><span></span></button>
+      </div>
+      <div class="cp-panel">
+        <div class="cp-outfit">
+          <div class="cp-caption">{{localize "CPR.characterSheet.wardrobe.btnShort"}}</div>
+          <div class="cp-slots"></div>
+          <div class="cp-selection"></div>
+          <div class="cp-choices"></div>
+          <div class="cp-tints"></div>
+          <button type="button" class="cp-more" data-library="slot"><i class="fa-solid fa-shirt"></i> {{localize "CPR.characterSheet.wardrobe.title"}}</button>
+          <div class="cp-tools">
+            <button type="button" data-library="sets">{{localize "CPR.characterSheet.wardrobe.tabSets"}}</button>
+            <button type="button" data-library="color">{{localize "CPR.characterSheet.wardrobe.tabColor"}}</button>
+            <button type="button" data-library="templates">{{localize "CPR.characterSheet.wardrobe.tabTemplates"}}</button>
+          </div>
+          <div class="cp-pockets"></div>
+        </div>
+      </div>
+      <div class="cp-chrome">
+        <div class="cp-gauge cp-human"></div>
+        <div class="cp-bank cp-bank-left"><div class="cp-zones"></div></div>
+        <div class="cp-bank cp-bank-right">
+          <div class="cp-zones"></div>
+          <div class="cp-details" aria-live="polite"></div>
+          <button type="button" class="cp-more" data-view="registry"><i class="fa-solid fa-list-ul"></i> {{localize "CPR.characterSheet.ripperdoc.manifestTitle"}}</button>
+        </div>
+        <div class="cp-gauge cp-protection"></div>
+      </div>
+      <section class="cpr-play-battle" aria-label="{{localize 'CPR.characterSheet.bottomPane.fight.title'}}">
+        <div class="cpr-play-line">
+          <h2><i class="fa-solid fa-crosshairs"></i> {{localize "CPR.characterSheet.bottomPane.fight.weapons"}}</h2>
+          <small>{{localize "CPR.play.equipped"}} · <span class="cpr-play-count"></span></small>
+          <button type="button" data-equip="weapon" data-tooltip="{{localize "CPR.play.equip"}}"><i class="fa-solid fa-plus"></i> {{localize "CPR.dialog.common.select"}}</button>
+        </div>
+        <div class="cpr-play-weapons"></div>
+        <div class="cpr-play-selected"></div>
+        <div class="cpr-battle-checks">
+          <div class="cpr-play-rule"><i class="fa-solid fa-dice-d10"></i> {{localize "CPR.characterSheet.rightPane.skills.title"}}</div>
+          <div class="cpr-battle-skills"></div>
+        </div>
+        <div class="cpr-play-rule"><i class="fa-solid fa-shield-halved"></i> {{localize "CPR.play.hpArmor"}}</div>
+        <div class="cpr-play-defense">
+          {{#*inline "battleArmor"}}
+            <button type="button" data-equip="{{slot}}" data-replace="{{tile.id}}" class="{{#if armor.ablated}}is-ablated{{/if}}" data-tooltip="{{localize "CPR.play.equip"}}">
+              <i class="fa-solid {{icon}}"></i>
+              <span>{{localize label}}{{#if tile.name}}<small>{{tile.name}}</small>{{/if}}</span>
+              <b>{{#if armor.hasArmor}}{{armor.value}} / {{armor.max}}{{else}}+{{/if}}</b>
+              <span class="cpr-armor-level" style="width:{{armor.percent}}%"></span>
+            </button>
+          {{/inline}}
+          {{> battleArmor slot="headArmor" icon="fa-helmet-safety" label="CPR.characterSheet.inventory.slotHeadArmor" armor=hudData.armor.head tile=gearLoadoutData.paperDoll.head.[0]}}
+          {{> battleArmor slot="bodyArmor" icon="fa-vest" label="CPR.characterSheet.inventory.slotBodyArmor" armor=hudData.armor.body tile=gearLoadoutData.paperDoll.upperBody.[0]}}
+          {{#if hudData.armor.shield.hasArmor}}
+            <div><span>{{localize "CPR.global.generic.shield"}}</span><b>{{hudData.armor.shield.value}} / {{hudData.armor.shield.max}}</b></div>
+          {{/if}}
+        </div>
+        <div class="cpr-play-line cpr-play-injuries">
+          <strong>{{#if (cprCompare hudData.wound.state "===" "notWounded")}}{{localize "CPR.characterSheet.hud.hpShort"}} {{hudData.hp.value}} / {{hudData.hp.max}}{{else}}{{localize (cprFindConfigValue "woundState" hudData.wound.state)}}{{#if hudData.wound.hasPenalty}} · {{hudData.wound.penalty}}{{/if}}{{/if}}</strong>
+          <button type="button" data-view="injuries">{{localize "CPR.mookSheet.criticalInjuries"}} · {{actor.itemTypes.criticalInjury.length}} <i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" data-death-save data-tooltip="{{localize "CPR.characterSheet.leftPane.deathSave.roll"}}"><i class="fa-solid fa-skull"></i> {{localize "CPR.characterSheet.leftPane.deathSave.title"}}{{#if actor.system.derivedStats.deathSave.value}} (−{{actor.system.derivedStats.deathSave.value}}){{/if}}</button>
+        </div>
+        {{#each actor.itemTypes.criticalInjury as |injury|}}
+          <button type="button" class="cpr-play-wound" data-injury="{{injury.id}}">{{injury.name}}</button>
+        {{/each}}
+      </section>
+      <section class="cpr-play-effects" aria-label="{{localize 'CPR.characterSheet.rightPane.effects.title'}}"></section>
+      <section class="cp-trauma" aria-label="{{localize "CPR.mookSheet.criticalInjuries"}}">
+        <header class="cpr-play-line">
+          <h2><i class="fa-solid fa-heart-pulse"></i> {{localize "CPR.mookSheet.criticalInjuries"}}{{#if actor.itemTypes.criticalInjury.length}} · {{actor.itemTypes.criticalInjury.length}}{{/if}}</h2>
+          <button type="button" data-return="fight"><i class="fa-solid fa-arrow-left"></i> {{localize "CPR.characterSheet.bottomPane.fight.title"}}</button>
+        </header>
+        <div class="cp-triage">
+          <div>
+            {{#if (cprCompare hudData.wound.state "===" "notWounded")}}
+              <small>{{localize "CPR.characterSheet.inventory.healthStat"}}</small>
+              <b>{{hudData.hp.value}} / {{hudData.hp.max}}</b>
+            {{else}}
+              <small>{{localize "CPR.characterSheet.leftPane.woundState"}}</small>
+              <b>{{localize (cprFindConfigValue "woundState" hudData.wound.state)}}{{#if hudData.wound.hasPenalty}} · {{hudData.wound.penalty}}{{/if}}</b>
+            {{/if}}
+          </div>
+          <div>
+            <small>{{localize "CPR.global.generic.deathPenalty"}}</small>
+            <b>{{actor.system.derivedStats.deathSave.value}}</b>
+          </div>
+          <button type="button" data-death-save data-tooltip="{{localize "CPR.characterSheet.leftPane.deathSave.roll"}}"><i class="fa-solid fa-skull"></i> {{localize "CPR.characterSheet.leftPane.deathSave.title"}}</button>
+        </div>
+        <div class="cp-trauma-tools">
+          <button type="button" class="roll-critical-injury" data-item-type="criticalInjury"><i class="fa-solid fa-dice"></i> {{localize "CPR.mookSheet.criticalInjuryRoll"}}</button>
+          {{#if canCreatePackItems}}
+            <button type="button" class="item-create" data-item-type="criticalInjury"><i class="fa-solid fa-plus"></i> {{localize "CPR.global.itemTypes.criticalInjury"}}</button>
+          {{/if}}
+        </div>
+        {{#each (cprSort actor.itemTypes.criticalInjury "name") as |injury|}}
+          <article class="cp-injury item" data-item-id="{{injury.id}}" data-item-category="criticalInjury">
+            <header>
+              <button type="button" class="item-edit" data-item-id="{{injury.id}}"><img src="{{injury.img}}" alt=""/> {{injury.name}}</button>
+              <small data-location>{{#if (cprCompare injury.system.location "===" "head")}}{{localize "CPR.play.head"}}{{else}}{{localize "CPR.play.body"}}{{/if}}</small>
+              <button type="button" class="item-action" data-action-type="delete" data-item-id="{{injury.id}}" data-item-category="criticalInjury" aria-label="{{localize "CPR.actorSheets.commonActions.deleteItem"}}" data-tooltip="{{localize "CPR.actorSheets.commonActions.deleteItem"}}"><i class="fa-solid fa-trash-can"></i></button>
+            </header>
+            {{#if injury.system.deathSaveIncrease}}
+              <strong>{{localize "CPR.characterSheet.leftPane.deathSave.hoverCriticalInjuryPenalty"}} +1</strong>
+            {{/if}}
+            {{#each injury.effects as |effect|}}
+              {{#each effect.system.changes as |change|}}
+                <span class="text-pill">{{cprGetChangeNameByKey @root.actor (lookup effect.flags.cyberpunk-red-core.changes.cats @index) change.key}} {{cprEffectModMode change.type change.value}}</span>
+              {{/each}}
+            {{/each}}
+            {{#if injury.system.description.value}}<p>{{cprSanitizeText injury.system.description.value}}</p>{{/if}}
+            <div class="cp-care">
+              <div><small>{{localize "CPR.global.criticalInjury.quickfix"}}</small><span data-care="quickFix"></span></div>
+              <div><small>{{localize "CPR.itemSheet.criticalInjury.treatment"}}</small><span data-care="treatment"></span></div>
+            </div>
+          </article>
+        {{else}}
+          <div class="cp-trauma-empty"><i class="fa-solid fa-kit-medical"></i>{{localize "CPR.mookSheet.criticalInjuries"}} · 0</div>
+        {{/each}}
+      </section>
+      <section class="cp-registry" aria-label="{{localize "CPR.characterSheet.ripperdoc.manifestTitle"}}">
+        <header class="cp-pack-heading">
+          <h2><i class="fa-solid fa-microchip"></i> {{localize "CPR.characterSheet.ripperdoc.manifestTitle"}}</h2>
+          <span>{{localize "CPR.characterSheet.ripperdoc.slotsUsed"}} <b>{{ripperdocData.summary.usedSlots}} / {{ripperdocData.summary.maxSlots}}</b></span>
+          <button type="button" class="cpr-ripper-open-catalog"><i class="fa-solid fa-store"></i> {{localize "CPR.characterSheet.ripperdoc.openCatalog"}}</button>
+          <button type="button" data-return="chrome"><i class="fa-solid fa-arrow-left"></i> {{localize "CPR.characterSheet.inventory.cyberwareBtn"}}</button>
+        </header>
+        <div class="cp-pack-types">
+          <button type="button" data-region=""><i class="fa-solid fa-layer-group"></i>{{localize "CPR.characterSheet.hud.filterAll"}} <b>{{ripperdocData.summary.installedCount}}</b></button>
+          {{#each ripperdocData.hotspots as |zone|}}
+            <div>
+              <button type="button" data-region="{{zone.zoneType}}"><i></i>{{localize zone.labelKey}} <b>{{zone.installedCount}}</b></button>
+              <button type="button" class="cpr-ripper-slot-add" data-zone-type="{{zone.zoneType}}" data-tooltip="{{localize "CPR.characterSheet.ripperdoc.installNow"}} · {{localize zone.labelKey}}" aria-label="{{localize "CPR.characterSheet.ripperdoc.installNow"}} · {{localize zone.labelKey}}"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          {{/each}}
+        </div>
+        <div class="cp-pack-tools">
+          <label><i class="fa-solid fa-magnifying-glass"></i><input type="search" autocomplete="off" placeholder="{{localize "CPR.global.generic.name"}}" aria-label="{{localize "CPR.global.generic.name"}}"/></label>
+          <span>{{localize "CPR.play.humanity"}} <b>{{hudData.humanity.value}} / {{hudData.humanity.max}}</b></span>
+          <button type="button" class="cpr-ripper-therapy-btn" {{#unless ripperdocData.humanity.canTherapy}}disabled{{/unless}} data-tooltip="{{localize "CPR.characterSheet.ripperdoc.therapyTooltip"}}"><i class="fa-solid fa-heart-pulse"></i> {{localize "CPR.characterSheet.ripperdoc.therapyBtn"}}</button>
+          {{#if cp2077.is2077}}
+            <button type="button" class="cpr-ripper-immuno-btn" {{#unless ripperdocData.humanity.canTherapy}}disabled{{/unless}} data-tooltip="{{localize "CPR.cp2077.actions.immunoblockerTooltip"}}" aria-label="{{localize "CPR.cp2077.actions.immunoblockerShort"}}"><i class="fa-solid fa-syringe"></i></button>
+          {{/if}}
+        </div>
+        <div class="cp-registry-list">
+          {{#each ripperdocData.hotspots as |zone|}}
+            <section data-zone-list="{{zone.zoneType}}">
+              <header>
+                <b>{{localize zone.labelKey}}</b>
+                {{#if zone.hasSlotSummary}}<span>{{localize "CPR.characterSheet.ripperdoc.slotsUsed"}} {{zone.usedSlots}} / {{zone.maxSlots}}</span>{{/if}}
+                <button type="button" class="cpr-ripper-slot-add" data-zone-type="{{zone.zoneType}}"><i class="fa-solid fa-plus"></i> {{localize "CPR.characterSheet.ripperdoc.installNow"}}</button>
+              </header>
+              <div class="cp-zone-empty">{{localize "CPR.characterSheet.ripperdoc.zoneEmpty"}}</div>
+            </section>
+          {{/each}}
+          <div class="cp-pack-empty" role="status"><i class="fa-solid fa-microchip"></i><span></span></div>
+        </div>
+      </section>
+      <section class="cp-relations"></section>
+      <section class="cp-pack" aria-label="{{localize "CPR.characterSheet.inventory.backpackBtn"}}">
+        <header class="cp-pack-heading">
+          <h2><i class="fa-solid fa-briefcase"></i> {{localize "CPR.characterSheet.inventory.backpackBtn"}}</h2>
+          <span>{{localize "CPR.characterSheet.hud.inventoryValue"}} <b>{{cprNumberFormat hudData.inventory.totalValue}} €$</b></span>
+          <button type="button" data-catalog><i class="fa-solid fa-store"></i> {{localize "CPR.characterSheet.inventory.openCatalog"}}</button>
+          <button type="button" data-pack-close aria-label="{{localize "CPR.dialog.common.close"}}" data-tooltip="{{localize "CPR.dialog.common.close"}}"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="cp-pack-types">
+          <button type="button" data-pack-type=""><i class="fa-solid fa-layer-group"></i>{{localize "CPR.characterSheet.hud.filterAll"}} <b></b></button>
+          {{#each (cprFindConfigObj "inventoryCategories") as |label type|}}
+            <div>
+              <button type="button" data-pack-type="{{type}}"><i></i>{{localize label}} <b></b></button>
+              {{#if ../canCreatePackItems}}
+                <button type="button" class="item-create" data-item-type="{{type}}" data-tooltip="{{localize "CPR.characterSheet.inventory.createItem"}} · {{localize label}}" aria-label="{{localize "CPR.characterSheet.inventory.createItem"}} · {{localize label}}"><i class="fa-solid fa-plus"></i></button>
+              {{/if}}
+            </div>
+          {{/each}}
+        </div>
+        <div class="cp-pack-tools">
+          <label><i class="fa-solid fa-magnifying-glass"></i><input type="search" autocomplete="off" placeholder="{{localize "CPR.global.generic.name"}}" aria-label="{{localize "CPR.global.generic.name"}}"/></label>
+          <button type="button" data-pack-filter="all">{{localize "CPR.characterSheet.hud.filterAll"}}</button>
+          <button type="button" data-pack-filter="equipped">{{localize "CPR.characterSheet.hud.filterEquipped"}}</button>
+          <button type="button" data-pack-filter="carried">{{localize "CPR.characterSheet.hud.filterCarried"}}</button>
+          <button type="button" data-pack-filter="owned">{{localize "CPR.characterSheet.hud.filterOwned"}}</button>
+          <button type="button" data-pack-filter="pinned" data-tooltip="{{localize "CPR.nexus.pin"}}" aria-label="{{localize "CPR.nexus.pin"}}"><i class="fa-solid fa-thumbtack"></i></button>
+        </div>
+        <div class="cp-pack-list">
+          <div class="cp-pack-empty" role="status"><i class="fa-solid fa-box-open"></i>{{localize "CPR.characterSheet.wardrobe.noResults"}}</div>
+        </div>
+      </section>
+      <div class="cp-dock">
+        <button type="button" data-quick data-tooltip="{{localize "CPR.characterSheet.ext.quick"}}" aria-label="{{localize "CPR.characterSheet.ext.quick"}}"><i class="fa-solid fa-grip"></i></button>
+        <div class="cp-weapon"></div>
+        <div class="cpr-play-context">
+          <i class="fa-solid fa-clover"></i> {{localize "CPR.tokenFields.stats.luck"}} <b>{{hudData.luck.value}} / {{hudData.luck.max}}</b>
+          <button type="button" class="cpr-hud-luck-burn" {{#unless hudData.luck.canBurn}}disabled{{/unless}} data-tooltip="{{localize "CPR.characterSheet.hud.luckBurn"}}">−1</button>
+          <button type="button" class="cpr-hud-luck-restore" {{#unless hudData.luck.canRestore}}disabled{{/unless}} data-tooltip="{{localize "CPR.characterSheet.hud.luckRestore"}}" aria-label="{{localize "CPR.characterSheet.hud.luckRestore"}}"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+        {{#if cp2077.canOpenNetDeck}}
+          <button type="button" class="cpr-2077-open-netdeck-btn" data-tooltip="{{localize "CPR.cp2077.netDeck.launchTooltip"}}" aria-label="{{localize "CPR.cp2077.netDeck.launchShort"}}"><i class="fa-solid fa-microchip"></i></button>
+        {{/if}}
+        <button type="button" data-backpack aria-pressed="false"><i class="fa-solid fa-briefcase"></i> {{localize "CPR.characterSheet.inventory.backpackBtn"}}</button>
+        <button type="button" data-init>{{localize "CPR.characterSheet.hud.rollInitiative"}}</button>
+      </div>
+    </div>
+  {{/if}}
 </div>

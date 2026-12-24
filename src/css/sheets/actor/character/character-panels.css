@@ -1,0 +1,547 @@
+/* Character-only skill grid and status channels. Use the existing palette. */
+.actor-sheet.character .right-content-section {
+  .tab.skills-tab.active,
+  .tab.effects-tab.active {
+    flex: 1 0 100%;
+    align-self: flex-start;
+    min-height: 100%;
+    background:
+      linear-gradient(115deg, var(--cpr-hud-aura-cyan), transparent 45%),
+      var(--cpr-hud-surface-0);
+    font-family: var(--cpr-font-hero), sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tab.skills-tab.active > .skills-tab {
+    background: none;
+  }
+
+  .skills-tab .cpr-hud-toolbar {
+    padding: 0.36rem 0.48rem;
+    box-shadow: 0 0.17rem 0.65rem var(--cpr-hud-surface-void);
+
+    .cpr-hud-filter-pill {
+      font-size: 0.72rem;
+      height: 1.6rem;
+    }
+  }
+
+  .cpr-no-skills {
+    display: none;
+  }
+
+  .cpr-no-skills:has(
+    + .skills-container:not(:has(.item:not(.cpr-hud-filtered-out)))
+  ) {
+    display: block;
+    padding: 1.4rem 0.65rem;
+    text-align: center;
+    color: var(--cpr-hud-stat-value);
+  }
+
+  .skills-container {
+    --skill-columns: minmax(0, 1fr) 2.15rem 2.1rem 2.6rem 1.65rem;
+
+    gap: 0.55rem;
+    padding: 0.56rem 0.42rem;
+    background: none;
+
+    > ol {
+      min-width: 0;
+      gap: 0.54rem;
+      overflow: visible;
+    }
+
+    .cpr-skill-group {
+      background: var(--cpr-hud-surface-1);
+      border: 0.0625rem solid var(--cpr-hud-border-subtle);
+      min-width: 0;
+      overflow: hidden;
+      clip-path: polygon(
+        0.55rem 0,
+        100% 0,
+        100% calc(100% - 0.45rem),
+        calc(100% - 0.45rem) 100%,
+        0 100%,
+        0 0.55rem
+      );
+    }
+
+    .items-header,
+    .item:not(.hide, .cpr-hud-filtered-out) {
+      display: grid;
+      grid-template-columns: var(--skill-columns);
+      padding: 0.12rem 0.13rem 0.12rem 0.34rem;
+      align-items: center;
+      border-left: 0;
+      margin: 0;
+      line-height: 1.18;
+      min-height: 1.98rem;
+    }
+
+    .items-header {
+      min-height: 2.08rem;
+      background-image: linear-gradient(
+        95deg,
+        var(--cpr-hud-aura-cyan),
+        transparent 86%
+      );
+      border-top: 0.1rem solid var(--cpr-hud-border-strong);
+      color: var(--cpr-hud-topbar-text);
+      letter-spacing: 0.015em;
+
+      > span {
+        padding: 0;
+        min-width: 0;
+      }
+
+      .item-name {
+        display: flex;
+        gap: 0.34rem;
+        white-space: normal;
+      }
+
+      .cpr-category-name {
+        font-size: 0.72rem;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+      }
+
+      .cpr-skill-icon {
+        font-size: 0.82rem;
+        color: var(--cpr-hud-topbar-accent-cyan);
+        width: 1.05rem;
+        text-align: center;
+      }
+
+      .expand-icon,
+      .collapse-icon {
+        font-size: 0.6rem;
+        color: var(--cpr-hud-topbar-muted);
+      }
+
+      .item-detail {
+        font-size: 0.64rem;
+        color: var(--cpr-hud-topbar-muted);
+      }
+
+      .skill-base {
+        color: var(--cpr-hud-topbar-accent-cyan);
+      }
+
+      .skill-favorite {
+        font-size: 0.76rem;
+      }
+    }
+
+    .item {
+      color: var(--cpr-hud-stat-value);
+      font-size: 0.8rem;
+
+      .item-name {
+        display: flex;
+        gap: 0.3rem;
+        min-width: 0;
+        white-space: normal;
+      }
+
+      .item-name .rollable {
+        min-width: 0;
+        white-space: normal;
+        line-height: 1.18;
+        overflow-wrap: anywhere;
+        padding: 0.18rem 0;
+      }
+
+      .item-name .text-pill {
+        flex: 0 0 2.4rem;
+        height: 1.22rem;
+        letter-spacing: 0.015em;
+        font-size: 0.66rem;
+      }
+
+      .cpr-double {
+        font:
+          600 0.66rem var(--cpr-font-display),
+          sans-serif;
+        color: var(--cpr-hud-accent-primary-text);
+        white-space: nowrap;
+      }
+
+      .skill-custom {
+        font-size: 0.72rem;
+        margin: 0;
+      }
+
+      .skill-level {
+        padding: 0 0.13rem;
+        position: relative;
+
+        .skill-input {
+          font-size: 0.8rem;
+          padding: 0;
+          line-height: 1.1;
+        }
+      }
+
+      .skill-base {
+        display: grid;
+        place-items: center;
+        align-self: center;
+        min-height: 1.46rem;
+        margin: 0 0.18rem;
+        padding: 0;
+        font:
+          700 0.96rem var(--cpr-font-display),
+          sans-serif;
+        clip-path: polygon(
+          0.28rem 0,
+          100% 0,
+          100% calc(100% - 0.28rem),
+          calc(100% - 0.28rem) 100%,
+          0 100%,
+          0 0.28rem
+        );
+
+        &:hover {
+          color: var(--cpr-hud-accent-primary-ink);
+          background: var(--cpr-hud-accent-primary);
+          text-shadow: none;
+        }
+      }
+
+      .skill-mod-value {
+        font-size: 0.76rem;
+      }
+
+      .skill-mod-value
+        [data-mod]:not([data-mod^="-"], [data-mod="0"], [data-mod=""])::before {
+        content: "+";
+      }
+
+      .skill-mod-value [data-mod^="-"] {
+        color: color-mix(
+          in srgb,
+          var(--cpr-hud-accent-danger) 72%,
+          var(--cpr-hud-stat-value)
+        );
+      }
+
+      .skill-favorite a {
+        display: grid;
+        place-items: center;
+        min-height: 1.5rem;
+      }
+
+      &.favorite {
+        background-image: linear-gradient(
+          95deg,
+          var(--cpr-hud-aura-red),
+          transparent 80%
+        );
+        box-shadow: inset 0.15rem 0 var(--cpr-hud-accent-primary);
+      }
+
+      &:hover,
+      &:focus-within {
+        box-shadow: inset 0.15rem 0 var(--cpr-hud-accent-secondary);
+      }
+    }
+
+    @supports (width: attr(data-skill-level type(<number>))) {
+      .item[data-skill-level] {
+        --skill-fill: clamp(
+          0%,
+          calc(attr(data-skill-level type(<number>), 0) * 10%),
+          100%
+        );
+
+        .skill-level::after {
+          content: "";
+          display: block;
+          height: 0.14rem;
+          margin-top: 0.12rem;
+          background: linear-gradient(
+            to right,
+            var(--cpr-hud-accent-secondary) var(--skill-fill),
+            var(--cpr-hud-bar-track) 0
+          );
+          mask-image: repeating-linear-gradient(
+            90deg,
+            currentcolor 0 8%,
+            transparent 8% 10%
+          );
+        }
+      }
+    }
+  }
+
+  .cpr-effect-bank {
+    --channel: var(--cpr-hud-topbar-accent-cyan);
+    --effect-columns: minmax(0, 1fr) minmax(6rem, 23%) 8.3rem;
+
+    padding: 0.55rem;
+    margin: 0;
+    overflow: visible;
+    font-size: 0.83rem;
+
+    [data-effect-type="situational"],
+    [data-effect-state="situational"] {
+      --channel: var(--cpr-hud-accent-warn);
+    }
+
+    [data-effect-type="inactive"],
+    [data-effect-state="inactive"] {
+      --channel: var(--cpr-hud-topbar-muted);
+    }
+
+    .effects-category,
+    .item.effect:not(.hide) {
+      display: grid;
+      grid-template-columns: var(--effect-columns);
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0.5rem;
+      margin: 0;
+      border-left: 0.16rem solid var(--channel);
+
+      > * {
+        min-width: 0;
+        padding: 0;
+      }
+    }
+
+    .effects-category {
+      background-image: linear-gradient(
+        105deg,
+        color-mix(in srgb, var(--channel) 15%, transparent),
+        transparent 60%
+      );
+      color: var(--cpr-hud-topbar-text) !important;
+      letter-spacing: 0.045em;
+      min-height: 2.2rem;
+      font-size: 0.73rem;
+      clip-path: polygon(
+        0 0,
+        calc(100% - 0.53rem) 0,
+        100% 0.53rem,
+        100% 100%,
+        0 100%
+      );
+
+      &:not(:first-child) {
+        margin-top: 0.75rem;
+      }
+
+      &.cpr-channel-empty {
+        grid-template-columns: minmax(0, 1fr);
+
+        .effect-source,
+        .effect-actions {
+          display: none;
+        }
+      }
+
+      .effect-name {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        flex-wrap: wrap;
+      }
+
+      .effect-name > i {
+        color: var(--channel);
+      }
+
+      .effect-name > i:first-child {
+        width: 1.2rem;
+        text-align: center;
+        font-size: 0.95rem;
+      }
+
+      .effect-name b {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .cpr-effect-count {
+        font: 600 0.73rem var(--cpr-font-mono);
+        background: var(--channel);
+        color: var(--cpr-hud-surface-void);
+        min-width: 1.35rem;
+        text-align: center;
+        padding: 0.09rem 0.23rem;
+      }
+
+      .effect-source,
+      .effect-actions {
+        font-size: 0.67rem;
+        color: var(--cpr-hud-topbar-muted);
+      }
+    }
+
+    .item.effect {
+      color: var(--cpr-hud-stat-value);
+      min-height: 3.85rem;
+      border-left-color: color-mix(in srgb, var(--channel) 48%, transparent);
+      border-bottom: 0.0625rem solid var(--cpr-hud-border-subtle);
+
+      &:hover {
+        background-color: var(--cpr-hud-surface-hover);
+        border-left-color: var(--channel);
+      }
+
+      .effect-name {
+        display: grid;
+        grid-template-columns: 2.55rem minmax(0, 1fr);
+        gap: 0.65rem;
+        overflow: visible;
+      }
+
+      .effect-image {
+        width: 2.55rem;
+        height: 2.55rem;
+        margin: 0;
+        border: 0.0625rem solid var(--channel);
+        background: var(--cpr-hud-surface-void);
+        object-fit: cover;
+        clip-path: polygon(
+          0.4rem 0,
+          100% 0,
+          100% calc(100% - 0.4rem),
+          calc(100% - 0.4rem) 100%,
+          0 100%,
+          0 0.4rem
+        );
+      }
+
+      .effect-item {
+        padding: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .cpr-effect-title {
+        display: block;
+        font-weight: 550;
+        font-size: 0.88rem;
+        line-height: 1.25;
+        margin-bottom: 0.13rem;
+      }
+
+      .effect-source {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.25;
+        font-size: 0.79rem;
+      }
+
+      small {
+        display: block;
+        margin-top: 0.12rem;
+        font-size: 0.72rem;
+        line-height: 1.35;
+        opacity: 0.8;
+      }
+
+      .text-pill {
+        font-size: 0.72rem;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: 0.01em;
+        white-space: normal;
+        max-width: 100%;
+        color: var(--cpr-hud-skill-base-text);
+        background: var(--cpr-hud-skill-base-bg);
+        border: 0;
+        border-left: 0.12rem solid var(--cpr-hud-accent-secondary);
+
+        &[data-mod^="-"] {
+          color: color-mix(
+            in srgb,
+            var(--cpr-hud-accent-danger) 64%,
+            var(--cpr-hud-stat-value)
+          );
+          background: var(--cpr-hud-accent-danger-soft);
+          border-color: currentcolor;
+        }
+      }
+
+      &[data-effect-state="inactive"] {
+        .effect-image {
+          filter: grayscale(1);
+          opacity: 0.72;
+        }
+
+        .text-pill {
+          color: var(--cpr-hud-stat-value);
+          background: var(--cpr-hud-bar-track);
+          border-color: var(--cpr-hud-border-subtle);
+        }
+      }
+
+      .effect-actions {
+        display: flex;
+        gap: 0.18rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .effect-control {
+        display: inline-grid;
+        place-items: center;
+        width: 1.85rem;
+        height: 1.85rem;
+        background-color: var(--cpr-hud-surface-2);
+        border: 0.0625rem solid var(--cpr-hud-border-subtle);
+        color: var(--cpr-hud-stat-value);
+
+        &[data-action="toggle"] {
+          color: var(--cpr-hud-accent-secondary);
+        }
+
+        &:hover {
+          color: var(--cpr-hud-accent-primary-text);
+          border-color: currentcolor;
+          text-shadow: none;
+        }
+
+        &[data-action="delete"]:hover {
+          color: var(--cpr-hud-accent-danger);
+        }
+      }
+    }
+
+    .effect-controls {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0.8rem 0 0;
+    }
+  }
+}
+
+@container (width < 42rem) {
+  .actor-sheet.character .right-content-section .skills-container {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "skills-left" "skills-right";
+  }
+}
+
+@container (width < 34rem) {
+  .actor-sheet.character .right-content-section .cpr-effect-bank {
+    --effect-columns: minmax(0, 1fr) 8.3rem;
+
+    .effects-category .effect-source {
+      display: none;
+    }
+
+    .item.effect .effect-source {
+      grid-column: 1;
+      padding-left: 3.2rem;
+    }
+
+    .item.effect .effect-actions {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+}

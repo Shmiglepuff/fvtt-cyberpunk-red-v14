@@ -1,0 +1,2227 @@
+/* Scene tools, sidebar and macro tray share the original sheet materials. */
+:is(
+  #hotbar,
+  #scene-controls,
+  #sidebar-content,
+  #sidebar-tabs,
+  #chat-controls,
+  #players
+) {
+  --cc-face: var(--cpr-font-hero), sans-serif;
+  --cc-num: var(--cpr-font-display), sans-serif;
+  --cc-gold: var(--cpr-hud-accent-primary);
+  --cc-black: var(--cpr-hud-accent-primary-ink);
+  --cc-red: var(--cpr-hud-accent-danger);
+  --cc-low: var(--cpr-text-hint);
+  --cc-line: var(--cpr-hud-border-subtle);
+  --cc-well: var(--cpr-hud-surface-0);
+  --cc-plate: var(--ct-rail), var(--ct-face);
+  --cc-lit:
+    linear-gradient(112deg, var(--ct-tint), transparent 82%), var(--cc-plate);
+  --cc-bed:
+    var(--ct-grain),
+    linear-gradient(112deg, var(--ct-shine) -46%, transparent 80%),
+    var(--cc-well);
+  --cc-notch: polygon(
+    0 0.44rem,
+    0.44rem 0,
+    100% 0,
+    100% calc(100% - 0.44rem),
+    calc(100% - 0.44rem) 100%,
+    0 100%
+  );
+}
+
+:is(#sidebar-tabs, #players, #scene-controls, #hotbar).faded-ui:not(
+    :hover,
+    :focus-within
+  ) {
+  opacity: clamp(0.73, var(--ui-fade-opacity), 1);
+}
+
+:is(#sidebar-tabs, #players, #scene-controls, #hotbar):focus-within {
+  opacity: 1;
+}
+
+#scene-controls .ui-control,
+#sidebar-tabs .ui-control,
+#hotbar .hotbar-controls .ui-control,
+#chat-controls .ui-control,
+#chat .chat-form .jump-to-bottom {
+  --cc-size: 1.13rem;
+
+  color: var(--ct-ink);
+  background: var(--cc-plate);
+  border: 0.0625rem solid var(--cc-line);
+  border-radius: 0.11rem;
+  box-shadow: var(--ct-bevel);
+
+  &:is(:hover, :focus-visible) {
+    color: var(--ct-aqua);
+    border-color: currentcolor;
+    background: var(--cc-lit);
+  }
+
+  &:is([aria-pressed="true"], .active) {
+    color: var(--ct-aqua);
+    background: var(--cc-lit);
+    border-color: var(--ct-aqua);
+    box-shadow:
+      inset 0.13rem 0 currentcolor,
+      var(--ct-bevel);
+  }
+
+  &[data-tool="clear"]:hover,
+  &[data-action="flush"]:hover,
+  &[data-action="clear"]:hover {
+    color: var(--cc-red);
+  }
+}
+
+#scene-controls #scene-controls-layers .ui-control[aria-pressed="true"],
+#sidebar-tabs > menu .ui-control[data-tab].active {
+  color: var(--cc-black);
+  background: var(--ct-yellow-key);
+  border-color: var(--cc-gold);
+  box-shadow: var(--ct-key-edge);
+}
+
+#scene-controls > menu,
+#sidebar-tabs > menu {
+  gap: clamp(0.25rem, calc(2vh - 0.625rem), 0.5rem);
+}
+
+#sidebar-tabs > menu {
+  background: linear-gradient(var(--cc-line), var(--cc-line)) center/0.0625rem
+    100% no-repeat;
+
+  .collapse {
+    color: var(--ct-aqua);
+    background: var(--cc-lit);
+  }
+}
+
+#scene-controls-tools .ui-control.button {
+  color: var(--ct-aqua);
+}
+
+#scene-controls .ui-control[aria-pressed="true"]:not(.layer) {
+  background: var(--cc-lit);
+  box-shadow:
+    inset 0 -0.16rem var(--ct-aqua),
+    var(--ct-press);
+}
+
+#players {
+  font: 500 0.8rem/1.26 var(--cc-face);
+  color: var(--ct-ink);
+
+  #players-active,
+  #players-inactive:not(:empty) {
+    background: var(--cc-bed);
+    border: 0.0625rem solid var(--cc-line);
+    border-radius: 0.12rem;
+    box-shadow:
+      inset 0.14rem 0 var(--ct-aqua),
+      var(--ct-bevel);
+  }
+
+  #players-active {
+    padding: 0.37rem 0.53rem;
+  }
+
+  #performance-stats {
+    font: 500 0.72rem/1.2 var(--cc-num);
+    color: var(--cc-low);
+    align-items: center;
+  }
+
+  #players-expand {
+    color: var(--ct-aqua);
+  }
+
+  .player.self .player-name {
+    color: var(--ct-ink);
+  }
+}
+
+@media (height <= 47.5rem) {
+  #sidebar-tabs > menu {
+    gap: 0.1875rem;
+  }
+
+  #sidebar-tabs {
+    padding-top: 0.5rem;
+    max-height: calc(100vh - 10.625rem);
+    overflow-y: auto;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+
+  #scene-controls > menu {
+    gap: 0.1875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#scene-controls, #hotbar, #sidebar-tabs, #sidebar-content, #players) {
+    transition: none;
+  }
+}
+
+/* Compact physical controls and a separate, collapsible macro bank. */
+#hotbar {
+  --nc-height: 9.25rem;
+  --nc-wide: min(49.875rem, calc(100vw - 37.5rem));
+  --cc-size: 1rem;
+
+  font-family: var(--cc-face);
+  position: relative;
+  box-sizing: content-box;
+  padding-top: 0;
+  isolation: isolate;
+  color: var(--ct-ink);
+
+  &.nc-folded {
+    height: 0;
+    padding-top: var(--nc-height);
+
+    :is(.hotbar-controls, #action-bar) {
+      height: 0;
+      visibility: hidden;
+      overflow: hidden;
+    }
+  }
+
+  button {
+    text-shadow: none;
+  }
+
+  .cpr-deck {
+    --nc-hp: var(--cc-red);
+    --nc-cyan: var(--ct-aqua);
+    --nc-mesh: radial-gradient(
+        circle,
+        var(--ct-edge) 0.0375rem,
+        transparent 0.0625rem
+      )
+      0 0/0.3125rem 0.3125rem;
+    --nc-cut: polygon(
+      0 1rem,
+      1rem 0,
+      calc(100% - 1rem) 0,
+      100% 1rem,
+      100% calc(100% - 0.875rem),
+      calc(100% - 0.875rem) 100%,
+      69% 100%,
+      calc(69% - 0.375rem) calc(100% - 0.375rem),
+      calc(31% + 0.375rem) calc(100% - 0.375rem),
+      31% 100%,
+      0.875rem 100%,
+      0 calc(100% - 0.875rem)
+    );
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--nc-wide);
+    height: var(--nc-height);
+    display: grid;
+    grid-template-columns: 1.875rem minmax(0, 1fr) 5rem 9.25rem 5rem minmax(
+        0,
+        1fr
+      ) 1.875rem;
+    gap: 0.3125rem;
+    align-items: center;
+    padding: 0 0.75rem;
+    pointer-events: none;
+    filter: drop-shadow(0 0.3125rem 0.3125rem var(--ct-dim));
+    container: pilot / inline-size;
+
+    &::before,
+    &::after {
+      position: absolute;
+      content: "";
+      clip-path: var(--nc-cut);
+      z-index: -1;
+    }
+
+    &::before {
+      inset: 1.3125rem 0;
+      background: linear-gradient(
+        90deg,
+        var(--cc-gold) 0 5%,
+        var(--cc-line) 5% 29%,
+        var(--ct-aqua) 32%,
+        var(--ct-edge) 45% 55%,
+        var(--ct-aqua) 68%,
+        var(--cc-line) 71% 95%,
+        var(--cc-gold) 95%
+      );
+    }
+
+    &::after {
+      inset: 1.375rem 0.0625rem;
+      background:
+        var(--ct-ridges) 0.5rem 0 / 3.8125rem 0.3125rem no-repeat,
+        var(--ct-ridges) right 0.5rem top 0 / 3.8125rem 0.3125rem no-repeat,
+        linear-gradient(
+            90deg,
+            transparent 8%,
+            var(--ct-edge) 20% 27%,
+            transparent 34% 66%,
+            var(--ct-edge) 73% 80%,
+            transparent 92%
+          )
+          bottom / 100% 0.1875rem no-repeat,
+        var(--nc-mesh),
+        var(--cc-bed);
+      box-shadow:
+        inset 0 0.25rem 0.3125rem var(--ct-shine),
+        inset 0 -0.4375rem 0.625rem var(--ct-pit);
+    }
+
+    button {
+      pointer-events: auto;
+      border: 0;
+      border-radius: 0;
+      text-shadow: none;
+      min-width: 0;
+      width: 100%;
+      height: auto;
+      font: 550 0.75rem/1.1 var(--cc-face);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      color: var(--ct-ink);
+      background: var(--cc-plate);
+      box-shadow: var(--ct-bevel);
+
+      &:hover:not(:disabled),
+      &:focus-visible {
+        color: var(--ct-aqua);
+        box-shadow:
+          inset 0 0 0 0.0625rem var(--ct-aqua),
+          var(--ct-press);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(0.0625rem);
+        box-shadow: var(--ct-press);
+      }
+
+      &:disabled {
+        opacity: 0.68;
+        color: var(--cc-low);
+        cursor: default;
+      }
+
+      i {
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+    }
+
+    .nc-edge,
+    .nc-wing {
+      display: grid;
+      gap: 0.25rem;
+      align-content: center;
+
+      button {
+        height: 2.125rem;
+      }
+    }
+
+    .nc-edge {
+      button {
+        color: var(--ct-aqua);
+        background: var(--cc-lit);
+      }
+
+      .nc-expand {
+        color: var(--cc-gold);
+      }
+    }
+
+    .nc-wing {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-width: 0;
+      background: var(--cc-bed);
+      border: 0.0625rem solid var(--cc-line);
+      padding: 0.25rem;
+      box-shadow: var(--ct-well);
+
+      button {
+        --cc-size: 0.9375rem;
+
+        font-size: 0.7188rem;
+        color: var(--ct-ink);
+
+        i {
+          color: var(--ct-aqua);
+        }
+
+        &:hover {
+          background: var(--cc-lit);
+        }
+
+        span {
+          white-space: nowrap;
+          line-height: 1.15;
+        }
+      }
+
+      .nc-damage span {
+        font: 600 1rem/1 var(--cc-num);
+        color: var(--cc-gold);
+      }
+
+      .nc-init i {
+        color: var(--cc-gold);
+      }
+
+      .nc-missing {
+        color: var(--cc-low);
+        border-bottom: 0.0625rem dashed var(--ct-edge);
+      }
+    }
+
+    .nc-right button {
+      font-size: 0.6687rem;
+      gap: 0.1875rem;
+
+      --cc-size: 0.8125rem;
+    }
+
+    .nc-attack:enabled,
+    &.nc-unloaded .nc-reload:enabled {
+      background: var(--ct-yellow-key);
+      box-shadow: var(--ct-key-edge);
+      color: var(--cc-black);
+      clip-path: var(--cc-notch);
+
+      i {
+        color: inherit;
+      }
+
+      &:hover {
+        background: var(--ct-aqua);
+        color: var(--cc-black);
+      }
+    }
+
+    .nc-holster {
+      --cc-size: 2rem;
+
+      height: 5.875rem;
+      position: relative;
+      display: grid;
+      align-content: center;
+      gap: 0.125rem;
+      background:
+        radial-gradient(ellipse at 50% 34%, var(--ct-tint), transparent 70%),
+        var(--cc-bed);
+      border: 0.0625rem solid var(--cc-line);
+      box-shadow:
+        inset 0 0.125rem var(--ct-edge),
+        var(--ct-well);
+      clip-path: polygon(
+        0 0,
+        calc(100% - 0.5625rem) 0,
+        100% 0.5625rem,
+        100% 100%,
+        0.5625rem 100%,
+        0 calc(100% - 0.5625rem)
+      );
+      color: var(--cc-low);
+
+      &::before {
+        content: "";
+        height: 0.125rem;
+        position: absolute;
+        inset: 0.125rem 15% auto;
+        background: currentcolor;
+      }
+
+      &.active {
+        color: var(--ct-aqua);
+        border-color: currentcolor;
+      }
+
+      img,
+      i {
+        border: none;
+        width: 3.625rem;
+        height: 3.625rem;
+        object-fit: contain;
+        filter: drop-shadow(0 0.1875rem 0.0875rem var(--ct-pit));
+      }
+
+      b {
+        font: 600 0.8125rem/1.2 var(--cc-num);
+        text-align: center;
+        padding: 0.0625rem 0.1875rem 0.25rem;
+        color: var(--ct-ink);
+        background: linear-gradient(currentcolor, currentcolor) left bottom /
+          var(--rounds, 0) 0.125rem no-repeat;
+        white-space: nowrap;
+      }
+
+      i + b {
+        font: 550 0.625rem/1.25 var(--cc-face);
+      }
+    }
+
+    &.nc-unloaded .nc-holster.active b {
+      color: var(--nc-hp);
+    }
+
+    .nc-pilot {
+      position: relative;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .nc-face {
+      width: 7.4375rem;
+      height: 7.4375rem;
+      position: relative;
+      flex: none;
+      border-radius: 50%;
+      border: 0.125rem solid var(--ct-pit);
+      background:
+        repeating-conic-gradient(
+          from 2deg,
+          transparent 0deg 5deg,
+          var(--ct-dim) 5deg 6deg
+        ),
+        linear-gradient(
+          125deg,
+          var(--cc-low),
+          var(--ct-face) 38%,
+          var(--ct-edge),
+          var(--cc-low)
+        ),
+        var(--ct-face);
+      box-shadow:
+        0 0 0 0.0625rem var(--ct-edge),
+        0 0.25rem 0.875rem var(--ct-pit);
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0.3125rem;
+        border-radius: 50%;
+        background:
+          conic-gradient(
+            from 0deg,
+            var(--ct-face) 0deg 14deg,
+            var(--ct-tint) 14deg calc(165deg - var(--hum)),
+            var(--nc-cyan) calc(165deg - var(--hum)) 165deg,
+            var(--ct-face) 165deg 195deg,
+            var(--nc-hp) 195deg calc(195deg + var(--hp)),
+            var(--cpr-hud-accent-danger-soft) calc(195deg + var(--hp)) 346deg,
+            var(--ct-face) 346deg
+          ),
+          var(--ct-pit);
+        box-shadow: 0 0 0 0.125rem var(--ct-pit);
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0.3125rem;
+        border-radius: 50%;
+        background: repeating-conic-gradient(
+          from 13deg,
+          transparent 0deg 9deg,
+          var(--ct-dim) 9deg 10deg
+        );
+      }
+    }
+
+    .nc-portrait {
+      display: block;
+      position: absolute;
+      inset: 0.75rem;
+      border-radius: 50%;
+      isolation: isolate;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 0.125rem var(--ct-pit),
+        0 0 0 0.1875rem var(--ct-edge);
+      z-index: 1;
+      background: var(--cc-bed);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 35%;
+        border: 0;
+      }
+
+      .nc-tile {
+        position: absolute;
+        inset: 0 0 -25%;
+        background-size: 500% 200%;
+        background-image: url("../images/wizard/role-atlas.png?v=3");
+      }
+    }
+
+    .nc-edit {
+      --cc-size: 0.8125rem;
+
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      border: 0.0625rem solid var(--ct-aqua);
+      position: absolute;
+      right: 0.5625rem;
+      top: 0.3125rem;
+      color: var(--ct-aqua);
+      background: var(--cc-bed);
+      opacity: 0;
+      pointer-events: none;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    .nc-pilot:is(:hover, :focus-within) .nc-edit {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nc-name {
+      position: absolute;
+      z-index: 2;
+      bottom: 0.125rem;
+      left: -1.125rem;
+      right: -1.125rem;
+      height: 1.6875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0 0.6875rem;
+      background: var(--cc-plate);
+      box-shadow:
+        inset 0 -0.125rem var(--ct-aqua),
+        var(--ct-bevel);
+      clip-path: var(--cc-notch);
+
+      b {
+        font: 600 0.6687rem/1.1 var(--cc-face);
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      i {
+        --cc-size: 0.6875rem;
+
+        color: var(--ct-aqua);
+      }
+
+      select {
+        pointer-events: auto;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      &:focus-within,
+      &:hover {
+        color: var(--ct-aqua);
+      }
+    }
+
+    .nc-life,
+    .nc-mind {
+      --cc-size: 0.875rem;
+
+      position: absolute;
+      bottom: 0.5rem;
+      display: grid;
+      gap: 0.125rem;
+      justify-items: center;
+      pointer-events: auto;
+    }
+
+    .nc-life {
+      color: var(--nc-hp);
+      right: calc(100% + 1.3125rem);
+    }
+
+    .nc-mind {
+      color: var(--nc-cyan);
+      left: calc(100% + 1.3125rem);
+    }
+
+    .nc-vital,
+    .nc-armor {
+      background: var(--cc-bed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.125rem;
+      box-shadow: var(--ct-bevel);
+
+      i {
+        display: grid;
+        place-items: center;
+      }
+    }
+
+    .nc-vital {
+      min-width: 4.25rem;
+      height: 1.5rem;
+      background: var(--cc-plate);
+      padding: 0.0625rem 0.375rem;
+      clip-path: var(--cc-notch);
+      box-shadow:
+        inset 0 -0.125rem currentcolor,
+        var(--ct-bevel);
+      font: 600 0.875rem/1 var(--cc-num);
+
+      b {
+        color: var(--ct-ink);
+      }
+
+      small {
+        font-size: 0.625rem;
+        color: var(--cc-low);
+      }
+    }
+
+    .nc-armor {
+      color: var(--ct-ink);
+      height: 1.375rem;
+      width: 3.875rem;
+      position: absolute;
+      bottom: calc(100% + 5.875rem);
+      background: var(--cc-lit);
+      clip-path: polygon(
+        0.4375rem 0,
+        calc(100% - 0.4375rem) 0,
+        100% 100%,
+        0 100%
+      );
+      font: 600 0.75rem/1 var(--cc-num);
+      border: 0.0625rem solid var(--cc-line);
+
+      i {
+        color: var(--ct-aqua);
+      }
+    }
+  }
+}
+
+@container pilot (width < 47.25rem) {
+  #hotbar .cpr-deck .nc-wing button {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.125rem;
+    height: 2.3125rem;
+    font-size: 0.6562rem;
+  }
+
+  #hotbar .cpr-deck .nc-wing .nc-damage span {
+    font-size: 0.75rem;
+  }
+}
+
+@container pilot (width < 41.5625rem) {
+  #hotbar .cpr-deck .nc-wing button {
+    --cc-size: 1.1875rem;
+  }
+
+  #hotbar .cpr-deck .nc-wing button span {
+    display: none;
+  }
+
+  #hotbar .cpr-deck .nc-wing button.nc-damage span {
+    display: block;
+  }
+}
+
+@media (width < 73.125rem) {
+  #hotbar {
+    --nc-wide: min(35rem, calc(100vw - 24.6875rem));
+  }
+
+  #hotbar .cpr-deck {
+    padding: 0 0.375rem;
+    grid-template-columns: 1.5rem minmax(0, 1fr) 4rem 8.75rem 4rem minmax(
+        0,
+        1fr
+      ) 1.5rem;
+    gap: 0.125rem;
+  }
+
+  #hotbar .cpr-deck .nc-life {
+    right: calc(100% + 0.9375rem);
+  }
+
+  #hotbar .cpr-deck .nc-mind {
+    left: calc(100% + 0.9375rem);
+  }
+
+  #hotbar .cpr-deck .nc-name {
+    left: -0.875rem;
+    right: -0.875rem;
+  }
+}
+
+@media (width < 55.625rem) {
+  #hotbar {
+    --nc-wide: min(30.3125rem, calc(100vw - 1rem));
+  }
+}
+
+#hotbar #hotbar-page-controls {
+  background: var(--cc-bed);
+  border: 0.0625rem solid var(--cc-line);
+
+  .hotbar-page-control {
+    --cc-size: 0.75rem;
+
+    color: var(--ct-aqua);
+  }
+
+  .hotbar-page-control::before {
+    transform: none;
+  }
+
+  .hotbar-page-number {
+    font: 600 1rem/1.25rem var(--cc-num);
+    color: var(--cc-gold);
+    pointer-events: none;
+  }
+}
+
+#hotbar .hotbar-controls .ui-control {
+  --cc-size: 1rem;
+}
+
+#hotbar .hotbar-controls button.fa-lock {
+  color: var(--cc-gold);
+}
+
+#hotbar #action-bar {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.1875rem;
+    background: var(--cc-bed);
+    box-shadow: var(--ct-bevel);
+    pointer-events: none;
+  }
+
+  .slot {
+    border: 0.0625rem solid var(--cc-line);
+    border-radius: 0;
+    background:
+      var(--ct-grain),
+      linear-gradient(145deg, var(--ct-shine), transparent 80%),
+      var(--slot-color, var(--cc-well));
+    box-shadow:
+      inset 0 -0.125rem var(--ct-edge),
+      inset 0 0.1875rem 0.25rem var(--ct-pit);
+    clip-path: var(--cc-notch);
+
+    &.open::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.5;
+      pointer-events: none;
+      background:
+        linear-gradient(currentcolor, currentcolor) center / 0.625rem 0.0625rem
+          no-repeat,
+        linear-gradient(currentcolor, currentcolor) center / 0.0625rem 0.625rem
+          no-repeat,
+        var(--ct-ridges) right 0.0625rem bottom 0.25rem / 1.125rem 0.3125rem
+          no-repeat;
+      color: var(--cc-low);
+    }
+
+    &.full {
+      border-color: var(--ct-aqua);
+      box-shadow: inset 0 -0.1875rem var(--ct-aqua);
+      background-color: var(--slot-color, var(--ct-face));
+    }
+
+    .slot-icon {
+      border-radius: 0;
+      object-fit: contain;
+      padding: 0.125rem;
+    }
+
+    .key {
+      background: var(--cc-plate);
+      box-shadow: var(--ct-bevel);
+      color: var(--cc-low);
+      font: 600 0.75rem/1.1875rem var(--cc-num);
+      border-radius: 0;
+      clip-path: var(--cc-notch);
+      padding: 0;
+    }
+
+    &.full .key {
+      background: var(--ct-aqua);
+      color: var(--cc-black);
+    }
+
+    &:hover,
+    &.drop-target {
+      border-color: var(--cc-gold);
+      box-shadow:
+        inset 0 0 0 0.0625rem var(--cc-gold),
+        inset 0 0 1.125rem var(--ct-tint);
+
+      .key {
+        background: var(--cc-gold);
+        color: var(--cc-black);
+      }
+    }
+
+    &.drop-target {
+      background: var(--cc-lit);
+    }
+  }
+}
+
+.application.nc-edit-dialog {
+  color: var(--cpr-hud-stat-value);
+  background: var(--cpr-hud-surface-0);
+  border-top: 0.1875rem solid var(--cpr-hud-accent-primary);
+  font-family: var(--cpr-font-hero), sans-serif;
+
+  .window-header {
+    background: var(--cpr-hud-surface-1);
+  }
+
+  .window-title {
+    color: var(--cpr-hud-accent-secondary);
+    font: 600 0.875rem var(--cpr-font-display);
+    text-transform: uppercase;
+  }
+
+  .window-content {
+    background: linear-gradient(
+      155deg,
+      var(--cpr-hud-surface-2),
+      transparent 80%
+    );
+  }
+
+  .nc-art-edit {
+    display: grid;
+    gap: 0.5625rem;
+    color: var(--cpr-hud-stat-value);
+  }
+
+  .nc-preview {
+    position: relative;
+
+    .nc-tile {
+      position: absolute;
+      inset: 0 0 -25%;
+      background-size: 500% 200%;
+      background-image: url("../images/wizard/role-atlas.png?v=3");
+    }
+
+    width: 8.5rem;
+    height: 8.5rem;
+    overflow: hidden;
+    border-radius: 50%;
+    margin: 0.375rem auto;
+    background: var(--cpr-hud-surface-1)
+      url("../icons/hud/battle/w-userAvatar.svg") center/46% no-repeat;
+    box-shadow:
+      0 0 0 0.1875rem var(--cpr-hud-surface-0),
+      0 0 0 0.3125rem var(--cpr-hud-accent-secondary);
+
+    img {
+      border: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .nc-art-edit label {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.3125rem;
+    font: 500 0.8125rem var(--cpr-font-hero);
+  }
+
+  .nc-art-edit p {
+    font-size: 0.8125rem;
+    color: var(--cpr-text-hint);
+    margin: 0;
+  }
+
+  .nc-art-edit button::before {
+    content: "";
+    width: 1.125rem;
+    height: 1.125rem;
+    background: currentcolor;
+    mask: url("../icons/hud/battle/w-image.svg") center/contain no-repeat;
+  }
+
+  button[data-action="save"] {
+    color: var(--cpr-hud-accent-primary-ink);
+    background: var(--cpr-hud-accent-primary);
+    font-weight: 600;
+  }
+}
+
+/* Leave document art, directory permissions, card contents and custom folder colours to Foundry. */
+#sidebar-content > :is(.directory, .settings-sidebar, .placeables-sidebar) {
+  --cc-size: 0.9375rem;
+
+  font: 450 0.85rem/1.26 var(--cc-face);
+  color: var(--ct-ink);
+  background:
+    linear-gradient(90deg, var(--cc-gold) 0 16%, var(--cc-line) 16%) top/100%
+      0.1875rem no-repeat,
+    linear-gradient(180deg, var(--ct-tint), transparent 9rem),
+    var(--cc-bed);
+  box-shadow: inset 0.0625rem 0 var(--cc-line);
+  border: 0;
+  border-radius: 0;
+  scrollbar-width: thin;
+
+  button,
+  a.button,
+  .inline-control {
+    color: var(--ct-ink);
+    background: var(--cc-plate);
+    border-radius: 0.11rem;
+    border: 0.0625rem solid var(--cc-line);
+    box-shadow: var(--ct-bevel);
+    text-shadow: none;
+
+    &:focus-visible,
+    &:hover:not(:disabled),
+    &.active {
+      color: var(--ct-aqua);
+      border-color: currentcolor;
+      background: var(--cc-lit);
+      box-shadow:
+        inset 0 -0.125rem currentcolor,
+        var(--ct-bevel);
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: var(--ct-press);
+    }
+  }
+
+  :is(button, a.button):not(.icon) {
+    font: 550 0.77rem/1.2 var(--cc-face);
+  }
+
+  .directory-header {
+    padding: 0.76rem 0.48rem 0.58rem;
+    gap: 0.46rem;
+    background: linear-gradient(179deg, var(--ct-shine), transparent);
+    border-bottom: 0.0625rem solid var(--cc-line);
+
+    .header-actions {
+      gap: 0.38rem;
+    }
+
+    .header-actions button {
+      min-width: 0;
+      padding: 0 0.2rem;
+      gap: 0.24rem;
+      flex-wrap: nowrap;
+
+      .fa-solid {
+        color: var(--ct-aqua);
+      }
+
+      &.create-entry {
+        background: var(--ct-yellow-key);
+        color: var(--cc-black);
+        box-shadow: var(--ct-key-edge);
+        clip-path: var(--cc-notch);
+        border: none;
+      }
+
+      &.create-entry i {
+        color: inherit;
+      }
+
+      &.create-entry:hover {
+        background: var(--ct-aqua);
+      }
+    }
+
+    search {
+      align-items: center;
+      gap: 0.31rem;
+    }
+  }
+
+  .directory-footer {
+    border-top: 0.0625rem solid var(--cc-line);
+    background: var(--cc-bed);
+    padding: 0.48rem;
+    gap: 0.34rem;
+
+    button {
+      min-height: 2rem;
+
+      i {
+        color: var(--ct-aqua);
+      }
+
+      &.cpr-wizard-dir-btn {
+        color: var(--cc-gold);
+        border-color: currentcolor;
+      }
+    }
+  }
+
+  .directory-footer:empty {
+    padding: 0;
+  }
+
+  input[type="search"],
+  .placeable-tab input[type="text"] {
+    min-width: 0;
+    box-shadow: var(--ct-well);
+    border: 0.0625rem solid var(--cc-line);
+    border-radius: 0.08rem;
+    background: var(--cc-well);
+    color: var(--ct-ink);
+    font: 450 0.83rem/1.25 var(--cc-face);
+
+    &::placeholder {
+      color: var(--cc-low);
+      font: 400 0.8rem/1 var(--cc-face);
+    }
+
+    &:focus {
+      outline: 0.0625rem solid var(--ct-aqua);
+    }
+  }
+
+  .directory-list {
+    padding: 0.32rem;
+    scrollbar-width: thin;
+  }
+
+  li.directory-item {
+    border: none;
+    font: 500 0.85rem/1.2 var(--cc-face);
+
+    &.folder {
+      margin-bottom: 0.1875rem;
+    }
+
+    &.folder > .folder-header {
+      min-height: 2.28rem;
+      padding: 0 0.37rem 0 0.64rem;
+      border: 0;
+      background-image:
+        linear-gradient(
+          90deg,
+          transparent 0.25rem,
+          var(--ct-dim) 0.25rem,
+          var(--ct-dim)
+        ),
+        var(--ct-rail);
+      box-shadow: var(--ct-bevel);
+      color: var(--ct-ink);
+
+      > i {
+        color: var(--ct-aqua);
+      }
+
+      .folder-name {
+        font: 550 0.86rem/1.35 var(--cc-face);
+        color: var(--ct-ink);
+        text-shadow: 0 0.0625rem 0.125rem var(--ct-pit);
+      }
+
+      button.create-button {
+        width: 1.4375rem;
+        border: none;
+        box-shadow: none;
+        background: none;
+
+        --cc-size: 0.8125rem;
+      }
+
+      &:hover .folder-name {
+        color: var(--ct-aqua);
+      }
+    }
+
+    &.folder.expanded > .folder-header {
+      box-shadow:
+        inset 0 -0.0625rem var(--ct-aqua),
+        var(--ct-bevel);
+    }
+
+    &.entry.document:not(.scene, .playlist) {
+      border-bottom: 0.0625rem solid var(--ct-edge);
+      padding: 0 0.25rem;
+      background: linear-gradient(100deg, var(--ct-shine), transparent);
+
+      .thumbnail {
+        border: 0;
+        max-height: 2.625rem;
+        width: 2.625rem;
+        object-fit: contain;
+        filter: drop-shadow(0 0.125rem 0.125rem var(--ct-pit));
+      }
+
+      .entry-name {
+        font: 500 0.85rem/1.32 var(--cc-face);
+        color: var(--ct-ink);
+      }
+
+      &:hover {
+        background: var(--cc-lit);
+        box-shadow: inset 0.125rem 0 var(--ct-aqua);
+      }
+
+      &:hover .entry-name {
+        color: var(--ct-aqua);
+      }
+    }
+
+    &.scene .entry-name {
+      font: 600 0.88rem/1.25 var(--cc-face);
+    }
+  }
+
+  .placeable-tab {
+    color: var(--ct-ink);
+  }
+
+  nav.tabs {
+    padding-top: 0.48rem;
+  }
+
+  .global-control {
+    padding: 0.4rem;
+
+    .global-control-header,
+    header {
+      background: var(--cc-lit);
+      box-shadow: var(--ct-bevel);
+      color: var(--ct-aqua);
+      font: 550 0.84rem var(--cc-face);
+    }
+
+    label {
+      font: 500 0.81rem/1.25 var(--cc-face);
+    }
+
+    .volume-icon {
+      color: var(--ct-aqua);
+    }
+  }
+}
+
+#sidebar-content .settings-sidebar {
+  padding: 0.83rem;
+  font: 450 0.81rem/1.3 var(--cc-face);
+  gap: 0.78rem;
+
+  .info {
+    padding: 0.75rem;
+    background: var(--cc-lit);
+    box-shadow:
+      inset 0.1875rem 0 var(--ct-aqua),
+      var(--ct-bevel);
+
+    .title {
+      font: 700 1.02rem/1.25 var(--cc-num);
+      color: var(--ct-ink);
+      text-align: left;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .subtitle {
+      text-align: left;
+      color: var(--cc-low);
+    }
+
+    .label {
+      color: var(--ct-ink);
+      font: 500 0.79rem/1.25 var(--cc-face);
+    }
+
+    .value {
+      color: var(--ct-aqua);
+      font: 550 0.77rem/1.25 var(--cc-num);
+    }
+  }
+
+  h4.divider {
+    color: var(--ct-aqua);
+    justify-content: flex-start;
+    font: 600 0.83rem/1.3 var(--cc-face);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    &::before {
+      display: none;
+    }
+
+    &::after {
+      height: 0.0625rem;
+      background: var(--cc-line);
+    }
+  }
+
+  :is(.settings, .documentation, .access) {
+    gap: 0.31rem;
+  }
+
+  :is(button, a.button) {
+    justify-content: start;
+    padding: 0 0.7rem;
+    gap: 0.6rem;
+
+    i {
+      color: var(--ct-aqua);
+    }
+  }
+
+  button[data-app="setup"] {
+    color: var(--cc-gold);
+  }
+}
+
+#sidebar-content .chat-sidebar .chat-form {
+  color: var(--ct-ink);
+
+  #chat-controls {
+    padding: 0;
+  }
+
+  .chat-input {
+    background: var(--cc-bed);
+    border: 0.0625rem solid var(--cc-line);
+    border-radius: 0.18rem;
+
+    &:focus-within {
+      border-color: var(--ct-aqua);
+    }
+
+    .editor-menu {
+      background: var(--cc-plate);
+      border-radius: 0;
+      box-shadow: var(--ct-bevel);
+      color: var(--ct-ink);
+    }
+
+    .editor-menu button:not(.icon) {
+      font-family: var(--cc-face);
+    }
+
+    .editor-content {
+      font-family: var(--cc-face);
+    }
+  }
+}
+
+/* Reserve space between the player list and the open directory. Keep the
+   chat entry above the deck instead of shifting the deck through the players. */
+#interface:has(#hotbar.nc-folded) {
+  --nc-chat-lift: 0rem;
+  --nc-width: calc(100vw / var(--ui-scale, 1));
+
+  #hotbar.nc-folded {
+    --nc-wide: min(49.875rem, calc(var(--nc-width) - 28.75rem));
+
+    width: var(--nc-wide);
+    transform: none;
+
+    :is(.hotbar-controls, #action-bar) {
+      display: none;
+    }
+
+    &:not(:hover) {
+      opacity: 0.93;
+    }
+  }
+
+  &:has(#sidebar-content.expanded) #hotbar.nc-folded {
+    --nc-wide: min(49.875rem, calc(var(--nc-width) - 36.875rem));
+
+    transform: translateX(-4.125rem);
+  }
+
+  #chat-notifications {
+    margin-bottom: var(--nc-chat-lift);
+
+    #chat-controls {
+      bottom: calc(0rem - var(--nc-chat-lift));
+    }
+  }
+}
+
+@media (width <= 128.125rem) {
+  #interface:has(#hotbar.nc-folded):has(#sidebar-content.expanded) {
+    --nc-chat-lift: 10.1875rem;
+  }
+}
+
+@media (width <= 96.875rem) {
+  #interface:has(#hotbar.nc-folded) {
+    --nc-chat-lift: 10.1875rem;
+  }
+}
+
+@media (width < 69.375rem) {
+  #interface:has(#hotbar.nc-folded):has(#sidebar-content.expanded) {
+    #hotbar.nc-folded {
+      --nc-wide: min(35.75rem, calc(var(--nc-width) - 30rem));
+
+      transform: translateX(-7.75rem);
+    }
+
+    #players {
+      margin-bottom: 9.6875rem;
+    }
+  }
+}
+
+#sidebar-content > .directory .directory-header .header-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+
+  button {
+    width: 100%;
+    margin: 0;
+    gap: 0.25rem;
+    padding: 0 0.125rem;
+
+    --cc-size: 0.8125rem;
+
+    font-size: 0.75rem;
+  }
+
+  button:only-child {
+    grid-column: 1/-1;
+  }
+
+  button span {
+    white-space: normal;
+    line-height: 1.04;
+  }
+}
+
+#sidebar-content > #actors .directory-header .header-actions button {
+  font-size: 0.7344rem;
+}
+
+#sidebar-content > #compendium .directory-header .header-actions {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+}
+
+#sidebar-content > #compendium .directory-header .header-actions button {
+  font-size: 0.7188rem;
+}
+
+#sidebar-content
+  > .directory
+  .directory-header
+  .header-actions
+  button.create-entry {
+  padding-right: 0.4375rem;
+}
+
+.application.nc-edit-dialog .nc-art-edit button {
+  font: 550 0.9rem var(--cpr-font-hero);
+  color: var(--cpr-hud-accent-secondary);
+}
+
+.application.nc-edit-dialog .form-footer button {
+  font: 550 0.84rem var(--cpr-font-hero);
+}
+
+/* Original SVGs from Wikimedia Codex and Lucide. See icons/hud/battle/NOTICE.txt. */
+#sidebar-tabs button[data-tab="chat"] {
+  --cc-symbol: url("../icons/hud/battle/w-speechBubbles.svg");
+}
+
+#sidebar-tabs button[data-tab="combat"],
+#hotbar .cpr-deck i.nc-fight {
+  --cc-symbol: url("../icons/hud/battle/l-swords.svg");
+}
+
+#sidebar-tabs button[data-tab="scenes"],
+#sidebar-content > .directory .fa-map {
+  --cc-symbol: url("../icons/hud/battle/w-map.svg");
+}
+
+#sidebar-tabs button[data-tab="placeables"] {
+  --cc-symbol: url("../icons/hud/battle/w-puzzle.svg");
+}
+
+#sidebar-tabs button[data-tab="actors"],
+#scene-controls button[data-control="tokens"],
+#placeables nav button[data-tab="tokens"],
+#chat-controls button[data-mode="self"],
+#sidebar-content > .directory .fa-user {
+  --cc-symbol: url("../icons/hud/battle/w-userAvatar.svg");
+}
+
+#sidebar-tabs button[data-tab="items"],
+#hotbar .cpr-deck i.nc-gear,
+#sidebar-content > .directory .fa-suitcase {
+  --cc-symbol: url("../icons/hud/battle/l-briefcase-business.svg");
+}
+
+#sidebar-tabs button[data-tab="journal"],
+#scene-controls button[data-tool="journal"],
+#settings .fa-book,
+#sidebar-content > .directory .fa-book-open {
+  --cc-symbol: url("../icons/hud/battle/w-book.svg");
+}
+
+#sidebar-tabs button[data-tab="tables"],
+#chat .chat-form .fa-table,
+#sidebar-content > .directory .fa-table-list {
+  --cc-symbol: url("../icons/hud/battle/w-table.svg");
+}
+
+#sidebar-tabs button[data-tab="cards"],
+#sidebar-content > .directory .fa-cards {
+  --cc-symbol: url("../icons/hud/battle/l-layers-2.svg");
+}
+
+#sidebar-tabs button[data-tab="macros"],
+#hotbar .cpr-deck i.nc-macro,
+#chat .chat-form .fa-code,
+#sidebar-content > .directory .fa-code {
+  --cc-symbol: url("../icons/hud/battle/w-code.svg");
+}
+
+#sidebar-tabs button[data-tab="playlists"],
+#sidebar-content > .directory .fa-music {
+  --cc-symbol: url("../icons/hud/battle/w-musicalScore.svg");
+}
+
+#sidebar-tabs button[data-tab="compendium"],
+#sidebar-content > .directory .fa-book-atlas {
+  --cc-symbol: url("../icons/hud/battle/l-library-big.svg");
+}
+
+#sidebar-tabs button[data-tab="settings"],
+#settings .fa-gears {
+  --cc-symbol: url("../icons/hud/battle/w-settings.svg");
+}
+
+#scene-controls button[data-control="tiles"],
+#placeables nav button[data-tab="tiles"] {
+  --cc-symbol: url("../icons/hud/battle/l-boxes.svg");
+}
+
+#scene-controls button[data-control="drawings"],
+#placeables nav button[data-tab="drawings"],
+#hotbar .cpr-deck i.nc-edit {
+  --cc-symbol: url("../icons/hud/battle/w-edit.svg");
+}
+
+#scene-controls button[data-control="walls"],
+#placeables nav button[data-tab="walls"],
+#scene-controls button[data-tool="wall"] {
+  --cc-symbol: url("../icons/hud/battle/l-brick-wall.svg");
+}
+
+#scene-controls button[data-control="lighting"],
+#placeables nav button[data-tab="lighting"],
+#scene-controls button[data-tool="light"] {
+  --cc-symbol: url("../icons/hud/battle/w-lightbulb.svg");
+}
+
+#scene-controls button[data-control="sounds"],
+#placeables nav button[data-tab="sounds"],
+#scene-controls button[data-tool="sound"],
+#hotbar [data-action="mute"],
+#sidebar-content > .directory .fa-volume-high {
+  --cc-symbol: url("../icons/hud/battle/w-volumeUp.svg");
+}
+
+#scene-controls button[data-control="regions"],
+#placeables nav button[data-tab="regions"] {
+  --cc-symbol: url("../icons/hud/battle/l-scan-line.svg");
+}
+
+#scene-controls button[data-control="notes"],
+#placeables nav button[data-tab="notes"] {
+  --cc-symbol: url("../icons/hud/battle/w-bookmark.svg");
+}
+
+#sidebar-tabs button.fa-caret-right,
+#chat .chat-form .fa-chevron-right {
+  --cc-symbol: url("../icons/hud/battle/w-next.svg");
+}
+
+#sidebar-tabs button.fa-caret-left {
+  --cc-symbol: url("../icons/hud/battle/w-previous.svg");
+}
+
+#scene-controls button[data-tool="select"] {
+  --cc-symbol: url("../icons/hud/battle/l-scan.svg");
+}
+
+#scene-controls button[data-tool="target"],
+#hotbar .cpr-deck i.nc-attack {
+  --cc-symbol: url("../icons/hud/battle/l-crosshair.svg");
+}
+
+#scene-controls button[data-tool="ruler"] {
+  --cc-symbol: url("../icons/hud/battle/l-ruler.svg");
+}
+
+#scene-controls button[data-tool="unconstrainedMovement"],
+#scene-controls button[data-tool="ethereal"] {
+  --cc-symbol: url("../icons/hud/battle/l-ghost.svg");
+}
+
+#scene-controls button[data-tool="night-city-map"] {
+  --cc-symbol: url("../icons/hud/battle/l-map-pinned.svg");
+}
+
+#scene-controls button[data-tool="cpr-npc-forge"],
+#sidebar-content > .directory .fa-hammer {
+  --cc-symbol: url("../icons/hud/battle/l-hammer.svg");
+}
+
+#scene-controls button[data-tool="cprGmScreen"],
+#sidebar-content > .directory .fa-display {
+  --cc-symbol: url("../icons/hud/battle/l-monitor.svg");
+}
+
+#scene-controls button[data-tool="cpr-agent-net"] {
+  --cc-symbol: url("../icons/hud/battle/l-smartphone.svg");
+}
+
+#scene-controls button[data-tool="templateMode"] {
+  --cc-symbol: url("../icons/hud/battle/l-drafting-compass.svg");
+}
+
+#scene-controls button[data-tool="rectangle"],
+#scene-controls button[data-tool="rect"] {
+  --cc-symbol: url("../icons/hud/battle/l-rectangle-horizontal.svg");
+}
+
+#scene-controls button[data-tool="circle"] {
+  --cc-symbol: url("../icons/hud/battle/l-circle.svg");
+}
+
+#scene-controls button[data-tool="ellipse"] {
+  --cc-symbol: url("../icons/hud/battle/l-circle-dashed.svg");
+}
+
+#scene-controls button[data-tool="cone"] {
+  --cc-symbol: url("../icons/hud/battle/l-cone.svg");
+}
+
+#scene-controls button[data-tool="ring"] {
+  --cc-symbol: url("../icons/hud/battle/l-circle-dot.svg");
+}
+
+#scene-controls button[data-tool="line"] {
+  --cc-symbol: url("../icons/hud/battle/l-slash.svg");
+}
+
+#scene-controls button[data-tool="emanation"] {
+  --cc-symbol: url("../icons/hud/battle/l-radar.svg");
+}
+
+#scene-controls button[data-tool="polygon"] {
+  --cc-symbol: url("../icons/hud/battle/l-pentagon.svg");
+}
+
+#scene-controls button[data-tool="hole"] {
+  --cc-symbol: url("../icons/hud/battle/l-circle-minus.svg");
+}
+
+#scene-controls button[data-tool="snap"] {
+  --cc-symbol: url("../icons/hud/battle/l-magnet.svg");
+}
+
+#scene-controls button[data-tool="togglePalette"],
+#chat .chat-form .fa-palette {
+  --cc-symbol: url("../icons/hud/battle/w-palette.svg");
+}
+
+#scene-controls button[data-tool="clear"],
+#hotbar [data-action="clear"],
+#chat-controls button[data-action="flush"] {
+  --cc-symbol: url("../icons/hud/battle/w-trash.svg");
+}
+
+#scene-controls button[data-tool="freehand"] {
+  --cc-symbol: url("../icons/hud/battle/l-pen-tool.svg");
+}
+
+#scene-controls button[data-tool="text"],
+#chat .chat-form .fa-font {
+  --cc-symbol: url("../icons/hud/battle/l-type.svg");
+}
+
+#scene-controls button[data-tool="tile"],
+#chat .chat-form .fa-image {
+  --cc-symbol: url("../icons/hud/battle/w-image.svg");
+}
+
+#scene-controls button[data-tool="browse"],
+#sidebar-content > .directory .fa-folder-open {
+  --cc-symbol: url("../icons/hud/battle/l-folder-open.svg");
+}
+
+#scene-controls button[data-tool="solid"] {
+  --cc-symbol: url("../icons/hud/battle/l-square.svg");
+}
+
+#scene-controls button[data-tool="terrain"] {
+  --cc-symbol: url("../icons/hud/battle/l-mountain.svg");
+}
+
+#scene-controls button[data-tool="invisible"],
+#chat-controls button[data-mode="blind"] {
+  --cc-symbol: url("../icons/hud/battle/w-eyeClosed.svg");
+}
+
+#scene-controls button[data-tool="doors"] {
+  --cc-symbol: url("../icons/hud/battle/l-door-open.svg");
+}
+
+#scene-controls button[data-tool="secret"] {
+  --cc-symbol: url("../icons/hud/battle/l-door-closed-locked.svg");
+}
+
+#scene-controls button[data-tool="window"] {
+  --cc-symbol: url("../icons/hud/battle/l-panels-top-left.svg");
+}
+
+#scene-controls button[data-tool="closeDoors"] {
+  --cc-symbol: url("../icons/hud/battle/l-door-closed.svg");
+}
+
+#scene-controls button[data-tool="preview"] {
+  --cc-symbol: url("../icons/hud/battle/l-headphones.svg");
+}
+
+#scene-controls button[data-tool="day"] {
+  --cc-symbol: url("../icons/hud/battle/w-bright.svg");
+}
+
+#scene-controls button[data-tool="night"] {
+  --cc-symbol: url("../icons/hud/battle/w-moon.svg");
+}
+
+#scene-controls button[data-tool="reset"] {
+  --cc-symbol: url("../icons/hud/battle/w-reload.svg");
+}
+
+#scene-controls button[data-tool="toggle"],
+#hotbar .cpr-deck i.nc-perception,
+#sidebar-content > .directory .fa-eye {
+  --cc-symbol: url("../icons/hud/battle/w-eye.svg");
+}
+
+#hotbar [data-action="menu"],
+#sidebar-content > .directory .fa-bars {
+  --cc-symbol: url("../icons/hud/battle/w-menu.svg");
+}
+
+#hotbar [data-action="mute"].fa-volume-xmark,
+#hotbar [data-action="mute"].fa-volume-slash,
+#sidebar-content > .directory .fa-volume-xmark,
+#sidebar-content > .directory .fa-volume-off {
+  --cc-symbol: url("../icons/hud/battle/w-volumeOff-ltr.svg");
+}
+
+#hotbar [data-action="lock"] {
+  --cc-symbol: url("../icons/hud/battle/w-unLock.svg");
+}
+
+#hotbar [data-action="lock"].fa-lock,
+#sidebar-content > .directory .fa-lock {
+  --cc-symbol: url("../icons/hud/battle/w-lock.svg");
+}
+
+#hotbar .page-prev {
+  --cc-symbol: url("../icons/hud/battle/w-downTriangle.svg");
+}
+
+#hotbar .page-next {
+  --cc-symbol: url("../icons/hud/battle/w-upTriangle.svg");
+}
+
+#hotbar .cpr-deck i.nc-down,
+#chat .chat-form .fa-chevron-down,
+#sidebar-content > .directory .fa-caret-down,
+#sidebar-content > .directory .fa-angle-down {
+  --cc-symbol: url("../icons/hud/battle/w-expand.svg");
+}
+
+#hotbar .cpr-deck i.nc-heart {
+  --cc-symbol: url("../icons/hud/battle/l-heart-pulse.svg");
+}
+
+#hotbar .cpr-deck i.nc-brain {
+  --cc-symbol: url("../icons/hud/battle/l-brain-circuit.svg");
+}
+
+#hotbar .cpr-deck i.nc-helmet {
+  --cc-symbol: url("../icons/hud/battle/l-hard-hat.svg");
+}
+
+#hotbar .cpr-deck i.nc-vest {
+  --cc-symbol: url("../icons/hud/battle/l-shield.svg");
+}
+
+#hotbar .cpr-deck i.nc-damage,
+#sidebar-content > .directory .fa-dice {
+  --cc-symbol: url("../icons/hud/battle/l-dices.svg");
+}
+
+#hotbar .cpr-deck i.nc-reload {
+  --cc-symbol: url("../icons/hud/battle/l-rotate-cw.svg");
+}
+
+#hotbar .cpr-deck i.nc-swap {
+  --cc-symbol: url("../icons/hud/battle/l-arrow-left-right.svg");
+}
+
+#hotbar .cpr-deck i.nc-evade {
+  --cc-symbol: url("../icons/hud/battle/l-person-standing.svg");
+}
+
+#hotbar .cpr-deck i.nc-init {
+  --cc-symbol: url("../icons/hud/battle/l-zap.svg");
+}
+
+#hotbar .cpr-deck i.nc-chrome {
+  --cc-symbol: url("../icons/hud/battle/l-cpu.svg");
+}
+
+#hotbar .cpr-deck i.nc-skills,
+#chat .chat-form .fa-list-ul {
+  --cc-symbol: url("../icons/hud/battle/w-listBullet.svg");
+}
+
+#hotbar .cpr-deck i.nc-effects {
+  --cc-symbol: url("../icons/hud/battle/l-activity.svg");
+}
+
+#hotbar .cpr-deck i.nc-blade {
+  --cc-symbol: url("../icons/hud/battle/l-sword.svg");
+}
+
+#players [data-action="expand"],
+#sidebar-content > .directory .fa-caret-up,
+#sidebar-content > .directory .fa-angle-up {
+  --cc-symbol: url("../icons/hud/battle/w-collapse.svg");
+}
+
+#chat-controls button[data-mode="public"],
+#settings .fa-globe {
+  --cc-symbol: url("../icons/hud/battle/w-globe.svg");
+}
+
+#chat-controls button[data-mode="gm"] {
+  --cc-symbol: url("../icons/hud/battle/l-shield-user.svg");
+}
+
+#chat-controls button[data-mode="ic"] {
+  --cc-symbol: url("../icons/hud/battle/l-drama.svg");
+}
+
+#chat-controls button[data-action="export"] {
+  --cc-symbol: url("../icons/hud/battle/w-download.svg");
+}
+
+#chat .chat-form [data-action="jumpToBottom"] {
+  --cc-symbol: url("../icons/hud/battle/w-arrowDown.svg");
+}
+
+#chat .chat-form .fa-text-size {
+  --cc-symbol: url("../icons/hud/battle/w-largerText.svg");
+}
+
+#chat .chat-form .fa-list-ol {
+  --cc-symbol: url("../icons/hud/battle/w-listNumbered-ltr.svg");
+}
+
+#chat .chat-form .fa-horizontal-rule {
+  --cc-symbol: url("../icons/hud/battle/w-subtract.svg");
+}
+
+#chat .chat-form .fa-link {
+  --cc-symbol: url("../icons/hud/battle/w-link.svg");
+}
+
+#chat .chat-form .fa-text-slash {
+  --cc-symbol: url("../icons/hud/battle/l-remove-formatting.svg");
+}
+
+#settings .fa-gamepad {
+  --cc-symbol: url("../icons/hud/battle/l-gamepad-2.svg");
+}
+
+#settings .fa-cube {
+  --cc-symbol: url("../icons/hud/battle/l-box.svg");
+}
+
+#settings .fa-users {
+  --cc-symbol: url("../icons/hud/battle/w-userGroup.svg");
+}
+
+#settings .fa-person-hiking {
+  --cc-symbol: url("../icons/hud/battle/l-route.svg");
+}
+
+#settings .fa-handshake-angle {
+  --cc-symbol: url("../icons/hud/battle/l-life-buoy.svg");
+}
+
+#settings .fa-landmark {
+  --cc-symbol: url("../icons/hud/battle/l-landmark.svg");
+}
+
+#settings .fa-wifi {
+  --cc-symbol: url("../icons/hud/battle/w-network.svg");
+}
+
+#settings .fa-door-closed {
+  --cc-symbol: url("../icons/hud/battle/w-logOut.svg");
+}
+
+#settings .fa-house {
+  --cc-symbol: url("../icons/hud/battle/w-home.svg");
+}
+
+#placeables [data-action="filterByLevel"] {
+  --cc-symbol: url("../icons/hud/battle/l-layers.svg");
+}
+
+#placeables [data-action="openFilter"],
+#sidebar-content > .directory .fa-filter {
+  --cc-symbol: url("../icons/hud/battle/w-filter.svg");
+}
+
+#sidebar-content > .directory .fa-folder,
+#sidebar-content > .directory .folder:not(.expanded) > .folder-header > i {
+  --cc-symbol: url("../icons/hud/battle/w-folderPlaceholder.svg");
+}
+
+#sidebar-content > .directory .fa-folder-tree {
+  --cc-symbol: url("../icons/hud/battle/l-folder-tree.svg");
+}
+
+#sidebar-content > .directory .fa-arrow-down-a-z {
+  --cc-symbol: url("../icons/hud/battle/l-arrow-down-a-z.svg");
+}
+
+#sidebar-content > .directory .fa-arrow-down-short-wide,
+#sidebar-content > .directory .fa-arrow-down-wide-short {
+  --cc-symbol: url("../icons/hud/battle/l-arrow-down-wide-narrow.svg");
+}
+
+#sidebar-content > .directory .fa-arrow-down-1-9 {
+  --cc-symbol: url("../icons/hud/battle/l-arrow-down-0-1.svg");
+}
+
+#sidebar-content > .directory .fa-magnifying-glass {
+  --cc-symbol: url("../icons/hud/battle/w-search.svg");
+}
+
+#sidebar-content > .directory .fa-magnifying-glass-plus {
+  --cc-symbol: url("../icons/hud/battle/w-zoomIn.svg");
+}
+
+#sidebar-content > .directory .fa-magnifying-glass-list {
+  --cc-symbol: url("../icons/hud/battle/w-articleSearch.svg");
+}
+
+#sidebar-content > .directory .fa-user-astronaut {
+  --cc-symbol: url("../icons/hud/battle/l-user-round-plus.svg");
+}
+
+#sidebar-content > .directory .fa-tags {
+  --cc-symbol: url("../icons/hud/battle/l-tags.svg");
+}
+
+#sidebar-content > .directory .fa-filter-list {
+  --cc-symbol: url("../icons/hud/battle/l-list-filter.svg");
+}
+
+#sidebar-content > .directory .fa-plug {
+  --cc-symbol: url("../icons/hud/battle/l-plug.svg");
+}
+
+#sidebar-content > .directory .fa-volume-low {
+  --cc-symbol: url("../icons/hud/battle/w-volumeDown.svg");
+}
+
+#sidebar-content > .directory .fa-play {
+  --cc-symbol: url("../icons/hud/battle/w-play.svg");
+}
+
+#sidebar-content > .directory .fa-pause {
+  --cc-symbol: url("../icons/hud/battle/w-pause.svg");
+}
+
+#sidebar-content > .directory .fa-square {
+  --cc-symbol: url("../icons/hud/battle/w-stop.svg");
+}
+
+#sidebar-content > .directory .fa-forward {
+  --cc-symbol: url("../icons/hud/battle/l-skip-forward.svg");
+}
+
+#sidebar-content > .directory .fa-backward {
+  --cc-symbol: url("../icons/hud/battle/l-skip-back.svg");
+}
+
+#sidebar-content > .directory .fa-plus {
+  --cc-symbol: url("../icons/hud/battle/w-add.svg");
+}
+
+#sidebar-content > .directory .fa-shuffle {
+  --cc-symbol: url("../icons/hud/battle/l-shuffle.svg");
+}
+
+#sidebar-content > .directory .fa-repeat {
+  --cc-symbol: url("../icons/hud/battle/l-repeat.svg");
+}
+
+#sidebar-tabs button[data-tab="chat"]::before,
+#sidebar-tabs button[data-tab="combat"]::before,
+#hotbar .cpr-deck i.nc-fight::before,
+#sidebar-tabs button[data-tab="scenes"]::before,
+#sidebar-content > .directory .fa-map::before,
+#sidebar-tabs button[data-tab="placeables"]::before,
+#sidebar-tabs button[data-tab="actors"]::before,
+#scene-controls button[data-control="tokens"]::before,
+#placeables nav button[data-tab="tokens"]::before,
+#chat-controls button[data-mode="self"]::before,
+#sidebar-content > .directory .fa-user::before,
+#sidebar-tabs button[data-tab="items"]::before,
+#hotbar .cpr-deck i.nc-gear::before,
+#sidebar-content > .directory .fa-suitcase::before,
+#sidebar-tabs button[data-tab="journal"]::before,
+#scene-controls button[data-tool="journal"]::before,
+#settings .fa-book::before,
+#sidebar-content > .directory .fa-book-open::before,
+#sidebar-tabs button[data-tab="tables"]::before,
+#chat .chat-form .fa-table::before,
+#sidebar-content > .directory .fa-table-list::before,
+#sidebar-tabs button[data-tab="cards"]::before,
+#sidebar-content > .directory .fa-cards::before,
+#sidebar-tabs button[data-tab="macros"]::before,
+#hotbar .cpr-deck i.nc-macro::before,
+#chat .chat-form .fa-code::before,
+#sidebar-content > .directory .fa-code::before,
+#sidebar-tabs button[data-tab="playlists"]::before,
+#sidebar-content > .directory .fa-music::before,
+#sidebar-tabs button[data-tab="compendium"]::before,
+#sidebar-content > .directory .fa-book-atlas::before,
+#sidebar-tabs button[data-tab="settings"]::before,
+#settings .fa-gears::before,
+#scene-controls button[data-control="tiles"]::before,
+#placeables nav button[data-tab="tiles"]::before,
+#scene-controls button[data-control="drawings"]::before,
+#placeables nav button[data-tab="drawings"]::before,
+#hotbar .cpr-deck i.nc-edit::before,
+#scene-controls button[data-control="walls"]::before,
+#placeables nav button[data-tab="walls"]::before,
+#scene-controls button[data-tool="wall"]::before,
+#scene-controls button[data-control="lighting"]::before,
+#placeables nav button[data-tab="lighting"]::before,
+#scene-controls button[data-tool="light"]::before,
+#scene-controls button[data-control="sounds"]::before,
+#placeables nav button[data-tab="sounds"]::before,
+#scene-controls button[data-tool="sound"]::before,
+#hotbar [data-action="mute"]::before,
+#sidebar-content > .directory .fa-volume-high::before,
+#scene-controls button[data-control="regions"]::before,
+#placeables nav button[data-tab="regions"]::before,
+#scene-controls button[data-control="notes"]::before,
+#placeables nav button[data-tab="notes"]::before,
+#sidebar-tabs button.fa-caret-right::before,
+#chat .chat-form .fa-chevron-right::before,
+#sidebar-tabs button.fa-caret-left::before,
+#scene-controls button[data-tool="select"]::before,
+#scene-controls button[data-tool="target"]::before,
+#hotbar .cpr-deck i.nc-attack::before,
+#scene-controls button[data-tool="ruler"]::before,
+#scene-controls button[data-tool="unconstrainedMovement"]::before,
+#scene-controls button[data-tool="ethereal"]::before,
+#scene-controls button[data-tool="night-city-map"]::before,
+#scene-controls button[data-tool="cpr-npc-forge"]::before,
+#sidebar-content > .directory .fa-hammer::before,
+#scene-controls button[data-tool="cprGmScreen"]::before,
+#sidebar-content > .directory .fa-display::before,
+#scene-controls button[data-tool="cpr-agent-net"]::before,
+#scene-controls button[data-tool="templateMode"]::before,
+#scene-controls button[data-tool="rectangle"]::before,
+#scene-controls button[data-tool="rect"]::before,
+#scene-controls button[data-tool="circle"]::before,
+#scene-controls button[data-tool="ellipse"]::before,
+#scene-controls button[data-tool="cone"]::before,
+#scene-controls button[data-tool="ring"]::before,
+#scene-controls button[data-tool="line"]::before,
+#scene-controls button[data-tool="emanation"]::before,
+#scene-controls button[data-tool="polygon"]::before,
+#scene-controls button[data-tool="hole"]::before,
+#scene-controls button[data-tool="snap"]::before,
+#scene-controls button[data-tool="togglePalette"]::before,
+#chat .chat-form .fa-palette::before,
+#scene-controls button[data-tool="clear"]::before,
+#hotbar [data-action="clear"]::before,
+#chat-controls button[data-action="flush"]::before,
+#scene-controls button[data-tool="freehand"]::before,
+#scene-controls button[data-tool="text"]::before,
+#chat .chat-form .fa-font::before,
+#scene-controls button[data-tool="tile"]::before,
+#chat .chat-form .fa-image::before,
+#scene-controls button[data-tool="browse"]::before,
+#sidebar-content > .directory .fa-folder-open::before,
+#scene-controls button[data-tool="solid"]::before,
+#scene-controls button[data-tool="terrain"]::before,
+#scene-controls button[data-tool="invisible"]::before,
+#chat-controls button[data-mode="blind"]::before,
+#scene-controls button[data-tool="doors"]::before,
+#scene-controls button[data-tool="secret"]::before,
+#scene-controls button[data-tool="window"]::before,
+#scene-controls button[data-tool="closeDoors"]::before,
+#scene-controls button[data-tool="preview"]::before,
+#scene-controls button[data-tool="day"]::before,
+#scene-controls button[data-tool="night"]::before,
+#scene-controls button[data-tool="reset"]::before,
+#scene-controls button[data-tool="toggle"]::before,
+#hotbar .cpr-deck i.nc-perception::before,
+#sidebar-content > .directory .fa-eye::before,
+#hotbar [data-action="menu"]::before,
+#sidebar-content > .directory .fa-bars::before,
+#hotbar [data-action="mute"].fa-volume-xmark::before,
+#hotbar [data-action="mute"].fa-volume-slash::before,
+#sidebar-content > .directory .fa-volume-xmark::before,
+#sidebar-content > .directory .fa-volume-off::before,
+#hotbar [data-action="lock"]::before,
+#hotbar [data-action="lock"].fa-lock::before,
+#sidebar-content > .directory .fa-lock::before,
+#hotbar .page-prev::before,
+#hotbar .page-next::before,
+#hotbar .cpr-deck i.nc-down::before,
+#chat .chat-form .fa-chevron-down::before,
+#sidebar-content > .directory .fa-caret-down::before,
+#sidebar-content > .directory .fa-angle-down::before,
+#hotbar .cpr-deck i.nc-heart::before,
+#hotbar .cpr-deck i.nc-brain::before,
+#hotbar .cpr-deck i.nc-helmet::before,
+#hotbar .cpr-deck i.nc-vest::before,
+#hotbar .cpr-deck i.nc-damage::before,
+#sidebar-content > .directory .fa-dice::before,
+#hotbar .cpr-deck i.nc-reload::before,
+#hotbar .cpr-deck i.nc-swap::before,
+#hotbar .cpr-deck i.nc-evade::before,
+#hotbar .cpr-deck i.nc-init::before,
+#hotbar .cpr-deck i.nc-chrome::before,
+#hotbar .cpr-deck i.nc-skills::before,
+#chat .chat-form .fa-list-ul::before,
+#hotbar .cpr-deck i.nc-effects::before,
+#hotbar .cpr-deck i.nc-blade::before,
+#players [data-action="expand"]::before,
+#sidebar-content > .directory .fa-caret-up::before,
+#sidebar-content > .directory .fa-angle-up::before,
+#chat-controls button[data-mode="public"]::before,
+#settings .fa-globe::before,
+#chat-controls button[data-mode="gm"]::before,
+#chat-controls button[data-mode="ic"]::before,
+#chat-controls button[data-action="export"]::before,
+#chat .chat-form [data-action="jumpToBottom"]::before,
+#chat .chat-form .fa-text-size::before,
+#chat .chat-form .fa-list-ol::before,
+#chat .chat-form .fa-horizontal-rule::before,
+#chat .chat-form .fa-link::before,
+#chat .chat-form .fa-text-slash::before,
+#settings .fa-gamepad::before,
+#settings .fa-cube::before,
+#settings .fa-users::before,
+#settings .fa-person-hiking::before,
+#settings .fa-handshake-angle::before,
+#settings .fa-landmark::before,
+#settings .fa-wifi::before,
+#settings .fa-door-closed::before,
+#settings .fa-house::before,
+#placeables [data-action="filterByLevel"]::before,
+#placeables [data-action="openFilter"]::before,
+#sidebar-content > .directory .fa-filter::before,
+#sidebar-content > .directory .fa-folder::before,
+#sidebar-content
+  > .directory
+  .folder:not(.expanded)
+  > .folder-header
+  > i::before,
+#sidebar-content > .directory .fa-folder-tree::before,
+#sidebar-content > .directory .fa-arrow-down-a-z::before,
+#sidebar-content > .directory .fa-arrow-down-short-wide::before,
+#sidebar-content > .directory .fa-arrow-down-wide-short::before,
+#sidebar-content > .directory .fa-arrow-down-1-9::before,
+#sidebar-content > .directory .fa-magnifying-glass::before,
+#sidebar-content > .directory .fa-magnifying-glass-plus::before,
+#sidebar-content > .directory .fa-magnifying-glass-list::before,
+#sidebar-content > .directory .fa-user-astronaut::before,
+#sidebar-content > .directory .fa-tags::before,
+#sidebar-content > .directory .fa-filter-list::before,
+#sidebar-content > .directory .fa-plug::before,
+#sidebar-content > .directory .fa-volume-low::before,
+#sidebar-content > .directory .fa-play::before,
+#sidebar-content > .directory .fa-pause::before,
+#sidebar-content > .directory .fa-square::before,
+#sidebar-content > .directory .fa-forward::before,
+#sidebar-content > .directory .fa-backward::before,
+#sidebar-content > .directory .fa-plus::before,
+#sidebar-content > .directory .fa-shuffle::before,
+#sidebar-content > .directory .fa-repeat::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  width: var(--cc-size, 1rem);
+  height: var(--cc-size, 1rem);
+  background: currentcolor;
+  mask: var(--cc-symbol) center/contain no-repeat;
+  pointer-events: none;
+  font-family: inherit;
+  opacity: 1;
+}

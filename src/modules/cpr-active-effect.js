@@ -1,3 +1,4 @@
+import { jammed } from "./combat/npc-field.js";
 /**
  * Extend the base ActiveEffect class to implement system-specific suppression logic.
  * @extends {ActiveEffect}
@@ -63,6 +64,10 @@ export default class CPRActiveEffect extends ActiveEffect {
     const doc = this.parent;
     if (!doc) return;
     if (doc.documentName === "Actor") return;
+    if (jammed(doc)) {
+      this.system.isSuppressed = true;
+      return;
+    }
     if (typeof doc.areEffectsSuppressed !== "function") return;
     this.system.isSuppressed = Boolean(doc.areEffectsSuppressed());
   }

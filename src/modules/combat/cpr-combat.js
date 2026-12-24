@@ -1,3 +1,4 @@
+import { compareTie, resolveTies } from "./initiative-ties.js";
 import CombatUtils from "../utils/cpr-combatUtils.js";
 import CPRChat from "../chat/cpr-chat.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
@@ -9,6 +10,62 @@ import SystemUtils from "../utils/cpr-systemUtils.js";
  * @extends Combat
  */
 export default class CPRCombat extends Combat {
+  _sortCombatants(a, b) {
+    if (a.initiative === b.initiative && Number.isFinite(a.initiative)) {
+      const tie = (c) => {
+        const f = c.getFlag(game.system.id, "initiativeTie");
+        return f?.value === c.initiative ? f.dice : [];
+      };
+      const order = compareTie(tie(a), tie(b));
+      if (order) return order;
+    }
+    return super._sortCombatants(a, b);
+  }
+
+  async #breakTies(updates) {
+    const changes = new Map(updates.map((u) => [u._id, u]));
+    const flag = "flags." + game.system.id + ".initiativeTie";
+    const groups = new Map();
+    for (const c of this.combatants) {
+      if (!["character", "mook"].includes(c.actor?.type)) continue;
+      const update = changes.get(c.id);
+      const value = update?.initiative ?? c.initiative;
+      if (!Number.isFinite(value)) continue;
+      const old = update?.[flag] ?? c.getFlag(game.system.id, "initiativeTie");
+      const prev = old?.value === value ? old : null;
+      const row = {
+        c,
+        value,
+        dice: [...(prev?.dice ?? [])],
+        base: prev?.base ?? c.actor.getStat("ref"),
+      };
+      if (!groups.has(value)) groups.set(value, []);
+      groups.get(value).push(row);
+    }
+    const formula = game.settings.get(game.system.id, "criticalInitiative")
+      ? "1d10red"
+      : "1d10";
+    const messages = [];
+    for (const group of groups.values()) {
+      if (group.length < 2 || !group.some((r) => changes.has(r.c.id))) continue;
+      await resolveTies(group, async ({ c, base, value }) => {
+        const die = await new foundry.dice.Roll(formula + " + @base", {
+          base,
+        }).evaluate();
+        messages.push({ c, die, value });
+        return die.total;
+      });
+      for (const { c, value, dice, base } of group) {
+        let patch = changes.get(c.id);
+        if (!patch) {
+          patch = { _id: c.id };
+          updates.push(patch);
+        }
+        patch[flag] = { value, dice, base };
+      }
+    }
+    return messages;
+  }
   static _getInitiativeFormula(combatant, knownBestInit = undefined) {
     const actorType = combatant?.actor?.type;
     if (actorType === "blackIce" || actorType === "demon") {
@@ -67,7 +124,9 @@ export default class CPRCombat extends Combat {
       if (t === "blackIce" || t === "demon") continue;
       if (typeof c.initiative === "number" && Number.isFinite(c.initiative)) {
         bestRolled =
-          bestRolled === null ? c.initiative : Math.max(bestRolled, c.initiative);
+          bestRolled === null
+            ? c.initiative
+            : Math.max(bestRolled, c.initiative);
       }
     }
 
@@ -94,15 +153,18 @@ export default class CPRCombat extends Combat {
       if (!cprRoll) return; // User cancelled initiative dialog
 
       const total = cprRoll.resultTotal;
-      if (
-        !isTopInit &&
-        typeof total === "number" &&
-        Number.isFinite(total)
-      ) {
+      if (!isTopInit && typeof total === "number" && Number.isFinite(total)) {
         bestRolled = bestRolled === null ? total : Math.max(bestRolled, total);
       }
 
-      updates.push({ _id: id, initiative: total });
+      const patch = { _id: id, initiative: total };
+      if (!isTopInit)
+        patch["flags." + game.system.id + ".initiativeTie"] = {
+          value: total,
+          base: cprRoll.statValue + cprRoll.totalMods(),
+          dice: [],
+        };
+      updates.push(patch);
       cprRoll.entityData = {
         actor: actor.id,
         token: combatant.token?.id ?? null,
@@ -117,18 +179,42 @@ export default class CPRCombat extends Combat {
       await processCombatant(id, true);
     }
 
+    const ties =
+      game.user.isGM && !formula && updates.length
+        ? await this.#breakTies(updates)
+        : [];
     if (updates.length > 0) {
-      await this.updateEmbeddedDocuments("Combatant", updates);
+      await this.updateEmbeddedDocuments("Combatant", updates, {
+        turnEvents: false,
+      });
     }
 
     for (const cprRoll of rollsToRender) {
       await CPRChat.RenderRollCard(cprRoll, messageOptions);
     }
 
-    if (updates.length > 0 && updateTurn && currentId) {
+    for (const { c, die, value } of ties) {
+      const label = game.i18n.lang.startsWith("ru")
+        ? "Ничья по инициативе"
+        : "Initiative tie";
+      await die.toMessage(
+        {
+          speaker: ChatMessage.getSpeaker({ actor: c.actor, token: c.token }),
+          flavor: label + " · " + value,
+        },
+        {
+          messageMode:
+            c.hidden || messageOptions.rollMode === "gmroll"
+              ? "gm"
+              : messageOptions.messageMode,
+        },
+      );
+    }
+
+    if (updates.length > 0 && updateTurn && currentId && this.started) {
       const nextTurn = this.turns.findIndex((t) => t.id === currentId);
       if (nextTurn >= 0 && nextTurn !== this.turn) {
-        await this.update({ turn: nextTurn });
+        await this.update({ turn: nextTurn }, { turnEvents: false });
       }
     }
 

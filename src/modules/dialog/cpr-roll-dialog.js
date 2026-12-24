@@ -16,11 +16,11 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export class CPRRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["cpr", "dialog"],
+    classes: ["cpr", "dialog", "cpr-check-dialog"],
     position: { width: 450, height: "auto" },
     window: {
       resizable: true,
-      contentClasses: ["cpr-sheet-content"],
+      contentClasses: ["cpr-check-content"],
       title: "CPR.global.generic.title",
     },
     form: {

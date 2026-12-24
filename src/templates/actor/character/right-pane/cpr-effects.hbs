@@ -1,12 +1,14 @@
-<ol class="effects-list">
+<ol class="effects-list cpr-effect-bank">
   {{!-- derived from DND5E's active-effects.html --}}
   {{#each filteredEffects as |section sid| }}
-    <li class="effects-category flexrow item-header collapsible expand-button"
+    <li class="effects-category flexrow item-header collapsible expand-button{{#unless section.effects.length}} cpr-channel-empty{{/unless}}"
         data-section-id="effectsTab-{{section.type}}"
         data-effect-type="{{section.type}}"
         data-tooltip="{{localize "CPR.characterSheet.rightPane.effects.toggleSection"}}">
       <span class="effect-name">
-        {{localize section.label}}
+        <i class="fa-solid {{#if (cprCompare section.type "===" "permanent")}}fa-wave-square{{else if (cprCompare section.type "===" "situational")}}fa-code-branch{{else}}fa-power-off{{/if}}" aria-hidden="true"></i>
+        <b>{{localize section.label}}</b>
+        <span class="cpr-effect-count">{{section.effects.length}}</span>
         {{#if (cprListContains ../this.options.collapsedSections (cprGeneratePartial "effectsTab-VAR" section.type)) }}
           <i class="fas fa-plus collapse-icon"></i>
           <i class="fas fa-minus expand-icon hide"></i>
@@ -24,15 +26,15 @@
     </li>
     {{#each section.effects as |effect| }}
       <li class="item effect flexrow{{#if (cprListContains ../../this.options.collapsedSections (cprGeneratePartial "effectsTab-VAR" section.type))}} hide{{/if}}"
+          data-effect-state="{{section.type}}" data-usage="{{effect.usage}}" data-suppressed="{{effect.system.isSuppressed}}" data-disabled="{{effect.disabled}}"
           data-effect-id="{{effect.uuid}}">
         <div class="effect-name flexrow">
-          <img class="effect-image" src="{{effect.img}}"/>
+          <img class="effect-image" src="{{effect.img}}" alt=""/>
           <div class="effect-item">
-            <span class="text-semi">{{effect.name}}</span>
-            <br/>
+            <strong class="cpr-effect-title">{{effect.name}}</strong>
             {{#if effect.changes.length }}
               {{#each effect.changes as |change| }}
-                <span class="text-pill">
+                <span class="text-pill" data-mod="{{#if change.value}}{{cprEffectModMode change.changeMode change.value}}{{/if}}">
                   {{!-- "this" is now an individual mod for the AE object --}}
                   {{cprGetChangeNameByKey ../this change.category change.key}}
                   {{#if change.value }}
@@ -58,15 +60,14 @@
                 </span>
               {{/each}}
             {{else}}
-              ({{localize "CPR.characterSheet.rightPane.effects.noBonusesConfigured"}})
+              <small class="cpr-unconfigured">{{localize "CPR.characterSheet.rightPane.effects.noBonusesConfigured"}}</small>
             {{/if}}
           </div>
         </div>
         <div class="effect-source">
-          {{effect.parentName}}
-          <br/>
+          <span>{{effect.parentName}}</span>
           {{#if (cprCompare effect.sourceName "!==" ../../actor.name) }}
-            ({{localize (cprFindConfigValue "effectUses" effect.usage)}})
+            <small>{{localize (cprFindConfigValue "effectUses" effect.usage)}}</small>
           {{/if}}
         </div>
         <div class="effect-actions text-padding-right-smallest">
@@ -98,12 +99,11 @@
        </li>
     {{/each}}
   {{/each}}
-  <br/>
-  <div class="item-controls effect-controls">
+  <li class="item-controls effect-controls">
     <a class="effect-control"
        data-action="create"
        data-tooltip="{{localize 'CPR.itemSheet.effects.createEffectDesc'}}">
       <i class="fas fa-plus"></i> {{localize "CPR.itemSheet.effects.createEffect"}}
     </a>
-  </div>
+  </li>
 </ol>

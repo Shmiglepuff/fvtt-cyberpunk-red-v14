@@ -50,11 +50,11 @@ export default class CPRItemSheet extends CPRScrollableSheetMixin(ItemSheetV2) {
     classes: ["cpr", "item"],
     position: {
       width: 715,
-      height: 400,
+      height: 540,
     },
     window: {
       resizable: true,
-      contentClasses: ["cpr-sheet-content"],
+      contentClasses: ["cpr-item-content"],
     },
     form: {
       submitOnChange: true,

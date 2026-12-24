@@ -1,0 +1,155 @@
+<section class="gs-col gs-col-party">
+  <div class="gs-col-head">
+    <h3><i class="fa-solid fa-users" aria-hidden="true"></i> Отряд бегущих ({{heroes.length}})</h3>
+    <button type="button" class="gmc-mini-btn" data-action="secretRoll" data-tooltip="Тайный бросок ведущего">
+      <i class="fa-solid fa-user-secret" aria-hidden="true"></i> Тайный
+    </button>
+  </div>
+
+  <div class="gs-party-actions">
+    <button type="button" class="gmc-mini-btn" data-action="configureCrew"><i class="fa-solid fa-users"></i>{{localize "CPR.nexus.crew"}}</button>
+    <button type="button" class="gmc-mini-btn" data-action="partyRest" data-tooltip="Сутки отдыха (BODY ПЗ/день) и сброс Удачи">
+      <i class="fa-solid fa-bed-pulse" aria-hidden="true"></i> Отдых
+    </button>
+    <button type="button" class="gmc-mini-btn primary" data-action="partyReward" data-tooltip="Выдать IP, евробаксы (eb) и Репутацию отряду">
+      <i class="fa-solid fa-coins" aria-hidden="true"></i> Награда
+    </button>
+    <button type="button" class="gmc-mini-btn" data-action="partyEncounter" data-tooltip="Случайная встреча района Найт-Сити">
+      <i class="fa-solid fa-street-view" aria-hidden="true"></i> Встреча
+    </button>
+    <button type="button" class="gmc-mini-btn" data-action="partyBulkVital" data-tooltip="Массово изменить ПЗ, Человечность, Удачу или SP партии">
+      <i class="fa-solid fa-sliders" aria-hidden="true"></i> ПЗ / Рес. ±
+    </button>
+  </div>
+
+  <div class="gs-scroll">
+    {{#if hasHeroes}}
+      {{#each heroes}}
+        <article class="gs-hero {{#if this.dying}}dying{{/if}}">
+          <div class="gs-hero-top">
+            <img
+              class="gs-hero-img"
+              src="{{this.img}}"
+              alt="{{this.name}}"
+              data-action="openActor"
+              data-actor-id="{{this.id}}"
+              data-tooltip="Открыть лист персонажа"
+            >
+            <div class="gs-hero-id">
+              <span class="gs-hero-name" data-action="openActor" data-actor-id="{{this.id}}">{{this.name}}</span>
+              <span class="gs-hero-owners">{{this.owners}}</span>
+            </div>
+            <button type="button" class="gmc-mini-btn" data-action="panActor" data-actor-id="{{this.id}}" data-tooltip="Найти и выделить токен на сцене">
+              <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="gmc-mini-btn" data-action="addStatus" data-actor-id="{{this.id}}" data-tooltip="Добавить или снять состояние">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="gs-bars">
+            {{#each this.bars}}
+              <div class="gs-bar {{this.tone}}">
+                <div class="gs-bar-fill" style="--p: {{this.pct}}%;"></div>
+                <div class="gs-bar-txt">
+                  <span>{{this.label}}</span>
+                  <span>{{this.value}} / {{this.max}}</span>
+                </div>
+              </div>
+            {{/each}}
+          </div>
+
+          <div class="gs-facts">
+            {{#each this.facts}}
+              <span class="gs-fact"><b>{{this.label}}</b> {{this.value}}</span>
+            {{/each}}
+          </div>
+
+          {{#if (or this.statuses.length this.pills.length)}}
+            <div class="gs-state">
+              {{#each this.statuses}}
+                <img
+                  class="gs-status-icon"
+                  src="{{this.img}}"
+                  alt="{{this.name}}"
+                  data-action="removeStatus"
+                  data-actor-id="{{../id}}"
+                  data-status-id="{{this.id}}"
+                  data-tooltip="{{this.name}} (клик: снять)"
+                >
+              {{/each}}
+              {{#each this.pills}}
+                <button
+                  type="button"
+                  class="gs-pill {{this.tone}}"
+                  data-action="heroPill"
+                  data-actor-id="{{../id}}"
+                  data-payload="{{this.payload}}"
+                  data-tooltip="{{this.tooltip}}"
+                >
+                  <i class="{{this.icon}}" aria-hidden="true"></i>
+                  <span>{{this.text}}</span>
+                </button>
+              {{/each}}
+            </div>
+          {{/if}}
+        </article>
+      {{/each}}
+    {{else}}
+      <div class="gmc-empty">
+        <p>{{localize "CPR.nexus.noCrew"}}</p>
+        <button type="button" class="gmc-mini-btn primary" data-action="configureCrew">{{localize "CPR.nexus.compose"}}</button>
+      </div>
+    {{/if}}
+  </div>
+
+  <footer class="gs-check">
+    <div class="gs-check-row">
+      <select data-gs="check-key" aria-label="Навык или характеристика проверки">
+        <optgroup label="Особые проверки CPR">
+          {{#each specials}}
+            <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+          {{/each}}
+        </optgroup>
+        <optgroup label="Характеристики">
+          {{#each stats}}
+            <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}} ({{this.abbr}})</option>
+          {{/each}}
+        </optgroup>
+        <optgroup label="Навыки">
+          {{#each skills}}
+            <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}} [{{this.groupAbbr}}]</option>
+          {{/each}}
+        </optgroup>
+      </select>
+      <input
+        type="number"
+        class="gs-check-num"
+        data-gs="check-dc"
+        value="{{selectedDc}}"
+        placeholder="DV"
+        min="1"
+        max="40"
+        data-tooltip="Целевая сложность DV (успех при > DV)"
+      >
+      <input
+        type="number"
+        class="gs-check-num"
+        data-gs="check-mod"
+        value="{{selectedMod}}"
+        placeholder="±0"
+        min="-20"
+        max="20"
+        data-tooltip="Поправка ведущего к броску"
+      >
+    </div>
+    <div class="gs-check-row">
+      <button type="button" class="gmc-btn" style="flex: 1;" data-action="runGroupCheck" data-tooltip="Тайный бросок за весь отряд — итог шёпотом ведущему">
+        <i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Тайная проверка
+      </button>
+      <button type="button" class="gmc-btn primary" style="flex: 1;" data-action="promptPartyCheck" data-tooltip="Отправить интерактивный запрос в чат с живой таблицей">
+        <i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Запросить в чат
+      </button>
+    </div>
+  </footer>
+</section>

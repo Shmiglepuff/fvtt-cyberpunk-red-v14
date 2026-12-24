@@ -15,6 +15,10 @@ import {
   findCatalogItem,
   getRoleObj,
 } from "./character-wizard-engine.js";
+import {
+  WIZARD_FASHION_WARDROBE_MAP,
+  buildActorWardrobeUpdateFromWizard,
+} from "./character-wizard-presets.js";
 import LOGGER from "../../utils/cpr-logger.js";
 
 /**
@@ -296,6 +300,9 @@ function buildFallbackClothing(item, qty) {
   else if (n.includes("убор") || n.includes("шлем")) cType = "hats";
   else if (n.includes("рубашк")) cType = "top";
 
+  const fashionStyle =
+    WIZARD_FASHION_WARDROBE_MAP[item.id]?.style || "genericChic";
+
   return {
     name: item.name,
     type: "clothing",
@@ -304,7 +311,7 @@ function buildFallbackClothing(item, qty) {
       description: { value: `<p>${esc(item.note || "")}</p>` },
       amount: qty,
       type: cType,
-      style: "genericChic",
+      style: fashionStyle,
       price: { market: Number(item.cost) || 50 },
       equipped: "equipped",
     },
@@ -1030,12 +1037,13 @@ export async function applyWizardToActor(actor, state) {
     }
   }
 
-  // 6. Final atomic sync of exact HP, Humanity, Effective EMP, and BODY (respecting AE bonuses)
+  // 6. Final atomic sync of exact HP, Humanity, Effective EMP, BODY, and Wardrobe 2077 preset
   const aeBodyBonus =
     Number(actor.system?.stats?.body?.value ?? state.stats.BODY) -
     state.stats.BODY;
   const targetBody = aeBodyBonus > 0 ? state.stats.BODY : drv.effBody;
-  await actor.update({
+  const wardrobeUpdate = buildActorWardrobeUpdateFromWizard(actor, state);
+  const finalActorUpdate = {
     "system.stats.body.value": targetBody,
     "system.stats.emp.max": state.stats.EMP,
     "system.stats.emp.value": drv.effEmp,
@@ -1043,7 +1051,14 @@ export async function applyWizardToActor(actor, state) {
     "system.derivedStats.hp.value": drv.hp,
     "system.derivedStats.humanity.max": drv.maxHum,
     "system.derivedStats.humanity.value": drv.curHum,
-  });
+  };
+  if (wardrobeUpdate) {
+    finalActorUpdate[`flags.${sysId}.==wardrobe2077`] =
+      wardrobeUpdate.wardrobeState;
+    finalActorUpdate[`flags.${sysId}.ripperdocBodyVariant`] =
+      wardrobeUpdate.bodyGender;
+  }
+  await actor.update(finalActorUpdate);
 
   if (typeof actor.updateTrackedArmor === "function") {
     const equippedArmors = (actor.itemTypes?.armor ?? []).filter(
@@ -1094,5 +1109,7 @@ export async function applyWizardToActor(actor, state) {
     humanity: drv.curHum,
     maxHumanity: drv.maxHum,
     cashLeft,
+    fashionPresetName: wardrobeUpdate?.presetName || "",
+    fashionPresetSlot: wardrobeUpdate?.slotIdx ?? null,
   };
 }

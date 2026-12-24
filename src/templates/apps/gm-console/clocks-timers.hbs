@@ -1,0 +1,123 @@
+<div class="gmc-tool-shell">
+  <header class="gmc-tool-head">
+    <div class="gmc-tool-title">
+      <i class="fa-solid fa-clock" aria-hidden="true"></i>
+      <span>Часы прогресса и Синхронный таймер</span>
+    </div>
+    {{#if timerActive}}
+      <button type="button" class="gmc-btn danger" data-action="stopTimer">
+        <i class="fa-solid fa-stop"></i> Остановить таймер
+      </button>
+    {{/if}}
+  </header>
+
+  <div class="gmc-tool-body">
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-stopwatch"></i> Синхронный таймер обратного отсчёта</h4>
+      </div>
+      <div class="gmc-form">
+        <div class="gmc-form-row">
+          <label>Подпись на экране
+            <input type="text" name="tmrLabel" placeholder="До прибытия MaxTac / Время на решение">
+          </label>
+          <label>Свои секунды
+            <input type="number" name="tmrSec" value="45" min="5" max="3600">
+          </label>
+        </div>
+        <div class="gmc-card-actions">
+          {{#each timerPresets}}
+            <button type="button" class="gmc-btn cyan" data-action="startPresetTimer" data-sec="{{this.sec}}">
+              ▶ {{this.label}}
+            </button>
+          {{/each}}
+          <button type="button" class="gmc-btn primary" data-action="startCustomTimer">▶ Свои сек.</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-plus"></i> Новые часы прогресса</h4>
+      </div>
+      <div class="gmc-form">
+        <div class="gmc-form-row">
+          <label>Название
+            <input type="text" name="clkName" placeholder="Розыск Arasaka / Взлом подсети">
+          </label>
+          <label>Сегменты
+            <select name="clkSegs">
+              {{#each segmentsList}}
+                <option value="{{this}}" {{#if (eq this 6)}}selected{{/if}}>{{this}} сегм.</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Цвет
+            <select name="clkColor">
+              {{#each colors}}
+                <option value="{{this.key}}">{{this.label}}</option>
+              {{/each}}
+            </select>
+          </label>
+        </div>
+        <div class="gmc-form-row">
+          <label>Событие при заполнении
+            <input type="text" name="clkNote" placeholder="Что произойдёт на последнем сегменте">
+          </label>
+          <label>Пресет столкновения (опц.)
+            <input type="text" name="clkPreset" placeholder="Имя пресета из Конструктора">
+          </label>
+        </div>
+        <div class="gmc-card-actions">
+          <label class="gmc-check-row"><input type="checkbox" name="clkPublic" checked> Видно игрокам</label>
+          <label class="gmc-check-row"><input type="checkbox" name="clkAutoDay"> Автотик каждые сутки</label>
+          <button type="button" class="gmc-btn primary" data-action="createClock">
+            <i class="fa-solid fa-plus"></i> Создать часы
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-gauge-high"></i> Активные часы ({{clocks.length}})</h4>
+      </div>
+      {{#if clocks.length}}
+        <div class="gmc-clocks-grid">
+          {{#each clocks}}
+            <div class="gmc-clk-card">
+              <div class="gmc-clk-card-top">
+                {{{this.svg}}}
+                <div>
+                  <strong>{{this.name}}</strong>
+                  <div class="gmc-muted">{{this.filled}} / {{this.segments}} · {{this.colorLabel}}</div>
+                  <div class="gmc-chips">
+                    {{#if this.visibleToPlayers}}<span class="gmc-tag cyan">Публ.</span>{{else}}<span class="gmc-tag warn">Тайно</span>{{/if}}
+                    {{#if this.pinned}}<span class="gmc-tag ok">HUD</span>{{/if}}
+                    {{#if this.autoDayTick}}<span class="gmc-tag">Сутки</span>{{/if}}
+                  </div>
+                </div>
+              </div>
+              {{#if this.onFillNote}}<div class="gmc-muted">⚡ {{this.onFillNote}}</div>{{/if}}
+              <div class="gmc-card-actions">
+                <button type="button" class="gmc-mini-btn primary" data-action="tickUp" data-id="{{this.id}}">+1</button>
+                <button type="button" class="gmc-mini-btn" data-action="tickDown" data-id="{{this.id}}">−1</button>
+                <button type="button" class="gmc-mini-btn" data-action="toggleVisible" data-id="{{this.id}}" data-tooltip="Публичные / тайные">
+                  <i class="fa-solid {{#if this.visibleToPlayers}}fa-eye{{else}}fa-eye-slash{{/if}}"></i>
+                </button>
+                <button type="button" class="gmc-mini-btn" data-action="togglePin" data-id="{{this.id}}" data-tooltip="Закрепить на HUD канваса">
+                  <i class="fa-solid fa-thumbtack"></i>
+                </button>
+                <button type="button" class="gmc-mini-btn danger" data-action="deleteClock" data-id="{{this.id}}" data-tooltip="Удалить">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+        <p class="gmc-muted">Часов пока нет — создайте первые выше, чтобы вывести счётчик угрозы или прогресса на канвас.</p>
+      {{/if}}
+    </section>
+  </div>
+</div>

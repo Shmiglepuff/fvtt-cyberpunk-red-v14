@@ -8,6 +8,7 @@ import {
   buildHologramWardrobeData,
   buildWardrobeTintFilter,
   canActorEquipWardrobeItem,
+  deleteWardrobeOutfitPreset,
   filterPresetSlotsForActor,
   getActorUnlockedWardrobeIds,
   getAllCustomWardrobeTemplates,
@@ -27,6 +28,7 @@ import {
   resolveEntryAssetPath,
   resolveGarmentAssetPath,
   resolveWardrobeEntryById,
+  saveWardrobeOutfitPreset,
 } from "./character-wardrobe-data.js";
 import {
   resolveBodyVariant,
@@ -45,6 +47,7 @@ export {
   buildHologramWardrobeData,
   buildWardrobeTintFilter,
   canActorEquipWardrobeItem,
+  deleteWardrobeOutfitPreset,
   deriveAutoWardrobeFromActor,
   filterPresetSlotsForActor,
   getActorUnlockedWardrobeIds,
@@ -67,6 +70,7 @@ export {
   resolveEntryAssetPath,
   resolveGarmentAssetPath,
   resolveWardrobeEntryById,
+  saveWardrobeOutfitPreset,
 } from "./character-wardrobe-data.js";
 
 const { DialogV2 } = foundry.applications.api;
@@ -796,6 +800,17 @@ export async function openWardrobe2077Modal(
   // Custom Template Studio editor state
   let editingTemplate = null;
 
+  // Named Outfit Preset composer state
+  const findFirstFreePresetSlot = (presetsArr) => {
+    for (let i = 0; i < 6; i += 1) {
+      const p = presetsArr?.[i];
+      if (!p || Object.keys(p.slots ?? {}).length === 0) return i;
+    }
+    return 0;
+  };
+  let presetDraftName = "";
+  let selectedPresetSlot = findFirstFreePresetSlot(state.presets);
+
   // RGB Color Studio live state
   let colorScope = "all"; // "slot" | "all"
   let colorTargetSlot = "outerTorso";
@@ -912,6 +927,21 @@ export async function openWardrobe2077Modal(
               <span>${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.syncEquipped"))}</span>
             </label>
           </div>
+          ${
+            isEditable
+              ? `<div class="cpr-wd-preset-composer" data-wd-preset-composer>
+                   <label class="cpr-wd-sr-only" for="cpr-wd-preset-name-input">${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.presetNameLabel"))}</label>
+                   <input id="cpr-wd-preset-name-input" type="text" maxlength="48" class="cpr-wd-preset-name-input" data-wd-preset-name placeholder="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.presetNamePlaceholder"))}" />
+                   <select class="cpr-wd-preset-slot-select" data-wd-preset-slot aria-label="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.presetSlotLabel"))}">
+                     ${[0, 1, 2, 3, 4, 5].map((i) => `<option value="${i}"${selectedPresetSlot === i ? " selected" : ""}>#${i + 1}</option>`).join("")}
+                   </select>
+                   <button type="button" class="cpr-wd-preset-save-main" data-wd-save-named-preset title="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.saveThisPresetTooltip"))}">
+                     <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                     <span>${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.saveThisPresetBtn"))}</span>
+                   </button>
+                 </div>`
+              : ""
+          }
           <div class="cpr-wd-preset-row" data-wd-presets></div>
           <div class="cpr-wd-stage-actions">
             <button type="button" class="cpr-wd-action-btn" data-wd-strip ${isEditable ? "" : "disabled"}>
@@ -1064,18 +1094,39 @@ export async function openWardrobe2077Modal(
         const filled = Boolean(
           saved && Object.keys(saved.slots ?? {}).length > 0,
         );
+        const label = filled
+          ? saved.name ||
+            `${SystemUtils.Localize("CPR.characterSheet.wardrobe.presetLabel")} ${idx + 1}`
+          : SystemUtils.Localize("CPR.characterSheet.wardrobe.emptyPreset");
         return `
           <div class="cpr-wd-preset-cell${filled ? " is-filled" : ""}">
-            <button type="button" class="cpr-wd-preset-load" data-wd-load-preset="${idx}" title="${escapeHtml(filled ? saved.name || `Образ ${idx + 1}` : SystemUtils.Localize("CPR.characterSheet.wardrobe.emptyPreset"))}">
-              ${idx + 1}
+            <button type="button" class="cpr-wd-preset-load" data-wd-load-preset="${idx}" title="${escapeHtml(label)}">
+              <span class="cpr-wd-preset-num">${idx + 1}</span>
+              ${filled ? `<span class="cpr-wd-preset-tag">${escapeHtml(saved.name || `#${idx + 1}`)}</span>` : ""}
             </button>
             ${
               isEditable
-                ? `<button type="button" class="cpr-wd-preset-save" data-wd-save-preset="${idx}" title="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.savePreset"))}"><i class="fa-solid fa-floppy-disk"></i></button>`
+                ? `<div class="cpr-wd-preset-cell-btns">
+                     <button type="button" class="cpr-wd-preset-save" data-wd-save-preset="${idx}" title="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.savePreset"))}"><i class="fa-solid fa-floppy-disk"></i></button>
+                     ${
+                       filled
+                         ? `<button type="button" class="cpr-wd-preset-del" data-wd-delete-preset="${idx}" title="${escapeHtml(SystemUtils.Localize("CPR.characterSheet.wardrobe.deletePreset"))}"><i class="fa-solid fa-xmark"></i></button>`
+                         : ""
+                     }
+                   </div>`
                 : ""
             }
           </div>`;
       }).join("");
+    }
+
+    const saveMainBtn = rootEl.querySelector("[data-wd-save-named-preset]");
+    if (saveMainBtn) {
+      saveMainBtn.disabled = !isEditable || wdData.equippedLayerCount === 0;
+    }
+    const slotSel = rootEl.querySelector("[data-wd-preset-slot]");
+    if (slotSel && Number(slotSel.value) !== selectedPresetSlot) {
+      slotSel.value = String(selectedPresetSlot);
     }
   }
 
@@ -1962,6 +2013,54 @@ export async function openWardrobe2077Modal(
           syncCatalogWornStateInPlace(rootEl, wdData);
         });
 
+      const commitNamedPreset = async (targetIdx) => {
+        if (!isEditable) return;
+        const curWd = buildHologramWardrobeData(actor, gender, state);
+        const result = saveWardrobeOutfitPreset(
+          state,
+          curWd.activeBySlot,
+          targetIdx,
+          presetDraftName,
+          SystemUtils.Localize("CPR.characterSheet.wardrobe.presetLabel"),
+        );
+        if (!result) {
+          ui?.notifications?.warn?.(
+            SystemUtils.Localize("CPR.characterSheet.wardrobe.presetEmptyWarn"),
+          );
+          return;
+        }
+        state = result.state;
+        presetDraftName = "";
+        const nameInputEl = rootEl.querySelector("[data-wd-preset-name]");
+        if (nameInputEl) nameInputEl.value = "";
+        selectedPresetSlot = findFirstFreePresetSlot(state.presets);
+        await persistAndRefresh(rootEl);
+        ui?.notifications?.info?.(
+          `${SystemUtils.Localize("CPR.characterSheet.wardrobe.presetSavedToast")}: «${result.preset.name}» (#${result.slotIdx + 1})`,
+        );
+      };
+
+      const presetNameInput = rootEl.querySelector("[data-wd-preset-name]");
+      presetNameInput?.addEventListener("input", (ev) => {
+        presetDraftName = ev.currentTarget.value || "";
+      });
+      presetNameInput?.addEventListener("keydown", async (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          // IME-safe Enter submit guard (including Safari keyCode 229 fallback)
+          if (ev.isComposing || ev.keyCode === 229) return;
+          await commitNamedPreset(selectedPresetSlot);
+        }
+      });
+      rootEl
+        .querySelector("[data-wd-preset-slot]")
+        ?.addEventListener("change", (ev) => {
+          selectedPresetSlot = Math.max(
+            0,
+            Math.min(5, Number(ev.currentTarget.value) || 0),
+          );
+        });
+
       const switchToTab = (nextTab) => {
         activeTab = nextTab;
         activeArchetype = "";
@@ -2606,28 +2705,30 @@ export async function openWardrobe2077Modal(
           return;
         }
 
+        // Save current outfit into selected named preset slot
+        if (target.closest("[data-wd-save-named-preset]") && isEditable) {
+          await commitNamedPreset(selectedPresetSlot);
+          return;
+        }
+
         // Save current outfit into preset slot 0..5 (snapshots active resolved slots too)
         const savePresetBtn = target.closest("[data-wd-save-preset]");
         if (savePresetBtn && isEditable) {
           const idx = Number(savePresetBtn.dataset.wdSavePreset);
-          const curWd = buildHologramWardrobeData(actor, gender, state);
-          const snapshotSlots = { ...state.slots };
-          for (const sk of WARDROBE_ALL_SLOTS) {
-            if (!snapshotSlots[sk] && curWd.activeBySlot?.[sk]?.id) {
-              snapshotSlots[sk] = curWd.activeBySlot[sk].id;
-            }
-          }
-          const presets = Array.from(
-            { length: 6 },
-            (_, i) => state.presets[i] ?? null,
-          );
-          presets[idx] = {
-            name: `${SystemUtils.Localize("CPR.characterSheet.wardrobe.presetLabel")} ${idx + 1}`,
-            slots: snapshotSlots,
-            tints: { ...state.tints },
-          };
-          state = { ...state, presets };
+          await commitNamedPreset(idx);
+          return;
+        }
+
+        // Delete saved outfit preset 0..5
+        const delPresetBtn = target.closest("[data-wd-delete-preset]");
+        if (delPresetBtn && isEditable) {
+          const idx = Number(delPresetBtn.dataset.wdDeletePreset);
+          state = deleteWardrobeOutfitPreset(state, idx);
+          selectedPresetSlot = idx;
           await persistAndRefresh(rootEl);
+          ui?.notifications?.info?.(
+            `${SystemUtils.Localize("CPR.characterSheet.wardrobe.presetDeletedToast")} (#${idx + 1})`,
+          );
           return;
         }
 

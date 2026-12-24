@@ -1,0 +1,599 @@
+<section
+  class="gs-panel"
+  role="tabpanel"
+  aria-labelledby="gs-tab-{{activeTab}}"
+>
+  {{#if isNexusTab}}
+    <div class="nx-root"></div>
+  {{else if isNpcTab}}
+    <div class="gs-panel-bar">
+      <div class="gs-panel-heading">
+        <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
+        <div>
+          <h2>Генератор НПС и отрядов</h2>
+          <div class="gs-panel-sub">По корбуку Cyberpunk RED / 2077 CEMK · 66 навыков и реальные предметы из компендиумов</div>
+        </div>
+      </div>
+
+      <div class="gmc-row-inline">
+        <div class="gs-subtabs" role="tablist" aria-label="Режимы генератора НПС">
+          <button type="button" class="gs-subtab" role="tab" aria-selected="{{#if npc.isBuilder}}true{{else}}false{{/if}}" data-action="setNpcSub" data-sub="builder">Конструктор</button>
+          <button type="button" class="gs-subtab" role="tab" aria-selected="{{#if npc.isPresets}}true{{else}}false{{/if}}" data-action="setNpcSub" data-sub="presets">Шаблоны ({{npc.presets.length}})</button>
+          <button type="button" class="gs-subtab" role="tab" aria-selected="{{#if npc.isSquad}}true{{else}}false{{/if}}" data-action="setNpcSub" data-sub="squad">Отряд</button>
+        </div>
+        <button type="button" class="gmc-mini-btn" data-action="popoutTab" data-tab="npc" data-tooltip="Открыть в отдельном окне">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="gs-panel-body">
+      {{#if npc.isBuilder}}
+        <div class="gs-deck-card">
+          <div class="gmc-nf-controls">
+            <label>Архетип / Роль
+              <select data-gs-npc="archetype">
+                {{#each npc.archetypes}}
+                  <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+            <label>Фракция / Банда
+              <select data-gs-npc="faction">
+                {{#each npc.factions}}
+                  <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+            <label>Уровень угрозы
+              <select data-gs-npc="tier">
+                {{#each npc.tiers}}
+                  <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+            <label>Эпоха
+              <select data-gs-npc="era">
+                <option value="2077" {{#if (eq npc.era "2077")}}selected{{/if}}>2077 CEMK</option>
+                <option value="2045" {{#if (eq npc.era "2045")}}selected{{/if}}>2045 RED</option>
+              </select>
+            </label>
+            <label>Тип листа
+              <select data-gs-npc="sheetType">
+                <option value="auto" {{#if (eq npc.sheetType "auto")}}selected{{/if}}>Авто ({{npc.bp.sheetType}})</option>
+                <option value="mook" {{#if (eq npc.sheetType "mook")}}selected{{/if}}>Фуфел (mook)</option>
+                <option value="character" {{#if (eq npc.sheetType "character")}}selected{{/if}}>Персонаж (character)</option>
+              </select>
+            </label>
+          </div>
+          <div class="gmc-row-inline">
+            <button type="button" class="gmc-btn primary" data-action="npcGenerate">
+              <i class="fa-solid fa-dice" aria-hidden="true"></i> Сгенерировать
+            </button>
+            <button type="button" class="gmc-btn" data-action="npcRandomAll">
+              <i class="fa-solid fa-shuffle" aria-hidden="true"></i> Полный рандом
+            </button>
+            <label class="gmc-check-row" style="margin-left: auto;"><input type="checkbox" data-gs-npc="autoFolder" {{#if npc.autoFolder}}checked{{/if}}> Папка фракции</label>
+            <label class="gmc-check-row"><input type="checkbox" data-gs-npc="spawnHidden" {{#if npc.spawnHidden}}checked{{/if}}> Скрытно</label>
+            <label class="gmc-check-row"><input type="checkbox" data-gs-npc="addToCombat" {{#if npc.addToCombat}}checked{{/if}}> Сразу в бой</label>
+          </div>
+        </div>
+
+        <div class="gs-deck-card accent">
+          <div class="gmc-row-inline" style="justify-content: space-between;">
+            <input type="text" value="{{npc.bp.name}}" data-gs-npc-field="name" style="flex: 1; font-weight: 700;">
+            <span class="gmc-badge">{{npc.bp.tierMeta.short}}</span>
+            <span class="gmc-badge">{{npc.bp.role}} {{npc.bp.roleRank}}</span>
+            {{#if npc.bp.derived.canDodgeBullets}}
+              <span class="gmc-tag ok">⚡ Уклонение от пуль</span>
+            {{/if}}
+          </div>
+
+          <div class="gmc-nf-derived">
+            <span class="gmc-fact"><b>ПЗ</b> {{npc.bp.derived.hp}}</span>
+            <span class="gmc-fact"><b>Серьёз. ранение</b> {{npc.bp.derived.seriouslyWounded}}</span>
+            <span class="gmc-fact"><b>Броня SP</b> {{npc.bp.armor.sp}} ({{npc.bp.armor.body}})</span>
+            <span class="gmc-fact"><b>Чел.</b> {{npc.bp.derived.humanity}}/{{npc.bp.derived.humanityMax}}</span>
+            <span class="gmc-fact"><b>Ходьба / Бег</b> {{npc.bp.derived.walk}}м / {{npc.bp.derived.run}}м</span>
+            <span class="gmc-fact"><b>Лут</b> {{npc.coinsText}}</span>
+          </div>
+
+          <div class="gmc-nf-stats">
+            {{#each npc.statCells}}
+              <label class="gmc-nf-stat">
+                <span>{{this.label}}</span>
+                <input type="number" min="0" max="14" value="{{this.value}}" data-gs-npc-stat="{{this.key}}">
+              </label>
+            {{/each}}
+          </div>
+
+          <div class="gmc-chips">
+            {{#each npc.bp.topSkills}}
+              <span class="gmc-fact"><b>{{this.ru}}</b> {{this.base}}</span>
+            {{/each}}
+          </div>
+
+          <div class="gmc-grid-2">
+            <label>Арсенал (подтягивает предметы из компендиумов)
+              <input type="text" value="{{npc.weaponsText}}" data-gs-npc-field="weapons">
+            </label>
+            <label>Киберхром
+              <input type="text" value="{{npc.cyberwareText}}" data-gs-npc-field="cyberware">
+            </label>
+          </div>
+          <div class="gmc-grid-2">
+            <label>Внешность <input type="text" value="{{npc.bp.appearance}}" data-gs-npc-field="appearance"></label>
+            <label>Голос / Манера <input type="text" value="{{npc.bp.voice}}" data-gs-npc-field="voice"></label>
+          </div>
+          <div class="gmc-grid-2">
+            <label>Мотив <input type="text" value="{{npc.bp.motivation}}" data-gs-npc-field="motivation"></label>
+            <label>Сюжетный крючок <input type="text" value="{{npc.bp.hook}}" data-gs-npc-field="hook"></label>
+          </div>
+
+          <div class="gmc-muted" style="font-size: 0.74rem;">
+            <strong>Тактика ГМ:</strong> {{npc.bp.tactics}}
+            {{#if npc.bp.pocketLoot}} · <strong>В кармане:</strong> {{npc.bp.pocketLoot}}{{/if}}
+          </div>
+
+          <div class="gmc-row-inline" style="padding-top: 0.35rem; border-top: 0.0625rem solid var(--gmc-line);">
+            <button type="button" class="gmc-btn" data-action="npcWhisper"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Шёпот ГМ</button>
+            <button type="button" class="gmc-btn" data-action="npcCreateActor"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Создать актёра</button>
+            <div class="gmc-row-inline" style="margin-left: auto;">
+              <span class="gmc-muted">×</span>
+              <input type="number" data-gs-npc="spawnCount" value="{{npc.spawnCount}}" min="1" max="8" style="width: 3rem; text-align: center;">
+              <button type="button" class="gmc-btn primary" data-action="npcSpawnScene">
+                <i class="fa-solid fa-street-view" aria-hidden="true"></i> На сцену
+              </button>
+            </div>
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if npc.isPresets}}
+        <div class="gmc-nf-presets">
+          {{#each npc.presets}}
+            <article class="gs-deck-card">
+              <div class="gs-deck-card-head">
+                <h3>{{this.name}}</h3>
+              </div>
+              <div class="gmc-muted" style="font-size: 0.74rem;">{{this.desc}}</div>
+              <div class="gmc-row-inline" style="margin-top: auto;">
+                <button type="button" class="gmc-mini-btn" style="flex: 1;" data-action="npcPickPreset" data-preset-id="{{this.id}}">Настроить</button>
+                <button type="button" class="gmc-mini-btn primary" data-action="npcSpawnPreset" data-preset-id="{{this.id}}">
+                  <i class="fa-solid fa-street-view" aria-hidden="true"></i> На сцену
+                </button>
+              </div>
+            </article>
+          {{/each}}
+        </div>
+      {{/if}}
+
+      {{#if npc.isSquad}}
+        <div class="gs-deck-card">
+          <div class="gmc-nf-controls">
+            <label>Фракция отряда
+              <select data-gs-sq="faction">
+                {{#each npc.squadFactions}}
+                  <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+            <label>Размер партии (1–8)
+              <input type="number" data-gs-sq="partySize" value="{{npc.squadPartySize}}" min="1" max="8">
+            </label>
+            <label>Сложность
+              <select data-gs-sq="difficulty">
+                <option value="easy" {{#if (eq npc.squadDifficulty "easy")}}selected{{/if}}>Лёгкая</option>
+                <option value="standard" {{#if (eq npc.squadDifficulty "standard")}}selected{{/if}}>Стандартная</option>
+                <option value="hard" {{#if (eq npc.squadDifficulty "hard")}}selected{{/if}}>Опасная</option>
+                <option value="deadly" {{#if (eq npc.squadDifficulty "deadly")}}selected{{/if}}>Смертельная</option>
+              </select>
+            </label>
+          </div>
+          <div class="gmc-row-inline">
+            <button type="button" class="gmc-btn" data-action="npcRebuildSquad"><i class="fa-solid fa-dice" aria-hidden="true"></i> Пересобрать</button>
+            <label class="gmc-check-row" style="margin-left: auto;"><input type="checkbox" data-gs-npc="spawnHidden" {{#if npc.spawnHidden}}checked{{/if}}> Скрытно</label>
+            <label class="gmc-check-row"><input type="checkbox" data-gs-npc="addToCombat" {{#if npc.addToCombat}}checked{{/if}}> В трекер боя</label>
+          </div>
+        </div>
+
+        {{#if npc.squadPlan}}
+          <div class="gs-deck-card accent">
+            <div class="gs-deck-card-head">
+              <h3>Отряд «{{npc.squadPlan.faction.label}}» ({{npc.squadPlan.totalCount}})</h3>
+              <span class="gmc-badge">Угроза {{npc.squadPlan.totalWeight}} vs {{npc.squadPlan.partySize}}</span>
+            </div>
+            {{#each npc.squadPlan.members}}
+              <div class="gmc-list-row">
+                <div>
+                  <strong>{{this.count}}× {{this.bp.name}}</strong>
+                  <div class="gmc-muted" style="font-size: 0.72rem;">{{this.bp.tierMeta.label}} · ПЗ {{this.bp.derived.hp}} · SP {{this.bp.armor.sp}}</div>
+                </div>
+                <span class="gmc-badge">{{this.bp.role}} {{this.bp.roleRank}}</span>
+              </div>
+            {{/each}}
+            <button type="button" class="gmc-btn primary" data-action="npcSpawnSquad">
+              <i class="fa-solid fa-street-view" aria-hidden="true"></i> Выставить весь отряд на сцену
+            </button>
+          </div>
+        {{/if}}
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{#if isCombatTab}}
+    <div class="gs-panel-bar">
+      <div class="gs-panel-heading">
+        <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+        <div>
+          <h2>Тактический пульт боя и погони</h2>
+          <div class="gs-panel-sub">Молния, залпы, правка токенов, волны столкновений и розыск NCPD / MaxTac</div>
+        </div>
+      </div>
+      <div class="gmc-row-inline">
+        <button type="button" class="gmc-mini-btn" data-action="popoutTab" data-tab="encounter" data-tooltip="Открыть Конструктор столкновений">
+          <i class="fa-solid fa-users-rays" aria-hidden="true"></i> Конструктор ↗
+        </button>
+        <button type="button" class="gmc-mini-btn" data-action="popoutTab" data-tab="chase" data-tooltip="Открыть Погоню в отдельном окне">
+          <i class="fa-solid fa-car-burst" aria-hidden="true"></i> Погоня ↗
+        </button>
+      </div>
+    </div>
+
+    <div class="gs-panel-body">
+      <div class="gs-deck-card">
+        <div class="gs-deck-card-head">
+          <h3><i class="fa-solid fa-bolt" aria-hidden="true"></i> Быстрые тактические действия</h3>
+        </div>
+        <div class="gs-tile-grid">
+          {{#each combat.tiles}}
+            <button
+              type="button"
+              class="gs-tool-tile {{#if this.active}}is-active{{/if}}"
+              data-action="runDockTool"
+              data-tool-id="{{this.id}}"
+            >
+              <span class="gs-tool-tile-ico"><i class="{{this.icon}}" aria-hidden="true"></i></span>
+              <span class="gs-tool-tile-meta">
+                <strong>{{this.label}}</strong>
+                <span>{{this.tooltip}}</span>
+              </span>
+            </button>
+          {{/each}}
+        </div>
+      </div>
+
+      <div class="gs-deck-grid-2">
+        <div class="gs-deck-card danger">
+          <div class="gs-deck-card-head">
+            <h3><i class="fa-solid fa-car-burst" aria-hidden="true"></i> Погоня и Розыск NCPD</h3>
+            <span class="gmc-badge">{{combat.chase.tierLabel}}</span>
+          </div>
+          <div class="gmc-row-inline" style="justify-content: space-between;">
+            <span class="gmc-muted">Отрыв: <strong>{{combat.chase.gap}} / 8</strong> ({{combat.chase.sceneName}})</span>
+            <div class="gmc-row-inline">
+              <button type="button" class="gmc-mini-btn" data-action="chaseGap" data-delta="-1">−1 ближе</button>
+              <button type="button" class="gmc-mini-btn primary" data-action="chaseGap" data-delta="1">+1 отрыв</button>
+            </div>
+          </div>
+          <div class="gmc-chase-track">
+            {{#each combat.chase.cells}}
+              <button type="button" class="gmc-chase-cell {{#if this.active}}active{{/if}}" data-action="chaseSetGap" data-gap="{{this.idx}}">{{this.label}}</button>
+            {{/each}}
+          </div>
+          <div class="gmc-alert-track">
+            {{#each combat.chase.tiers}}
+              <button type="button" class="gmc-alert-step {{#if this.lit}}lit{{/if}} {{#if this.max}}max{{/if}}" data-action="chaseSetAlert" data-level="{{this.level}}">{{this.label}}</button>
+            {{/each}}
+          </div>
+          <div class="gmc-muted" style="font-size: 0.72rem;">{{combat.chase.tierDesc}}</div>
+        </div>
+
+        <div class="gs-deck-card accent">
+          <div class="gs-deck-card-head">
+            <h3><i class="fa-solid fa-skull-crossbones" aria-hidden="true"></i> Пресеты волн и столкновений</h3>
+            <button type="button" class="gmc-mini-btn primary" data-action="popoutTab" data-tab="encounter">Конструктор</button>
+          </div>
+          {{#if combat.presets.length}}
+            {{#each combat.presets}}
+              <div class="gmc-list-row">
+                <span><strong>{{this.name}}</strong> <small class="gmc-muted">({{this.entries.length}} тип.)</small></span>
+                <button type="button" class="gmc-mini-btn primary" data-action="spawnWavePreset" data-name="{{this.name}}">
+                  <i class="fa-solid fa-play" aria-hidden="true"></i> Выставить
+                </button>
+              </div>
+            {{/each}}
+          {{else}}
+            <div class="gmc-empty">Пресеты волн сохраняются в Конструкторе столкновений и вызываются в 1 клик (или через <code>/засада</code> / <code>[[/wave]]</code>).</div>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if isClocksTab}}
+    <div class="gs-panel-bar">
+      <div class="gs-panel-heading">
+        <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+        <div>
+          <h2>Часы прогресса и синхронный таймер</h2>
+          <div class="gs-panel-sub">SVG-счётчики на канвасе с авто-тиком суток и таймер обратного отсчёта всем игрокам</div>
+        </div>
+      </div>
+      <div class="gmc-row-inline">
+        <button type="button" class="gmc-btn primary" data-action="clockCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Новые часы</button>
+        <button type="button" class="gmc-mini-btn" data-action="popoutTab" data-tab="clocks" data-tooltip="Открыть в отдельном окне">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="gs-panel-body">
+      <div class="gs-deck-card accent">
+        <div class="gs-deck-card-head">
+          <h3><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Синхронный таймер (для всех клиентов)</h3>
+          <button type="button" class="gmc-mini-btn danger" data-action="timerStop"><i class="fa-solid fa-stop" aria-hidden="true"></i> Стоп</button>
+        </div>
+        <div class="gmc-row-inline">
+          <input type="text" data-gs-timer="label" value="{{clocks.timerLabel}}" placeholder="Заголовок таймера..." style="flex: 1;">
+          <button type="button" class="gmc-btn" data-action="timerStart" data-sec="30">30с</button>
+          <button type="button" class="gmc-btn" data-action="timerStart" data-sec="60">1м</button>
+          <button type="button" class="gmc-btn" data-action="timerStart" data-sec="120">2м</button>
+          <button type="button" class="gmc-btn primary" data-action="timerStart" data-sec="300">5м</button>
+        </div>
+      </div>
+
+      {{#if clocks.list.length}}
+        <div class="gmc-clocks-grid">
+          {{#each clocks.list}}
+            <article class="gmc-clk-card">
+              <div class="gmc-clk-card-top">
+                <div class="gmc-clk-svg">{{{this.svg}}}</div>
+                <div style="flex: 1; min-width: 0;">
+                  <strong>{{this.name}}</strong>
+                  <div class="gmc-muted">{{this.filled}} / {{this.segments}}</div>
+                </div>
+              </div>
+              <div class="gmc-row-inline">
+                <button type="button" class="gmc-mini-btn" data-action="clockTick" data-id="{{this.id}}" data-delta="-1">−1</button>
+                <button type="button" class="gmc-mini-btn primary" data-action="clockTick" data-id="{{this.id}}" data-delta="1">+1</button>
+                <button type="button" class="gmc-mini-btn {{#if this.pinned}}on{{/if}}" data-action="clockToggle" data-id="{{this.id}}" data-field="pinned" data-tooltip="Закрепить HUD на канвасе"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i></button>
+                <button type="button" class="gmc-mini-btn {{#if this.visibleToPlayers}}on{{/if}}" data-action="clockToggle" data-id="{{this.id}}" data-field="visibleToPlayers" data-tooltip="Видно игрокам"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                <button type="button" class="gmc-mini-btn danger" style="margin-left: auto;" data-action="clockDelete" data-id="{{this.id}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+              </div>
+            </article>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="gmc-empty">Создайте первые Часы прогресса — например, «Прибытие NCPD (6)» или «Взлом Blackwall (8)».</div>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{#if isAudioTab}}
+    <div class="gs-panel-bar">
+      <div class="gs-panel-heading">
+        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+        <div>
+          <h2>Звуковая панель и атмосфера</h2>
+          <div class="gs-panel-sub">18 процедурных киберпанк-SFX, пользовательские пэды и плейлисты настроений</div>
+        </div>
+      </div>
+      <div class="gmc-row-inline">
+        <button type="button" class="gmc-mini-btn danger" data-action="audioStopAll"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i> Тишина</button>
+        <button type="button" class="gmc-mini-btn" data-action="popoutTab" data-tab="audio" data-tooltip="Полные настройки звуковой панели">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i> Настройки ↗
+        </button>
+      </div>
+    </div>
+
+    <div class="gs-panel-body">
+      <div class="gs-deck-grid-2">
+        <div class="gs-deck-card">
+          <div class="gs-deck-card-head">
+            <h3><i class="fa-solid fa-waveform-lines" aria-hidden="true"></i> Сигналы SFX (всем игрокам)</h3>
+          </div>
+          {{#each audio.sfxGroups}}
+            <div class="gmc-muted" style="font-size: 0.7rem; text-transform: uppercase;">{{this.title}}</div>
+            <div class="gmc-sfx-grid">
+              {{#each this.items}}
+                <button type="button" class="gmc-sfx-pad" data-action="audioPlaySfx" data-key="{{this.key}}">
+                  <i class="{{this.icon}}" aria-hidden="true"></i>
+                  <span>{{this.label}}</span>
+                </button>
+              {{/each}}
+            </div>
+          {{/each}}
+        </div>
+
+        <div class="gs-deck-card accent">
+          <div class="gs-deck-card-head">
+            <h3><i class="fa-solid fa-music" aria-hidden="true"></i> Плейлисты настроений</h3>
+          </div>
+          {{#if audio.playlists.length}}
+            <div class="gmc-playlist-grid">
+              {{#each audio.playlists}}
+                <button type="button" class="gmc-btn {{#if this.playing}}primary{{/if}}" data-action="audioPlayList" data-id="{{this.id}}">
+                  <i class="fa-solid {{#if this.playing}}fa-pause{{else}}fa-play{{/if}}" aria-hidden="true"></i>
+                  <span>{{this.name}}</span>
+                </button>
+              {{/each}}
+            </div>
+          {{else}}
+            <div class="gmc-empty">Создайте плейлисты в Foundry, и они появятся здесь для переключения в 1 клик.</div>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if isHandoutsTab}}
+    <div class="gs-panel-bar">
+      <div class="gs-panel-heading">
+        <i class="fa-solid fa-sd-card" aria-hidden="true"></i>
+        <div>
+          <h2>Раздатки Найт-Сити и Арт-спотлайт</h2>
+          <div class="gs-panel-sub">Щепки, скримшиты, досье, шифры с античит-проверкой и полноэкранный показ портретов</div>
+        </div>
+      </div>
+      <button type="button" class="gmc-mini-btn" data-action="popoutTab" data-tab="handouts" data-tooltip="Открыть студию раздаток в отдельном окне">
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Студия ↗
+      </button>
+    </div>
+
+    <div class="gs-panel-body">
+      <div class="gs-deck-grid-2">
+        <div class="gs-deck-card accent">
+          <div class="gs-deck-card-head">
+            <h3><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Быстрая раздатка игрокам</h3>
+            <button type="button" class="gmc-mini-btn primary" data-action="popoutTab" data-tab="handouts">Полный редактор</button>
+          </div>
+          {{#if handouts.archive.length}}
+            {{#each handouts.archive}}
+              <div class="gmc-list-row">
+                <div>
+                  <strong>{{this.title}}</strong>
+                  <div class="gmc-muted" style="font-size: 0.7rem;">{{this.styleLabel}}{{#if this.hasSecret}} · 🔒 Секрет DV {{this.secretDc}}{{/if}}</div>
+                </div>
+                <button type="button" class="gmc-mini-btn primary" data-action="handoutReshow" data-id="{{this.id}}">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i> Показать
+                </button>
+              </div>
+            {{/each}}
+          {{else}}
+            <div class="gmc-empty">Архив раздаток пуст. Откройте «Полный редактор», чтобы создать щепку, скримшит N54, досье или зашифрованный NET-файл.</div>
+          {{/if}}
+        </div>
+
+        <div class="gs-deck-card">
+          <div class="gs-deck-card-head">
+            <h3><i class="fa-solid fa-image" aria-hidden="true"></i> Арт-спотлайт (Проектор)</h3>
+          </div>
+          <p class="gmc-muted" style="margin: 0;">Быстро вывести портрет актёра сцены или любую картинку на весь экран игрокам (или через кнопку в TokenHUD):</p>
+          <div class="gmc-form">
+            <label>URL или путь к изображению <input type="text" data-gs-art="img" placeholder="systems/... или https://..."></label>
+            <div class="gmc-grid-2">
+              <label>Заголовок <input type="text" data-gs-art="title" placeholder="Имя НИП или локации"></label>
+              <label>Подпись <input type="text" data-gs-art="subtitle" placeholder="Район / фракция"></label>
+            </div>
+            <button type="button" class="gmc-btn primary" data-action="artShowNow">
+              <i class="fa-solid fa-eye" aria-hidden="true"></i> Показать всем игрокам
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if isCampaignTab}}
+    <div class="gs-panel-bar">
+      <div class="gs-panel-heading">
+        <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
+        <div>
+          <h2>Кампания, Сессия #{{campaign.hub.sessionNo}} и Мир Найт-Сити</h2>
+          <div class="gs-panel-sub">{{campaign.hub.sessionTitle}}</div>
+        </div>
+      </div>
+      <div class="gmc-row-inline">
+        <div class="gs-subtabs" role="tablist" aria-label="Разделы кампании">
+          <button type="button" class="gs-subtab" role="tab" aria-selected="{{#if campaign.isPlan}}true{{else}}false{{/if}}" data-action="setCampSub" data-sub="plan">План и Эпизоды</button>
+          <button type="button" class="gs-subtab" role="tab" aria-selected="{{#if campaign.isLog}}true{{else}}false{{/if}}" data-action="setCampSub" data-sub="log">Хроника</button>
+          <button type="button" class="gs-subtab" role="tab" aria-selected="{{#if campaign.isWorld}}true{{else}}false{{/if}}" data-action="setCampSub" data-sub="world">Мир и Утилиты</button>
+        </div>
+        <button type="button" class="gmc-mini-btn" data-action="popoutTab" data-tab="campaign" data-tooltip="Открыть полный Пульт кампании (CRM НИП и Фронты)">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Полный Хаб ↗
+        </button>
+      </div>
+    </div>
+
+    <div class="gs-panel-body">
+      {{#if campaign.isPlan}}
+        <div class="gs-deck-grid-2">
+          <div class="gs-deck-card accent">
+            <div class="gs-deck-card-head">
+              <h3><i class="fa-solid fa-clapperboard" aria-hidden="true"></i> Эпизоды (8-шаговый запуск)</h3>
+              <button type="button" class="gmc-mini-btn" data-action="popoutTab" data-tab="campaign">Редактировать</button>
+            </div>
+            {{#if campaign.hub.strongStart}}
+              <p class="gmc-muted" style="margin: 0;"><strong>Старт:</strong> {{campaign.hub.strongStart}}</p>
+            {{/if}}
+            {{#if campaign.beats.length}}
+              {{#each campaign.beats}}
+                <div class="gmc-beat-row {{#if this.done}}done{{/if}}">
+                  <span style="flex: 1;"><strong>{{this.title}}</strong></span>
+                  <button type="button" class="gmc-mini-btn primary" data-action="campLaunchBeat" data-id="{{this.id}}">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i> Запуск
+                  </button>
+                </div>
+              {{/each}}
+            {{else}}
+              <div class="gmc-empty">Добавьте эпизоды в «Полном Хабе» — запуск разом сменит сцену, темноту, погоду, музыку, SFX, отряд и часы.</div>
+            {{/if}}
+          </div>
+
+          <div class="gs-deck-card">
+            <div class="gs-deck-card-head">
+              <h3><i class="fa-solid fa-key" aria-hidden="true"></i> Тайны и улики сессии</h3>
+              <button type="button" class="gmc-mini-btn primary" data-action="openEndSession">Финал сессии</button>
+            </div>
+            {{#if campaign.secrets.length}}
+              {{#each campaign.secrets}}
+                <div class="gmc-beat-row {{#if this.revealed}}done{{/if}}">
+                  <button type="button" class="gmc-mini-btn" data-action="campToggleSecret" data-id="{{this.id}}">
+                    <i class="fa-solid {{#if this.revealed}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i>
+                  </button>
+                  <span style="flex: 1;">{{this.text}}</span>
+                </div>
+              {{/each}}
+            {{else}}
+              <div class="gmc-empty">Улики не добавлены.</div>
+            {{/if}}
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if campaign.isLog}}
+        <div class="gs-deck-card">
+          <div class="gs-deck-card-head">
+            <h3><i class="fa-solid fa-scroll" aria-hidden="true"></i> Авто-хроника сессии #{{campaign.hub.sessionNo}}</h3>
+            <button type="button" class="gmc-mini-btn primary" data-action="campCopyDiscord">
+              <i class="fa-brands fa-discord" aria-hidden="true"></i> Копировать Discord MD
+            </button>
+          </div>
+          <div class="gmc-row-inline">
+            <input type="text" data-gs-camp="newLog" placeholder="Записать событие в хронику..." style="flex: 1;">
+            <button type="button" class="gmc-btn primary" data-action="campAddLog">Записать</button>
+          </div>
+          {{#if campaign.log.length}}
+            {{#each campaign.log}}
+              <div class="gmc-list-row">
+                <span><code class="gmc-mono">{{this.time}}</code> {{this.text}}</span>
+              </div>
+            {{/each}}
+          {{else}}
+            <div class="gmc-empty">Хроника автоматически фиксирует бои, награды и запущенные эпизоды.</div>
+          {{/if}}
+        </div>
+      {{/if}}
+
+      {{#if campaign.isWorld}}
+        <div class="gs-deck-card">
+          <div class="gs-deck-card-head">
+            <h3><i class="fa-solid fa-city" aria-hidden="true"></i> Инструменты Найт-Сити, Системы и Модулей</h3>
+          </div>
+          <div class="gs-tile-grid">
+            {{#each campaign.worldTiles}}
+              <button type="button" class="gs-tool-tile" data-action="runDockTool" data-tool-id="{{this.id}}">
+                <span class="gs-tool-tile-ico"><i class="{{this.icon}}" aria-hidden="true"></i></span>
+                <span class="gs-tool-tile-meta">
+                  <strong>{{this.label}}</strong>
+                  <span>{{this.tooltip}}</span>
+                </span>
+              </button>
+            {{/each}}
+          </div>
+        </div>
+      {{/if}}
+    </div>
+  {{/if}}
+</section>

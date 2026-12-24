@@ -1,0 +1,135 @@
+<div class="gmc-body" style="height:100%; overflow:hidden; display:grid; grid-template-rows:auto minmax(0,1fr); gap:.5rem;">
+  <section class="gmc-hub-section" style="margin:0;display:grid;gap:.45rem">
+    <div style="display:grid;grid-template-columns: .65fr 1.15fr 1.22fr 1.3fr 1.1fr;gap:.6rem;align-items:end">
+      <label>Игроков<input type="number" min="1" max="20" data-plan="partySize" value="{{partySize}}" style="width:100%"></label>
+      <label>Бой на сцене<select data-plan="rating" style="width:100%">{{#each ratings}}<option value="{{i}}" {{#if active}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Построение<select data-plan="formation" style="width:100%">{{#each formations}}<option value="{{i}}" {{#if active}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Защита сети<select data-plan="netRating" style="width:100%">{{#each security}}<option value="{{i}}" {{#if active}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <button type="button" class="gmc-btn primary" data-action="vary" data-mode="both"><i class="fa-solid fa-shuffle"></i> Новый бой</button>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.65rem">
+      <div>
+        <div class="gmc-hub-section-head"><h4>{{#if mission}}{{mission}}{{else}}Сцена{{/if}}</h4>
+        <button type="button" class="gmc-mini-btn" data-action="vary" data-mode="scene"><i class="fa-solid fa-rotate"></i> Подобрать NPC</button></div>
+        {{#if mission}}{{brief}}{{else}}«Новый бой» подберёт цель, состав, построение и сеть. Поиск слева ограничивает выбор NPC.{{/if}}
+      </div>
+      <div>
+        <div class="gmc-hub-section-head"><h4>Сеть</h4>
+        <div class="gmc-row-inline"><button type="button" class="gmc-mini-btn" data-action="vary" data-mode="net"><i class="fa-solid fa-rotate"></i> Собрать сеть</button>
+        <button type="button" class="gmc-mini-btn primary" data-action="draft" {{#unless mission}}disabled{{/unless}}><i class="fa-solid fa-diagram-project"></i> В редактор</button></div></div>
+        {{#if mission}}<strong>{{netObjective}} · СЛ {{netDV}}</strong><br>{{netSummary}}{{else}}Выберите сложность под ранг Интерфейса. Черновик можно изменить до публикации.{{/if}}
+      </div>
+    </div>
+    {{#if tactic}}<div class="gmc-muted"><i class="fa-solid fa-chess-knight"></i> {{tactic}}</div>{{/if}}
+  </section>
+  <div class="gmc-eb-layout" style="grid-template-rows:minmax(0,1fr);">
+    <section class="gmc-eb-pane">
+      <div class="gmc-row-inline">
+        <input type="search" data-eb="search" value="{{searchQuery}}" placeholder="Поиск мобов, Black ICE, Демонов..." style="flex: 1;">
+        {{#if hasForgeMod}}
+          <button type="button" class="gmc-mini-btn" data-action="openForgeMod" data-tooltip="Открыть cpr-npc-forge">
+            <i class="fa-solid fa-user-secret" aria-hidden="true"></i> Forge
+          </button>
+        {{/if}}
+      </div>
+      <div class="gmc-eb-scroll">
+        {{#if catalog.length}}
+          {{#each catalog}}
+            <div class="gmc-list-row" data-eb-row="1" data-search="{{this.search}}">
+              <div class="gmc-row-inline" style="display:flex;align-items:center;gap:.45rem;min-width:0;">
+                <img src="{{this.img}}" alt="" style="width: 1.6rem; height: 1.6rem; border-radius: 0.15rem; object-fit: cover;">
+                <div style="min-width: 0;">
+                  <strong>{{this.name}}</strong>
+                  <div class="gmc-muted" style="font-size: 0.68rem;">{{this.sub}}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="gmc-mini-btn primary"
+                data-action="addEntry"
+                data-key="{{this.key}}"
+                data-uuid="{{this.uuid}}"
+                data-pregen-id="{{this.pregenId}}"
+                data-name="{{this.name}}"
+                data-weight="{{this.weight}}"
+              >
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+          {{/each}}
+        {{else}}
+          <div class="gmc-empty">Создайте мобов (mook), Black ICE или Демонов в списке актёров мира.</div>
+        {{/if}}
+      </div>
+    </section>
+
+    <section class="gmc-eb-pane">
+      <div class="gmc-hub-section" style="margin-bottom: 0;">
+        <div class="gmc-hub-section-head">
+          <h4>Состав ({{totalCount}}) · Угроза <span data-threat>{{threatLabel}}</span></h4>
+          <button type="button" class="gmc-mini-btn danger" data-action="clearRoster">Очистить</button>
+        </div>
+        <div class="gmc-muted" data-estimate style="font-size: 0.72rem;">Примерная оценка для группы из {{partySize}} чел.</div>
+      </div>
+
+      <div class="gmc-eb-scroll">
+        {{#if roster.length}}
+          {{#each roster}}
+            <div class="gmc-list-row">
+              <strong>{{this.name}}</strong>
+              <div class="gmc-row-inline">
+                <button type="button" class="gmc-mini-btn" data-action="stepCount" data-key="{{this.key}}" data-delta="-1">−</button>
+                <span class="gmc-mono" style="min-width: 1.4rem; text-align: center;">{{this.count}}</span>
+                <button type="button" class="gmc-mini-btn" data-action="stepCount" data-key="{{this.key}}" data-delta="1">+</button>
+                <button type="button" class="gmc-mini-btn danger" data-action="removeEntry" data-key="{{this.key}}">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          {{/each}}
+        {{else}}
+          <div class="gmc-empty">Добавьте врагов слева или загрузите сохранённый пресет ниже.</div>
+        {{/if}}
+
+        {{#if presets.length}}
+          <div class="gmc-hub-section" style="margin-top: 0.5rem; margin-bottom: 0;">
+            <div class="gmc-hub-section-head"><h4>Сохранённые пресеты</h4></div>
+            {{#each presets}}
+              <div class="gmc-list-row">
+                <span><strong>{{this.name}}</strong> {{#if this.hasDesign}}<i class="fa-solid fa-diagram-project"></i>{{/if}} <small class="gmc-muted">({{this.entries.length}} тип.)</small></span>
+                <div class="gmc-row-inline">
+                  <button type="button" class="gmc-mini-btn" data-action="loadPreset" data-preset-id="{{this.id}}">Загрузить</button>
+                  <button type="button" class="gmc-mini-btn danger" data-action="deletePreset" data-preset-id="{{this.id}}">
+                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            {{/each}}
+          </div>
+        {{/if}}
+      </div>
+
+      <div class="gmc-hub-section" style="margin-bottom: 0;">
+        <div class="gmc-row-inline">
+          <label class="gmc-check-row"><input type="checkbox" data-eb="hidden" {{#if spawnHidden}}checked{{/if}}> Скрыть</label>
+          <label class="gmc-check-row"><input type="checkbox" data-eb="combat" {{#if addToCombat}}checked{{/if}}> В трекер</label>
+          <label class="gmc-check-row"><input type="checkbox" data-plan="initiative" {{#if initiative}}checked{{/if}} {{#unless addToCombat}}disabled{{/unless}}> Инициатива</label>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0">
+          <label>{{npcTitle}} <select style="width:155px" data-plan="npcRole">{{#each roleOptions}}<option value="{{id}}" {{#if active}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+          <label>{{iceTitle}} <select style="width:155px" data-plan="iceKit">{{#each iceChoices}}<option value="{{id}}" {{#if active}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+          <label class="gmc-check-row" title="{{supplyHint}}"><input type="checkbox" data-plan="supply" {{#if supply}}checked{{/if}}> {{supplyLabel}}</label>
+        </div>
+        <div class="gmc-muted">В центре вида, в свободных клетках. Проверьте стены и укрытия.</div>
+        <div class="gmc-row-inline">
+          <button type="button" class="gmc-btn" data-action="savePreset">
+            <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Сохранить пресет
+          </button>
+          <button type="button" class="gmc-btn primary" style="flex: 1;" data-action="spawnAll">
+            <i class="fa-solid fa-street-view" aria-hidden="true"></i> Выставить на сцену
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

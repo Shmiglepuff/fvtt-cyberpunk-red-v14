@@ -55,6 +55,7 @@ export async function cprConfirm(message, { title, yes, no } = {}) {
  * @param {number|string} [config.height] - optional fixed window height
  * @param {(formData: object, data: object) => any} [config.process] - optional hook to transform the
  *   submitted form values before returning; when provided, its return value is what the promise resolves to
+ * @param {Function} [config.render] - optional DialogV2 render callback for local controls
  * @param {boolean} [config.modal=false] - show as a modal dialog. Use for blocking
  *   selections the user must resolve before continuing; a modal DialogV2 is rendered
  *   in the top layer, centred and constrained to the viewport.
@@ -69,6 +70,7 @@ export async function cprFormPrompt({
   width,
   height,
   process,
+  render,
   modal = false,
   confirmLabel = "CPR.dialog.common.confirm",
   cancelLabel = "CPR.dialog.common.cancel",
@@ -100,6 +102,7 @@ export async function cprFormPrompt({
         }
       : {}),
     modal,
+    ...(render ? { render } : {}),
     classes: ["cpr", "cpr-dialog"],
     content,
     buttons: [

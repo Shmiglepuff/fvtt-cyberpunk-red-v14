@@ -17,7 +17,7 @@
               data-action="toggleSituationalMod"
               data-mod-id="{{mod.id}}">
             <div class="situational-mod-name text-nowrap text-semi">
-              {{mod.source}} ({{cprGetChangeNameByKey ../actor mod.category mod.key}}):
+              {{localize (cprGetLocalizedlNameKey mod.source "roleAbility")}} ({{cprGetChangeNameByKey ../actor mod.category mod.key}}):
             </div>
             <div class="situational-mod-value text-nowrap text-center">
               {{cprEffectModMode mod.changeMode mod.value}}

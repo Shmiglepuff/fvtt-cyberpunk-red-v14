@@ -1,0 +1,1198 @@
+/* ==========================================================================
+ * GM Console 2.0 (Shift+G) — Cyberdeck OS Tabbed Command Deck
+ * Cohesive Night City 2077 / Dark / Light themed workspace with 7 accessible
+ * top-level tabs, 3-column live desk, and embedded full-width tool panels.
+ * ========================================================================== */
+
+.application.cpr-gmc-screen .window-content {
+  display: grid;
+  grid-template-columns: minmax(17.5rem, 1.05fr) minmax(19rem, 1.2fr) minmax(
+      16.5rem,
+      0.95fr
+    );
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "head head head"
+    "party ref gen";
+  overflow: hidden;
+  height: 100%;
+  background-color: var(--gmc-bg);
+  background-image:
+    linear-gradient(
+      to right,
+      var(--gmc-grid-line) 0.0625rem,
+      transparent 0.0625rem
+    ),
+    linear-gradient(
+      to bottom,
+      var(--gmc-grid-line) 0.0625rem,
+      transparent 0.0625rem
+    );
+  background-size: 1.5rem 1.5rem;
+}
+
+.application.cpr-gmc-screen.is-panel-tab .window-content {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "panel";
+}
+
+.application.cpr-gmc-screen.is-panel-tab .gs-col {
+  display: none;
+}
+
+.application.cpr-gmc-screen:not(.is-panel-tab) .gs-panel {
+  display: none;
+}
+
+/* ==================== 1. CYBERDECK TELEMETRY HEADER ==================== */
+
+.gs-head {
+  grid-area: head;
+  background:
+    linear-gradient(105deg, var(--gmc-header-sheen) 0%, transparent 45%),
+    var(--gmc-head-bg);
+  color: var(--gmc-head-ink);
+  border-bottom: 0.0625rem solid var(--gmc-edge);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.gs-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.48rem 0.75rem 0.42rem;
+  flex-wrap: wrap;
+}
+
+.gs-head-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.gs-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.05rem;
+  height: 2.05rem;
+  background: var(--gmc-accent);
+  color: var(--gmc-accent-ink);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0.35rem) 0,
+    100% 0.35rem,
+    100% 100%,
+    0.35rem 100%,
+    0 calc(100% - 0.35rem)
+  );
+  box-shadow: 0 0 0.65rem var(--gmc-glow-accent);
+}
+
+.gs-brand-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.gs-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--gmc-font-head);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gmc-accent);
+  line-height: 1.1;
+}
+
+.gs-brand-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--gmc-font-mono);
+  font-size: 0.68rem;
+  color: var(--gmc-head-muted);
+  flex-wrap: wrap;
+}
+
+.gs-tele-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.06rem 0.38rem;
+  border-radius: 0.15rem;
+  border: 0.0625rem solid var(--gmc-line);
+  background: var(--gmc-plate);
+  color: var(--gmc-head-ink);
+  font-family: var(--gmc-font-mono);
+  font-size: 0.67rem;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background 140ms ease;
+}
+
+.gs-tele-chip:hover {
+  border-color: var(--gmc-cyan);
+  color: var(--gmc-cyan);
+  background: var(--gmc-hover);
+}
+
+.gs-tele-chip.is-era {
+  border-color: var(--gmc-cyan);
+  color: var(--gmc-cyan);
+  background: var(--gmc-cyan-soft);
+  font-weight: 700;
+}
+
+/* Compact Quick Action Bar (only 4 high-frequency live triggers + Ctrl+K) */
+.gs-head-quick {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.gs-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.56rem;
+  border: 0.0625rem solid var(--gmc-hud-border);
+  border-radius: 0.1875rem;
+  background: var(--gmc-plate-alt);
+  color: var(--gmc-head-ink);
+  font-family: var(--gmc-font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.gs-quick-pill i {
+  color: var(--gmc-cyan);
+}
+
+.gs-quick-pill:hover {
+  border-color: var(--gmc-accent);
+  color: var(--gmc-accent);
+  background: var(--gmc-hover);
+}
+
+.gs-quick-pill:hover i {
+  color: var(--gmc-accent);
+}
+
+.gs-palette-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.68rem;
+  background: var(--gmc-accent);
+  color: var(--gmc-accent-ink);
+  border: 0.0625rem solid var(--gmc-accent);
+  font-family: var(--gmc-font-head);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0.35rem) 0,
+    100% 0.35rem,
+    100% 100%,
+    0.35rem 100%,
+    0 calc(100% - 0.35rem)
+  );
+  transition: box-shadow 140ms ease;
+}
+
+.gs-palette-btn:hover {
+  box-shadow: 0 0 0.75rem var(--gmc-glow-accent);
+}
+
+.gs-palette-btn kbd {
+  padding: 0.05rem 0.28rem;
+  border-radius: 0.125rem;
+  background: var(--gmc-black);
+  color: var(--gmc-accent);
+  font-family: var(--gmc-font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+/* ==================== 2. PRIMARY ACCESSIBLE TAB RAIL ==================== */
+
+.gs-tabrail-wrap {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.7rem;
+  background: var(--gmc-plate);
+  border-top: 0.0625rem solid var(--gmc-line);
+}
+
+.gs-tabrail {
+  display: flex;
+  align-items: stretch;
+  gap: 0.22rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  padding-top: 0.28rem;
+}
+
+.gs-tabrail::-webkit-scrollbar {
+  display: none;
+}
+
+.gs-deck-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.44rem 0.78rem 0.48rem;
+  border: 0.0625rem solid var(--gmc-transparent);
+  border-bottom: none;
+  background: var(--gmc-tab-bg);
+  color: var(--gmc-tab-ink);
+  font-family: var(--gmc-font-head);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  clip-path: polygon(0.35rem 0, 100% 0, 100% 100%, 0 100%, 0 0.35rem);
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.gs-deck-tab i {
+  font-size: 0.78rem;
+  color: var(--gmc-cyan);
+}
+
+.gs-deck-tab:hover {
+  background: var(--gmc-tab-hover);
+  color: var(--gmc-white);
+}
+
+.gs-deck-tab:focus-visible {
+  outline: 0.125rem solid var(--gmc-cyan);
+  outline-offset: -0.125rem;
+}
+
+/* Selected state driven strictly by aria-selected; indicator drawn via border-block-end (WCAG 1.4.1) */
+.gs-deck-tab[aria-selected="true"] {
+  background: var(--gmc-bg);
+  color: var(--gmc-accent);
+  border-color: var(--gmc-edge);
+}
+
+.gs-deck-tab[aria-selected="true"] i {
+  color: var(--gmc-accent);
+}
+
+.gs-deck-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 0.1875rem solid var(--gmc-accent);
+}
+
+.gs-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.15rem;
+  height: 1.05rem;
+  padding: 0 0.28rem;
+  border-radius: 0.125rem;
+  background: var(--gmc-cyan-soft);
+  border: 0.0625rem solid var(--gmc-line);
+  color: var(--gmc-cyan);
+  font-family: var(--gmc-font-mono);
+  font-size: 0.64rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-deck-tab[aria-selected="true"] .gs-tab-badge {
+  background: var(--gmc-accent);
+  border-color: var(--gmc-accent);
+  color: var(--gmc-accent-ink);
+}
+
+.gs-live-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--gmc-danger);
+  box-shadow: 0 0 0.45rem var(--gmc-glow-danger);
+  flex-shrink: 0;
+}
+
+.gs-rail-util {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0;
+  flex-shrink: 0;
+}
+
+/* ==================== 3. DESK TAB: 3-COLUMN LIVE WORKSPACE ==================== */
+
+.gs-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 0.0625rem solid var(--gmc-line);
+  background: transparent;
+}
+
+.gs-col-party {
+  grid-area: party;
+}
+
+.gs-col-ref {
+  grid-area: ref;
+}
+
+.gs-col-gen {
+  grid-area: gen;
+  border-right: none;
+}
+
+.gs-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.42rem 0.65rem;
+  background:
+    linear-gradient(90deg, var(--gmc-card-sheen) 0%, transparent 70%),
+    var(--gmc-plate);
+  border-bottom: 0.0625rem solid var(--gmc-line);
+  flex-shrink: 0;
+}
+
+.gs-col-head h3 {
+  margin: 0;
+  font-family: var(--gmc-font-head);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gmc-cyan);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.gs-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.55rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gmc-scroll-thumb) var(--gmc-scroll-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .gs-scroll {
+    scrollbar-width: auto;
+  }
+
+  .gs-scroll::-webkit-scrollbar {
+    width: 0.45rem;
+    height: 0.45rem;
+  }
+
+  .gs-scroll::-webkit-scrollbar-thumb {
+    background: var(--gmc-scroll-thumb);
+  }
+
+  .gs-scroll::-webkit-scrollbar-track {
+    background: var(--gmc-scroll-track);
+  }
+}
+
+/* Party Actions & Chamfered Hero Cards */
+.gs-party-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  padding: 0.38rem 0.6rem;
+  background: var(--gmc-plate-alt);
+  border-bottom: 0.0625rem solid var(--gmc-line);
+  flex-shrink: 0;
+}
+
+.gs-hero {
+  contain: layout style;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  padding: 0.52rem 0.58rem;
+  background:
+    linear-gradient(135deg, var(--gmc-card-sheen) 0%, transparent 55%),
+    var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-line);
+  border-inline-start: 0.22rem solid var(--gmc-cyan);
+  border-radius: 0.1875rem;
+  box-shadow: var(--gmc-shadow);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0.5rem) 0,
+    100% 0.5rem,
+    100% 100%,
+    0 100%
+  );
+  transition: border-color 140ms ease;
+}
+
+.gs-hero:hover {
+  border-color: var(--gmc-edge);
+}
+
+.gs-hero.dying {
+  border-inline-start-color: var(--gmc-danger);
+  box-shadow:
+    inset 0 0 0.65rem var(--gmc-danger-soft),
+    var(--gmc-shadow);
+}
+
+.gs-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gs-hero-img {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.1875rem;
+  object-fit: cover;
+  border: 0.0625rem solid var(--gmc-edge);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gs-hero-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.gs-hero-name {
+  font-family: var(--gmc-font-head);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gmc-silver);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-hero-name:hover {
+  color: var(--gmc-accent);
+}
+
+.gs-hero-owners {
+  font-size: 0.68rem;
+  color: var(--gmc-ash);
+}
+
+.gs-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.gs-bar {
+  position: relative;
+  height: 1.12rem;
+  border-radius: 0.15rem;
+  background: var(--gmc-bar-track);
+  border: 0.0625rem solid var(--gmc-line);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p, 0%);
+  background: var(--gmc-ok);
+  opacity: 0.5;
+  transition: width 160ms ease;
+}
+
+.gs-bar.low .gs-bar-fill {
+  background: var(--gmc-warn);
+}
+
+.gs-bar.dying .gs-bar-fill {
+  background: var(--gmc-danger);
+  opacity: 0.7;
+}
+
+.gs-bar.secondary .gs-bar-fill {
+  background: var(--gmc-cyan);
+}
+
+.gs-bar-txt {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.35rem;
+  height: 100%;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gmc-silver);
+}
+
+.gs-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.24rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.22rem;
+  padding: 0.09rem 0.34rem;
+  border-radius: 0.15rem;
+  background: var(--gmc-plate-alt);
+  border: 0.0625rem solid var(--gmc-line);
+  font-size: 0.69rem;
+}
+
+.gs-fact b {
+  color: var(--gmc-ash);
+  font-weight: 600;
+}
+
+.gs-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.24rem;
+}
+
+.gs-status-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 0.15rem;
+  border: 0.0625rem solid var(--gmc-edge);
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.gs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.15rem;
+  border: 0.0625rem solid var(--gmc-line);
+  background: var(--gmc-plate-alt);
+  color: var(--gmc-text);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gs-pill.danger {
+  background: var(--gmc-danger-soft);
+  border-color: var(--gmc-danger);
+  color: var(--gmc-danger);
+}
+
+.gs-pill.warn {
+  background: var(--gmc-warn-soft);
+  border-color: var(--gmc-warn);
+  color: var(--gmc-warn);
+}
+
+.gs-pill.cyan,
+.gs-pill.info {
+  background: var(--gmc-cyan-soft);
+  border-color: var(--gmc-cyan);
+  color: var(--gmc-cyan);
+}
+
+/* Party Check Footer */
+.gs-check {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--gmc-plate);
+  border-top: 0.0625rem solid var(--gmc-edge);
+  flex-shrink: 0;
+}
+
+.gs-check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.gs-check-row select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gs-check-num {
+  width: 3.6rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-flash {
+  animation: gmc-flash-pulse 450ms ease;
+}
+
+@keyframes gmc-flash-pulse {
+  0% {
+    background: var(--gmc-flash-bg);
+    border-color: var(--gmc-accent);
+  }
+
+  100% {
+    background: var(--gmc-field);
+  }
+}
+
+/* Center Column: Reference & Smart Notes */
+.gs-ref-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 0.52rem 0.58rem;
+  background:
+    linear-gradient(160deg, var(--gmc-card-sheen) 0%, transparent 50%),
+    var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+  box-shadow: var(--gmc-shadow);
+}
+
+.gs-ref-title {
+  font-family: var(--gmc-font-head);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gmc-accent-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gs-dc-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.22rem;
+}
+
+.gs-dc-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.26rem 0.15rem;
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.15rem;
+  background: var(--gmc-plate-alt);
+  color: var(--gmc-text);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.gs-dc-btn strong {
+  font-family: var(--gmc-font-head);
+  font-size: 0.88rem;
+  color: var(--gmc-cyan);
+}
+
+.gs-dc-btn span {
+  font-size: 0.6rem;
+  color: var(--gmc-ash);
+}
+
+.gs-dc-btn:hover {
+  border-color: var(--gmc-accent);
+  background: var(--gmc-hover);
+}
+
+.gs-mod-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+}
+
+.gs-range-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-range-table th,
+.gs-range-table td {
+  padding: 0.18rem 0.2rem;
+  border: 0.0625rem solid var(--gmc-line);
+  text-align: center;
+}
+
+.gs-range-table th {
+  background: var(--gmc-plate-alt);
+  color: var(--gmc-ash);
+  font-weight: 600;
+}
+
+.gs-range-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gs-range-cell {
+  cursor: pointer;
+  color: var(--gmc-cyan);
+  font-weight: 700;
+}
+
+.gs-range-cell:hover {
+  background: var(--gmc-accent);
+  color: var(--gmc-accent-ink);
+}
+
+.gs-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 auto;
+}
+
+.gs-notes-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.gs-notes textarea {
+  width: 100%;
+  min-height: 9rem;
+  resize: vertical;
+  font-family: var(--gmc-font-body);
+  line-height: 1.45;
+}
+
+.gs-notes-preview {
+  min-height: 9rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--gmc-well);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+/* Right Column: Recursive Generators */
+.gs-gen-search {
+  padding: 0.42rem 0.6rem;
+  background: var(--gmc-plate-alt);
+  border-bottom: 0.0625rem solid var(--gmc-line);
+  flex-shrink: 0;
+}
+
+.gs-gen-search input {
+  width: 100%;
+}
+
+.gs-gen-group {
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+  background: var(--gmc-plate);
+  overflow: hidden;
+}
+
+.gs-gen-group > summary {
+  padding: 0.36rem 0.55rem;
+  font-family: var(--gmc-font-head);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gmc-cyan);
+  background: var(--gmc-plate-alt);
+  cursor: pointer;
+  user-select: none;
+}
+
+.gs-gen-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.32rem;
+}
+
+.gs-gen {
+  contain: layout style;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
+.gs-gen-roll {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gs-gen-fav {
+  padding: 0.16rem 0.32rem;
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.15rem;
+  background: var(--gmc-transparent);
+  color: var(--gmc-ash);
+  cursor: pointer;
+}
+
+.gs-gen-fav.on {
+  color: var(--gmc-accent);
+  border-color: var(--gmc-accent);
+}
+
+/* ==================== 4. EMBEDDED FULL-STAGE WORKSPACE TABS ==================== */
+
+.gs-panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gs-panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.5rem 0.85rem;
+  background:
+    linear-gradient(90deg, var(--gmc-card-sheen-accent) 0%, transparent 55%),
+    var(--gmc-plate);
+  border-bottom: 0.0625rem solid var(--gmc-line);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.gs-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gs-panel-heading i {
+  font-size: 0.95rem;
+  color: var(--gmc-accent);
+}
+
+.gs-panel-heading h2 {
+  margin: 0;
+  font-family: var(--gmc-font-head);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gmc-silver);
+}
+
+.gs-panel-sub {
+  font-size: 0.72rem;
+  color: var(--gmc-ash);
+}
+
+.gs-panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gmc-scroll-thumb) var(--gmc-scroll-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .gs-panel-body {
+    scrollbar-width: auto;
+  }
+
+  .gs-panel-body::-webkit-scrollbar {
+    width: 0.45rem;
+  }
+
+  .gs-panel-body::-webkit-scrollbar-thumb {
+    background: var(--gmc-scroll-thumb);
+  }
+
+  .gs-panel-body::-webkit-scrollbar-track {
+    background: var(--gmc-scroll-track);
+  }
+}
+
+/* Aesthetic Deck Cards inside Embedded Tabs */
+.gs-deck-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.gs-deck-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.gs-deck-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.68rem 0.78rem;
+  background:
+    linear-gradient(145deg, var(--gmc-card-sheen) 0%, transparent 50%),
+    var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-line);
+  border-inline-start: 0.2rem solid var(--gmc-cyan);
+  border-radius: 0.1875rem;
+  box-shadow: var(--gmc-shadow);
+}
+
+.gs-deck-card.accent {
+  border-inline-start-color: var(--gmc-accent);
+  background:
+    linear-gradient(145deg, var(--gmc-card-sheen-accent) 0%, transparent 50%),
+    var(--gmc-plate);
+}
+
+.gs-deck-card.danger {
+  border-inline-start-color: var(--gmc-danger);
+}
+
+.gs-deck-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 0.0625rem solid var(--gmc-line);
+}
+
+.gs-deck-card-head h3 {
+  margin: 0;
+  font-family: var(--gmc-font-head);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gmc-cyan);
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.gs-deck-card.accent .gs-deck-card-head h3 {
+  color: var(--gmc-accent);
+}
+
+/* Tool Launch Tiles (Clean visual cards instead of cramped button soup) */
+.gs-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 0.48rem;
+}
+
+.gs-tool-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.52rem;
+  padding: 0.55rem 0.62rem;
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+  background: var(--gmc-plate-alt);
+  color: var(--gmc-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    transform 140ms ease;
+}
+
+.gs-tool-tile:hover {
+  border-color: var(--gmc-accent);
+  background: var(--gmc-hover);
+  transform: translateY(-0.0625rem);
+}
+
+.gs-tool-tile.is-active {
+  border-color: var(--gmc-accent);
+  background: var(--gmc-warn-soft);
+}
+
+.gs-tool-tile-ico {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.1875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gmc-cyan-soft);
+  border: 0.0625rem solid var(--gmc-line);
+  color: var(--gmc-cyan);
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+.gs-tool-tile.is-active .gs-tool-tile-ico {
+  background: var(--gmc-accent);
+  color: var(--gmc-accent-ink);
+  border-color: var(--gmc-accent);
+}
+
+.gs-tool-tile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.gs-tool-tile-meta strong {
+  font-family: var(--gmc-font-head);
+  font-size: 0.76rem;
+  color: var(--gmc-silver);
+}
+
+.gs-tool-tile-meta span {
+  font-size: 0.68rem;
+  color: var(--gmc-ash);
+  line-height: 1.3;
+}
+
+/* Segmented sub-tabs inside embedded panels */
+.gs-subtabs {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.16rem;
+  background: var(--gmc-well);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+}
+
+.gs-subtab {
+  padding: 0.24rem 0.56rem;
+  border: none;
+  border-radius: 0.15rem;
+  background: var(--gmc-transparent);
+  color: var(--gmc-ash);
+  font-family: var(--gmc-font-head);
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.gs-subtab:hover {
+  color: var(--gmc-text);
+  background: var(--gmc-hover);
+}
+
+.gs-subtab[aria-selected="true"] {
+  background: var(--gmc-cyan);
+  color: var(--gmc-black);
+}
+
+/* Styled Sidebar Launcher Buttons (Actor & Journal Directories) */
+button.cpr-gmc-dir-btn,
+button.cpr-gmc-tags-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  border: 0.0625rem solid var(--gmc-accent);
+  background: var(--gmc-head-bg);
+  color: var(--gmc-accent);
+  font-family: var(--gmc-font-head);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0.35rem) 0,
+    100% 0.35rem,
+    100% 100%,
+    0.35rem 100%,
+    0 calc(100% - 0.35rem)
+  );
+}
+
+button.cpr-gmc-dir-btn:hover,
+button.cpr-gmc-tags-btn:hover {
+  background: var(--gmc-accent);
+  color: var(--gmc-accent-ink);
+  box-shadow: 0 0 0.55rem var(--gmc-glow-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-tool-tile,
+  .gs-deck-tab,
+  .gs-quick-pill,
+  .gs-bar-fill {
+    transition: none;
+  }
+}

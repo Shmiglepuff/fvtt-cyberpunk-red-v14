@@ -5,6 +5,7 @@ import { resolveHtmlRoot } from "./chat-data-setup.js";
 import { applyChatDamage } from "./chat-damage-application.js";
 import { handleChatRollDamage } from "./chat-roll-damage.js";
 import { rollImmunoblockerComedown } from "../actor/sheet/blocks/character/character-quickhacks.js";
+import { extinguishOverheatOnActor } from "../apps/netrunning/netrunning-effects.js";
 
 /**
  * Bind delegated native DOM click listeners for CPR interactive chat cards.
@@ -111,6 +112,21 @@ export function bindChatListeners(html, damageHandler = applyChatDamage) {
           ? canvas?.tokens?.get?.(tokenId)?.document
           : null;
         await rollImmunoblockerComedown(actor, tokenDoc);
+        break;
+      }
+
+      case "extinguishOverheat": {
+        const { actorId, tokenId } = target.dataset;
+        const actor = resolveChatActor({ actorId, tokenId });
+        if (!actor) break;
+        if (!actor.isOwner) {
+          SystemUtils.DisplayMessage(
+            "warn",
+            SystemUtils.Localize("CPR.messages.insufficientPermissions"),
+          );
+          break;
+        }
+        await extinguishOverheatOnActor(actor);
         break;
       }
 

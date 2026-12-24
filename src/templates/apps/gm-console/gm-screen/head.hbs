@@ -1,0 +1,123 @@
+<header class="gs-head">
+  <div class="gs-head-top">
+    <div class="gs-head-brand">
+      <span class="gs-emblem" aria-hidden="true">
+        <i class="fa-solid fa-terminal"></i>
+      </span>
+      <div class="gs-brand-stack">
+        <div class="gs-brand-title">
+          <span>{{localize "CPR.nexus.gmTitle"}} // {{nxScene}}</span>
+        </div>
+        <div class="gs-brand-sub">
+          <button
+            type="button"
+            class="gs-tele-chip is-era"
+            data-action="toggleEra"
+            data-tooltip="Переключить режим мира между 2077 (CEMK) и 2045 (RED Core)"
+          >
+            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            <span>{{era}}</span>
+          </button>
+          <span class="gs-tele-chip" data-tooltip="Текущее игровое время мира">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <span>{{dateLabel}}</span>
+          </span>
+          <button
+            type="button"
+            class="gs-tele-chip"
+            data-action="changeWeather"
+            data-tooltip="Изменить погоду Найт-Сити (dlc_weather-effects)"
+          >
+            <i class="{{weather.icon}}" aria-hidden="true"></i>
+            <span>{{weather.label}}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gs-head-quick">
+      <button
+        type="button"
+        class="gs-quick-pill"
+        data-action="openQuickNpc"
+        data-tooltip="Прохожий на коленке в 1 клик (шёпот ГМ)"
+      >
+        <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+        <span>Прохожий</span>
+      </button>
+      <button
+        type="button"
+        class="gs-quick-pill"
+        data-action="openShareLoot"
+        data-tooltip="Выложить добычу на стол в чат"
+      >
+        <i class="fa-solid fa-coins" aria-hidden="true"></i>
+        <span>Лут</span>
+      </button>
+      <button
+        type="button"
+        class="gs-quick-pill"
+        data-action="openQuickPrompt"
+        data-tooltip="Отправить живой запрос проверки в чат"
+      >
+        <i class="fa-solid fa-dice-d10" aria-hidden="true"></i>
+        <span>Проверка</span>
+      </button>
+      <button
+        type="button"
+        class="gs-palette-btn"
+        data-action="openPalette"
+        data-tooltip="Единая командная палитра и /команды"
+      >
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span>Команды</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+    </div>
+  </div>
+
+  <div data-npc-master style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 12px;border-top:1px solid #22414e;"></div>
+  <div class="gs-tabrail-wrap">
+    <div
+      class="gs-tabrail"
+      role="tablist"
+      aria-label="Разделы Пульта ведущего"
+      data-gs="tablist"
+    >
+      {{#each tabs}}
+        <button
+          type="button"
+          class="gs-deck-tab"
+          role="tab"
+          id="gs-tab-{{this.id}}"
+          aria-selected="{{#if this.active}}true{{else}}false{{/if}}"
+          tabindex="{{#if this.active}}0{{else}}-1{{/if}}"
+          data-action="selectTab"
+          data-tab="{{this.id}}"
+          data-tooltip="{{this.tooltip}}"
+        >
+          <i class="{{this.icon}}" aria-hidden="true"></i>
+          <span>{{this.label}}</span>
+          {{#if this.liveDot}}
+            <span class="gs-live-dot" aria-label="Идёт бой"></span>
+          {{/if}}
+          {{#if this.badge}}
+            <span class="gs-tab-badge">{{this.badge}}</span>
+          {{/if}}
+        </button>
+      {{/each}}
+    </div>
+
+    <div class="gs-rail-util">
+      <button
+        type="button"
+        class="gmc-mini-btn"
+        data-action="openEndSession"
+        data-tooltip="Мастер завершения сессии за 30 секунд (IP, eb, Удача, Часы, Discord)"
+      >
+        <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>
+        <span>Финал сессии</span>
+      </button>
+    </div>
+  </div>
+</header>

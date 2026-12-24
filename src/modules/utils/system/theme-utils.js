@@ -1,3 +1,5 @@
+import { NIGHT_CITY_SCHEMES } from "./theme-list.js";
+
 /**
  * Merge built-in CPR themes with any themes registered by active third-party modules.
  *
@@ -54,7 +56,11 @@ export function SetTheme(node) {
   );
 
   const targetFoundryScheme =
-    themeSetting === "auto" ? "auto" : theme === "nightcity" ? "dark" : theme;
+    themeSetting === "auto"
+      ? "auto"
+      : NIGHT_CITY_SCHEMES.includes(theme)
+        ? "dark"
+        : theme;
   const isFoundryVariant =
     targetFoundryScheme === "light" || targetFoundryScheme === "dark";
   const foundryThemeMatches =

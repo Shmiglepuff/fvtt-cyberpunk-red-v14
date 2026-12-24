@@ -1,0 +1,78 @@
+<div class="gmc-body gmc-downtime">
+  <div class="gmc-toolbar">
+    <strong>{{dateLabel}}</strong>
+    <span class="gmc-muted" title="{{t.calendar}}">{{t.monthly}} {{month}}</span>
+    <div class="gmc-row-inline">
+      <button type="button" class="gmc-mini-btn" data-action="setDays" data-days="0" title="{{t.noTime}}">0</button>
+      <button type="button" class="gmc-mini-btn" data-action="setDays" data-days="1">1</button>
+      <button type="button" class="gmc-mini-btn" data-action="setDays" data-days="7">7</button>
+      <button type="button" class="gmc-mini-btn" data-action="setDays" data-days="14">14</button>
+      <button type="button" class="gmc-mini-btn" data-action="setDays" data-days="30">30</button>
+      <label>{{t.days}} <input type="number" data-dt="days" value="{{days}}" min="0" max="90"></label>
+    </div>
+  </div>
+  <div class="gmc-scroll">
+  {{#each heroes}}
+    <section class="gmc-dt-row" data-dt-actor="{{id}}">
+      <header>
+        <img src="{{img}}" alt="">
+        <div><strong>{{name}}</strong><div class="gmc-muted">{{meta}}</div></div>
+        {{#if cost}}<b>{{../t.amount}} · {{cost}}</b>{{/if}}
+      </header>
+      <div class="dt-options">
+        <select data-field="activity" aria-label="{{../t.activity}} {{name}}">
+          {{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        {{#if hustle}}
+          <select data-field="role" aria-label="{{../t.role}}">
+            {{#each roles}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        {{/if}}
+        {{#if heal}}<label><input type="checkbox" data-field="stable" {{checked p.stable}}>{{../t.stable}}</label>{{/if}}
+        {{#if therapy}}
+          <select data-field="doctor" aria-label="{{../t.doctor}}">
+            {{#each doctors}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        {{/if}}
+        {{#if repair}}<select data-field="armor" aria-label="{{../t.armor}}">{{#each armor}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}
+        {{#if ../era}}
+          <select data-field="event" aria-label="{{../t.event}}" title="{{../t.event}}">
+            {{#each events}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        {{/if}}
+        <input type="text" data-field="note" value="{{p.note}}" maxlength="180" placeholder="{{../t.note}}">
+      </div>
+      {{#if repair}}<label><input type="checkbox" data-field="half" {{checked p.half}}>{{../t.half}}</label>{{/if}}
+      {{#if dv}}<div><button type="button" class="gmc-mini-btn" data-action="stabilize"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> {{../t.stabilize}} · DV {{dv}}</button></div>{{/if}}
+      {{#if p.doctor}}<label title="{{../t.suppressHint}}"><input type="checkbox" data-field="drug" {{checked p.drug}}>{{../t.drug}}</label>{{/if}}
+      <div class="dt-bills">
+        <label title="{{../t.bills}}"><input type="checkbox" data-field="housing" {{checked p.housing}} {{disabled paidHousing}}>{{../t.housingOnly}} · {{#if paidHousing}}{{../t.paid}}{{else}}{{housing}}{{/if}}</label>
+        <label title="{{../t.bills}}"><input type="checkbox" data-field="food" {{checked p.food}} {{disabled paidFood}}>{{../t.foodOnly}} · {{#if paidFood}}{{../t.paid}}{{else}}{{food}}{{/if}}</label>
+        {{#if ../era}}<label><input type="checkbox" data-field="month" {{checked p.month}} {{disabled settled}}>
+        {{#if settled}}{{../t.settled}}{{else}}{{../t.month}}{{/if}}</label>{{/if}}
+      </div>
+      {{#if p.month}}
+        <small class="gmc-muted">{{../t.confirmMonth}}</small>
+        <div class="dt-conditions">
+          <div><strong>{{../t.loss}}</strong>
+            {{#each losses}}<label><input type="checkbox" data-condition data-field="{{key}}" {{checked checked}}>{{label}}<b>{{value}}</b></label>{{/each}}
+          </div>
+          <div><strong>{{../t.gain}}</strong>
+            {{#each gains}}<label><input type="checkbox" data-condition data-field="{{key}}" {{checked checked}}>{{label}}<b>{{value}}</b></label>{{/each}}
+          </div>
+        </div>
+      {{/if}}
+      {{#if preview}}<strong class="dt-preview">{{preview}}</strong>{{/if}}
+      {{#if error}}<strong class="dt-error">{{error}}</strong>{{/if}}
+    </section>
+  {{else}}
+    <div class="gmc-empty">{{t.noParty}}</div>
+  {{/each}}
+  </div>
+  <div class="gmc-toolbar">
+    <small class="gmc-muted">{{t.timeHint}}</small>
+    <button type="button" class="gmc-btn primary" data-action="runDowntime" {{disabled invalid}}>
+      <i class="fa-solid fa-play" aria-hidden="true"></i> {{t.go}} · {{#if days}}+{{days}}{{else}}{{t.noTime}}{{/if}}
+    </button>
+  </div>
+</div>

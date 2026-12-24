@@ -27,9 +27,12 @@ import updateSubRoles from "../hooks/item/role/update-sub-roles.js";
 import sanitizeItemDamage from "../hooks/item/sanitize-item-damage.js";
 import setItemDefaultImage from "../hooks/item/set-default-image.js";
 import createBlackIceActor from "../hooks/setup/create-black-ice-actor.js";
+import registerDeck from "../hooks/hotbar/deck.js";
+import registerConfigLabels from "../hooks/token/config-labels.js";
 import addDvTokenHud from "../hooks/token/add-dv-token-hud.js";
 import closeUnlinkedSheetOnDelete from "../hooks/token/close-unlinked-sheet-on-delete.js";
 import warnOnMovingLockedContainer from "../hooks/token/warn-on-moving-locked-container.js";
+import registerNetrunning2070Hooks from "../hooks/netrunning/netrunning-hooks.js";
 import LOGGER from "../utils/cpr-logger.js";
 
 const HOOK_REGISTRARS = [
@@ -63,8 +66,11 @@ const HOOK_REGISTRARS = [
   setItemDefaultImage,
   createBlackIceActor,
   addDvTokenHud,
+  registerConfigLabels,
+  registerDeck,
   closeUnlinkedSheetOnDelete,
   warnOnMovingLockedContainer,
+  registerNetrunning2070Hooks,
 ];
 
 /**

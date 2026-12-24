@@ -1,0 +1,129 @@
+<div class="gmc-tool-shell">
+  <header class="gmc-tool-head">
+    <div class="gmc-tool-title">
+      <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+      <span>Раздатки Найт-Сити и Art Spotlight</span>
+    </div>
+    <button type="button" class="gmc-btn cyan" data-action="spotlightToken">
+      <i class="fa-solid fa-image"></i> Портрет выделенного токена
+    </button>
+  </header>
+
+  <div class="gmc-tool-body">
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-sd-card"></i> Новая раздатка (с защищённым секретным блоком)</h4>
+      </div>
+      <div class="gmc-form">
+        <div class="gmc-form-row">
+          <label>Заголовок
+            <input type="text" name="hoTitle" value="{{draft.title}}" placeholder="Щепка курьера Arasaka">
+          </label>
+          <label>Визуальный стиль
+            <select name="hoStyle">
+              {{#each styles}}
+                <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Штамп / Метка (опц.)
+            <input type="text" name="hoSeal" value="{{draft.seal}}" placeholder="DATA SHARD // NCPD">
+          </label>
+        </div>
+
+        <label>Открытый текст (видят получатели)
+          <textarea name="hoBody" rows="4" placeholder="Текст щепки, новости N54 или корпо-файла...">{{draft.body}}</textarea>
+        </label>
+
+        <label>Скрытый блок (НИКОГДА не уходит по сети до подтверждённой проверки!)
+          <textarea name="hoSecret" rows="3" placeholder="Скрытые координаты, пароль, код доступа...">{{draft.secretBody}}</textarea>
+        </label>
+
+        <div class="gmc-form-row">
+          <label>Навык расшифровки
+            <select name="hoSkill">
+              {{#each skills}}
+                <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Сложность (СЛ / DV)
+            <input type="number" name="hoDc" value="{{draft.secretDc}}" min="5" max="35">
+          </label>
+        </div>
+
+        {{#if players.length}}
+          <div>
+            <span class="gmc-muted">Кому показать (пусто = всем игрокам):</span>
+            <div class="gmc-chips">
+              {{#each players}}
+                <label class="gmc-check-row"><input type="checkbox" name="hoUser" value="{{this.id}}"> {{this.name}}</label>
+              {{/each}}
+            </div>
+          </div>
+        {{/if}}
+
+        <div class="gmc-card-actions">
+          <label class="gmc-check-row">
+            <input type="checkbox" name="hoSave" {{#if draft.saveJournal}}checked{{/if}}>
+            Сохранить копию в Журнал «Раздатки» (&lt;section class="secret"&gt;)
+          </label>
+          <button type="button" class="gmc-btn primary" data-action="sendHandout">
+            <i class="fa-solid fa-paper-plane"></i> Показать игрокам
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-image"></i> Показать произвольный арт (Art Spotlight)</h4>
+      </div>
+      <div class="gmc-form">
+        <div class="gmc-form-row">
+          <label>URL / путь картинки
+            <input type="text" name="artImg" placeholder="worlds/.../art.webp">
+          </label>
+          <label>Заголовок
+            <input type="text" name="artTitle" placeholder="Адам Смэшер">
+          </label>
+          <label>Подпись
+            <input type="text" name="artSub" placeholder="Охрана башни Arasaka">
+          </label>
+        </div>
+        <div class="gmc-card-actions">
+          <button type="button" class="gmc-btn cyan" data-action="spotlightCustom">
+            <i class="fa-solid fa-expand"></i> Показать арт на весь экран
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-box-archive"></i> Архив раздаток ({{archive.length}})</h4>
+      </div>
+      {{#if archive.length}}
+        <div class="gmc-form">
+          {{#each archive}}
+            <div class="gmc-list-row" data-id="{{this.id}}">
+              <div>
+                <strong><i class="fa-solid {{this.icon}}"></i> {{this.title}}</strong>
+                <span class="gmc-tag">{{this.styleLabel}}</span>
+                {{#if this.hasSecret}}<span class="gmc-tag warn">🔒 {{this.secretSkillLabel}} СЛ {{this.secretDc}}</span>{{/if}}
+                <div class="gmc-muted">{{this.preview}}</div>
+              </div>
+              <div class="gmc-card-actions">
+                <button type="button" class="gmc-mini-btn primary" data-action="replayHandout" data-id="{{this.id}}" data-tooltip="Показать снова">▶</button>
+                <button type="button" class="gmc-mini-btn" data-action="loadHandout" data-id="{{this.id}}" data-tooltip="Загрузить в форму"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" class="gmc-mini-btn danger" data-action="deleteHandout" data-id="{{this.id}}" data-tooltip="Удалить"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+        <p class="gmc-muted">Отправленные раздатки автоматически сохраняются в архив (до 50 шт.).</p>
+      {{/if}}
+    </section>
+  </div>
+</div>

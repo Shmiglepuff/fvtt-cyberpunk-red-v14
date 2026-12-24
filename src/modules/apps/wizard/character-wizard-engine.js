@@ -1,4 +1,5 @@
 import { isEra2077 } from "../../system/era-2077.js";
+import { createDefaultFashionPresetState } from "./character-wizard-presets.js";
 import {
   CATALOG,
   HOUSING_LIST,
@@ -106,6 +107,7 @@ export function createDefaultWizardState(initialName = "") {
     cartArmor: {},
     cartGear: {},
     cartFashion: {},
+    fashionPreset: createDefaultFashionPresetState(),
     cartChrome: {},
     housing: "container",
     lifestyle: "kibble",

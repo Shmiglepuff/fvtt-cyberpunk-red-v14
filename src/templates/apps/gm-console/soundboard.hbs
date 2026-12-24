@@ -1,0 +1,110 @@
+<div class="gmc-tool-shell">
+  <header class="gmc-tool-head">
+    <div class="gmc-tool-title">
+      <i class="fa-solid fa-music" aria-hidden="true"></i>
+      <span>Аудиопульт Найт-Сити и Автомузыка боя</span>
+    </div>
+    <button type="button" class="gmc-btn danger" data-action="stopAllPlaylists">
+      <i class="fa-solid fa-volume-xmark"></i> Тишина (все плейлисты)
+    </button>
+  </header>
+
+  <div class="gmc-tool-body">
+    {{#each groups}}
+      <section class="gmc-hub-section">
+        <div class="gmc-hub-section-head">
+          <h4>{{this.title}}</h4>
+        </div>
+        <div class="gmc-sfx-grid">
+          {{#each this.items}}
+            <div class="gmc-list-row">
+              <button type="button" class="gmc-sfx-pad" data-action="playSfx" data-key="{{this.key}}">
+                <i class="{{this.icon}}" aria-hidden="true"></i>
+                <span>{{this.label}}</span>
+              </button>
+              {{#if this.customId}}
+                <button type="button" class="gmc-mini-btn danger" data-action="removeCustomPad" data-pad-id="{{this.customId}}" data-tooltip="Удалить пэд">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              {{/if}}
+            </div>
+          {{/each}}
+        </div>
+      </section>
+    {{/each}}
+
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-plus"></i> Добавить пользовательский SFX-пэд</h4>
+      </div>
+      <div class="gmc-form">
+        <div class="gmc-form-row">
+          <label>Название кнопки
+            <input type="text" name="padLabel" placeholder="Напр. Сигнал Trauma Team">
+          </label>
+          <label>Путь к аудио (.ogg / .mp3 / .wav)
+            <input type="text" name="padSrc" placeholder="worlds/.../audio/sfx.ogg">
+          </label>
+        </div>
+        <div class="gmc-card-actions">
+          <button type="button" class="gmc-btn cyan" data-action="addCustomPad">
+            <i class="fa-solid fa-plus"></i> Добавить пэд
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-list-music"></i> Плейлисты настроения ({{playlists.length}})</h4>
+      </div>
+      {{#if playlists.length}}
+        <div class="gmc-playlist-grid">
+          {{#each playlists}}
+            <button type="button" class="gmc-btn {{#if this.playing}}primary{{/if}}" data-action="togglePlaylist" data-id="{{this.id}}">
+              <i class="fa-solid {{#if this.playing}}fa-pause{{else}}fa-play{{/if}}"></i>
+              <span>{{this.name}} ({{this.count}})</span>
+            </button>
+          {{/each}}
+        </div>
+      {{else}}
+        <p class="gmc-muted">Создайте плейлисты на вкладке аудио Foundry, чтобы переключать их здесь в 1 клик.</p>
+      {{/if}}
+    </section>
+
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-swords"></i> Автомузыка боя</h4>
+      </div>
+      <div class="gmc-form">
+        <label class="gmc-check-row">
+          <input type="checkbox" name="autoEnabled" {{#if autoCfg.enabled}}checked{{/if}}>
+          Включить автоматическую смену плейлиста при старте и завершении боя
+        </label>
+        <div class="gmc-form-row">
+          <label>Боевой плейлист
+            <select name="combatPl">
+              <option value="">— не выбрано —</option>
+              {{#each playlists}}
+                <option value="{{this.id}}" {{#if this.isCombat}}selected{{/if}}>{{this.name}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>После боя (спокойный или тишина)
+            <select name="calmPl">
+              <option value="">— тишина (остановить боевой) —</option>
+              {{#each playlists}}
+                <option value="{{this.id}}" {{#if this.isCalm}}selected{{/if}}>{{this.name}}</option>
+              {{/each}}
+            </select>
+          </label>
+        </div>
+        <div class="gmc-card-actions">
+          <button type="button" class="gmc-btn primary" data-action="saveAutoConfig">
+            <i class="fa-solid fa-floppy-disk"></i> Сохранить
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

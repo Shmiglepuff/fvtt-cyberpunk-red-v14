@@ -1,3 +1,6 @@
+import { ledgerChange } from "../../../blocks/actor-ledger.js";
+import { dt } from "../../../../gm-console/apps/downtime-text.js";
+import { humanity } from "../../../../gm-console/core/downtime.js";
 import CPR from "../../../../system/config.js";
 import SystemUtils from "../../../../utils/cpr-systemUtils.js";
 import CPRDocumentBrowser from "../../../../apps/browser/cpr-document-browser.js";
@@ -255,6 +258,9 @@ export async function openTherapyDialog(sheet) {
         </span>
       </label>
       <label class="cpr-ripper-therapy-check">
+        <input type="checkbox" name="elapsed" /><span>${escapeHtml(dt("course"))}</span>
+      </label>
+      <label class="cpr-ripper-therapy-check">
         <input type="checkbox" name="payEurobucks" checked />
         <span>${escapeHtml(SystemUtils.Localize("CPR.characterSheet.ripperdoc.therapyDeductEb"))}</span>
       </label>
@@ -282,7 +288,11 @@ export async function openTherapyDialog(sheet) {
           const pay = Boolean(
             form?.querySelector('input[name="payEurobucks"]')?.checked,
           );
-          return { tier, pay };
+          return {
+            tier,
+            pay,
+            elapsed: form?.querySelector('[name="elapsed"]')?.checked,
+          };
         },
       },
       {
@@ -304,20 +314,24 @@ export async function openTherapyDialog(sheet) {
       : "CPR.characterSheet.ripperdoc.therapyStandard",
   );
 
+  if (!result.elapsed) return ui.notifications.warn(dt("short"));
+  if (result.pay && actor.system.wealth.value < cost)
+    return ui.notifications.warn(dt("broke"));
   const roll = await new Roll(formula).evaluate();
-  const healed = Number(roll.total) || 0;
-  const nextHum = Math.min(maxHum, currentHum + healed);
-  const nextEmp = Math.floor(nextHum / 10);
-
+  const live = actor.system.derivedStats.humanity;
+  if (live.value >= live.max) return ui.notifications.warn(dt("full"));
+  if (result.pay && actor.system.wealth.value < cost)
+    return ui.notifications.warn(dt("broke"));
+  const {
+    value: nextHum,
+    emp: nextEmp,
+    delta: healed,
+  } = humanity(live.value, live.max, roll.total);
   await actor.update({
     "system.derivedStats.humanity.value": nextHum,
     "system.stats.emp.value": nextEmp,
+    ...(result.pay ? ledgerChange(actor, "wealth", -cost, tierLabel) : {}),
   });
-
-  if (result.pay && typeof actor.deltaLedgerProperty === "function") {
-    await actor.deltaLedgerProperty("wealth", -cost, `${tierLabel}`);
-  }
-
   const chatHtml = `
     <div class="cpr-ripper-therapy-card">
       <div class="cpr-ripper-therapy-card-head">
@@ -325,7 +339,7 @@ export async function openTherapyDialog(sheet) {
         <span>${escapeHtml(tierLabel)}</span>
       </div>
       <div class="cpr-ripper-therapy-card-body">
-        <div>+${healed} HUM (${formula}) → <strong>${nextHum} / ${maxHum}</strong></div>
+        <div>+${healed} HUM (${formula}) → <strong>${nextHum} / ${live.max}</strong></div>
         <div>EMP: <strong>${nextEmp}</strong>${result.pay ? ` · -${cost} eb` : ""}</div>
       </div>
     </div>`;

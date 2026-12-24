@@ -1,0 +1,20 @@
+<div class="cpr-gmc-card">
+  <header class="gmc-card-head">
+    <span class="gmc-card-icon"><i class="fa-solid fa-dice-d10" aria-hidden="true"></i></span>
+    <div class="gmc-card-ident">
+      <span class="gmc-card-title">{{name}}</span>
+      <span class="gmc-card-sub">Генератор · бросок {{total}}</span>
+    </div>
+  </header>
+  <div class="gmc-card-body">
+    {{{linesHtml}}}
+    <div class="gmc-card-actions gmc-gm-only">
+      <button type="button" class="gmc-btn" data-gmc-act="gmRevealTable">
+        <i class="fa-solid fa-eye" aria-hidden="true"></i> Показать игрокам
+      </button>
+      <button type="button" class="gmc-btn" data-gmc-act="gmCopyToSceneNotes">
+        <i class="fa-solid fa-note-sticky" aria-hidden="true"></i> В заметки сцены
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1499 @@
+/* Side panel and detached tracker. Preserve the visibility rules for
+   hidden combatants and let Foundry decide which commands are present. */
+:is(
+  .combat-sidebar,
+  #token-hud,
+  #scene-controls:has([data-control="tokens"][aria-pressed="true"]),
+  .application.cpr:has([name="hpDelta"])
+) {
+  --bt-face: var(--cpr-font-hero), sans-serif;
+  --bt-num: var(--cpr-font-display), sans-serif;
+  --bt-yellow: var(--cpr-hud-accent-primary);
+  --bt-red: var(--cpr-hud-accent-danger);
+  --bt-base: var(--cpr-hud-surface-0);
+  --bt-line: var(--cpr-hud-border-subtle);
+  --bt-lit:
+    linear-gradient(112deg, var(--ct-tint), transparent 77%), var(--ct-rail),
+    var(--ct-face);
+  --bt-key: var(--ct-rail), var(--ct-face);
+  --bt-inset:
+    var(--ct-grain),
+    linear-gradient(121deg, var(--ct-shine) -46%, transparent 84%),
+    var(--bt-base);
+  --bt-grid: radial-gradient(
+      circle,
+      var(--ct-edge) 0.04rem,
+      transparent 0.052rem
+    )
+    right / 0.5rem 0.5rem;
+  --bt-pip: linear-gradient(var(--ct-aqua), var(--ct-aqua));
+}
+
+.combat-sidebar {
+  --bt-ico-size: 1rem;
+
+  font: 500 0.84rem/1.26 var(--bt-face);
+  font-variant-numeric: tabular-nums;
+  color: var(--ct-ink);
+
+  .combat-tracker-header,
+  .gmc-ct-toolbar,
+  .gmc-ct-nextup,
+  .combat-controls,
+  ol.combat-tracker {
+    width: 100%;
+    min-width: 0;
+    font-family: var(--bt-face);
+  }
+
+  &:not(.sidebar-popout),
+  &.sidebar-popout .window-content {
+    gap: 0.38rem;
+    background: var(--bt-inset);
+  }
+
+  :is(.combat-tracker-header, .combat-controls, .gmc-ct-toolbar, .combatant)
+    button:not(.gmc-ct-status-btn) {
+    font-family: var(--bt-face);
+    font-size: 0.78rem;
+    color: var(--ct-ink);
+    box-shadow: var(--ct-bevel);
+    background: var(--bt-key);
+    border: 0;
+    border-radius: 0.08rem;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    line-height: 1.13;
+
+    &:is(.active, .on, [aria-pressed="true"]) {
+      color: var(--ct-aqua);
+      box-shadow:
+        inset 0 -0.13rem var(--ct-aqua),
+        var(--ct-well);
+      background: var(--bt-lit);
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--ct-aqua);
+      background: var(--bt-lit);
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: var(--ct-press);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--ct-aqua);
+      outline-offset: -0.125rem;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+    }
+
+    i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .combat-tracker-header {
+    padding: 0.5rem 0.48rem 0.42rem;
+    gap: 0.38rem;
+    flex: none;
+    background: var(--bt-lit);
+    box-shadow:
+      inset 0 0.11rem var(--bt-yellow),
+      var(--ct-bevel);
+
+    .encounters {
+      gap: 0.24rem;
+      flex-wrap: wrap;
+
+      button[data-action="trackerSettings"] {
+        margin-left: auto;
+      }
+
+      button[data-action="cycleCombat"]:not(.icon) {
+        font: 600 0.85rem/1 var(--bt-num);
+        border: 0;
+        outline: 0;
+      }
+
+      button[data-action="cycleCombat"]:not(.icon):focus-visible {
+        outline: 0.11rem solid var(--ct-aqua);
+      }
+
+      .cycle-combats {
+        gap: 0.36rem;
+      }
+    }
+
+    .encounter-name {
+      font: 750 italic 1rem/1.17 var(--bt-face);
+      text-transform: uppercase;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      letter-spacing: -0.02em;
+      margin: 0.12rem 0;
+      color: var(--ct-ink);
+    }
+
+    .encounter-controls {
+      padding-top: 0.35rem;
+      border-top: 0.0625rem solid var(--bt-line);
+      display: grid;
+      grid-template-columns: 1fr minmax(0, 2fr) 1fr;
+
+      .control-buttons {
+        flex-wrap: nowrap;
+        gap: 0.18rem;
+      }
+
+      .control-buttons.right {
+        justify-content: end;
+      }
+
+      .spacer {
+        display: none;
+      }
+
+      .encounter-title {
+        color: var(--ct-aqua);
+        text-transform: uppercase;
+        font: 700 0.88rem/1.22 var(--bt-face);
+        letter-spacing: 0.035em;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    button.inline-control {
+      width: 1.75rem;
+      height: 1.75rem;
+      flex: 0 0 1.75rem;
+    }
+  }
+
+  .gmc-ct-toolbar {
+    --bt-ico-size: 0.96rem;
+
+    padding: 0 0.4rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.19rem;
+    flex: none;
+    background: none;
+    border: 0;
+
+    &:has([data-ct-tool="followLevel"]) {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) 1.56rem;
+    }
+
+    button.gmc-mini-btn {
+      height: auto;
+      min-height: 2.73rem;
+      flex-direction: column;
+      gap: 0.24rem;
+      font: 500 0.69rem/1.05 var(--bt-face);
+
+      i {
+        color: var(--ct-aqua);
+      }
+
+      &.on {
+        color: var(--bt-yellow);
+        box-shadow:
+          inset 0 -0.14rem var(--bt-yellow),
+          var(--ct-well);
+      }
+    }
+  }
+
+  .gmc-ct-nextup {
+    --bt-ico-size: 0.78rem;
+
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    background: var(--ct-grain), var(--bt-base);
+    border: 0;
+    padding: 0.36rem 0.56rem;
+    box-shadow: var(--ct-well);
+    color: var(--cpr-text-hint);
+    font: 500 0.72rem/1.22 var(--bt-face);
+
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    strong {
+      color: var(--ct-ink);
+      font-weight: 550;
+    }
+
+    span:first-child {
+      color: var(--ct-aqua);
+
+      strong {
+        color: inherit;
+      }
+    }
+
+    span + span {
+      padding-left: 0.46rem;
+      border-left: 0.06rem solid var(--bt-line);
+    }
+  }
+
+  ol.combat-tracker {
+    padding: 0 0.36rem 0.28rem;
+    scrollbar-width: thin;
+    min-height: 0;
+    overscroll-behavior: contain;
+
+    .combatant {
+      position: relative;
+      gap: 0.26rem 0.38rem;
+      padding: 0.34rem 0.5rem 0.33rem;
+      margin: 0 0 0.29rem;
+      flex-wrap: wrap;
+      border-radius: 0.04rem;
+      border-left: 0.16rem solid var(--bt-line);
+      background: var(--bt-key);
+      box-shadow: var(--ct-bevel);
+      color: var(--ct-ink);
+
+      &.active {
+        background: var(--bt-lit);
+        border-color: var(--ct-aqua);
+        box-shadow:
+          inset 0 0.0625rem var(--bt-line),
+          inset 0 -0.0625rem var(--bt-line),
+          var(--ct-bevel);
+
+        &::before {
+          border: 0;
+          inset: 0 0 auto auto;
+          width: 46%;
+          height: 3.8rem;
+          background: var(--bt-grid);
+          mask: linear-gradient(-120deg, var(--ct-ink), transparent 78%);
+        }
+
+        .token-name .name {
+          color: var(--ct-aqua);
+        }
+
+        .token-image {
+          border-color: var(--ct-aqua);
+        }
+      }
+
+      &:is(.hover, :hover) {
+        background-color: var(--cpr-hud-surface-hover);
+      }
+
+      &.defeated {
+        border-left-color: var(--bt-red);
+
+        .name {
+          color: var(--cpr-text-hint);
+          text-decoration-color: var(--bt-red);
+        }
+      }
+
+      &.hide {
+        border-left-style: dashed;
+      }
+
+      .token-image {
+        flex: 0 0 2.45rem;
+        width: 2.45rem;
+        height: 2.55rem;
+        object-fit: cover;
+        border: 0.07rem solid var(--bt-line);
+        border-radius: 0.08rem;
+        background: var(--bt-base);
+        box-shadow: var(--ct-well);
+      }
+
+      .token-name {
+        flex: 1 1 4rem;
+        min-width: 0;
+        gap: 0.2rem;
+
+        .name {
+          font: 650 0.83rem/1.2 var(--bt-face);
+          white-space: normal;
+          overflow-wrap: anywhere;
+          text-wrap: pretty;
+        }
+      }
+
+      .combatant-controls {
+        gap: 0.17rem;
+
+        .inline-control {
+          --bt-ico-size: 0.84rem;
+
+          color: var(--cpr-text-hint);
+          min-height: 1.28rem;
+          height: 1.28rem;
+          width: 1.42rem;
+          flex: 0 0 1.42rem;
+
+          &.active {
+            color: var(--bt-yellow);
+          }
+
+          &:hover {
+            color: var(--ct-aqua);
+          }
+        }
+      }
+
+      .token-effects {
+        min-width: 0;
+        flex: 1;
+        justify-content: end;
+        align-items: center;
+        height: auto;
+        gap: 0.18rem;
+      }
+
+      .token-effect {
+        --button-size: 0.93rem;
+      }
+
+      .token-resource {
+        font: 600 0.79rem/1.1 var(--bt-num);
+        color: var(--ct-aqua);
+        overflow-wrap: anywhere;
+      }
+
+      .token-initiative {
+        position: relative;
+        align-self: center;
+        flex: 0 0 2.62rem;
+        min-width: 0;
+
+        :is(input, span),
+        button.roll {
+          width: 100%;
+          height: 2.35rem;
+          text-align: center;
+          font: 600 1.18rem/2.35rem var(--bt-num);
+          color: var(--bt-yellow);
+          text-shadow: 0 0.12rem 0.16rem var(--ct-pit);
+          background: var(--bt-inset);
+          border: 0;
+          border-radius: 0.07rem;
+          box-shadow:
+            var(--ct-well),
+            inset 0 -0.12rem var(--bt-yellow);
+        }
+
+        input:focus {
+          outline: 0.08rem solid var(--ct-aqua);
+          outline-offset: -0.08rem;
+        }
+
+        button.roll {
+          --bt-ico-size: 1.32rem;
+
+          filter: none;
+        }
+      }
+
+      .gmc-ct-extras {
+        flex: 1 0 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 0.21rem 0 0;
+        gap: 0.21rem;
+        border-top: 0.0625rem solid var(--bt-line);
+      }
+
+      .gmc-ct-bar-row {
+        gap: 0.21rem;
+
+        .gmc-mini-btn {
+          --bt-ico-size: 0.86rem;
+
+          min-height: 1.43rem;
+          width: 1.56rem;
+          height: 1.43rem;
+          flex: 0 0 1.56rem;
+        }
+
+        [data-gmc-ct="holdTurn"] {
+          font-size: 0;
+          color: var(--bt-yellow);
+          gap: 0;
+        }
+      }
+
+      .gmc-ct-bar {
+        min-width: 0;
+        height: 1.18rem;
+        background: var(--bt-base);
+        box-shadow: var(--ct-well);
+        border: 0.06rem solid var(--bt-line);
+        border-radius: 0.1rem;
+
+        &.editable:hover {
+          border-color: var(--ct-aqua);
+        }
+
+        .gmc-ct-bar-fill {
+          background-image: var(--ct-roll), var(--ct-ridges);
+        }
+
+        .gmc-ct-bar-txt {
+          font: 600 0.72rem/1 var(--bt-face);
+          text-shadow: 0 0.08rem 0.14rem var(--ct-pit);
+        }
+      }
+
+      .gmc-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem;
+        min-width: 0;
+
+        .gmc-tag {
+          font: 500 0.68rem/1.18 var(--bt-face);
+          max-width: 100%;
+          overflow-wrap: anywhere;
+          white-space: normal;
+          border-radius: 0.08rem;
+          padding: 0.1rem 0.28rem;
+          background: var(--bt-base);
+        }
+      }
+
+      .gmc-ct-qpop,
+      .gmc-ct-statblock {
+        background: var(--bt-inset);
+        border: 0;
+        border-radius: 0;
+        box-shadow: var(--ct-well);
+        padding: 0.38rem;
+        gap: 0.36rem;
+        min-width: 0;
+
+        button.gmc-mini-btn {
+          min-height: 1.68rem;
+          height: auto;
+          padding: 0.22rem 0.32rem;
+          font-size: 0.73rem;
+          white-space: normal;
+          overflow-wrap: anywhere;
+
+          --bt-ico-size: 0.83rem;
+        }
+
+        .danger {
+          color: var(--bt-red);
+        }
+
+        .primary {
+          color: var(--ct-aqua);
+        }
+      }
+
+      .gmc-ct-sb-facts {
+        overflow-wrap: anywhere;
+      }
+
+      .gmc-ct-sb-attacks > span {
+        display: flex;
+        gap: 0.2rem;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .gmc-ct-sb-attacks button.primary {
+        text-align: left;
+        flex: 1;
+        min-width: 0;
+        justify-content: start;
+      }
+
+      .gmc-ct-sb-attacks small {
+        margin-left: auto;
+        white-space: nowrap;
+        color: var(--bt-yellow);
+      }
+
+      .gmc-ct-sb-statuses {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0.22rem;
+      }
+
+      .gmc-ct-status-btn {
+        display: grid;
+        place-items: center;
+        min-height: 1.68rem;
+        width: 100%;
+        height: 1.68rem;
+        background: var(--bt-key);
+        box-shadow: var(--ct-bevel);
+
+        img {
+          width: 1.12rem;
+          height: 1.12rem;
+          object-fit: contain;
+        }
+
+        &.active {
+          background: var(--bt-lit);
+          border-color: var(--ct-aqua);
+        }
+
+        &:hover {
+          border-color: var(--bt-yellow);
+        }
+      }
+    }
+  }
+
+  .combat-controls {
+    flex: none;
+    gap: 0.22rem;
+    align-items: center;
+    padding: 0.36rem;
+    background: var(--bt-inset);
+    border-top: 0.06rem solid var(--bt-line);
+
+    button.inline-control {
+      flex: 0 0 1.79rem;
+      width: 1.79rem;
+      height: 2.23rem;
+
+      &[data-action="nextTurn"] {
+        background: var(--ct-yellow-key);
+        box-shadow: var(--ct-key-edge);
+        color: var(--cpr-hud-accent-primary-ink);
+      }
+    }
+  }
+
+  :is(.combat-tracker-header, .combat-controls) button.combat-control-lg {
+    min-height: 2.23rem;
+    height: auto;
+    flex: 1 1 auto;
+    font: 650 0.81rem/1.1 var(--bt-face);
+    padding: 0.35rem;
+    background: var(--ct-yellow-key);
+    box-shadow: var(--ct-key-edge);
+    color: var(--cpr-hud-accent-primary-ink);
+    clip-path: polygon(
+      0.5rem 0,
+      100% 0,
+      100% calc(100% - 0.5rem),
+      calc(100% - 0.5rem) 100%,
+      0 100%,
+      0 0.5rem
+    );
+
+    span {
+      line-height: 1.17;
+      white-space: normal;
+    }
+
+    &[data-action="endCombat"] {
+      background: var(--bt-key);
+      box-shadow: var(--ct-bevel);
+      color: var(--ct-ink);
+      font-size: 0.76rem;
+
+      --bt-ico-size: 0.78rem;
+    }
+
+    &[data-action="endCombat"]:hover {
+      color: var(--bt-red);
+    }
+  }
+}
+
+/* Scale only the side controls, keeping the anchor and edit fields
+   aligned with the actual token on the canvas. */
+#hud:has(> #token-hud) {
+  z-index: 2;
+}
+
+body:has(#token-hud .col) #pause {
+  opacity: 0.22;
+}
+
+html[data-cpr-theme-foundry] #token-hud {
+  .control-icon:is(:hover, .active) img,
+  .palette .palette-list-entry:is(:hover, .active) img {
+    filter: invert(1);
+  }
+
+  .control-icon:not(:hover, .active) i {
+    opacity: 0.94;
+  }
+}
+
+#token-hud {
+  --bt-ico-size: 1.28rem;
+  --control-size: 2.25rem;
+  --column-width: 3rem;
+
+  .col.left,
+  .col.right {
+    gap: 0.3125rem;
+    scale: var(--cpr-tool-scale, 1);
+    transform-origin: right center;
+  }
+
+  .col.right {
+    transform-origin: left center;
+  }
+
+  .attribute input[type="text"] {
+    font: 600 1.06rem/1.1 var(--bt-num);
+    background: var(--bt-inset);
+    color: var(--ct-ink);
+    box-shadow: var(--ct-well);
+    border-radius: 0.12rem;
+
+    &:focus {
+      outline: 0.11rem solid var(--ct-aqua);
+      outline-offset: -0.11rem;
+    }
+  }
+
+  .attribute.elevation {
+    --bt-ico-size: 0.84rem;
+
+    width: var(--control-size);
+
+    .caret {
+      color: var(--ct-aqua);
+      top: -0.375rem;
+      left: -0.3125rem;
+    }
+
+    input {
+      width: 100%;
+      height: 100%;
+      border: 0.0625rem solid var(--bt-line);
+    }
+  }
+
+  .control-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: var(--control-size);
+    height: var(--control-size);
+    border: 0.0625rem solid var(--bt-line);
+    border-radius: 0.11rem;
+    background: var(--bt-key);
+    color: var(--ct-ink);
+    box-shadow: var(--ct-bevel);
+
+    i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+    }
+
+    > img {
+      width: 1.32rem;
+      height: 1.32rem;
+      object-fit: contain;
+      opacity: 1;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--ct-aqua);
+      color: var(--ct-aqua);
+      background: var(--bt-lit);
+    }
+
+    &:active {
+      box-shadow: var(--ct-press);
+    }
+
+    &.active {
+      color: var(--bt-yellow);
+      border-color: var(--bt-yellow);
+      background: var(--bt-lit);
+      box-shadow:
+        inset 0 -0.16rem var(--bt-yellow),
+        var(--ct-bevel);
+    }
+
+    &[data-action="combat"].active {
+      border-color: var(--bt-red);
+      color: var(--bt-red);
+      box-shadow:
+        inset 0 -0.16rem var(--bt-red),
+        var(--ct-bevel);
+    }
+
+    &.dv-table-selector,
+    &.cpr-gmc-spotlight-hud {
+      background: var(--bt-lit);
+      border-color: var(--ct-aqua);
+      color: var(--ct-aqua);
+    }
+  }
+
+  .palette {
+    font: 500 0.84rem/1.3 var(--bt-face);
+    background: var(--bt-inset);
+    border: 0.06rem solid var(--bt-line);
+    box-shadow:
+      inset 0 0.11rem var(--ct-aqua),
+      var(--ct-bevel);
+    border-radius: 0.12rem;
+    color: var(--ct-ink);
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+  }
+
+  .palette.status-effects {
+    --effect-columns: 6;
+    --effect-size: 1.875rem;
+    --effect-gap: 0.25rem;
+
+    height: auto;
+    padding: 0.4375rem;
+    width: max-content;
+    grid-auto-rows: var(--effect-size);
+    max-height: 18.125rem;
+    overflow: auto;
+
+    .effect-control {
+      box-sizing: border-box;
+      padding: 0.3125rem;
+      opacity: 0.92;
+      border-radius: 0.12rem;
+
+      &:hover {
+        padding: 0.1875rem;
+        opacity: 1;
+        outline: 0.08rem solid currentcolor;
+        outline-offset: -0.08rem;
+      }
+
+      &.active,
+      &.overlay {
+        filter: none;
+        opacity: 1;
+        color: var(--bt-base);
+        background: var(--ct-aqua);
+        box-shadow: var(--ct-key-edge);
+      }
+
+      &.overlay {
+        background: var(--ct-yellow-key);
+        border-color: var(--bt-yellow);
+      }
+    }
+  }
+
+  .palette.palette-list {
+    padding: 0.39rem;
+    gap: 0.22rem;
+    max-height: 22rem;
+    overflow: auto;
+    color: var(--ct-ink);
+    font: 500 0.82rem/1.2 var(--bt-face);
+
+    .palette-list-entry {
+      flex: none;
+      min-height: 1.88rem;
+      background: var(--bt-key);
+      box-shadow: var(--ct-bevel);
+      border: 0;
+      padding: 0.35rem 0.54rem;
+      border-radius: 0.06rem;
+
+      > span {
+        display: flex;
+        align-items: center;
+        gap: 0.42rem;
+      }
+
+      &.active,
+      &:hover {
+        background: var(--bt-lit);
+        color: var(--ct-aqua);
+        box-shadow:
+          inset 0.14rem 0 currentcolor,
+          var(--ct-bevel);
+      }
+
+      img {
+        width: 1.13rem;
+        height: 1.13rem;
+        opacity: 1;
+      }
+    }
+  }
+}
+
+#scene-controls:has([data-control="tokens"][aria-pressed="true"]) {
+  --bt-ico-size: 1.07rem;
+
+  .ui-control:is([data-control="tokens"], [data-tool]) {
+    background: var(--bt-key);
+    border: 0.0625rem solid var(--bt-line);
+    color: var(--ct-ink);
+    border-radius: 0.12rem;
+    box-shadow: var(--ct-bevel);
+
+    &:hover {
+      color: var(--ct-aqua);
+      border-color: var(--ct-aqua);
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--ct-aqua);
+      border-color: var(--ct-aqua);
+      background: var(--bt-lit);
+      box-shadow:
+        inset 0.15rem 0 currentcolor,
+        var(--ct-bevel);
+    }
+  }
+}
+
+.application.cpr:has([name="hpDelta"]) {
+  .window-content {
+    background: var(--bt-inset);
+    color: var(--ct-ink);
+    font-family: var(--bt-face);
+    padding: 0.68rem;
+  }
+
+  .window-content:has(.gmc-form) {
+    padding: 0.68rem;
+  }
+
+  .gmc-form {
+    gap: 0.55rem;
+  }
+
+  .gmc-form .gmc-muted {
+    background: var(--bt-lit);
+    color: var(--ct-ink);
+    box-shadow:
+      inset 0.15rem 0 var(--ct-aqua),
+      var(--ct-bevel);
+    padding: 0.7rem;
+    overflow-wrap: anywhere;
+    margin: 0 0 0.2rem;
+  }
+
+  .gmc-form-row {
+    gap: 0.6rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gmc-form-row label {
+    font: 500 0.82rem/1.3 var(--bt-face);
+    color: var(--ct-ink);
+    min-width: 0;
+  }
+
+  .gmc-form-row :is(input, select) {
+    margin-top: 0.2rem;
+    background: var(--bt-base);
+    border: 0.0625rem solid var(--bt-line);
+    box-shadow: var(--ct-well);
+    color: var(--ct-aqua);
+    min-width: 0;
+    width: 100%;
+  }
+
+  .form-footer button {
+    font: 600 0.85rem/1.1 var(--bt-face);
+    background: var(--bt-key);
+    box-shadow: var(--ct-bevel);
+    border: 0;
+    color: var(--ct-ink);
+    min-height: 2.4rem;
+  }
+
+  .form-footer button[data-action="apply"] {
+    background: var(--ct-yellow-key);
+    color: var(--cpr-hud-accent-primary-ink);
+    box-shadow: var(--ct-key-edge);
+  }
+}
+
+/* Icons from Wikimedia Codex and Lucide. See icons/hud/battle/NOTICE.txt. */
+.combat-sidebar button.icon[data-action="rollAll"] {
+  --bt-icon: url("../icons/hud/battle/w-userGroup.svg");
+}
+
+.combat-sidebar button.icon[data-action="rollNPC"] {
+  --bt-icon: url("../icons/hud/battle/l-bot.svg");
+}
+
+.combat-sidebar button.icon[data-action="trackerSettings"],
+#token-hud .fa-gear {
+  --bt-icon: url("../icons/hud/battle/w-settings.svg");
+}
+
+.combat-sidebar button.icon[data-action="toggleHidden"],
+.combat-sidebar [data-gmc-ct="maskName"] .fa-eye-slash,
+#token-hud .fa-eye-slash {
+  --bt-icon: url("../icons/hud/battle/w-eyeClosed.svg");
+}
+
+.combat-sidebar button.icon[data-action="toggleDefeated"] {
+  --bt-icon: url("../icons/hud/battle/l-skull.svg");
+}
+
+.combat-sidebar button.icon[data-action="pingCombatant"] {
+  --bt-icon: url("../icons/hud/battle/l-locate-fixed.svg");
+}
+
+.combat-sidebar button.icon[data-action="panToCombatant"] {
+  --bt-icon: url("../icons/hud/battle/l-scan-eye.svg");
+}
+
+.combat-sidebar button.icon[data-action="previousRound"] {
+  --bt-icon: url("../icons/hud/battle/w-moveFirst.svg");
+}
+
+.combat-sidebar button.icon[data-action="previousTurn"] {
+  --bt-icon: url("../icons/hud/battle/w-arrowPrevious.svg");
+}
+
+.combat-sidebar button.icon[data-action="nextRound"] {
+  --bt-icon: url("../icons/hud/battle/w-moveLast.svg");
+}
+
+.combat-sidebar button.icon[data-action="nextTurn"] {
+  --bt-icon: url("../icons/hud/battle/w-arrowNext.svg");
+}
+
+.combat-sidebar .encounter-context-menu {
+  --bt-icon: url("../icons/hud/battle/w-verticalEllipsis.svg");
+}
+
+.combat-sidebar .fa-caret-right {
+  --bt-icon: url("../icons/hud/battle/w-next.svg");
+}
+
+.combat-sidebar .fa-caret-left {
+  --bt-icon: url("../icons/hud/battle/w-previous.svg");
+}
+
+.combat-sidebar button.icon[data-action="createCombat"],
+.combat-sidebar button[data-action="createCombat"] i {
+  --bt-icon: url("../icons/hud/battle/w-add.svg");
+}
+
+.combat-sidebar button[data-action="startCombat"] i,
+#token-hud .fa-swords,
+button[data-tab="combat"].ui-control {
+  --bt-icon: url("../icons/hud/battle/l-swords.svg");
+}
+
+.combat-sidebar button[data-action="endCombat"] i {
+  --bt-icon: url("../icons/hud/battle/w-close.svg");
+}
+
+.combat-sidebar button[data-action="nextTurn"] i {
+  --bt-icon: url("../icons/hud/battle/w-check.svg");
+}
+
+.combat-sidebar button[data-action="rollInitiative"] {
+  --bt-icon: url("../icons/hud/battle/l-dices.svg");
+}
+
+.combat-sidebar .gmc-ct-nextup i {
+  --bt-icon: url("../icons/hud/battle/w-play.svg");
+}
+
+.combat-sidebar [data-gmc-ct="holdTurn"] {
+  --bt-icon: url("../icons/hud/battle/l-hourglass.svg");
+}
+
+.combat-sidebar [data-gmc-ct="maskName"] .fa-eye,
+#token-hud .fa-eye {
+  --bt-icon: url("../icons/hud/battle/w-eye.svg");
+}
+
+.combat-sidebar [data-gmc-ct="nudge"] i {
+  --bt-icon: url("../icons/hud/battle/l-bell-ring.svg");
+}
+
+.combat-sidebar [data-gmc-ct="toggleSb"] .fa-chevron-up,
+#token-hud .fa-angle-up {
+  --bt-icon: url("../icons/hud/battle/w-collapse.svg");
+}
+
+.combat-sidebar [data-gmc-ct="toggleSb"] .fa-chevron-down {
+  --bt-icon: url("../icons/hud/battle/w-expand.svg");
+}
+
+.combat-sidebar [data-gmc-ct="quickAttack"] i,
+#token-hud .fa-bullseye,
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="target"] {
+  --bt-icon: url("../icons/hud/battle/l-crosshair.svg");
+}
+
+.combat-sidebar [data-gmc-ct="quickDamage"] i,
+.combat-sidebar [data-ct-tool="fast"] i {
+  --bt-icon: url("../icons/hud/battle/l-zap.svg");
+}
+
+.combat-sidebar [data-gmc-ct="critInjury"] i {
+  --bt-icon: url("../icons/hud/battle/l-bone.svg");
+}
+
+.combat-sidebar [data-ct-tool="swarm"] i {
+  --bt-icon: url("../icons/hud/battle/l-target.svg");
+}
+
+.combat-sidebar [data-ct-tool="groupInit"] i,
+#token-hud .fa-layer-group {
+  --bt-icon: url("../icons/hud/battle/l-layers.svg");
+}
+
+.combat-sidebar [data-ct-tool="batch"] i,
+.application.cpr:has([name="hpDelta"]) .window-icon {
+  --bt-icon: url("../icons/hud/battle/l-sliders-horizontal.svg");
+}
+
+.combat-sidebar [data-ct-tool="followLevel"] i {
+  --bt-icon: url("../icons/hud/battle/l-arrow-up-down.svg");
+}
+
+#token-hud .fa-lock {
+  --bt-icon: url("../icons/hud/battle/w-lock.svg");
+}
+
+#token-hud .fa-lock-open {
+  --bt-icon: url("../icons/hud/battle/w-unLock.svg");
+}
+
+#token-hud .fa-bring-forward {
+  --bt-icon: url("../icons/hud/battle/l-bring-to-front.svg");
+}
+
+#token-hud .cpr-gmc-spotlight-hud i {
+  --bt-icon: url("../icons/hud/battle/w-image.svg");
+}
+
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="select"] {
+  --bt-icon: url("../icons/hud/battle/l-scan.svg");
+}
+
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="ruler"] {
+  --bt-icon: url("../icons/hud/battle/l-ruler.svg");
+}
+
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="unconstrainedMovement"] {
+  --bt-icon: url("../icons/hud/battle/l-ghost.svg");
+}
+
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="cpr-npc-forge"] {
+  --bt-icon: url("../icons/hud/battle/l-hammer.svg");
+}
+
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="cprGmScreen"] {
+  --bt-icon: url("../icons/hud/battle/l-monitor.svg");
+}
+
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="cpr-agent-net"] {
+  --bt-icon: url("../icons/hud/battle/l-smartphone.svg");
+}
+
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="night-city-map"] {
+  --bt-icon: url("../icons/hud/battle/l-map-pinned.svg");
+}
+
+#scene-controls button[data-control="tokens"] {
+  --bt-icon: url("../icons/hud/battle/w-userAvatar.svg");
+}
+
+.combat-sidebar button.icon[data-action="rollAll"]::before,
+.combat-sidebar button.icon[data-action="rollNPC"]::before,
+.combat-sidebar button.icon[data-action="trackerSettings"]::before,
+#token-hud .fa-gear::before,
+.combat-sidebar button.icon[data-action="toggleHidden"]::before,
+.combat-sidebar [data-gmc-ct="maskName"] .fa-eye-slash::before,
+#token-hud .fa-eye-slash::before,
+.combat-sidebar button.icon[data-action="toggleDefeated"]::before,
+.combat-sidebar button.icon[data-action="pingCombatant"]::before,
+.combat-sidebar button.icon[data-action="panToCombatant"]::before,
+.combat-sidebar button.icon[data-action="previousRound"]::before,
+.combat-sidebar button.icon[data-action="previousTurn"]::before,
+.combat-sidebar button.icon[data-action="nextRound"]::before,
+.combat-sidebar button.icon[data-action="nextTurn"]::before,
+.combat-sidebar .encounter-context-menu::before,
+.combat-sidebar .fa-caret-right::before,
+.combat-sidebar .fa-caret-left::before,
+.combat-sidebar button.icon[data-action="createCombat"]::before,
+.combat-sidebar button[data-action="createCombat"] i::before,
+.combat-sidebar button[data-action="startCombat"] i::before,
+#token-hud .fa-swords::before,
+button[data-tab="combat"].ui-control::before,
+.combat-sidebar button[data-action="endCombat"] i::before,
+.combat-sidebar button[data-action="nextTurn"] i::before,
+.combat-sidebar button[data-action="rollInitiative"]::before,
+.combat-sidebar .gmc-ct-nextup i::before,
+.combat-sidebar [data-gmc-ct="holdTurn"]::before,
+.combat-sidebar [data-gmc-ct="maskName"] .fa-eye::before,
+#token-hud .fa-eye::before,
+.combat-sidebar [data-gmc-ct="nudge"] i::before,
+.combat-sidebar [data-gmc-ct="toggleSb"] .fa-chevron-up::before,
+#token-hud .fa-angle-up::before,
+.combat-sidebar [data-gmc-ct="toggleSb"] .fa-chevron-down::before,
+.combat-sidebar [data-gmc-ct="quickAttack"] i::before,
+#token-hud .fa-bullseye::before,
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="target"]::before,
+.combat-sidebar [data-gmc-ct="quickDamage"] i::before,
+.combat-sidebar [data-ct-tool="fast"] i::before,
+.combat-sidebar [data-gmc-ct="critInjury"] i::before,
+.combat-sidebar [data-ct-tool="swarm"] i::before,
+.combat-sidebar [data-ct-tool="groupInit"] i::before,
+#token-hud .fa-layer-group::before,
+.combat-sidebar [data-ct-tool="batch"] i::before,
+.application.cpr:has([name="hpDelta"]) .window-icon::before,
+.combat-sidebar [data-ct-tool="followLevel"] i::before,
+#token-hud .fa-lock::before,
+#token-hud .fa-lock-open::before,
+#token-hud .fa-bring-forward::before,
+#token-hud .cpr-gmc-spotlight-hud i::before,
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="select"]::before,
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="ruler"]::before,
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="unconstrainedMovement"]::before,
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="cpr-npc-forge"]::before,
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="cprGmScreen"]::before,
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="cpr-agent-net"]::before,
+#scene-controls:has([data-control="tokens"][aria-pressed="true"])
+  button[data-tool="night-city-map"]::before,
+#scene-controls button[data-control="tokens"]::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: var(--bt-ico-size, 1.08rem);
+  height: var(--bt-ico-size, 1.08rem);
+  vertical-align: middle;
+  background: currentcolor;
+  mask: var(--bt-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+
+#token-hud img.effect-control[data-status-id="sleep"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="sleep"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/sleep.svg"] {
+  content: url("../icons/hud/battle/l-moon-star.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="bleeding"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="bleeding"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/blood.svg"] {
+  content: url("../icons/hud/battle/l-droplets.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="bless"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="bless"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/angel.svg"] {
+  content: url("../icons/hud/battle/l-sparkles.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="blind"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="blind"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/blind.svg"] {
+  content: url("../icons/hud/battle/l-eye-off.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="burning"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="burning"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/fire.svg"] {
+  content: url("../icons/hud/battle/l-flame.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="burrow"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="burrow"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/mole.svg"],
+#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/burrow.svg"] {
+  content: url("../icons/hud/battle/l-pickaxe.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="corrode"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="corrode"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/acid.svg"] {
+  content: url("../icons/hud/battle/l-flask-conical.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="curse"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="curse"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/sun.svg"] {
+  content: url("../icons/hud/battle/l-eclipse.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="dead"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="dead"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/skull.svg"] {
+  content: url("../icons/hud/battle/l-skull.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="deaf"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="deaf"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/deaf.svg"] {
+  content: url("../icons/hud/battle/l-ear-off.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="degen"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="degen"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/degen.svg"] {
+  content: url("../icons/hud/battle/l-trending-down.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="disease"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="disease"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/biohazard.svg"] {
+  content: url("../icons/hud/battle/l-biohazard.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="downgrade"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="downgrade"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/downgrade.svg"] {
+  content: url("../icons/hud/battle/l-chevrons-down.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="fear"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="fear"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/terror.svg"] {
+  content: url("../icons/hud/battle/l-ghost.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="fireShield"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="fireShield"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/fire-shield.svg"] {
+  content: url("../icons/hud/battle/l-flame-kindling.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="fly"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="fly"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/wing.svg"],
+#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/wing.svg"] {
+  content: url("../icons/hud/battle/l-feather.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="frozen"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="frozen"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/frozen.svg"] {
+  content: url("../icons/hud/battle/l-snowflake.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="holyShield"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="holyShield"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/holy-shield.svg"] {
+  content: url("../icons/hud/battle/l-shield-plus.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="hover"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="hover"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/wingfoot.svg"] {
+  content: url("../icons/hud/battle/l-wind.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="coldShield"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="coldShield"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/ice-shield.svg"] {
+  content: url("../icons/hud/battle/l-shield-half.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="invisible"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="invisible"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/invisible.svg"] {
+  content: url("../icons/hud/battle/l-scan-face.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="magicShield"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="magicShield"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/mage-shield.svg"] {
+  content: url("../icons/hud/battle/l-shield-check.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="eye"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="eye"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/eye.svg"] {
+  content: url("../icons/hud/battle/w-eye.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="paralysis"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="paralysis"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/paralysis.svg"] {
+  content: url("../icons/hud/battle/l-person-standing.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="poison"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="poison"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/poison.svg"] {
+  content: url("../icons/hud/battle/l-flask-round.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="prone"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="prone"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/falling.svg"] {
+  content: url("../icons/hud/battle/l-bed.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="regen"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="regen"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/regen.svg"] {
+  content: url("../icons/hud/battle/l-heart-pulse.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="restrain"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="restrain"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/net.svg"] {
+  content: url("../icons/hud/battle/l-link.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="shock"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="shock"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/lightning.svg"] {
+  content: url("../icons/hud/battle/l-zap.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="silence"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="silence"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/silenced.svg"] {
+  content: url("../icons/hud/battle/l-mic-off.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="stun"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="stun"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/daze.svg"] {
+  content: url("../icons/hud/battle/l-brain-circuit.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="target"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="target"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/target.svg"] {
+  content: url("../icons/hud/battle/l-crosshair.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="unconscious"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="unconscious"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/unconscious.svg"] {
+  content: url("../icons/hud/battle/l-brain-off.svg");
+  filter: invert(1);
+}
+
+#token-hud img.effect-control[data-status-id="upgrade"],
+.combat-sidebar .gmc-ct-status-btn[data-status-id="upgrade"] img,
+.combat-sidebar img.token-effect[src$="icons/svg/upgrade.svg"] {
+  content: url("../icons/hud/battle/l-chevrons-up.svg");
+  filter: invert(1);
+}
+
+#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/aura.svg"] {
+  content: url("../icons/hud/battle/l-activity.svg");
+  filter: invert(1);
+}
+
+#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/walk.svg"] {
+  content: url("../icons/hud/battle/l-person-walking.svg");
+  filter: invert(1);
+}
+
+#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/whale.svg"] {
+  content: url("../icons/hud/battle/l-person-swimming.svg");
+  filter: invert(1);
+}
+
+#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/leg.svg"] {
+  content: url("../icons/hud/battle/l-footprints.svg");
+  filter: invert(1);
+}
+
+#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/ladder.svg"] {
+  content: url("../icons/hud/battle/l-mountain.svg");
+  filter: invert(1);
+}
+
+#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/jump.svg"] {
+  content: url("../icons/hud/battle/l-arrow-up-right.svg");
+  filter: invert(1);
+}
+
+#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/teleport.svg"] {
+  content: url("../icons/hud/battle/l-orbit.svg");
+  filter: invert(1);
+}
+
+#token-hud .dv-table-selector img {
+  content: url("../icons/hud/battle/l-scan-line.svg");
+  filter: invert(1);
+}

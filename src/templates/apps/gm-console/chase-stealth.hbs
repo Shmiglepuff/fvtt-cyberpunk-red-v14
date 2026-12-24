@@ -1,0 +1,81 @@
+<div class="gmc-body" style="height: 100%; overflow: hidden;">
+  <div class="gmc-toolbar">
+    <span class="gmc-muted">Сцена: <strong>{{sceneName}}</strong></span>
+    <div class="gmc-row-inline" style="margin-left: auto;">
+      {{#if hasChaseScene}}
+        <button type="button" class="gmc-mini-btn" data-action="openChaseScene">
+          <i class="fa-solid fa-road" aria-hidden="true"></i> Сцена погони
+        </button>
+      {{/if}}
+      <button type="button" class="gmc-mini-btn" data-action="announceState">
+        <i class="fa-solid fa-bullhorn" aria-hidden="true"></i> В чат
+      </button>
+      <button type="button" class="gmc-mini-btn danger" data-action="resetAll">Сброс</button>
+    </div>
+  </div>
+
+  <div class="gmc-scroll">
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Трек погони (Отрыв {{st.gap}} / 8)</h4>
+        <div class="gmc-row-inline">
+          <button type="button" class="gmc-mini-btn" data-action="stepGap" data-delta="-1">−1 ближе</button>
+          <button type="button" class="gmc-mini-btn primary" data-action="stepGap" data-delta="1">+1 отрыв</button>
+        </div>
+      </div>
+
+      <div class="gmc-grid-2">
+        <label>Убегающие <input type="text" value="{{st.quarry}}" data-chase-field="quarry"></label>
+        <label>Преследователи <input type="text" value="{{st.pursuer}}" data-chase-field="pursuer"></label>
+      </div>
+      <label>Режим погони
+        <select data-chase-field="mode">
+          {{#each modes}}
+            <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+          {{/each}}
+        </select>
+      </label>
+
+      <div class="gmc-chase-track">
+        {{#each cells}}
+          <button type="button" class="gmc-chase-cell {{#if this.active}}active{{/if}}" data-action="setGap" data-gap="{{this.idx}}">
+            <span>{{this.label}}</span>
+          </button>
+        {{/each}}
+      </div>
+
+      <div class="gmc-row-inline">
+        <button type="button" class="gmc-btn" data-action="rollObstacle">
+          <i class="fa-solid fa-dice" aria-hidden="true"></i> Случайное препятствие
+        </button>
+        <button type="button" class="gmc-btn primary" data-action="promptChaseCheck">
+          <i class="fa-solid fa-dice-d10" aria-hidden="true"></i> Запросить бросок погони
+        </button>
+      </div>
+      {{#if st.lastObstacle}}
+        <div class="gmc-muted" style="font-size: 0.75rem;"><strong>Последнее:</strong> {{st.lastObstacle}}</div>
+      {{/if}}
+    </section>
+
+    <section class="gmc-hub-section">
+      <div class="gmc-hub-section-head">
+        <h4><i class="fa-solid fa-siren-on" aria-hidden="true"></i> Шкала розыска NCPD / MaxTac</h4>
+        <span class="gmc-badge">{{currentTier.label}}</span>
+      </div>
+      <div class="gmc-alert-track">
+        {{#each tiers}}
+          <button
+            type="button"
+            class="gmc-alert-step {{#if this.lit}}lit{{/if}} {{#if this.max}}max{{/if}}"
+            data-action="setAlert"
+            data-level="{{this.level}}"
+            data-tooltip="{{this.desc}}"
+          >
+            {{this.label}}
+          </button>
+        {{/each}}
+      </div>
+      <p class="gmc-muted" style="margin: 0; font-size: 0.78rem;">{{currentTier.desc}}</p>
+    </section>
+  </div>
+</div>

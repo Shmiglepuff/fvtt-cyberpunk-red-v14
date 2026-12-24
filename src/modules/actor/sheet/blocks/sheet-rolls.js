@@ -18,6 +18,7 @@ export async function handleSheetRoll(sheet, event) {
   let rollType = SystemUtils.GetEventDatum(event, "data-roll-type");
   let cprRoll;
   let item = null;
+  let attackProgram;
 
   switch (rollType) {
     case CPRRolls.rollTypes.DEATHSAVE:
@@ -120,6 +121,8 @@ export async function handleSheetRoll(sheet, event) {
         );
         return;
       }
+      if (executionType === "atk")
+        attackProgram = sheet.actor.getOwnedItem(programId);
       cprRoll = cyberdeck.createRoll(rollType, sheet.actor, {
         cyberdeckId,
         programId,
@@ -178,8 +181,14 @@ export async function handleSheetRoll(sheet, event) {
     cprRoll.entityData.item = item.id;
   }
   await CPRChat.RenderRollCard(cprRoll);
+  if (attackProgram)
+    Hooks.callAll("cprNetProgramAttack", sheet.actor, attackProgram);
 
   if (sheet.actor.isOwner && cprRoll instanceof CPRRolls.CPRAimedAttackRoll) {
-    await sheet.actor.setFlag(game.system.id, "aimedLocation", cprRoll.location);
+    await sheet.actor.setFlag(
+      game.system.id,
+      "aimedLocation",
+      cprRoll.location,
+    );
   }
 }

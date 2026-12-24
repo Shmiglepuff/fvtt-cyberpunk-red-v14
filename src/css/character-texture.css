@@ -1,0 +1,876 @@
+/* Texture is shared by CPR sheets, roll prompts and chat cards. The tile
+   is monochrome, seamless and static. No remote assets or animated filters. */
+:is(
+  .application.rb-window,
+  .application.rb-dialog,
+  .application.nx-window,
+  .application.nx-form,
+  .application.cpr-gmc-screen,
+  .application.cpr.item:has(.item-sheet),
+  .application.cpr.cpr-check-dialog,
+  .combat-sidebar,
+  :where(#token-hud),
+  :where(
+    #scene-controls,
+    #hotbar,
+    #sidebar-content,
+    #sidebar-tabs,
+    #players,
+    #chat-controls
+  ),
+  .application.cpr:has([name="hpDelta"]),
+  .application.sheet:is(.token-config, .combatant-config),
+  :where(#combat-tracker-config),
+  .application.cpr:has(.cpr-dv-picker),
+  .application.cpr.cpr-gmc:has([name="targetIdx"], [name="alias"]),
+  .actor-sheet.character,
+  .cpr-character-wizard .cpr-cw-root,
+  .chat-message:has(
+    .message-content :is(.rollcard, .item-card-grid-container, .dice-roll)
+  )
+) {
+  --ct-d10-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M26 3 47 17v16L26 49 5 33V17Z M26 3 15 31l11 6 11-6ZM5 17l10 14-10 2m42-16L37 31l10 2M26 37v12'/%3E%3Cpath d='M25 25h2m-1-1v2' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
+  --ct-d6-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M26 3 46 14v23L26 49 6 37V14Z M6 14l20 12 20-12M26 26v23'/%3E%3C/g%3E%3Cpath stroke='black' stroke-width='4' stroke-linecap='round' d='M26 15h.1 M12 24h.1m8 11h.1M32 36h.1m5-7h.1m4-7h.1'/%3E%3C/svg%3E");
+  --ct-ink: var(--cpr-hud-stat-value);
+  --ct-pit: var(--cpr-hud-surface-void);
+  --ct-face: var(--cpr-hud-surface-1);
+  --ct-edge: color-mix(in srgb, var(--ct-ink) 18%, transparent);
+  --ct-shine: color-mix(in srgb, var(--ct-ink) 7%, transparent);
+  --ct-dim: color-mix(in srgb, var(--ct-pit) 78%, transparent);
+  --ct-aqua: var(--cpr-hud-accent-secondary);
+  --ct-tint: color-mix(in srgb, var(--ct-aqua) 15%, transparent);
+  --ct-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.092'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='none' d='M0 0h164v164H0z' filter='url(%23g)'/%3E%3C/svg%3E");
+  --ct-ridges: repeating-linear-gradient(
+    116deg,
+    var(--ct-shine) 0 0.11rem,
+    transparent 0.11rem 0.32rem
+  );
+  --ct-film: linear-gradient(
+    112deg,
+    transparent 10%,
+    var(--ct-shine) 32%,
+    transparent 55%
+  );
+  --ct-roll: linear-gradient(
+    180deg,
+    var(--ct-shine),
+    transparent 47%,
+    color-mix(in srgb, var(--ct-pit) 28%, transparent)
+  );
+  --ct-rail: var(--ct-grain), var(--ct-film), var(--ct-roll);
+  --ct-bevel:
+    inset 0 0.0625rem var(--ct-edge), inset 0.0625rem 0 var(--ct-shine),
+    inset -0.0625rem -0.125rem var(--ct-dim), 0 0.14rem 0.26rem var(--ct-dim);
+  --ct-well:
+    inset 0 0.0625rem 0.3rem var(--ct-pit), inset 0 0 0 0.0625rem var(--ct-dim),
+    0 0.0625rem var(--ct-edge);
+  --ct-press:
+    inset 0 0.125rem 0.375rem var(--ct-dim), inset 0 0.0625rem var(--ct-pit),
+    0 0.0625rem var(--ct-edge);
+  --ct-lit: linear-gradient(0deg, var(--ct-tint), transparent 87%);
+  --ct-tape: repeating-linear-gradient(
+    115deg,
+    transparent 0 0.14rem,
+    color-mix(in srgb, var(--cpr-hud-accent-primary-ink) 24%, transparent)
+      0.14rem 0.26rem
+  );
+  --ct-yellow-key:
+    var(--ct-tape) right -0.1rem center / 0.66rem 100% no-repeat,
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ct-ink) 29%, transparent),
+      transparent 55%,
+      color-mix(in srgb, var(--ct-pit) 11%, transparent)
+    ),
+    var(--cpr-hud-accent-primary);
+  --ct-key-edge:
+    inset 0 0.0938rem color-mix(in srgb, var(--ct-ink) 60%, transparent),
+    inset 0 -0.16rem color-mix(in srgb, var(--ct-pit) 34%, transparent);
+}
+
+/* No extra layout boxes. Keep tabs, paper doll hit targets and gauges on the
+   existing container grid even at the minimum window width. */
+.actor-sheet.character[data-profile]:is(
+    [data-profile="style"],
+    [data-play-tab]
+  ):has(.cpr-profile .cp-stage) {
+  --ct-halo: color-mix(in srgb, var(--cp-red) 12%, transparent);
+  --ct-fade: color-mix(in srgb, var(--cp-base) 58%, transparent);
+
+  background:
+    var(--ct-grain),
+    radial-gradient(ellipse at 13% 13%, var(--ct-halo), transparent 51%),
+    linear-gradient(
+      123deg,
+      transparent 57%,
+      color-mix(in srgb, var(--cp-ice) 2%, transparent)
+    ),
+    var(--cp-base);
+
+  &.cp-scanning {
+    --ct-halo: color-mix(in srgb, var(--cp-ice) 8%, transparent);
+  }
+
+  .cp-nav,
+  .cp-dock {
+    background: var(--ct-rail), var(--cp-plate);
+    box-shadow:
+      inset 0 0.0625rem var(--ct-edge),
+      inset 0 -0.125rem var(--ct-pit),
+      0 0.3rem 0.66rem var(--ct-dim);
+    border-color: var(--ct-pit);
+    position: relative;
+    z-index: 2;
+  }
+
+  .cp-nav {
+    background:
+      linear-gradient(100deg, var(--ct-halo), transparent 65%), var(--ct-rail),
+      var(--cp-base);
+
+    [data-view] {
+      text-shadow: 0 0.09rem 0.13rem var(--ct-pit);
+    }
+
+    [data-view][aria-pressed="true"] {
+      background: var(--ct-lit), var(--ct-grain), var(--cp-base);
+      box-shadow:
+        inset 0 -0.16rem var(--cp-ice),
+        inset 0 -0.32rem 1rem var(--ct-tint),
+        inset 0.0625rem 0 var(--ct-tint),
+        inset -0.0625rem 0 var(--ct-tint);
+      color: var(--cp-ice);
+    }
+
+    [data-view]:hover {
+      background-image: var(--ct-lit);
+    }
+
+    strong {
+      text-shadow: 0 0.125rem 0 var(--ct-pit);
+    }
+  }
+
+  .cp-dock {
+    box-shadow:
+      inset 0 0.0625rem var(--ct-edge),
+      inset 0 -0.125rem var(--ct-pit),
+      0 -0.26rem 0.65rem var(--ct-dim);
+  }
+
+  .cp-name strong {
+    text-shadow:
+      0 0.11rem var(--ct-pit),
+      0 0.2rem 0.54rem var(--ct-dim);
+  }
+
+  .cp-name small {
+    text-shadow: 0 0 0.64rem var(--ct-tint);
+  }
+
+  .cp-gauge .cp-track {
+    box-shadow: var(--ct-well);
+  }
+
+  .cp-id .cp-vitals .cp-meter {
+    box-shadow: var(--ct-well);
+
+    > div {
+      background-image: linear-gradient(
+        180deg,
+        var(--ct-edge),
+        transparent 42%,
+        color-mix(in srgb, var(--ct-pit) 18%, transparent)
+      );
+    }
+  }
+
+  /* The scanner is a recessed well with a graduated reticle. The reflected
+     ellipse sits beneath the transparent figure and never over the face. */
+  .cp-stage {
+    --ct-ray: color-mix(in srgb, var(--beam) 45%, transparent);
+    --ct-grid: color-mix(in srgb, var(--beam) 22%, transparent);
+    --ct-light: color-mix(in srgb, var(--beam) 13%, transparent);
+    --ct-base: color-mix(in srgb, var(--cp-base) 74%, var(--ct-pit));
+    --ct-ticks: repeating-linear-gradient(
+      0deg,
+      var(--ct-grid) 0 0.0625rem,
+      transparent 0.0625rem 0.64rem
+    );
+
+    background:
+      radial-gradient(ellipse 52% 56% at 50% 46%, var(--ct-light), transparent),
+      linear-gradient(154deg, var(--ct-light), transparent 34%),
+      var(--ct-grain), var(--ct-base);
+    box-shadow:
+      inset 0 0.16rem 0.75rem var(--ct-pit),
+      inset 0 0 0 0.0625rem var(--ct-pit),
+      0 0.0625rem var(--ct-edge);
+
+    &::before {
+      inset: 0.32rem;
+      background:
+        var(--ct-ticks) left center / 0.28rem 82% no-repeat,
+        var(--ct-ticks) right center / 0.28rem 82% no-repeat,
+        radial-gradient(circle, var(--ct-grid) 0.041rem, transparent 0.056rem)
+          center / 0.65rem 0.65rem,
+        linear-gradient(
+          90deg,
+          transparent calc(50% - 0.0313rem),
+          var(--ct-grid) 50%,
+          transparent calc(50% + 0.0313rem)
+        ),
+        linear-gradient(
+          0deg,
+          transparent calc(50% - 0.0313rem),
+          var(--ct-grid) 50%,
+          transparent calc(50% + 0.0313rem)
+        );
+      mask: none;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+  }
+
+  &[data-profile="play"] .cp-stage::after {
+    content: "";
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset: 0.45rem;
+    height: auto;
+    width: auto;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    z-index: 0;
+
+    --ct-corner: linear-gradient(var(--ct-ray), var(--ct-ray));
+
+    background:
+      var(--ct-corner) left top/1rem 0.1rem,
+      var(--ct-corner) left top/.1rem 1rem,
+      var(--ct-corner) right top/1rem 0.1rem,
+      var(--ct-corner) right top/.1rem 1rem,
+      var(--ct-corner) left bottom/1rem 0.1rem,
+      var(--ct-corner) left bottom/.1rem 1rem,
+      var(--ct-corner) right bottom/1rem 0.1rem,
+      var(--ct-corner) right bottom/.1rem 1rem;
+    background-repeat: no-repeat;
+  }
+
+  &[data-profile="play"] .cp-stage .cp-target {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 0.19rem,
+        color-mix(in srgb, var(--beam) 8%, transparent) 0.19rem 0.25rem
+      ),
+      radial-gradient(
+        circle,
+        var(--ct-light),
+        transparent 65%,
+        var(--ct-light) 68%,
+        var(--ct-grid) 69%,
+        transparent 69.5%
+      );
+    box-shadow:
+      0 0 1.8rem var(--ct-light),
+      inset 0 0 1.05rem var(--ct-light),
+      0 0 0 0.3rem var(--ct-dim),
+      0 0 0 0.36rem var(--ct-grid);
+
+    &::before {
+      opacity: 0.85;
+    }
+  }
+
+  .cp-stage .cp-figure::before {
+    content: "";
+    position: absolute;
+    inset: 91% 11% -1%;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse closest-side,
+      var(--ct-ray),
+      var(--ct-grid) 50%,
+      transparent 82%,
+      var(--ct-ray) 84%,
+      transparent 92%
+    );
+  }
+
+  .cp-stage .cp-figure .cp-wear {
+    filter: drop-shadow(0 0.31rem 0.26rem var(--ct-pit))
+      drop-shadow(0 0 0.5rem var(--ct-grid));
+  }
+
+  &.cp-scanning .cp-stage {
+    mix-blend-mode: normal;
+
+    .cp-figure::before {
+      display: none;
+    }
+
+    .cp-figure {
+      mix-blend-mode: screen;
+    }
+  }
+
+  &[data-play-tab="skills"]:not(.cp-scanning) .cpr-profile .ca-nodes button {
+    > span:first-child {
+      filter: drop-shadow(0 0.125rem 0.18rem var(--ct-pit));
+      background: linear-gradient(
+        150deg,
+        var(--ca-trim),
+        var(--ct-grid) 63%,
+        var(--ct-ray)
+      );
+
+      &::before {
+        background:
+          var(--ct-grain),
+          linear-gradient(154deg, var(--ct-grid), transparent 63%),
+          var(--cp-plate);
+      }
+    }
+
+    > span:last-child {
+      position: relative;
+      text-shadow:
+        0 0 0.24rem var(--ct-pit),
+        0 0.0625rem 0.12rem var(--ct-pit);
+
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -0.26rem 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          var(--ct-pit),
+          var(--ct-dim) 50%,
+          transparent 77%
+        );
+      }
+    }
+
+    &:hover,
+    &[aria-pressed="true"] {
+      > span:first-child {
+        background: var(--cp-ice);
+        filter: drop-shadow(0 0 0.4rem var(--ct-tint));
+      }
+
+      > span:first-child::before {
+        background: var(--ct-lit), var(--cp-plate);
+      }
+
+      svg {
+        filter: drop-shadow(0 0 0.25rem var(--ct-tint));
+      }
+    }
+  }
+}
+
+/* Keep glass treatment off the numeric labels; use a continuous top lip
+   across related cells, and a single luminous edge on the current choice. */
+.actor-sheet.character[data-profile]:has(.cpr-profile .cp-stage):is(
+    [data-profile="style"],
+    [data-play-tab]
+  )
+  .cpr-profile {
+  .cp-attrs {
+    background: var(--ct-pit);
+    box-shadow: var(--ct-well);
+
+    button {
+      background: var(--ct-roll), var(--ct-grain), var(--cp-plate);
+      box-shadow:
+        inset 0 0.0625rem var(--ct-edge),
+        inset -0.0625rem -0.1rem var(--ct-pit),
+        inset 0.0625rem 0 var(--ct-shine);
+
+      b {
+        text-shadow: 0 0.09rem 0.13rem var(--ct-pit);
+      }
+
+      &:hover,
+      &.ca-lit {
+        background: var(--ct-lit), var(--ct-grain), var(--cp-plate);
+        box-shadow:
+          inset 0 -0.16rem var(--cp-ice),
+          inset 0 0.0625rem var(--ct-edge),
+          inset 0 -0.55rem 1rem var(--ct-tint);
+      }
+    }
+  }
+
+  .ca-title {
+    background:
+      linear-gradient(100deg, var(--ct-tint), transparent 65%), var(--ct-rail),
+      var(--cp-plate);
+    box-shadow:
+      inset 0.16rem 0 var(--cp-ice),
+      inset 0 0.0625rem var(--ct-edge),
+      inset 0 -0.1rem var(--ct-pit);
+    text-shadow: 0 0.08rem 0.14rem var(--ct-pit);
+
+    &::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      inset: 0 0 0 47%;
+      background: radial-gradient(var(--ct-edge) 0.04rem, transparent 0.0625rem)
+        0 0/0.31rem 0.31rem;
+      mask: linear-gradient(95deg, transparent 5%, var(--ct-ink));
+    }
+
+    .ca-ghost {
+      opacity: 0.14;
+    }
+  }
+
+  .ca-search {
+    background: var(--cp-base);
+    box-shadow: var(--ct-well);
+
+    &:focus-within {
+      box-shadow:
+        var(--ct-well),
+        inset 0 -0.15rem var(--cp-ice);
+    }
+  }
+
+  .ca-scroll {
+    background:
+      var(--ct-grain),
+      linear-gradient(90deg, transparent 50%, var(--ct-shine) 185%),
+      var(--cp-base);
+    box-shadow: var(--ct-well);
+  }
+
+  .ca-row {
+    background:
+      linear-gradient(90deg, transparent 60%, var(--ct-shine) 136%),
+      var(--cp-plate);
+    border-color: var(--ct-pit);
+    box-shadow: inset 0 0.0625rem var(--ct-shine);
+
+    &:nth-child(odd) {
+      background-color: var(--ca-shade);
+    }
+
+    &:hover {
+      background-color: var(--cpr-hud-surface-hover);
+    }
+
+    &:has(.ca-name[aria-pressed="true"]) {
+      background:
+        linear-gradient(90deg, var(--ct-tint), transparent 69%),
+        var(--ct-grain), var(--cp-plate);
+      box-shadow:
+        inset 0.18rem 0 var(--cp-ice),
+        inset 0 0.0625rem var(--ct-tint),
+        inset 0 -0.0625rem var(--ct-tint);
+    }
+
+    .ca-roll b {
+      text-shadow: 0 0.075rem 0.1rem var(--ct-pit);
+    }
+  }
+
+  .ca-detail:not([hidden]) {
+    background:
+      linear-gradient(100deg, var(--ct-shine), transparent 84%),
+      var(--ct-grain), var(--cp-plate);
+    border-top-color: var(--ct-edge);
+    padding-inline: clamp(0.4rem, 1cqw, 0.82rem);
+    box-shadow:
+      inset 0 0.0625rem var(--ct-shine),
+      inset 0 -0.15rem var(--ct-pit);
+  }
+
+  .cpr-play-gun,
+  .cpr-play-defense > div,
+  .cpr-play-effect,
+  .cpr-play-info {
+    background:
+      var(--ct-grain),
+      linear-gradient(136deg, var(--ct-shine), transparent 64%), var(--cp-plate);
+    box-shadow: var(--ct-bevel);
+  }
+
+  .cpr-play-gun img,
+  .cpr-play-effect img {
+    background: var(--ct-grain), var(--cp-base);
+    box-shadow: var(--ct-well);
+  }
+
+  .cpr-play-gun[aria-pressed="true"] {
+    background:
+      linear-gradient(90deg, var(--ct-tint), transparent 83%), var(--ct-rail),
+      var(--cp-plate);
+    box-shadow:
+      inset 0.15rem 0 var(--cp-ice),
+      var(--ct-bevel);
+  }
+
+  .cpr-play-gun:hover {
+    background-color: var(--cpr-hud-surface-hover);
+  }
+
+  .cpr-play-selected {
+    background:
+      var(--ct-grain),
+      radial-gradient(ellipse at top left, var(--ct-tint), transparent 66%),
+      var(--cp-base);
+    box-shadow: var(--ct-well);
+
+    &.is-empty {
+      background:
+        var(--ct-grain),
+        linear-gradient(105deg, var(--ct-halo), transparent 80%), var(--cp-base);
+    }
+  }
+
+  .cpr-play-mag {
+    box-shadow: var(--ct-well);
+    background-image: var(--ct-ridges);
+
+    > div {
+      background-image: var(--ct-roll);
+    }
+  }
+
+  .cpr-play-effects .cpr-play-effect[data-state="inactive"] {
+    background:
+      var(--ct-grain), linear-gradient(112deg, var(--ct-fade), transparent),
+      var(--cp-plate);
+    box-shadow:
+      inset 0 0.0625rem var(--ct-shine),
+      inset 0 -0.09rem var(--ct-pit);
+  }
+
+  .cpr-play-mods .text-pill {
+    box-shadow: var(--ct-press);
+  }
+
+  .cp-slot,
+  .cp-rack-slot,
+  .cp-card,
+  .cp-tray button,
+  .cpr-play-motion span,
+  .cp-stage .cpr-play-location {
+    box-shadow: var(--ct-bevel);
+  }
+
+  .cp-bank {
+    padding-inline: 0.6rem;
+  }
+
+  .cp-bank .cp-zone-row,
+  .cp-gauge {
+    background-image: var(--ct-grain);
+  }
+
+  .cp-gauge {
+    box-shadow: var(--ct-well);
+  }
+
+  .cp-caption::after {
+    height: 0.3rem;
+    background: var(--ct-ridges);
+  }
+
+  .cp-dock .cp-equipped img {
+    background: var(--ct-grain), var(--cp-base);
+    box-shadow: var(--ct-well);
+  }
+
+  :is(
+      .cp-dock,
+      .cp-heal,
+      .ca-tools,
+      .cpr-play-filter,
+      .cpr-play-commands,
+      .cp-links
+    )
+    button:not(.cp-equipped) {
+    background-image: var(--ct-roll), var(--ct-grain);
+    box-shadow: var(--ct-bevel);
+
+    &:hover:not(:disabled) {
+      background-image: var(--ct-lit), var(--ct-roll);
+      box-shadow:
+        inset 0 -0.125rem var(--cp-ice),
+        var(--ct-bevel);
+    }
+
+    &[aria-pressed="true"] {
+      background-image: var(--ct-lit), var(--ct-grain);
+      box-shadow:
+        inset 0 -0.14rem var(--cp-ice),
+        var(--ct-well);
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: var(--ct-press);
+    }
+  }
+
+  .cp-weapon button.cpr-play-primary {
+    box-shadow:
+      inset 0 0 0 0.0625rem var(--cp-ice),
+      var(--ct-bevel);
+  }
+
+  .cp-weapon button.cpr-play-primary:hover {
+    color: var(--cp-base);
+    background-color: var(--cp-ice);
+  }
+
+  :is(.cp-dock, .ca-detail, .cpr-play-commands, .cpr-play-controls)
+    button:is([data-init], .ca-throw, .cpr-play-primary, .cpr-play-toggle):not(
+      .cp-weapon button
+    ) {
+    background: var(--ct-yellow-key);
+    color: var(--cpr-hud-accent-primary-ink);
+    box-shadow: var(--ct-key-edge);
+
+    &:hover:not(:disabled) {
+      background-color: var(--cp-ice);
+      box-shadow: var(--ct-key-edge);
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: var(--ct-press);
+    }
+  }
+
+  button:focus-visible {
+    outline: 0.125rem solid var(--cp-ice);
+    outline-offset: -0.125rem;
+  }
+}
+
+/* Warning bands, worn armor, critical HP and disabled tabs retain the
+   system's own color indicators. Texture is applied to their surrounds. */
+.actor-sheet.character:not([data-profile]) {
+  .cpr-hud-breach-bar {
+    box-shadow:
+      inset 0 0.0625rem var(--ct-edge),
+      inset 0 -0.0625rem var(--ct-dim);
+  }
+
+  .cpr-hud-topbar,
+  .cpr-hud-toolbar {
+    background-image: var(--ct-rail);
+    box-shadow: var(--ct-bevel);
+  }
+
+  .cpr-hud-topbar .cpr-hud-chip,
+  .cpr-hud-filter-pill,
+  .cpr-hud-action-btn {
+    box-shadow: var(--ct-bevel);
+  }
+
+  .cpr-hud-stat-meter {
+    box-shadow: var(--ct-well);
+  }
+
+  .left-pane .actor-stats .actor-stats-stat,
+  .left-pane .actor-details-role,
+  .left-pane .actor-details-handle,
+  .cpr-tabs .tab-label {
+    background-image: var(--ct-grain), var(--ct-roll);
+    box-shadow:
+      inset 0 0.0625rem var(--ct-edge),
+      inset 0 -0.125rem var(--ct-dim);
+  }
+
+  .right-pane .skills-container .cpr-skill-group {
+    background-image: var(--ct-grain);
+
+    .items-header {
+      background-image:
+        linear-gradient(95deg, var(--ct-tint), transparent 80%), var(--ct-rail);
+      box-shadow: var(--ct-bevel);
+    }
+  }
+
+  .bottom-pane :is(.weapon-grid, .armor-grid) {
+    background-image:
+      var(--ct-grain), linear-gradient(119deg, var(--ct-shine), transparent 60%);
+    box-shadow: var(--ct-bevel);
+  }
+}
+
+.chat-message .rollcard.cpr-play-result {
+  background:
+    linear-gradient(106deg, var(--ct-tint), transparent 53%), var(--ct-rail),
+    var(--ct-face);
+  box-shadow: var(--ct-bevel);
+
+  .cpr-play-equation {
+    box-shadow: inset 0 0.0625rem var(--ct-pit);
+  }
+
+  .d10-number-div {
+    text-shadow:
+      0 0.12rem 0.16rem var(--ct-pit),
+      0 0 1rem var(--ct-tint);
+  }
+}
+
+/* Card art sits below a short reflection on the protective cover. Leave
+   skin tones and all portrait crops exactly as the role atlas supplies them. */
+.cpr-character-wizard .cpr-cw-root {
+  .cpr-cw-body {
+    background:
+      var(--ct-grain),
+      radial-gradient(
+        ellipse at 71% 28%,
+        color-mix(in srgb, var(--cw-cyan) 7%, transparent),
+        transparent 64%
+      ),
+      var(--ct-pit);
+  }
+
+  .cpr-cw-scroll .cpr-cw-panel {
+    background: transparent;
+  }
+
+  .cpr-cw-aside {
+    background:
+      var(--ct-grain),
+      linear-gradient(134deg, var(--ct-shine), transparent 42%), var(--cw-pane);
+    box-shadow:
+      0.24rem 0 0.58rem var(--ct-dim),
+      inset -0.0625rem 0 var(--ct-shine);
+  }
+
+  .cpr-cw-tabs,
+  .cpr-cw-footer {
+    background: var(--ct-rail), var(--cw-pane);
+    box-shadow:
+      inset 0 0.0625rem var(--ct-edge),
+      inset 0 -0.16rem var(--ct-pit),
+      0 0.25rem 0.55rem var(--ct-dim);
+  }
+
+  .cpr-cw-tabs button[aria-current] {
+    background:
+      linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--cw-yellow) 15%, transparent),
+        transparent
+      ),
+      var(--ct-grain), var(--ct-pit);
+    box-shadow:
+      inset 0.0625rem 0 var(--ct-shine),
+      inset -0.0625rem 0 var(--ct-shine);
+  }
+
+  .cpr-cw-panel :is(input.cpr-cw-input, select, textarea):not(:focus) {
+    box-shadow: var(--ct-well);
+  }
+
+  .cpr-cw-card,
+  .cpr-cw-ability,
+  .cpr-cw-method {
+    background-image:
+      var(--ct-grain), linear-gradient(122deg, var(--ct-shine), transparent 70%);
+    box-shadow: var(--ct-bevel);
+  }
+
+  .cpr-cw-section-head::after {
+    content: "";
+    height: 0.4rem;
+    flex: 1;
+    background: var(--ct-ridges);
+    mask: linear-gradient(
+      90deg,
+      transparent,
+      var(--ct-ink) 18% 82%,
+      transparent
+    );
+    order: 1;
+    pointer-events: none;
+  }
+
+  .cpr-cw-section-head > :is(span, label) {
+    order: 2;
+  }
+
+  .cpr-cw-role {
+    box-shadow:
+      0 0.2rem 0.43rem var(--ct-dim),
+      0 0 0 0.0625rem var(--ct-pit);
+
+    &::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(
+        128deg,
+        var(--ct-edge),
+        var(--ct-shine) 23%,
+        transparent 23.6%
+      );
+      box-shadow:
+        inset 0.06rem 0.1rem var(--ct-edge),
+        inset 0 -0.14rem var(--ct-dim);
+    }
+
+    &::after {
+      z-index: 2;
+    }
+
+    &:has(:checked) {
+      box-shadow:
+        0 0 0 0.08rem var(--ct-pit),
+        0 0 0.8rem color-mix(in srgb, var(--cw-yellow) 23%, transparent);
+
+      &::after {
+        box-shadow: inset 0 -0.36rem 1rem
+          color-mix(in srgb, var(--cw-yellow) 12%, transparent);
+      }
+    }
+
+    .cpr-cw-role-title {
+      background: linear-gradient(
+        transparent,
+        var(--ct-dim) 62%,
+        var(--ct-pit)
+      );
+      text-shadow: 0 0.06rem 0.14rem var(--ct-pit);
+    }
+
+    .fa-check {
+      box-shadow: var(--ct-key-edge);
+    }
+  }
+
+  .cpr-cw-footer button.cpr-cw-btn:not(.cpr-cw-quiet) {
+    background-image: var(--ct-rail);
+    box-shadow: var(--ct-bevel);
+
+    &.is-primary {
+      background: var(--ct-yellow-key);
+      box-shadow: var(--ct-key-edge);
+    }
+
+    &.is-primary:hover:not(:disabled) {
+      background-color: var(--cw-cyan);
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: var(--ct-press);
+    }
+  }
+}

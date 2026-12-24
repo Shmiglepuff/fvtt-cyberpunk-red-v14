@@ -4,7 +4,17 @@
  * deep midnight indigo void, electric yellow chamfered plates,
  * luminous turquoise-cyan wireframes, and tactical crimson tags.
  */
-html[data-cpr-theme="nightcity"] {
+html[data-cpr-theme="silverhand"],
+html[data-cpr-theme="blackwall"],
+html[data-cpr-theme="afterlife"],
+html[data-cpr-theme="aldecaldos"],
+html[data-cpr-theme="valentinos"],
+html[data-cpr-theme="trauma"],
+html[data-cpr-theme="nightcity"],
+html[data-cpr-theme="arasaka"],
+html[data-cpr-theme="militech"],
+html[data-cpr-theme="kiroshi"],
+html[data-cpr-theme="street"] {
   --cpr-color-scheme: dark;
 
   /* Night City 2077 Core Palette */
@@ -169,4 +179,213 @@ html[data-cpr-theme="nightcity"] {
   --cpr-hud-meter-tip: #fff;
   --cpr-scrollbar-thumb: #00b8c9;
   --cpr-scrollbar-track: #070f1c;
+}
+
+/* Additional palettes inherit Night City geometry and semantic state colors. */
+html[data-cpr-theme="arasaka"],
+.cpr-theme-card[data-preview="arasaka"] {
+  --cpr-nc-void: #10080c;
+  --cpr-nc-chassis: #170a10;
+  --cpr-nc-panel: #210f17;
+  --cpr-nc-elevated: #32151e;
+  --cpr-nc-yellow: #ff5266;
+  --cpr-nc-cyan: #ffe6e6;
+  --cpr-nc-cyan-dim: #bd455b;
+}
+
+html[data-cpr-theme="militech"],
+.cpr-theme-card[data-preview="militech"] {
+  --cpr-nc-void: #0c100d;
+  --cpr-nc-chassis: #141912;
+  --cpr-nc-panel: #1c2419;
+  --cpr-nc-elevated: #283422;
+  --cpr-nc-yellow: #ffce6b;
+  --cpr-nc-cyan: #b7e5a1;
+  --cpr-nc-cyan-dim: #77ad69;
+}
+
+html[data-cpr-theme="kiroshi"],
+.cpr-theme-card[data-preview="kiroshi"] {
+  --cpr-nc-void: #050f1b;
+  --cpr-nc-chassis: #081a2b;
+  --cpr-nc-panel: #0b2138;
+  --cpr-nc-elevated: #123251;
+  --cpr-nc-yellow: #83efff;
+  --cpr-nc-cyan: #acc9ff;
+  --cpr-nc-cyan-dim: #479def;
+}
+
+html[data-cpr-theme="street"],
+.cpr-theme-card[data-preview="street"] {
+  --cpr-nc-void: #160b20;
+  --cpr-nc-chassis: #20102c;
+  --cpr-nc-panel: #2a1338;
+  --cpr-nc-elevated: #371843;
+  --cpr-nc-yellow: #ff81d6;
+  --cpr-nc-cyan: #a3ff6a;
+  --cpr-nc-cyan-dim: #69c945;
+}
+
+html[data-cpr-theme="silverhand"],
+.cpr-theme-card[data-preview="silverhand"] {
+  --cpr-nc-void: #09090b;
+  --cpr-nc-chassis: #111114;
+  --cpr-nc-panel: #1a1b20;
+  --cpr-nc-elevated: #292a31;
+  --cpr-nc-yellow: #ff3c4e;
+  --cpr-nc-cyan: #d8dce2;
+  --cpr-nc-cyan-dim: #89909d;
+  --cpr-theme-trim: repeating-linear-gradient(
+    116deg,
+    var(--cpr-nc-yellow) 0 0.4375rem,
+    transparent 0.4375rem 0.5625rem,
+    var(--cpr-nc-yellow) 0.5625rem 1.4375rem,
+    var(--cpr-nc-cyan) 1.4375rem 1.625rem,
+    transparent 1.625rem 1.75rem
+  );
+}
+
+html[data-cpr-theme="blackwall"],
+.cpr-theme-card[data-preview="blackwall"] {
+  --cpr-nc-void: #09040c;
+  --cpr-nc-chassis: #110815;
+  --cpr-nc-panel: #1c0c1e;
+  --cpr-nc-elevated: #30142d;
+  --cpr-nc-yellow: #ff4570;
+  --cpr-nc-cyan: #7ce4ff;
+  --cpr-nc-cyan-dim: #8f609e;
+  --cpr-theme-trim: repeating-linear-gradient(
+    90deg,
+    var(--cpr-nc-cyan) 0 0.25rem,
+    transparent 0.25rem 0.4375rem,
+    var(--cpr-nc-yellow) 0.4375rem 0.625rem,
+    transparent 0.625rem 0.75rem,
+    var(--cpr-nc-yellow) 0.75rem 1.5625rem,
+    transparent 1.5625rem 1.9375rem
+  );
+}
+
+html[data-cpr-theme="afterlife"],
+.cpr-theme-card[data-preview="afterlife"] {
+  --cpr-nc-void: #030f0e;
+  --cpr-nc-chassis: #061a18;
+  --cpr-nc-panel: #0b2421;
+  --cpr-nc-elevated: #153a32;
+  --cpr-nc-yellow: #45ffb3;
+  --cpr-nc-cyan: #ffd897;
+  --cpr-nc-cyan-dim: #419f8c;
+  --cpr-theme-trim: linear-gradient(
+    0deg,
+    var(--cpr-nc-yellow),
+    var(--cpr-nc-cyan) 50%,
+    var(--cpr-nc-yellow)
+  );
+}
+
+html[data-cpr-theme="aldecaldos"],
+.cpr-theme-card[data-preview="aldecaldos"] {
+  --cpr-nc-void: #140f0b;
+  --cpr-nc-chassis: #1c1613;
+  --cpr-nc-panel: #2b211b;
+  --cpr-nc-elevated: #3f3026;
+  --cpr-nc-yellow: #ffad51;
+  --cpr-nc-cyan: #92e2e4;
+  --cpr-nc-cyan-dim: #928172;
+  --cpr-theme-trim: linear-gradient(
+    0deg,
+    var(--cpr-nc-yellow) 35%,
+    transparent 35% 65%,
+    var(--cpr-nc-yellow) 65%
+  );
+}
+
+html[data-cpr-theme="valentinos"],
+.cpr-theme-card[data-preview="valentinos"] {
+  --cpr-nc-void: #12090d;
+  --cpr-nc-chassis: #1f0e15;
+  --cpr-nc-panel: #301421;
+  --cpr-nc-elevated: #462231;
+  --cpr-nc-yellow: #f4c96e;
+  --cpr-nc-cyan: #ffb8c8;
+  --cpr-nc-cyan-dim: #b77870;
+  --cpr-theme-trim: repeating-linear-gradient(
+    55deg,
+    var(--cpr-nc-yellow) 0 0.25rem,
+    var(--cpr-nc-cyan-dim) 0.25rem 0.5rem,
+    var(--cpr-nc-cyan) 0.5rem 0.75rem
+  );
+}
+
+html[data-cpr-theme="trauma"],
+.cpr-theme-card[data-preview="trauma"] {
+  --cpr-nc-void: #061117;
+  --cpr-nc-chassis: #0a1a22;
+  --cpr-nc-panel: #112831;
+  --cpr-nc-elevated: #1b3942;
+  --cpr-nc-yellow: #73f2e5;
+  --cpr-nc-cyan: #f6fbff;
+  --cpr-nc-cyan-dim: #508d9d;
+  --cpr-theme-trim: repeating-linear-gradient(
+    90deg,
+    var(--cpr-nc-yellow) 0 0.6875rem,
+    transparent 0.6875rem 0.8125rem,
+    var(--cpr-nc-cyan) 0.8125rem 0.9375rem,
+    transparent 0.9375rem 1.0625rem
+  );
+}
+
+html:is(
+  [data-cpr-theme="silverhand"],
+  [data-cpr-theme="blackwall"],
+  [data-cpr-theme="afterlife"],
+  [data-cpr-theme="aldecaldos"],
+  [data-cpr-theme="valentinos"],
+  [data-cpr-theme="trauma"],
+  [data-cpr-theme="arasaka"],
+  [data-cpr-theme="militech"],
+  [data-cpr-theme="kiroshi"],
+  [data-cpr-theme="street"]
+) {
+  --cpr-nc-teal: var(--cpr-nc-cyan);
+  --cpr-nc-input: var(--cpr-nc-panel);
+  --cpr-nc-hover: var(--cpr-nc-elevated);
+  --cpr-background-row-odd: var(--cpr-nc-panel);
+  --cpr-hud-surface-row-alt: var(--cpr-nc-elevated);
+  --cpr-hud-surface-elevated: var(--cpr-nc-elevated);
+  --cpr-hud-tab-inactive-bg: var(--cpr-nc-void);
+  --cpr-hud-tab-hover-bg: var(--cpr-nc-elevated);
+  --cpr-hud-topbar-btn-bg: var(--cpr-nc-panel);
+  --cpr-hud-border-subtle: color-mix(
+    in srgb,
+    var(--cpr-nc-cyan) 24%,
+    transparent
+  );
+  --cpr-hud-border-strong: color-mix(
+    in srgb,
+    var(--cpr-nc-cyan) 56%,
+    transparent
+  );
+  --cpr-hud-accent-secondary-soft: color-mix(
+    in srgb,
+    var(--cpr-nc-cyan) 14%,
+    transparent
+  );
+  --cpr-hud-aura-cyan: var(--cpr-hud-accent-secondary-soft);
+  --cpr-hud-aura-red: color-mix(in srgb, var(--cpr-nc-yellow) 13%, transparent);
+  --cpr-hud-glow-yellow: color-mix(
+    in srgb,
+    var(--cpr-nc-yellow) 38%,
+    transparent
+  );
+  --cpr-hud-glow-cyan: color-mix(in srgb, var(--cpr-nc-cyan) 34%, transparent);
+  --cpr-hud-skill-base-bg: var(--cpr-hud-accent-secondary-soft);
+  --cpr-ripper-void: var(--cpr-nc-void);
+  --cpr-ripper-surface: var(--cpr-nc-panel);
+  --cpr-ripper-surface-tile: var(--cpr-nc-elevated);
+  --cpr-ripper-yellow: var(--cpr-nc-yellow);
+  --cpr-ripper-cyan: var(--cpr-nc-cyan);
+  --cpr-ripper-cyan-glow: var(--cpr-hud-glow-cyan);
+  --cpr-ripper-yellow-glow: var(--cpr-hud-glow-yellow);
+  --cpr-ripper-cyan-soft: var(--cpr-hud-accent-secondary-soft);
+  --cpr-ripper-border-cyan: var(--cpr-hud-border-strong);
 }

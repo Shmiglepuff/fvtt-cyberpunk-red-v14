@@ -1,12 +1,29 @@
+import { dvTableLabel } from "../../hud/dv-display.js";
 import HudInterface from "../../hud/interface.js";
 import LOGGER from "../../utils/cpr-logger.js";
 
+// Keep the two tool columns readable as the scene zooms. The centre
+// resource fields still follow the bounds of the underlying token.
+function scaleTokenControls(root, scale) {
+  if (!root || !(scale > 0)) return;
+  const factor = String(Math.min(3, Math.max(0.5, 1 / scale)));
+  if (root.style.getPropertyValue("--cpr-tool-scale") !== factor) {
+    root.style.setProperty("--cpr-tool-scale", factor);
+  }
+}
+
 const AddDvTokenHud = () => {
+  Hooks.on("canvasPan", (board, position) => {
+    const hud = board.tokens?.hud;
+    if (hud?.rendered) scaleTokenControls(hud.element, position?.scale);
+  });
+
   /**
    * Add DV table selector icon to TokenHUD using native DOM (idempotent, Foundry v14 ApplicationV2).
    */
   Hooks.on("renderTokenHUD", async (hud, html, token) => {
     const root = html instanceof HTMLElement ? html : html?.[0];
+    scaleTokenControls(root, canvas.stage?.scale.x);
     const leftCol = root?.querySelector("div.left");
     if (!leftCol || leftCol.querySelector(".dv-table-selector")) return;
 
@@ -17,7 +34,7 @@ const AddDvTokenHud = () => {
       "";
     const dvDisplay = await foundry.applications.handlebars.renderTemplate(
       dvHudTemplate,
-      { cprDvTable },
+      { cprDvTable: dvTableLabel(cprDvTable) },
     );
 
     // Guard against duplicate insertion if TokenHUD re-rendered while awaiting.

@@ -45,6 +45,11 @@ export function clearLedger(actor, prop) {
 export function deltaLedgerProperty(actor, prop, value, reason) {
   if (!isLedgerProperty(actor, prop)) return null;
 
+  return actor.update(ledgerChange(actor, prop, value, reason));
+}
+
+// Compose one document update with the associated HP or Humanity change.
+export function ledgerChange(actor, prop, value, reason) {
   const valProp = `system.${prop}.value`;
   const ledgerProp = `system.${prop}.transactions`;
   const currentValue = foundry.utils.getProperty(actor, valProp) ?? 0;
@@ -70,10 +75,10 @@ export function deltaLedgerProperty(actor, prop, value, reason) {
           reason,
         ];
 
-  return actor.update({
+  return {
     [valProp]: newValue,
     [ledgerProp]: [...existingLedger, entry],
-  });
+  };
 }
 
 export function setLedgerProperty(actor, prop, value, reason) {

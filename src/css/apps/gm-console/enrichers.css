@@ -1,0 +1,68 @@
+/* Inline Enrichers ([[/check]], [[/damage]], [[/crit]], [[/scene]], etc.) */
+
+a.gmc-enrich {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.06rem 0.36rem;
+  margin: 0 0.08rem;
+  border-radius: 0.1875rem;
+  border: 0.0625rem solid var(--gmc-cyan);
+  background: var(--gmc-cyan-soft);
+  color: var(--gmc-silver);
+  font-family: var(--gmc-font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+a.gmc-enrich:hover {
+  border-color: var(--gmc-accent);
+  background: var(--gmc-hover);
+}
+
+a.gmc-enrich.is-danger {
+  border-color: var(--gmc-danger);
+  background: var(--gmc-danger-soft);
+}
+
+a.gmc-enrich.is-gold {
+  border-color: var(--gmc-accent);
+  background: var(--gmc-warn-soft);
+}
+
+a.gmc-enrich .gmc-enrich-prompt {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.18rem;
+  padding-left: 0.22rem;
+  border-left: 0.0625rem solid var(--gmc-line);
+  color: var(--gmc-accent);
+}
+
+/* Hide GM-only enricher pills and megaphone icons from players */
+body:not(.cpr-gmc-gm) a.gmc-enrich[data-gm-only="1"],
+body:not(.cpr-gmc-gm) a.gmc-enrich .gmc-enrich-prompt {
+  display: none;
+}
+
+.gmc-cheatsheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.gmc-cheatsheet-table th,
+.gmc-cheatsheet-table td {
+  padding: 0.32rem 0.45rem;
+  border-bottom: 0.0625rem solid var(--gmc-line);
+  text-align: left;
+}
+
+.gmc-cheatsheet-table code {
+  font-family: var(--gmc-font-mono);
+  font-size: 0.72rem;
+  color: var(--gmc-cyan);
+}

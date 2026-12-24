@@ -412,7 +412,7 @@ export function applyColorToWardrobeState(
 
   if (scope === "slot") {
     const sk = targetSlot || wornSlots[0] || "outerTorso";
-    const chosen = preset ? (preset.slots[sk] || preset.primary) : hex;
+    const chosen = preset ? preset.slots[sk] || preset.primary : hex;
     if (chosen) nextTints[sk] = chosen;
     return { ...state, tints: nextTints };
   }
@@ -685,9 +685,8 @@ export function normalizeCustomWardrobeTemplate(raw, fallbackScope = "world") {
     typeof raw.tintable === "boolean" ? raw.tintable : !customImage;
   const intrinsic = String(raw.intrinsic ?? "").trim();
   const style = String(raw.style ?? "genericChic").trim() || "genericChic";
-  const scope = raw.scope === "actor" || raw.scope === "world"
-    ? raw.scope
-    : fallbackScope;
+  const scope =
+    raw.scope === "actor" || raw.scope === "world" ? raw.scope : fallbackScope;
 
   return {
     id,
@@ -709,7 +708,8 @@ export function normalizeCustomWardrobeTemplate(raw, fallbackScope = "world") {
     scope,
     isCustom: true,
     baseId: id,
-    searchText: `${title} ${intrinsic} ${archetype} custom шаблон`.toLowerCase(),
+    searchText:
+      `${title} ${intrinsic} ${archetype} custom шаблон`.toLowerCase(),
   };
 }
 
@@ -969,6 +969,88 @@ export function filterPresetSlotsForActor(
 }
 
 /**
+ * Snapshot currently worn Wardrobe 2077 outfit (explicit slots + auto-synced slots + tints)
+ * into a named preset slot (0..5), returning a new immutable wardrobe state.
+ *
+ * @param {object} state
+ * @param {Record<string, object>} activeBySlot
+ * @param {number} slotIdx
+ * @param {string} [customName=""]
+ * @param {string} [fallbackPrefix="Образ"]
+ * @returns {{state: object, preset: object, slotIdx: number}|null}
+ */
+export function saveWardrobeOutfitPreset(
+  state,
+  activeBySlot,
+  slotIdx,
+  customName = "",
+  fallbackPrefix = "Образ",
+) {
+  const safeIdx = Math.max(0, Math.min(5, Math.floor(Number(slotIdx) || 0)));
+  const active = activeBySlot ?? {};
+  const snapshotSlots = { ...(state?.slots ?? {}) };
+  for (const sk of WARDROBE_ALL_SLOTS) {
+    if (!snapshotSlots[sk] && active[sk]?.id) {
+      snapshotSlots[sk] = active[sk].id;
+    }
+  }
+  const wornCount = WARDROBE_ALL_SLOTS.filter(
+    (sk) => snapshotSlots[sk] && snapshotSlots[sk] !== "__NONE__",
+  ).length;
+  if (wornCount === 0) return null;
+
+  const existingPresets = Array.isArray(state?.presets) ? state.presets : [];
+  const presets = Array.from(
+    { length: 6 },
+    (_, i) => existingPresets[i] ?? null,
+  );
+  const existingName = String(presets[safeIdx]?.name ?? "").trim();
+  const finalName =
+    String(customName ?? "")
+      .trim()
+      .slice(0, 48) ||
+    existingName ||
+    `${fallbackPrefix} ${safeIdx + 1}`;
+
+  const preset = {
+    name: finalName,
+    slots: snapshotSlots,
+    tints: { ...(state?.tints ?? {}) },
+  };
+  presets[safeIdx] = preset;
+
+  return {
+    state: {
+      ...state,
+      presets,
+    },
+    preset,
+    slotIdx: safeIdx,
+  };
+}
+
+/**
+ * Clear a saved Wardrobe 2077 outfit preset slot (0..5), returning a new state.
+ *
+ * @param {object} state
+ * @param {number} slotIdx
+ * @returns {object}
+ */
+export function deleteWardrobeOutfitPreset(state, slotIdx) {
+  const safeIdx = Math.max(0, Math.min(5, Math.floor(Number(slotIdx) || 0)));
+  const existingPresets = Array.isArray(state?.presets) ? state.presets : [];
+  const presets = Array.from(
+    { length: 6 },
+    (_, i) => existingPresets[i] ?? null,
+  );
+  presets[safeIdx] = null;
+  return {
+    ...state,
+    presets,
+  };
+}
+
+/**
  * Search and filter the 1,600-item catalog + custom templates by slot, text query,
  * archetype, and optional player ownership filter.
  *
@@ -985,19 +1067,20 @@ export function queryWardrobeCatalog({
   unlockedIds = null,
 } = {}) {
   hydrateCatalog();
-  const q = String(query ?? "").trim().toLowerCase();
+  const q = String(query ?? "")
+    .trim()
+    .toLowerCase();
   const useDiverse = !archetype && !q;
   const basePool =
     slot && slot !== "all"
-      ? (useDiverse ? cachedDiverseBySlot[slot] : cachedBySlot[slot]) ?? []
+      ? ((useDiverse ? cachedDiverseBySlot[slot] : cachedBySlot[slot]) ?? [])
       : useDiverse
         ? cachedDiverseAll
         : cachedItems;
   const customPool = Array.isArray(customTemplates)
     ? customTemplates.filter((t) => !slot || slot === "all" || t.slot === slot)
     : [];
-  const pool =
-    customPool.length > 0 ? [...customPool, ...basePool] : basePool;
+  const pool = customPool.length > 0 ? [...customPool, ...basePool] : basePool;
   const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
   const results = [];
 
@@ -1005,7 +1088,10 @@ export function queryWardrobeCatalog({
     const it = pool[i];
     if (onlyOwned && unlockedIds && !unlockedIds.has(it.id)) continue;
     if (archetype && it.archetype !== archetype) continue;
-    if (tokens.length > 0 && !tokens.every((tk) => it.searchText.includes(tk))) {
+    if (
+      tokens.length > 0 &&
+      !tokens.every((tk) => it.searchText.includes(tk))
+    ) {
       continue;
     }
     results.push(it);
@@ -1026,22 +1112,73 @@ const STYLE_DEFAULT_COLORS = {
 };
 
 const NAME_COLOR_HINTS = [
-  { re: /gold|золот|желт|жёлт|yellow|martinez|мартинес/i, color: "#E6CC1C", glow: "#FCEE0A", bright: 1.1 },
-  { re: /red|crimson|красн|алый|samurai|самурай|arasaka|арасак/i, color: "#B82638", glow: "#FF2A4B", bright: 1.0 },
-  { re: /pink|розов|mox|мокс|magenta/i, color: "#DF3A8C", glow: "#FF42A8", bright: 1.06 },
-  { re: /purple|фиолет|violet|tyger|тигр/i, color: "#7B3FD1", glow: "#B45EFF", bright: 1.02 },
-  { re: /cyan|бирюз|неон|neon|netrun|нетран|holo|голо|trauma|травм/i, color: "#19B6C9", glow: "#00F0FF", bright: 1.05 },
-  { re: /green|зелен|зелён|olive|олив|camo|камуф|militech|милитех/i, color: "#4B6244", glow: "", bright: 0.98 },
-  { re: /blue|синий|син|ncpd|полиц|maxtac|макс/i, color: "#2B5698", glow: "#38BDF8", bright: 0.98 },
-  { re: /white|бел|silver|серебр|chrome|хром/i, color: "#D2DAE6", glow: "", bright: 1.08 },
-  { re: /brown|корич|leather|кож|nomad|кочев|номад/i, color: "#744E36", glow: "", bright: 0.98 },
-  { re: /black|черн|чёрн|dark|темн|тёмн|carbon|карбон/i, color: "#282D37", glow: "", bright: 0.88 },
+  {
+    re: /gold|золот|желт|жёлт|yellow|martinez|мартинес/i,
+    color: "#E6CC1C",
+    glow: "#FCEE0A",
+    bright: 1.1,
+  },
+  {
+    re: /red|crimson|красн|алый|samurai|самурай|arasaka|арасак/i,
+    color: "#B82638",
+    glow: "#FF2A4B",
+    bright: 1.0,
+  },
+  {
+    re: /pink|розов|mox|мокс|magenta/i,
+    color: "#DF3A8C",
+    glow: "#FF42A8",
+    bright: 1.06,
+  },
+  {
+    re: /purple|фиолет|violet|tyger|тигр/i,
+    color: "#7B3FD1",
+    glow: "#B45EFF",
+    bright: 1.02,
+  },
+  {
+    re: /cyan|бирюз|неон|neon|netrun|нетран|holo|голо|trauma|травм/i,
+    color: "#19B6C9",
+    glow: "#00F0FF",
+    bright: 1.05,
+  },
+  {
+    re: /green|зелен|зелён|olive|олив|camo|камуф|militech|милитех/i,
+    color: "#4B6244",
+    glow: "",
+    bright: 0.98,
+  },
+  {
+    re: /blue|синий|син|ncpd|полиц|maxtac|макс/i,
+    color: "#2B5698",
+    glow: "#38BDF8",
+    bright: 0.98,
+  },
+  {
+    re: /white|бел|silver|серебр|chrome|хром/i,
+    color: "#D2DAE6",
+    glow: "",
+    bright: 1.08,
+  },
+  {
+    re: /brown|корич|leather|кож|nomad|кочев|номад/i,
+    color: "#744E36",
+    glow: "",
+    bright: 0.98,
+  },
+  {
+    re: /black|черн|чёрн|dark|темн|тёмн|carbon|карбон/i,
+    color: "#282D37",
+    glow: "",
+    bright: 0.88,
+  },
 ];
 
 function inferColorFromCprItem(item, fallbackStyle = "genericChic") {
   const name = String(item?.name ?? "");
   for (const h of NAME_COLOR_HINTS) {
-    if (h.re.test(name)) return { color: h.color, glow: h.glow, bright: h.bright };
+    if (h.re.test(name))
+      return { color: h.color, glow: h.glow, bright: h.bright };
   }
   if (item?.type === "armor") {
     const sp = Math.max(
@@ -1052,7 +1189,10 @@ function inferColorFromCprItem(item, fallbackStyle = "genericChic") {
     if (sp >= 11) return { color: "#343D4B", glow: "", bright: 0.95 };
     return { color: "#4D443B", glow: "", bright: 0.96 };
   }
-  return STYLE_DEFAULT_COLORS[item?.system?.style] ?? STYLE_DEFAULT_COLORS[fallbackStyle];
+  return (
+    STYLE_DEFAULT_COLORS[item?.system?.style] ??
+    STYLE_DEFAULT_COLORS[fallbackStyle]
+  );
 }
 
 /**
@@ -1171,13 +1311,14 @@ export function deriveAutoWardrobeFromActor(actor, customTemplates = []) {
             : "legs-cargo";
       autoSlots.legs = makeAuto("legs", arch);
     } else if (cType === "footwear" && !autoSlots.feet) {
-      const arch = /sneaker|кросс|кед|kicks/.test(lower) ||
+      const arch =
+        /sneaker|кросс|кед|kicks/.test(lower) ||
         it.system?.style === "leisurewear"
-        ? "feet-sneakers"
-        : /heel|туфл|лофер|formal/.test(lower) ||
-            it.system?.style === "businesswear"
-          ? "feet-formal"
-          : "feet-boots";
+          ? "feet-sneakers"
+          : /heel|туфл|лофер|formal/.test(lower) ||
+              it.system?.style === "businesswear"
+            ? "feet-formal"
+            : "feet-boots";
       autoSlots.feet = makeAuto("feet", arch);
     }
   }
@@ -1242,7 +1383,9 @@ export function readActorWardrobeState(actor, overrideState = null) {
     syncEquipped: raw.syncEquipped !== false,
     presets: Array.isArray(raw.presets) ? raw.presets : [],
     unlockedIds: Array.isArray(raw.unlockedIds)
-      ? Array.from(new Set(raw.unlockedIds.map((v) => String(v)).filter(Boolean)))
+      ? Array.from(
+          new Set(raw.unlockedIds.map((v) => String(v)).filter(Boolean)),
+        )
       : [],
     customTemplates: Array.isArray(raw.customTemplates)
       ? raw.customTemplates
@@ -1313,8 +1456,7 @@ export function buildHologramWardrobeData(
   const buildLayer = (slot, item, zIndex) => {
     const asset = resolveEntryAssetPath(item, safeGender);
     const bright = item.bright ?? 1;
-    const useTint =
-      item.tintable !== false || Boolean(item.hasExplicitTint);
+    const useTint = item.tintable !== false || Boolean(item.hasExplicitTint);
     return {
       slot,
       id: item.id,
@@ -1324,7 +1466,9 @@ export function buildHologramWardrobeData(
       color: item.color,
       glow: item.glow || "",
       bright,
-      tintFilter: useTint ? buildWardrobeTintFilter(item.color, bright) : "none",
+      tintFilter: useTint
+        ? buildWardrobeTintFilter(item.color, bright)
+        : "none",
       transformCss: buildEntryTransformCss(item),
       zIndex,
       source: item.source,

@@ -127,7 +127,7 @@ export function itemMatchesGearSlot(item, slotKey) {
   return true;
 }
 
-function mapWeaponSlot(weapon, index) {
+export function mapWeaponSlot(weapon, index) {
   if (!weapon) {
     return {
       index,

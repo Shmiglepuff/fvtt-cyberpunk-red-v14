@@ -1,0 +1,68 @@
+.ns[data-network] {
+  --ni-glow: color-mix(in srgb, var(--ns-cyan) 17%, transparent);
+  --ni-bed: color-mix(in srgb, var(--ns-side) 70%, var(--ns-bg));
+  --ni-alert: #ff506c;
+  --ni-viral: #cc79ff;
+  --ni-size: 4.5rem;
+}
+
+.ns[data-network="arasaka"] {
+  --ns-bg: #14090e;
+  --ns-side: #28141d;
+  --ns-cyan: #ff9a94;
+  --ns-line: #66313c;
+  --ns-gold: #ffdd9c;
+  --ni-size: 6rem;
+}
+
+.ns[data-network="militech"] {
+  --ns-bg: #111915;
+  --ns-side: #202d25;
+  --ns-cyan: #c1df85;
+  --ns-line: #475845;
+  --ns-gold: #ffbe61;
+  --ni-size: 3rem;
+}
+
+.ns[data-network="trauma"] {
+  --ns-bg: #08202b;
+  --ns-side: #0e3441;
+  --ns-cyan: #70ffda;
+  --ns-line: #336070;
+  --ns-gold: #fafbff;
+  --ni-size: 2rem;
+}
+
+.ns[data-network="watch"] {
+  --ns-bg: #071126;
+  --ns-side: #101e3f;
+  --ns-cyan: #7cbdff;
+  --ns-line: #2a476a;
+  --ns-gold: #a7fffb;
+}
+
+.ns[data-network="street"] {
+  --ns-bg: #190f25;
+  --ns-side: #27193b;
+  --ns-cyan: #ee91ff;
+  --ns-line: #553962;
+  --ns-gold: #c6ff72;
+  --ni-size: 5.5rem;
+}
+
+.ns[data-network="legacy"] {
+  --ns-bg: #03140f;
+  --ns-side: #0c221b;
+  --ns-cyan: #6df49a;
+  --ns-ink: #daffdb;
+  --ns-line: #265841;
+  --ni-size: 1.75rem;
+}
+
+.ns .ni-beast {
+  --facet-0: color-mix(in srgb, var(--ni-tint) 20%, #120c20);
+  --facet-1: color-mix(in srgb, var(--ni-tint) 50%, #120c20);
+  --facet-2: var(--ni-tint);
+  --facet-3: color-mix(in srgb, var(--ni-tint) 66%, #fff);
+  --facet-4: #fffed1;
+}

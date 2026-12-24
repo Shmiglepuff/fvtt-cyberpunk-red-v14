@@ -1,0 +1,574 @@
+/* Campaign Hub, Clocks & Timer HUD, Soundboard, Handouts/Spotlight, Quick Actions & Ctrl+K Palette */
+
+/* --- Progress Clocks Canvas HUD (z-index: 65) --- */
+#gmc-clocks-hud {
+  position: fixed;
+  top: 4rem;
+  right: 20.75rem;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 15.5rem;
+  pointer-events: auto;
+}
+
+@media (width <= 56.25rem) {
+  #gmc-clocks-hud {
+    top: auto;
+    bottom: 4.5rem;
+    right: 0.75rem;
+  }
+}
+
+.gmc-clk-hud-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.52rem;
+  background: var(--gmc-hud-panel);
+  color: var(--gmc-hud-text);
+  border: 0.0625rem solid var(--gmc-hud-border);
+  border-radius: 0.22rem;
+  box-shadow: var(--gmc-shadow);
+  cursor: pointer;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.gmc-clk-hud-item.secret {
+  border-style: dashed;
+  border-color: var(--gmc-warn);
+}
+
+.gmc-clk-hud-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gmc-clk-hud-name {
+  font-family: var(--gmc-font-head);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gmc-hud-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gmc-clk-hud-sub {
+  font-size: 0.66rem;
+  color: var(--gmc-hud-muted);
+}
+
+/* --- Synchronous Countdown Timer HUD (z-index: 98) --- */
+#gmc-countdown-hud {
+  position: fixed;
+  top: 6.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--gmc-hud-panel);
+  color: var(--gmc-hud-text);
+  border: 0.125rem solid var(--gmc-cyan);
+  border-radius: 0.25rem;
+  box-shadow: 0 0 1rem var(--gmc-glow-cyan);
+  font-variant-numeric: tabular-nums;
+}
+
+#gmc-countdown-hud.urgent {
+  border-color: var(--gmc-danger);
+  box-shadow: 0 0 1.2rem var(--gmc-glow-danger);
+}
+
+.gmc-timer-label {
+  font-family: var(--gmc-font-head);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gmc-timer-clock {
+  font-family: var(--gmc-font-mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gmc-accent);
+}
+
+#gmc-countdown-hud.urgent .gmc-timer-clock {
+  color: var(--gmc-danger);
+}
+
+/* Clocks Manager Grid */
+.gmc-clocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0.55rem;
+}
+
+.gmc-clk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.55rem;
+  background: var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.2rem;
+}
+
+.gmc-clk-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.gmc-clk-svg {
+  flex-shrink: 0;
+}
+
+/* --- Soundboard --- */
+.gmc-sfx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.35rem;
+}
+
+.gmc-sfx-pad {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.55rem;
+  background: var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+  color: var(--gmc-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.gmc-sfx-pad:hover {
+  border-color: var(--gmc-accent);
+  background: var(--gmc-hover);
+}
+
+.gmc-sfx-pad i {
+  color: var(--gmc-cyan);
+}
+
+.gmc-playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.35rem;
+}
+
+/* --- Handout & Art Spotlight Fullscreen Overlays (z-index: 9000) --- */
+#gmc-art-spotlight,
+#gmc-handout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--gmc-backdrop);
+  backdrop-filter: blur(0.25rem);
+}
+
+.gmc-spotlight-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 88vw;
+  max-height: 90vh;
+}
+
+.gmc-spotlight-img {
+  max-width: 82vw;
+  max-height: 76vh;
+  object-fit: contain;
+  border: 0.125rem solid var(--gmc-accent);
+  border-radius: 0.25rem;
+  box-shadow: 0 0 1.5rem var(--gmc-glow-cyan);
+}
+
+.gmc-spotlight-caption {
+  text-align: center;
+  color: var(--gmc-white);
+}
+
+.gmc-spotlight-title {
+  font-family: var(--gmc-font-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gmc-accent);
+}
+
+.gmc-spotlight-sub {
+  font-size: 0.85rem;
+  color: var(--gmc-hud-muted);
+}
+
+.gmc-overlay-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 0.0625rem solid var(--gmc-hud-border);
+  background: var(--gmc-hud-panel);
+  color: var(--gmc-white);
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* 4 Night City Handout Styles */
+.gmc-handout-sheet {
+  position: relative;
+  width: min(38rem, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 1.4rem 1.6rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 2rem var(--gmc-backdrop);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.gmc-handout-sheet.style-shard {
+  background: var(--gmc-ho-shard-bg);
+  color: var(--gmc-ho-shard-ink);
+  border: 0.125rem solid var(--gmc-ho-shard-border);
+}
+
+.gmc-handout-sheet.style-screamsheet {
+  background: var(--gmc-ho-screamsheet-bg);
+  color: var(--gmc-ho-screamsheet-ink);
+  border: 0.1875rem solid var(--gmc-ho-screamsheet-border);
+}
+
+.gmc-handout-sheet.style-dossier {
+  background: var(--gmc-ho-dossier-bg);
+  color: var(--gmc-ho-dossier-ink);
+  border: 0.125rem solid var(--gmc-ho-dossier-border);
+}
+
+.gmc-handout-sheet.style-cipher {
+  background: var(--gmc-ho-cipher-bg);
+  color: var(--gmc-ho-cipher-ink);
+  border: 0.125rem solid var(--gmc-ho-cipher-border);
+  font-family: var(--gmc-font-mono);
+}
+
+.gmc-handout-title {
+  margin: 0;
+  font-family: var(--gmc-font-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gmc-handout-seal {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.gmc-handout-secret-box {
+  padding: 0.65rem 0.75rem;
+  border: 0.0625rem dashed var(--gmc-cyan);
+  border-radius: 0.2rem;
+  background: var(--gmc-cyan-soft);
+}
+
+/* --- Campaign Hub --- */
+.gmc-hub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  background: var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.gmc-hub-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.gmc-hub-section-head h4 {
+  margin: 0;
+  font-family: var(--gmc-font-head);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  color: var(--gmc-cyan);
+}
+
+.gmc-beat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.45rem;
+  background: var(--gmc-plate-alt);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+}
+
+.gmc-beat-row.done {
+  opacity: 0.62;
+  text-decoration: line-through;
+}
+
+.gmc-npc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.45rem;
+}
+
+.gmc-npc-card {
+  contain: layout style;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.45rem 0.55rem;
+  background: var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+}
+
+/* --- Quick Actions: Table Loot & Live Prompt Chips --- */
+.gmc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.gmc-drop-zone {
+  padding: 0.65rem;
+  border: 0.0625rem dashed var(--gmc-cyan);
+  border-radius: 0.2rem;
+  background: var(--gmc-cyan-soft);
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--gmc-cyan);
+}
+
+.gmc-quick-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.gmc-role-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.65rem 0.4rem;
+  background: var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.2rem;
+  color: var(--gmc-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gmc-role-tile:hover {
+  border-color: var(--gmc-accent);
+  background: var(--gmc-hover);
+}
+
+.gmc-role-tile i {
+  font-size: 1.15rem;
+  color: var(--gmc-cyan);
+}
+
+/* --- Command Palette (<dialog closedby="any"> in Browser Top Layer) --- */
+dialog.gmc-cp-dialog {
+  width: min(40rem, 92vw);
+  max-height: 78vh;
+  margin: 7vh auto auto;
+  padding: 0;
+  border: 0.125rem solid var(--gmc-accent);
+  border-radius: 0.25rem;
+  background: var(--gmc-bg);
+  color: var(--gmc-text);
+  box-shadow: 0 0.75rem 2.5rem var(--gmc-backdrop);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.gmc-cp-dialog::backdrop {
+  background: var(--gmc-backdrop);
+  backdrop-filter: blur(0.1875rem);
+  overscroll-behavior: contain;
+}
+
+.gmc-cp-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--gmc-head-bg);
+  color: var(--gmc-head-ink);
+  border-bottom: 0.0625rem solid var(--gmc-edge);
+}
+
+.gmc-cp-head i {
+  color: var(--gmc-accent);
+}
+
+.gmc-cp-input {
+  flex: 1 1 auto;
+  background: var(--gmc-transparent);
+  border: none;
+  color: var(--gmc-head-ink);
+  font-family: var(--gmc-font-body);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.gmc-cp-mode-badge {
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.15rem;
+  background: var(--gmc-cyan-soft);
+  color: var(--gmc-cyan);
+  border: 0.0625rem solid var(--gmc-cyan);
+  font-family: var(--gmc-font-head);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+
+.gmc-cp-slashbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+  padding: 0.35rem 0.7rem;
+  background: var(--gmc-plate);
+  border-bottom: 0.0625rem solid var(--gmc-line);
+}
+
+.gmc-cp-chip {
+  padding: 0.1rem 0.38rem;
+  border-radius: 0.15rem;
+  border: 0.0625rem solid var(--gmc-line);
+  background: var(--gmc-plate-alt);
+  color: var(--gmc-cyan);
+  font-family: var(--gmc-font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.gmc-cp-chip:hover {
+  border-color: var(--gmc-accent);
+  color: var(--gmc-accent);
+}
+
+.gmc-cp-list {
+  max-height: 52vh;
+  overflow-y: auto;
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  overscroll-behavior: contain;
+}
+
+.gmc-cp-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.55rem;
+  border: 0.0625rem solid var(--gmc-transparent);
+  border-radius: 0.1875rem;
+  background: var(--gmc-transparent);
+  color: var(--gmc-text);
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.gmc-cp-item.sel,
+.gmc-cp-item:hover {
+  background: var(--gmc-hover);
+  border-color: var(--gmc-cyan);
+}
+
+.gmc-cp-item-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gmc-accent);
+  flex-shrink: 0;
+}
+
+.gmc-cp-item-img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: cover;
+  border-radius: 0.15rem;
+  flex-shrink: 0;
+}
+
+.gmc-cp-item-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gmc-cp-item-label {
+  font-weight: 600;
+  font-size: 0.82rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gmc-cp-item-sub {
+  font-size: 0.7rem;
+  color: var(--gmc-ash);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gmc-cp-item-cat {
+  font-size: 0.65rem;
+  color: var(--gmc-cyan);
+  padding: 0.08rem 0.32rem;
+  border-radius: 0.15rem;
+  background: var(--gmc-cyan-soft);
+  flex-shrink: 0;
+}
+
+.gmc-cp-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.32rem 0.7rem;
+  background: var(--gmc-plate);
+  border-top: 0.0625rem solid var(--gmc-line);
+  font-size: 0.68rem;
+  color: var(--gmc-ash);
+}

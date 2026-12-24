@@ -1,4 +1,5 @@
 import CPRCharacterWizard from "./cpr-character-wizard.js";
+import { rolePortrait } from "./character-wizard-views.js";
 import { esc } from "./character-wizard-engine.js";
 import LOGGER from "../../utils/cpr-logger.js";
 
@@ -17,44 +18,33 @@ export function buildCreationChoiceHtml(actor) {
 
   return `
     <div class="cpr-cwp-card">
-      <div class="cpr-cw-breach">
-        <div class="cpr-cw-breach-left">
-          <span class="cpr-cw-breach-title">НОВЫЙ ПРОФИЛЬ</span>
-          <span class="cpr-cw-breach-port">NET // 2077</span>
-          <span class="cpr-cw-breach-root">[CHARGEN::INIT]</span>
-        </div>
-        <span class="cpr-cw-ice-pill">&gt;_ ВЫБОР РЕЖИМА</span>
+      <div class="cpr-cwp-banner" aria-hidden="true">
+        ${["solo", "netrunner", "tech", "medtech", "rockerboy"].map((role) => `<span>${rolePortrait(role)}</span>`).join("")}
       </div>
-
       <div class="cpr-cwp-body">
-        <div class="cpr-cwp-hero">
-          <div class="cpr-cwp-intro">
-            <div class="cpr-cw-kicker">NIGHT CITY // NEW EDGERUNNER</div>
-            <h2 class="cpr-cwp-heading">Персонаж «${actorName}» создан</h2>
-            <p class="cpr-cwp-desc">
-              Выберите способ заполнения листа: пошагово через <strong>Мастер создания Cyberpunk RED 2077</strong> с проверкой правил и автозаписью в лист или <strong>вручную</strong> на стандартном листе актёра.
-            </p>
-          </div>
+        <div>
+          <div class="cpr-cw-kicker">Найт-Сити &nbsp; / &nbsp; Новый персонаж</div>
+          <h2 class="cpr-cwp-heading">${actorName}</h2>
+          <p class="cpr-cwp-desc">Как хотите заполнить лист персонажа?</p>
         </div>
-
         <div class="cpr-cwp-choices">
           <button type="button" class="cpr-cwp-choice is-wizard" data-choice="wizard">
             <span class="cpr-cwp-choice-top">
               <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-              <span>МАСТЕР СОЗДАНИЯ 2077</span>
+              <span>Мастер создания</span>
             </span>
             <span class="cpr-cwp-choice-sub">
-              8 этапов по правилам RED + 2077 CEMK: Роль, Жизненный путь, СТАТы, 67 навыков, Ночной Рынок, Нейропорт и хром — автоперенос в лист.
+              Пройдите 8 шагов по правилам 2045 или 2077 года. Мастер проверит очки и перенесёт результат в лист.
             </span>
           </button>
 
           <button type="button" class="cpr-cwp-choice is-manual" data-choice="manual">
             <span class="cpr-cwp-choice-top">
               <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-              <span>ЗАПОЛНИТЬ ЛИСТ ВРУЧНУЮ</span>
+              <span>Вручную</span>
             </span>
             <span class="cpr-cwp-choice-sub">
-              Открыть чистый лист персонажа и заполнить всё самостоятельно. Мастер всегда доступен по кнопке «Мастер» в шапке листа.
+              Начните с чистого листа. Позже мастер можно открыть кнопкой в верхней части листа.
             </span>
           </button>
         </div>

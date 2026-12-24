@@ -1,0 +1,30 @@
+<div class="cpr-gmc-card">
+  <header class="gmc-card-head">
+    <span class="gmc-card-icon"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i></span>
+    <div class="gmc-card-ident">
+      <span class="gmc-card-title">Тайная проверка: {{label}}</span>
+      <span class="gmc-card-sub">
+        {{#if dc}}DV {{dc}} (прошли {{passed}}/{{totalCount}}){{else}}Сравнение отряда{{/if}}
+        {{#if mod}} · Поправка {{modStr}}{{/if}}
+      </span>
+    </div>
+  </header>
+  <div class="gmc-card-body">
+    <div class="gmc-volley-list">
+      {{#each rows}}
+        <div class="gmc-volley-row">
+          <div class="gmc-volley-who" style="display: flex; align-items: center; gap: 0.35rem;">
+            <img src="{{this.img}}" alt="" style="width: 1.4rem; height: 1.4rem; border-radius: 0.15rem; object-fit: cover;">
+            <strong>{{this.name}}</strong>
+          </div>
+          <div class="gmc-volley-score {{this.state}}">
+            {{this.total}}
+            {{#if this.note}}
+              <small class="gmc-muted">({{this.note}})</small>
+            {{/if}}
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  </div>
+</div>

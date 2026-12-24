@@ -1,0 +1,639 @@
+/* Related forms only. The surrounding Foundry settings and other modules
+   keep their own layout, colours and icon font. */
+:is(
+  .application.sheet.token-config,
+  .application.sheet.combatant-config,
+  #combat-tracker-config,
+  .application.cpr:has(.cpr-dv-picker),
+  .application.cpr.cpr-gmc:has([name="targetIdx"], [name="alias"])
+) {
+  --bf-face: var(--cpr-font-hero), sans-serif;
+  --bf-num: var(--cpr-font-display), sans-serif;
+  --bf-well: var(--cpr-hud-surface-0);
+  --bf-light: var(--cpr-hud-accent-primary);
+  --bf-line: var(--cpr-hud-border-subtle);
+  --bf-base:
+    var(--ct-grain),
+    linear-gradient(121deg, var(--ct-shine) -46%, transparent 84%),
+    var(--bf-well);
+  --bf-plate: var(--ct-rail), var(--ct-face);
+  --bf-panel:
+    linear-gradient(112deg, var(--ct-tint), transparent 74%), var(--bf-plate);
+  --bf-dots: radial-gradient(
+      circle,
+      var(--ct-edge) 0.04rem,
+      transparent 0.052rem
+    )
+    right / 0.48rem 0.48rem;
+  --bf-slice: polygon(
+    0.55rem 0,
+    100% 0,
+    100% calc(100% - 0.55rem),
+    calc(100% - 0.55rem) 100%,
+    0 100%,
+    0 0.55rem
+  );
+
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100vh - 1rem);
+  border: 0.06rem solid var(--bf-line);
+  border-top: 0.14rem solid var(--bf-light);
+  font-family: var(--bf-face);
+  font-variant-numeric: tabular-nums;
+  background: var(--bf-well);
+  color: var(--ct-ink);
+
+  .window-header {
+    background: var(--bf-panel);
+    border-bottom: 0.06rem solid var(--bf-line);
+
+    .window-title {
+      font: 600 0.85rem/1.2 var(--bf-num);
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+    }
+
+    .window-icon {
+      color: var(--ct-aqua);
+    }
+  }
+
+  .window-content {
+    background: var(--bf-base);
+    padding: 0.68rem;
+    color: var(--ct-ink);
+    font: 450 0.85rem/1.3 var(--bf-face);
+    min-height: 0;
+    gap: 0.55rem;
+  }
+
+  .scrollable {
+    min-height: 0;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-right: 0.3rem;
+  }
+
+  .standard-form,
+  .standard-form .tab {
+    gap: 0.24rem;
+  }
+
+  .form-group {
+    align-items: center;
+    padding: 0.39rem 0.54rem;
+    gap: 0.32rem 0.55rem;
+    margin: 0;
+    min-width: 0;
+    background:
+      var(--ct-grain),
+      linear-gradient(105deg, var(--ct-shine), transparent 74%), var(--bf-well);
+    box-shadow:
+      inset 0 0.0625rem var(--ct-shine),
+      inset 0 -0.0625rem var(--ct-pit);
+
+    &:focus-within {
+      box-shadow:
+        inset 0.14rem 0 var(--ct-aqua),
+        var(--ct-well);
+      background-color: var(--cpr-hud-surface-hover);
+    }
+
+    > label,
+    > .label {
+      color: var(--ct-ink);
+      font: 550 0.84rem/1.26 var(--bf-face);
+      min-width: 0;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+
+    .form-fields {
+      gap: 0.33rem;
+      min-width: 0;
+    }
+
+    .form-fields label {
+      font: 450 0.78rem/1.28 var(--bf-face);
+      color: var(--cpr-text-hint);
+    }
+
+    .units {
+      color: var(--cpr-text-hint);
+      font-size: 0.76rem;
+    }
+
+    > p.hint {
+      font: 400 0.78rem/1.4 var(--bf-face);
+      color: var(--cpr-text-hint);
+      margin: 0 0 0.12rem;
+    }
+
+    &:has(> .form-fields > input[type="checkbox"]:only-child) > label {
+      flex: 3;
+    }
+
+    &:has(> .form-fields > input[type="checkbox"]:only-child) > .form-fields {
+      flex: 0 0 1.55rem;
+      width: auto;
+    }
+  }
+
+  .window-content :is(input[type="number"], input[type="text"], select) {
+    background: var(--bf-well);
+    border: 0.0625rem solid var(--bf-line);
+    box-shadow: var(--ct-well);
+    border-radius: 0.11rem;
+    color: var(--ct-ink);
+    font: 500 0.84rem/1.2 var(--bf-face);
+    max-width: 100%;
+    min-width: 0;
+    height: 1.9rem;
+    padding-inline: 0.42rem;
+
+    &:focus {
+      outline: 0.08rem solid var(--ct-aqua);
+      outline-offset: -0.08rem;
+    }
+
+    &:disabled {
+      color: var(--cpr-text-hint);
+      opacity: 0.86;
+      border-color: var(--ct-edge);
+    }
+  }
+
+  .window-content input[type="number"]:not(:disabled) {
+    color: var(--ct-aqua);
+    font-weight: 600;
+  }
+
+  .window-content select[name="dvTable"] {
+    height: 2.24rem;
+    font: 600 0.89rem var(--bf-face);
+    color: var(--ct-aqua);
+  }
+
+  .window-content .gmc-form select[name="mode"] {
+    font-size: 0.8rem;
+  }
+
+  &.combatant-config .form-group:has([name="initiative"]) {
+    background: var(--bf-panel);
+    padding-block: 0.56rem;
+    box-shadow:
+      inset 0.16rem 0 var(--ct-aqua),
+      var(--ct-bevel);
+
+    label {
+      font-size: 0.94rem;
+    }
+
+    input[name="initiative"] {
+      text-align: center;
+      color: var(--bf-light);
+      font: 600 1.18rem/1 var(--bf-num);
+      max-width: 5rem;
+    }
+  }
+
+  .window-content input.placeholder-fa-solid:placeholder-shown {
+    font-family: var(--font-awesome);
+  }
+
+  :is(file-picker, color-picker, range-picker) {
+    min-width: 0;
+  }
+
+  file-picker button,
+  button.preview-theme {
+    background: var(--bf-plate);
+    border: none;
+    box-shadow: var(--ct-bevel);
+    color: var(--ct-aqua);
+    border-radius: 0.07rem;
+
+    &:hover {
+      color: var(--bf-light);
+    }
+  }
+
+  .form-footer {
+    margin: 0;
+    flex: none;
+    padding: 0.52rem 0 0;
+    border-top: 0.06rem solid var(--bf-line);
+    gap: 0.54rem;
+
+    button {
+      font: 600 0.9rem/1.22 var(--bf-face);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: auto;
+      height: auto;
+      min-height: 2.43rem;
+      border: 0;
+      border-radius: 0;
+      color: var(--ct-ink);
+      background: var(--bf-plate);
+      box-shadow: var(--ct-bevel);
+      padding: 0.35rem 0.7rem;
+
+      &:is(
+          [type="submit"],
+          [data-action="confirm"],
+          [data-action="go"],
+          [data-action="ok"]
+        ):not([data-action="cancel"]) {
+        clip-path: var(--bf-slice);
+        color: var(--cpr-hud-accent-primary-ink);
+        background: var(--ct-yellow-key);
+        box-shadow: var(--ct-key-edge);
+      }
+
+      &:hover:not(:disabled) {
+        background: var(--ct-aqua);
+        color: var(--ct-pit);
+      }
+
+      &:active:not(:disabled) {
+        box-shadow: var(--ct-press);
+      }
+
+      &:focus-visible {
+        outline: 0.12rem solid var(--ct-aqua);
+        outline-offset: -0.14rem;
+      }
+
+      &[data-action="cancel"] {
+        background: var(--bf-plate);
+        color: var(--ct-ink);
+      }
+    }
+  }
+
+  fieldset {
+    padding: 0.48rem 0.46rem 0.52rem;
+    gap: 0.19rem;
+    margin: 0.6rem 0 0.21rem;
+    border: 0.06rem solid var(--bf-line);
+    border-left: 0.15rem solid var(--ct-aqua);
+    border-radius: 0;
+    background: var(--bf-panel);
+    box-shadow: var(--ct-bevel);
+    min-width: 0;
+
+    legend {
+      background: var(--bf-well);
+      padding: 0.2rem 0.48rem;
+      color: var(--ct-aqua);
+      font: 650 0.81rem/1.15 var(--bf-face);
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+    }
+  }
+
+  .window-icon.fa-swords,
+  .window-icon.fa-sword {
+    --bf-icon: url("../icons/hud/battle/l-swords.svg");
+  }
+
+  .window-icon.fa-circle-user {
+    --bf-icon: url("../icons/hud/battle/w-userAvatar.svg");
+  }
+
+  .window-icon.fa-users-rays {
+    --bf-icon: url("../icons/hud/battle/l-target.svg");
+  }
+
+  .window-icon.fa-eye-slash {
+    --bf-icon: url("../icons/hud/battle/w-eyeClosed.svg");
+  }
+
+  .fa-file-import {
+    --bf-icon: url("../icons/hud/battle/l-folder-open.svg");
+  }
+
+  .fa-floppy-disk {
+    --bf-icon: url("../icons/hud/battle/l-save.svg");
+  }
+
+  .fa-play {
+    --bf-icon: url("../icons/hud/battle/w-play.svg");
+  }
+
+  .fa-check {
+    --bf-icon: url("../icons/hud/battle/w-check.svg");
+  }
+
+  .fa-xmark {
+    --bf-icon: url("../icons/hud/battle/w-close.svg");
+  }
+
+  .fa-ellipsis-vertical {
+    --bf-icon: url("../icons/hud/battle/w-verticalEllipsis.svg");
+  }
+
+  .fa-passport {
+    --bf-icon: url("../icons/hud/battle/l-id-card.svg");
+  }
+
+  .fa-memo-pad {
+    --bf-icon: url("../icons/hud/battle/l-notebook-text.svg");
+  }
+
+  .fa-square-user {
+    --bf-icon: url("../icons/hud/battle/w-image.svg");
+  }
+
+  .fa-eye {
+    --bf-icon: url("../icons/hud/battle/w-eye.svg");
+  }
+
+  .fa-lightbulb {
+    --bf-icon: url("../icons/hud/battle/w-lightbulb.svg");
+  }
+
+  .fa-heart {
+    --bf-icon: url("../icons/hud/battle/l-heart-pulse.svg");
+  }
+
+  .fa-pen {
+    --bf-icon: url("../icons/hud/battle/w-edit.svg");
+  }
+
+  .fa-trash {
+    --bf-icon: url("../icons/hud/battle/w-trash.svg");
+  }
+
+  .fa-chevron-left {
+    --bf-icon: url("../icons/hud/battle/w-previous.svg");
+  }
+
+  .fa-chevron-right {
+    --bf-icon: url("../icons/hud/battle/w-next.svg");
+  }
+
+  :is(
+    .window-icon.fa-swords,
+    .window-icon.fa-sword,
+    .window-icon.fa-circle-user,
+    .window-icon.fa-users-rays,
+    .window-icon.fa-eye-slash,
+    .fa-file-import,
+    .fa-floppy-disk,
+    .fa-play,
+    .fa-check,
+    .fa-xmark,
+    .fa-ellipsis-vertical,
+    .fa-passport,
+    .fa-memo-pad,
+    .fa-square-user,
+    .fa-eye,
+    .fa-lightbulb,
+    .fa-heart,
+    .fa-pen,
+    .fa-trash,
+    .fa-chevron-left,
+    .fa-chevron-right
+  )::before {
+    content: "";
+    vertical-align: middle;
+    display: inline-block;
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+    background: currentcolor;
+    mask: var(--bf-icon) center/contain no-repeat;
+    pointer-events: none;
+  }
+}
+
+.application.sheet.token-config {
+  nav.sheet-tabs[data-application-part="tabs"] {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.26rem;
+    border: 0;
+    margin: 0 0 0.22rem;
+    padding: 0;
+    background: none;
+
+    a[data-tab] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: var(--bf-plate);
+      min-width: 0;
+      color: var(--cpr-text-hint);
+      min-height: 3.26rem;
+      padding: 0.37rem 0.1rem;
+      gap: 0.21rem;
+      clip-path: polygon(0.48rem 0, 100% 0, 100% 100%, 0 100%, 0 0.48rem);
+      box-shadow: inset 0 0.0625rem var(--ct-edge);
+      font: 600 0.74rem/1.17 var(--bf-face);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-shadow: none;
+
+      i {
+        font-size: 1rem;
+      }
+
+      i::before {
+        width: 1.21rem;
+        height: 1.21rem;
+      }
+
+      &.active,
+      &:hover {
+        background: var(--bf-panel);
+        color: var(--ct-aqua);
+        box-shadow:
+          inset 0 -0.16rem var(--ct-aqua),
+          inset 0 0.0625rem var(--ct-edge),
+          inset 0 -0.28rem 1rem var(--ct-tint);
+      }
+    }
+  }
+
+  .detection-mode {
+    padding: 0.3rem 0.5rem;
+    gap: 0.38rem;
+
+    .id {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .range,
+    .enabled {
+      font: 500 0.75rem/1.22 var(--bf-face);
+    }
+
+    .controls a {
+      color: var(--ct-aqua);
+    }
+
+    .controls a:hover {
+      color: var(--bf-light);
+    }
+  }
+
+  header.detection-mode {
+    background: var(--bf-well);
+    color: var(--ct-aqua);
+    font: 500 0.76rem/1.2 var(--bf-face);
+  }
+
+  .tab[data-tab="resources"]
+    .form-group:has([name="bar1.attribute"], [name="bar2.attribute"]) {
+    border-left: 0.15rem solid var(--ct-aqua);
+    background: var(--bf-panel);
+  }
+}
+
+.application.sheet.combatant-config {
+  min-width: min(31rem, calc(100vw - 1rem));
+}
+
+/* Compact, read-only distance preview. Never alter the selected value. */
+.application.cpr:has(.cpr-dv-picker) {
+  .dialog-content {
+    overflow: auto;
+    min-height: 0;
+  }
+
+  .cpr-dv-select {
+    display: grid;
+    gap: 0.56rem;
+
+    > span {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.66rem;
+      font: 600 0.92rem/1.26 var(--bf-face);
+      background: var(--bf-panel);
+      color: var(--ct-ink);
+      box-shadow:
+        inset 0.16rem 0 var(--ct-aqua),
+        var(--ct-bevel);
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        0.65rem 100%,
+        0 calc(100% - 0.65rem)
+      );
+
+      &::before {
+        content: "";
+        flex: none;
+        width: 2rem;
+        height: 2rem;
+        background: var(--ct-aqua);
+        mask: url("../icons/hud/battle/l-ruler.svg") center/contain no-repeat;
+      }
+    }
+
+    select[name="dvTable"] {
+      width: 100%;
+    }
+  }
+
+  .cpr-dv-caption {
+    margin: 0.78rem 0 0.45rem;
+    font: 600 0.76rem/1.2 var(--bf-face);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cpr-text-hint);
+  }
+
+  .cpr-dv-bands {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.32rem;
+    margin: 0 0 0.24rem;
+
+    > div {
+      padding: 0.45rem 0.21rem;
+      background: var(--bf-plate);
+      box-shadow: var(--ct-bevel);
+      text-align: center;
+      overflow-wrap: anywhere;
+
+      dt {
+        font: 500 0.76rem/1.2 var(--bf-face);
+        color: var(--ct-ink);
+      }
+
+      dd {
+        margin: 0.24rem 0 0;
+        color: var(--bf-light);
+        text-shadow: 0 0.12rem 0.16rem var(--ct-pit);
+        font: 600 1.18rem/1.06 var(--bf-num);
+      }
+
+      &.unavailable {
+        background: var(--bf-base);
+        box-shadow: var(--ct-well);
+      }
+
+      &.unavailable :is(dt, dd) {
+        color: var(--cpr-text-hint);
+      }
+    }
+  }
+}
+
+.application.cpr.cpr-gmc:has([name="targetIdx"], [name="alias"]) {
+  &:has([name="targetIdx"]) {
+    min-width: min(32rem, calc(100vw - 1rem));
+  }
+
+  .window-content:has(.gmc-form) {
+    padding: 0.69rem;
+  }
+
+  .gmc-form {
+    display: grid;
+    gap: 0.54rem;
+
+    .gmc-muted {
+      color: var(--ct-ink);
+      font: 500 0.83rem/1.35 var(--bf-face);
+      background: var(--bf-panel);
+      box-shadow:
+        inset 0.16rem 0 var(--ct-aqua),
+        var(--ct-bevel);
+      padding: 0.64rem 0.74rem;
+      margin: 0;
+      overflow-wrap: anywhere;
+
+      strong {
+        display: block;
+        color: var(--ct-aqua);
+        font-weight: 600;
+        margin-bottom: 0.17rem;
+      }
+    }
+
+    label {
+      font: 550 0.82rem/1.28 var(--bf-face);
+      color: var(--ct-ink);
+      display: grid;
+      gap: 0.22rem;
+      min-width: 0;
+
+      :is(input, select) {
+        width: 100%;
+      }
+    }
+  }
+}

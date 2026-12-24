@@ -1,3 +1,5 @@
+import { jammed, smokeRoll } from "../../combat/npc-field.js";
+import { label as npcLabel } from "../../combat/npc-labels.js";
 import * as CPRRolls from "../../rolls/cpr-rolls.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
@@ -58,6 +60,11 @@ export async function confirmItemRoll(item, cprRoll) {
 }
 
 export function dispatchCreateItemRoll(item, type, actor, extraData = {}) {
+  if (jammed(item)) {
+    const msg = npcLabel("offline");
+    ui.notifications.warn(msg);
+    throw Error(msg);
+  }
   switch (type) {
     case CPRRolls.rollTypes.SKILL:
       return item._createSkillRoll(actor);
@@ -70,8 +77,12 @@ export function dispatchCreateItemRoll(item, type, actor, extraData = {}) {
     case CPRRolls.rollTypes.AIMED:
     case CPRRolls.rollTypes.RICOCHET:
     case CPRRolls.rollTypes.CHARGED:
-    case CPRRolls.rollTypes.ATTACK:
-      return item._createAttackRoll(type, actor);
+    case CPRRolls.rollTypes.ATTACK: {
+      const roll = item._createAttackRoll(type, actor);
+      if (type !== CPRRolls.rollTypes.SUPPRESSIVE)
+        smokeRoll(roll, actor, item, extraData?.npcAim);
+      return roll;
+    }
     case CPRRolls.rollTypes.DAMAGE: {
       const damageType = extraData.damageType ? extraData.damageType : type;
       return item._createDamageRoll(damageType, actor);

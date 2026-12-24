@@ -32,7 +32,13 @@ export function createAttackRoll(item, type, actor) {
     type === CPRRolls.rollTypes.AUTOFIRE
   ) {
     targetSkillName = "Autofire";
-    skillItem = findActorSkill(actor, "Autofire");
+    skillItem =
+      findActorSkill(actor, "Autofire") ??
+      actor.itemTypes?.skill?.find((s) =>
+        /^(автоогонь|автоматический огонь|очередь|autofire)$/iu.test(
+          s.name.trim(),
+        ),
+      );
     const supportsMode =
       type === CPRRolls.rollTypes.AUTOFIRE
         ? (cprWeaponData.fireModes.autoFire ?? 0) > 0

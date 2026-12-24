@@ -18,6 +18,13 @@ import {
   switchRole,
 } from "./character-wizard-engine.js";
 import { applyWizardToActor } from "./character-wizard-apply.js";
+import {
+  applySavedClothingPresetToWizardState,
+  createDefaultFashionPresetState,
+  deleteWizardClothingPreset,
+  readSavedWizardClothingPresets,
+  saveWizardClothingPreset,
+} from "./character-wizard-presets.js";
 import { renderWizardShellHtml } from "./character-wizard-views.js";
 import LOGGER from "../../utils/cpr-logger.js";
 
@@ -110,7 +117,7 @@ export default class CPRCharacterWizard extends ApplicationV2 {
     this._isApplying = false;
     this._boundContent = null;
     this._renderPromise = null;
-    this._savedScrollTop = 0;
+    this._resetScroll = false;
     this._searchDebounceTimer = null;
   }
 
@@ -136,20 +143,39 @@ export default class CPRCharacterWizard extends ApplicationV2 {
     return renderWizardShellHtml(this.wizardState, drv, {
       hasActor: Boolean(this.actor),
       isApplying: this._isApplying,
+      savedClothingPresets: readSavedWizardClothingPresets(),
     });
   }
 
   /** @override */
   _replaceHTML(result, content) {
-    const prevScroll = content.querySelector(".cpr-cw-scroll");
-    if (prevScroll) this._savedScrollTop = prevScroll.scrollTop;
-
+    // The compact layout scrolls the body instead of the two columns.
+    const positions = [".cpr-cw-body", ".cpr-cw-scroll", ".cpr-cw-aside"].map(
+      (selector) => [
+        selector,
+        this._resetScroll ? 0 : content.querySelector(selector)?.scrollTop || 0,
+      ],
+    );
+    const active = content.ownerDocument.activeElement;
+    const focusId =
+      content.contains(active) &&
+      active.matches('input[type="radio"], #cw-stat-budget')
+        ? active.id
+        : null;
+    const open =
+      !this._resetScroll && content.querySelector(".cpr-cw-ability")?.open;
+    this._resetScroll = false;
     content.innerHTML = result;
-
-    const nextScroll = content.querySelector(".cpr-cw-scroll");
-    if (nextScroll && this._savedScrollTop > 0) {
-      nextScroll.scrollTop = this._savedScrollTop;
+    const ability = content.querySelector(".cpr-cw-ability");
+    if (open && ability) ability.open = true;
+    for (const [selector, top] of positions) {
+      const panel = content.querySelector(selector);
+      if (panel && top) panel.scrollTop = top;
     }
+    if (focusId)
+      content
+        .querySelector(`#${CSS.escape(focusId)}`)
+        ?.focus({ preventScroll: true });
   }
 
   /** @override */
@@ -163,10 +189,11 @@ export default class CPRCharacterWizard extends ApplicationV2 {
     content.addEventListener("click", (e) => this._handleClick(e));
     content.addEventListener("change", (e) => this._handleChange(e));
     content.addEventListener("input", (e) => this._handleInput(e));
+    content.addEventListener("keydown", (e) => this._handleKeydown(e));
   }
 
   _rerender({ resetScroll = false, focusId = null, caret = null } = {}) {
-    if (resetScroll) this._savedScrollTop = 0;
+    if (resetScroll) this._resetScroll = true;
     this.render({ force: !this.rendered }).then(() => {
       if (focusId && this.element) {
         const el = this.element.querySelector(`#${focusId}`);
@@ -186,8 +213,11 @@ export default class CPRCharacterWizard extends ApplicationV2 {
     this._rerender();
     try {
       const summary = await applyWizardToActor(this.actor, this.wizardState);
+      const presetNote = summary.fashionPresetName
+        ? `, пресет «${summary.fashionPresetName}» → Гардероб (Слот ${summary.fashionPresetSlot + 1})`
+        : "";
       globalThis.ui?.notifications?.info(
-        `Персонаж «${summary.name}» создан: ПЗ ${summary.hp}, ЧЛ ${summary.humanity}/${summary.maxHumanity}, наличные ${summary.cashLeft} eb.`,
+        `Персонаж «${summary.name}» создан: ПЗ ${summary.hp}, ЧЛ ${summary.humanity}/${summary.maxHumanity}, наличные ${summary.cashLeft} eb${presetNote}.`,
       );
       const targetActor = this.actor;
       await this.close();
@@ -436,6 +466,37 @@ export default class CPRCharacterWizard extends ApplicationV2 {
       const next = Math.max(0, (this.wizardState[ck][id] || 0) + delta);
       if (next === 0) delete this.wizardState[ck][id];
       else this.wizardState[ck][id] = next;
+      if (ck === "cartFashion" && this.wizardState.fashionPreset) {
+        this.wizardState.fashionPreset.savedPresetId = "";
+      }
+      this._rerender();
+    } else if (act === "save-fashion-preset") {
+      await this._saveCurrentFashionPreset();
+    } else if (act === "load-fashion-preset") {
+      const presetId = btn.dataset.presetId;
+      const found = readSavedWizardClothingPresets().find(
+        (p) => p.id === presetId,
+      );
+      if (
+        found &&
+        applySavedClothingPresetToWizardState(this.wizardState, found)
+      ) {
+        globalThis.ui?.notifications?.info(
+          `Загружен пресет одежды «${found.name}»`,
+        );
+        this._rerender();
+      }
+    } else if (act === "delete-fashion-preset") {
+      const presetId = btn.dataset.presetId;
+      await deleteWizardClothingPreset(presetId, this.wizardState);
+      globalThis.ui?.notifications?.info("Пресет одежды удалён");
+      this._rerender();
+    } else if (act === "fashion-gender") {
+      const fp =
+        this.wizardState.fashionPreset ||
+        (this.wizardState.fashionPreset = createDefaultFashionPresetState());
+      fp.bodyGender = btn.dataset.gender === "male" ? "male" : "female";
+      fp.savedPresetId = "";
       this._rerender();
     } else if (act === "tech-inc" || act === "tech-dec") {
       const k = btn.dataset.k;
@@ -466,8 +527,8 @@ export default class CPRCharacterWizard extends ApplicationV2 {
   _handleChange(event) {
     const t = event.target;
     if (!t) return;
-    if (t.id === "cw-era-2077") {
-      this.wizardState.era2077 = t.checked;
+    if (t.name === "cw_era") {
+      this.wizardState.era2077 = t.value === "2077";
       pruneIncompatibleCartItems(this.wizardState);
       this._rerender();
     } else if (t.name === "cw_method") {
@@ -518,6 +579,25 @@ export default class CPRCharacterWizard extends ApplicationV2 {
       this._rerender();
     } else if (t.id === "cw-exec-role") {
       this.wizardState.roleOptions.execMemberRole = t.value;
+    } else if (t.id === "cw-fashion-save-wardrobe") {
+      const fp =
+        this.wizardState.fashionPreset ||
+        (this.wizardState.fashionPreset = createDefaultFashionPresetState());
+      fp.saveToWardrobe = Boolean(t.checked);
+      this._rerender();
+    } else if (t.id === "cw-fashion-preset-slot") {
+      const fp =
+        this.wizardState.fashionPreset ||
+        (this.wizardState.fashionPreset = createDefaultFashionPresetState());
+      fp.wardrobeSlotIdx = Math.max(0, Math.min(5, Number(t.value) || 0));
+      this._rerender();
+    } else if (t.id === "cw-fashion-palette") {
+      const fp =
+        this.wizardState.fashionPreset ||
+        (this.wizardState.fashionPreset = createDefaultFashionPresetState());
+      fp.paletteId = t.value || "";
+      fp.savedPresetId = "";
+      this._rerender();
     } else if (t.dataset?.nomadIdx !== undefined) {
       this.wizardState.roleOptions.nomadPicks[Number(t.dataset.nomadIdx)] =
         t.value;
@@ -530,7 +610,7 @@ export default class CPRCharacterWizard extends ApplicationV2 {
     if (t.id === "cw-name") {
       this.wizardState.name = t.value;
       const plate = this.element?.querySelector(".cpr-cw-nameplate span");
-      if (plate) plate.textContent = `${t.value.trim() || "V"} // MERC`;
+      if (plate) plate.textContent = t.value.trim() || "V";
       if (this.window?.title) this.window.title.innerText = this.title;
     } else if (t.id === "cw-notes") {
       this.wizardState.notes = t.value;
@@ -549,7 +629,37 @@ export default class CPRCharacterWizard extends ApplicationV2 {
     } else if (t.id === "cw-chrome-search") {
       this.wizardState.ui.chromeSearch = t.value;
       this._scheduleSearchRerender("cw-chrome-search", t.selectionStart);
+    } else if (t.id === "cw-fashion-preset-name") {
+      const fp =
+        this.wizardState.fashionPreset ||
+        (this.wizardState.fashionPreset = createDefaultFashionPresetState());
+      fp.name = t.value;
     }
+  }
+
+  async _handleKeydown(event) {
+    const t = event.target;
+    if (!t || t.id !== "cw-fashion-preset-name") return;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      // IME-safe Enter submit guard (including Safari keyCode 229 fallback)
+      if (event.isComposing || event.keyCode === 229) return;
+      await this._saveCurrentFashionPreset();
+    }
+  }
+
+  async _saveCurrentFashionPreset() {
+    const { preset } = await saveWizardClothingPreset(this.wizardState);
+    if (!preset) {
+      globalThis.ui?.notifications?.warn(
+        "Сначала выберите одежду в разделе «Одежда и Стиль».",
+      );
+      return;
+    }
+    globalThis.ui?.notifications?.info(
+      `Пресет одежды «${preset.name}» сохранён (Слот ${preset.wardrobeSlotIdx + 1} Гардероба 2077).`,
+    );
+    this._rerender();
   }
 
   async _copyMarkdown() {

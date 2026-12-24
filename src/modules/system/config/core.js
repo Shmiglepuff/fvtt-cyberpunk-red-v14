@@ -221,12 +221,22 @@ CPR.eraModes = {
   2045: "CPR.settings.eraMode.2045",
 };
 
-CPR.themes = {
-  auto: "CPR.settings.theme.name.auto",
-  nightcity: "CPR.settings.theme.name.nightcity",
-  dark: "CPR.settings.theme.name.dark",
-  light: "CPR.settings.theme.name.light",
-};
+  CPR.themes = {
+    auto: "CPR.settings.theme.name.auto",
+    nightcity: "CPR.settings.theme.name.nightcity",
+    silverhand: "CPR.settings.theme.name.silverhand",
+    blackwall: "CPR.settings.theme.name.blackwall",
+    afterlife: "CPR.settings.theme.name.afterlife",
+    aldecaldos: "CPR.settings.theme.name.aldecaldos",
+    valentinos: "CPR.settings.theme.name.valentinos",
+    trauma: "CPR.settings.theme.name.trauma",
+    arasaka: "CPR.settings.theme.name.arasaka",
+    militech: "CPR.settings.theme.name.militech",
+    kiroshi: "CPR.settings.theme.name.kiroshi",
+    street: "CPR.settings.theme.name.street",
+    dark: "CPR.settings.theme.name.dark",
+    light: "CPR.settings.theme.name.light",
+  };
 
 CPR.migrationDocTypes = {
   items: "CPR.migration.docType.items",

@@ -181,5 +181,23 @@ export default function preloadHandlebarsTemplates() {
     `systems/${game.system.id}/templates/apps/browser/cpr-browser-results.hbs`,
     `systems/${game.system.id}/templates/apps/browser/cpr-browser-entry.hbs`,
     `systems/${game.system.id}/templates/apps/browser/cpr-browser-cart.hbs`,
+
+    // Apps: GM Console 2.0
+    `systems/${game.system.id}/templates/apps/gm-console/campaign-hub.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/chase-stealth.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/clocks-timers.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/downtime.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/encounter-builder.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/gm-generators.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/handouts-spotlight.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/npc-forge.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/soundboard.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/gm-screen/head.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/gm-screen/party.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/gm-screen/ref.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/gm-screen/gen.hbs`,
+    `systems/${game.system.id}/templates/apps/gm-console/gm-screen/panel.hbs`,
+    `systems/${game.system.id}/templates/chat/gm-console/gm-check.hbs`,
+    `systems/${game.system.id}/templates/chat/gm-console/gm-table.hbs`,
   ]);
 }

@@ -1,3 +1,4 @@
+import { SHEET_THEMES } from "../../../../utils/system/theme-list.js";
 import * as CPRRolls from "../../../../rolls/cpr-rolls.js";
 import CPRMod from "../../../../rolls/cpr-modifiers.js";
 import CPRChat from "../../../../chat/cpr-chat.js";
@@ -21,8 +22,6 @@ export {
  * CPRCharacterActorSheet (HP deltas, LUCK burn/restore, Initiative roll,
  * instant non-destructive Skills/Gear filters, and Theme cycle).
  */
-
-const THEME_CYCLE_ORDER = ["nightcity", "dark", "light"];
 
 /**
  * Adjust character HP by a signed delta, clamped to [0, max].
@@ -253,7 +252,7 @@ export function toggleAllCollapsibleSections(sheet, prefix, expand) {
 }
 
 /**
- * Cycle the client's CPR theme setting through Night City 2077 -> Dark -> Light.
+ * Cycle the client's built-in themes on the legacy sheet.
  *
  * @returns {Promise<string>}
  */
@@ -262,8 +261,8 @@ export async function cycleCprTheme() {
     document.documentElement.getAttribute("data-cpr-theme") ||
     game.settings.get(game.system.id, "theme") ||
     "nightcity";
-  const index = THEME_CYCLE_ORDER.indexOf(current);
-  const next = THEME_CYCLE_ORDER[(index + 1) % THEME_CYCLE_ORDER.length];
+  const index = SHEET_THEMES.indexOf(current);
+  const next = SHEET_THEMES[(index + 1) % SHEET_THEMES.length];
   await game.settings.set(game.system.id, "theme", next);
   return next;
 }

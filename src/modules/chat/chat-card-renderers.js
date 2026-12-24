@@ -1,4 +1,4 @@
-import { CPRInitiative } from "../rolls/cpr-rolls.js";
+import { CPRInitiative, CPRSuppressiveFireRoll } from "../rolls/cpr-rolls.js";
 import {
   resolveChatActor,
   resolveSpeakerFromData,
@@ -7,7 +7,6 @@ import { buildChatData } from "./chat-data-setup.js";
 
 const { renderTemplate } = foundry.applications.handlebars;
 
-const MAX_ITEM_NAME_LEN = 16;
 const MAX_ITEM_DESC_LEN = 5000;
 
 /**
@@ -19,7 +18,7 @@ const MAX_ITEM_DESC_LEN = 5000;
  */
 function truncateHtmlSafely(rawHtml, maxLen) {
   if (!rawHtml || rawHtml.length === 0) {
-    return "(No description)";
+    return "";
   }
   // Cut at maxLen - 1 when overflowing, drop any partial tag at the boundary,
   // and always sanitize HTML (even when not truncated) before unescaped `{{{trimDesc}}}` output.
@@ -101,6 +100,26 @@ export async function renderRollCard(incomingRoll, messageOptions = {}) {
     chatOptions.speaker = ChatMessage.getSpeaker({ actor });
   }
 
+  if (
+    cprRoll instanceof CPRSuppressiveFireRoll &&
+    cprRoll._evaluated &&
+    game.combat?.started
+  ) {
+    const combat = game.combat;
+    const actorId = cprRoll.entityData?.actor ?? chatOptions.speaker?.actor;
+    if (actorId === combat.combatant?.actor?.id) {
+      foundry.utils.setProperty(
+        chatOptions,
+        "flags." + game.system.id + ".npcSuppressRoll",
+        {
+          combat: combat.id,
+          round: combat.round,
+          source: combat.combatant.id,
+          total: cprRoll.resultTotal,
+        },
+      );
+    }
+  }
   return ChatMessage.create(chatOptions);
 }
 
@@ -112,12 +131,6 @@ export async function renderRollCard(incomingRoll, messageOptions = {}) {
  */
 export async function renderItemCard(item) {
   const itemTemplate = `systems/${game.system.id}/templates/item/cpr-item-roll-card.hbs`;
-
-  const rawName = typeof item.name === "string" ? item.name : "";
-  const trimName =
-    rawName.length > MAX_ITEM_NAME_LEN
-      ? `${rawName.slice(0, MAX_ITEM_NAME_LEN - 1)}…`
-      : rawName;
 
   const trimDesc = truncateHtmlSafely(
     item.system?.description?.value,
@@ -131,7 +144,6 @@ export async function renderItemCard(item) {
     type: item.type,
     name: item.name,
     system: item.system,
-    trimName,
     trimDesc,
   };
 

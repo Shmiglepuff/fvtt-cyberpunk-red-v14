@@ -1,0 +1,114 @@
+/*
+ * GM Console 2.0 semantic tokens — mapped natively onto Cyberpunk RED / 2077
+ * HUD variables (`--cpr-hud-*`) so all 3 themes (Night City 2077, Dark, Light)
+ * stay 100% visually unified while keeping every color declaration inside
+ * `src/css/variables/` per Stylelint rules.
+ */
+
+:root {
+  /* Fonts */
+  --gmc-font-head: var(--cpr-font-display), "Rubik", sans-serif;
+  --gmc-font-body: var(--cpr-font-primary), "Rubik", sans-serif;
+  --gmc-font-mono: var(--cpr-font-mono);
+
+  /* Surfaces */
+  --gmc-bg: var(--cpr-hud-surface-0);
+  --gmc-plate: var(--cpr-hud-surface-1);
+  --gmc-plate-alt: var(--cpr-hud-surface-2);
+  --gmc-well: var(--cpr-hud-input-bg);
+  --gmc-head-bg: var(--cpr-hud-surface-void);
+  --gmc-hover: var(--cpr-hud-surface-hover);
+  --gmc-edge: var(--cpr-hud-border-strong);
+  --gmc-line: var(--cpr-hud-border-subtle);
+
+  /* Typography */
+  --gmc-head-ink: var(--cpr-hud-topbar-text);
+  --gmc-head-muted: var(--cpr-hud-topbar-muted);
+  --gmc-silver: var(--cpr-hud-stat-value);
+  --gmc-text: var(--cpr-text-normal);
+  --gmc-ash: var(--cpr-text-hint);
+
+  /* Accents */
+  --gmc-accent: var(--cpr-hud-accent-primary);
+  --gmc-accent-ink: var(--cpr-hud-accent-primary-ink);
+  --gmc-accent-text: var(--cpr-hud-accent-primary-text);
+  --gmc-cyan: var(--cpr-hud-accent-secondary);
+  --gmc-cyan-soft: var(--cpr-hud-accent-secondary-soft);
+  --gmc-danger: var(--cpr-hud-accent-danger);
+  --gmc-danger-soft: var(--cpr-hud-accent-danger-soft);
+  --gmc-danger-ink: #fff;
+  --gmc-ok: var(--cpr-hud-accent-success);
+  --gmc-ok-soft: var(--cpr-hud-accent-success-soft);
+  --gmc-warn: var(--cpr-hud-accent-warn);
+  --gmc-warn-soft: var(--cpr-hud-accent-warn-soft);
+  --gmc-glow-cyan: var(--cpr-hud-glow-cyan);
+  --gmc-glow-accent: var(--cpr-hud-glow-yellow);
+  --gmc-glow-danger: var(--cpr-hud-glow-red);
+
+  /* Fields & Bars */
+  --gmc-field: var(--cpr-hud-input-bg);
+  --gmc-field-focus: var(--cpr-hud-input-focus-bg);
+  --gmc-bar-track: var(--cpr-hud-bar-track);
+  --gmc-shadow: var(--cpr-hud-card-shadow);
+
+  /* Overlays & HUD Scrims */
+  --gmc-backdrop: rgb(4 8 15 / 78%);
+  --gmc-hud-panel: rgb(7 13 24 / 92%);
+  --gmc-hud-border: rgb(36 247 228 / 42%);
+  --gmc-hud-text: #eef6ff;
+  --gmc-hud-muted: #9eb9d6;
+  --gmc-transparent: transparent;
+  --gmc-white: #fff;
+  --gmc-black: #050911;
+
+  /* Progress Clocks 5-color palette */
+  --gmc-clk-crimson: #ff2844;
+  --gmc-clk-gold: #fcee0a;
+  --gmc-clk-emerald: #22f5a8;
+  --gmc-clk-violet: #c84bff;
+  --gmc-clk-steel: #35f4e8;
+  --gmc-clk-empty: rgb(255 255 255 / 12%);
+  --gmc-clk-stroke: rgb(255 255 255 / 32%);
+
+  /* Handouts 4 Night City visual styles */
+  --gmc-ho-shard-bg: #101622;
+  --gmc-ho-shard-ink: #f3f7ff;
+  --gmc-ho-shard-border: #fcee0a;
+  --gmc-ho-screamsheet-bg: #ece7db;
+  --gmc-ho-screamsheet-ink: #13151a;
+  --gmc-ho-screamsheet-border: #b90202;
+  --gmc-ho-dossier-bg: #0c1420;
+  --gmc-ho-dossier-ink: #e4f0ff;
+  --gmc-ho-dossier-border: #ff3552;
+  --gmc-ho-cipher-bg: #050c0c;
+  --gmc-ho-cipher-ink: #34ffe5;
+  --gmc-ho-cipher-border: #22f5a8;
+
+  /* Pulse / Flash */
+  --gmc-flash-bg: rgb(252 238 10 / 28%);
+
+  /* Cyberdeck Tabbed Command Deck tokens */
+  --gmc-grid-line: var(--cpr-hud-grid-line, rgb(36 247 228 / 6%));
+  --gmc-tab-bg: var(--cpr-hud-tab-inactive-bg, #091324);
+  --gmc-tab-ink: var(--cpr-hud-tab-inactive-text, #c7e2f9);
+  --gmc-tab-hover: var(--cpr-hud-tab-hover-bg, #132b46);
+  --gmc-tab-active-bg: var(--cpr-hud-tab-active-bg, #fcee0a);
+  --gmc-tab-active-ink: var(--cpr-hud-tab-active-text, #060a12);
+  --gmc-scroll-thumb: rgb(36 247 228 / 48%);
+  --gmc-scroll-track: rgb(5 9 17 / 32%);
+  --gmc-card-sheen: rgb(36 247 228 / 7%);
+  --gmc-card-sheen-accent: rgb(252 238 10 / 9%);
+  --gmc-header-sheen: rgb(36 247 228 / 12%);
+}
+
+html[data-cpr-theme="light"] {
+  --gmc-scroll-thumb: rgb(15 76 117 / 45%);
+  --gmc-scroll-track: rgb(15 23 42 / 8%);
+  --gmc-card-sheen: rgb(15 76 117 / 5%);
+  --gmc-card-sheen-accent: rgb(185 2 2 / 7%);
+  --gmc-header-sheen: rgb(15 76 117 / 8%);
+  --gmc-hud-panel: rgb(245 247 251 / 95%);
+  --gmc-hud-border: rgb(15 76 117 / 38%);
+  --gmc-hud-text: #111827;
+  --gmc-hud-muted: #4b5563;
+}

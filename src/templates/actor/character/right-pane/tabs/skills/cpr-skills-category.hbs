@@ -1,10 +1,19 @@
-<div class="collapsible">
+<div class="collapsible cpr-skill-group">
   {{!-- Skill List Headers --}}
   <li class="items-header flexrow">
     <span class="item-name text-padding-left-smallest expand-button"
           data-section-id="skillTab-{{category}}"
           data-tooltip="{{localize "CPR.actorSheets.commonActions.toggleCategoryPinned"}}">
-      {{localize (cprFindConfigValue "skillCategories" category)}}
+      {{#if (cprCompare category "===" "awarenessSkills")}}<i class="fa-solid fa-eye cpr-skill-icon" aria-hidden="true"></i>{{/if}}
+      {{#if (cprCompare category "===" "bodySkills")}}<i class="fa-solid fa-person-running cpr-skill-icon" aria-hidden="true"></i>{{/if}}
+      {{#if (cprCompare category "===" "controlSkills")}}<i class="fa-solid fa-gauge-high cpr-skill-icon" aria-hidden="true"></i>{{/if}}
+      {{#if (cprCompare category "===" "educationSkills")}}<i class="fa-solid fa-book-open cpr-skill-icon" aria-hidden="true"></i>{{/if}}
+      {{#if (cprCompare category "===" "fightingSkills")}}<i class="fa-solid fa-hand-fist cpr-skill-icon" aria-hidden="true"></i>{{/if}}
+      {{#if (cprCompare category "===" "performanceSkills")}}<i class="fa-solid fa-microphone cpr-skill-icon" aria-hidden="true"></i>{{/if}}
+      {{#if (cprCompare category "===" "rangedweaponSkills")}}<i class="fa-solid fa-crosshairs cpr-skill-icon" aria-hidden="true"></i>{{/if}}
+      {{#if (cprCompare category "===" "socialSkills")}}<i class="fa-solid fa-comments cpr-skill-icon" aria-hidden="true"></i>{{/if}}
+      {{#if (cprCompare category "===" "techniqueSkills")}}<i class="fa-solid fa-microchip cpr-skill-icon" aria-hidden="true"></i>{{/if}}
+      <b class="cpr-category-name">{{localize (cprFindConfigValue "skillCategories" category)}}</b>
       {{#if (cprListContains sheet.options.collapsedSections (cprGeneratePartial "skillTab-VAR" category)) }}
         <i class="fas fa-plus collapse-icon"></i>
         <i class="fas fa-minus expand-icon hide"></i>
@@ -53,7 +62,7 @@
              data-tooltip="{{cprGetSkillToolTipKey skill}}">
             {{localize (cprGetLocalizedlNameKey skill)}}
             {{#if (cprCompare skill.system.difficulty "===" "difficult") }}
-              (x2)
+              <small class="cpr-double">×2</small>
             {{/if}}
           </a>
           {{#unless skill.system.core }}
@@ -72,7 +81,7 @@
                   zero-not-visible
                 {{/unless}}
               {{/unless}}">
-          <span
+          <span data-mod="{{cprGetSkillModInfo skill.name ../actor "modTotal"}}"
             {{#if (cprGetSkillModInfo skill.name ../actor "hasSituational") }}
               class="text-italic"
             {{/if }}
@@ -94,14 +103,19 @@
         </div>
         <div class="item-detail skill-level text-nowrap text-center">
           <input class="number skill-input"
+                 aria-label="{{localize (cprGetLocalizedlNameKey skill)}} · {{localize "CPR.characterSheet.rightPane.skills.lvl"}}"
                  value="{{skill.system.level}}"
                  type="text"
                  data-item-prop="system.level"
                  data-dtype="Number"/>
         </div>
-        <div class="item-detail skill-base text-nowrap text-center">
+        <a class="item-detail skill-base text-nowrap text-center rollable"
+           data-roll-type="skill"
+           data-roll-title="{{skill.name}}"
+           data-tooltip="{{cprGetSkillToolTipKey skill}}"
+           aria-label="{{localize (cprGetLocalizedlNameKey skill)}} · {{localize "CPR.characterSheet.rightPanke.skills.base"}}">
           {{cprMath "sum" skill.system.level (cprGetSkillModInfo skill.name ../actor "modTotal") (lookup (cprGetProp ../actor.system.stats skill.system.stat) 'value')}}
-        </div>
+        </a>
         <div class="item-detail skill-favorite text-nowrap text-center">
           <a class="item-action"
              data-action-type="favorite"

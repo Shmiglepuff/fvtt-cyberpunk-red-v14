@@ -1,0 +1,263 @@
+<div class="gmc-body" style="height: 100%; overflow: hidden;">
+  <div class="gmc-toolbar">
+    <div class="gmc-tabs">
+      <button type="button" class="gmc-tab {{#if isBuilder}}active{{/if}}" data-action="switchTab" data-tab="builder">
+        <i class="fa-solid fa-user-gear" aria-hidden="true"></i> Конструктор НПС
+      </button>
+      <button type="button" class="gmc-tab {{#if isPresets}}active{{/if}}" data-action="switchTab" data-tab="presets">
+        <i class="fa-solid fa-id-badge" aria-hidden="true"></i> Готовые шаблоны ({{presets.length}})
+      </button>
+      <button type="button" class="gmc-tab {{#if isSquad}}active{{/if}}" data-action="switchTab" data-tab="squad">
+        <i class="fa-solid fa-users-viewfinder" aria-hidden="true"></i> Генератор отряда
+      </button>
+    </div>
+
+    {{#if hasExternalForge}}
+      <button type="button" class="gmc-mini-btn" style="margin-left: auto;" data-action="openExternalForge" data-tooltip="Открыть внешний модуль cpr-npc-forge">
+        <i class="fa-solid fa-cubes" aria-hidden="true"></i> NPC Forge 2077
+      </button>
+    {{/if}}
+  </div>
+
+  <div class="gmc-scroll">
+    {{#if isBuilder}}
+      <section class="gmc-hub-section">
+        <div class="gmc-nf-controls">
+          <label>Архетип / Роль
+            <select data-nf="archetype">
+              {{#each archetypes}}
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Фракция / Банда
+            <select data-nf="faction">
+              {{#each factions}}
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Уровень угрозы
+            <select data-nf="tier">
+              {{#each tiers}}
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Эпоха
+            <select data-nf="era">
+              <option value="2077" {{#if (eq era "2077")}}selected{{/if}}>2077 CEMK</option>
+              <option value="2045" {{#if (eq era "2045")}}selected{{/if}}>2045 RED</option>
+            </select>
+          </label>
+          <label>Тип листа
+            <select data-nf="sheetType">
+              <option value="auto" {{#if (eq sheetType "auto")}}selected{{/if}}>Авто ({{bp.sheetType}})</option>
+              <option value="mook" {{#if (eq sheetType "mook")}}selected{{/if}}>Фуфел (mook)</option>
+              <option value="character" {{#if (eq sheetType "character")}}selected{{/if}}>Персонаж (character)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="gmc-row-inline">
+          <button type="button" class="gmc-btn primary" data-action="generate">
+            <i class="fa-solid fa-dice" aria-hidden="true"></i> Сгенерировать
+          </button>
+          <button type="button" class="gmc-btn" data-action="randomAll">
+            <i class="fa-solid fa-shuffle" aria-hidden="true"></i> Полный рандом
+          </button>
+          <label class="gmc-check-row" style="margin-left: auto;">
+            <input type="checkbox" data-nf="autoFolder" {{#if autoFolder}}checked{{/if}}> Папка фракции
+          </label>
+          <label class="gmc-check-row">
+            <input type="checkbox" data-nf="spawnHidden" {{#if spawnHidden}}checked{{/if}}> Скрытно
+          </label>
+          <label class="gmc-check-row">
+            <input type="checkbox" data-nf="addToCombat" {{#if addToCombat}}checked{{/if}}> В бой
+          </label>
+        </div>
+      </section>
+
+      <section class="gmc-preview-box">
+        <div class="gmc-row-inline" style="justify-content: space-between;">
+          <input type="text" value="{{bp.name}}" data-nf-field="name" style="flex: 1; font-weight: 700;">
+          <span class="gmc-badge">{{bp.tierMeta.short}}</span>
+          <span class="gmc-badge">{{bp.role}} {{bp.roleRank}}</span>
+          {{#if bp.derived.canDodgeBullets}}
+            <span class="gmc-tag ok">⚡ Уклонение от пуль</span>
+          {{/if}}
+        </div>
+
+        <div class="gmc-nf-derived">
+          <span class="gmc-fact"><b>ПЗ</b> {{bp.derived.hp}}</span>
+          <span class="gmc-fact"><b>Серьёз. ранение</b> {{bp.derived.seriouslyWounded}}</span>
+          <span class="gmc-fact"><b>Броня SP</b> {{bp.armor.sp}} ({{bp.armor.body}})</span>
+          <span class="gmc-fact"><b>Чел.</b> {{bp.derived.humanity}}/{{bp.derived.humanityMax}}</span>
+          <span class="gmc-fact"><b>Ходьба / Бег</b> {{bp.derived.walk}}м / {{bp.derived.run}}м</span>
+          <span class="gmc-fact"><b>Лут</b> {{coinsText}}</span>
+        </div>
+
+        <div class="gmc-nf-stats">
+          {{#each statCells}}
+            <label class="gmc-nf-stat">
+              <span>{{this.label}}</span>
+              <input type="number" min="0" max="14" value="{{this.value}}" data-nf-stat="{{this.key}}">
+            </label>
+          {{/each}}
+        </div>
+
+        <div>
+          <div class="gmc-muted" style="font-size: 0.7rem; margin-bottom: 0.2rem;">Ключевые базы навыков (Стат + Навык):</div>
+          <div class="gmc-chips">
+            {{#each bp.topSkills}}
+              <span class="gmc-fact"><b>{{this.ru}}</b> {{this.base}}</span>
+            {{/each}}
+          </div>
+        </div>
+
+        <div class="gmc-grid-2">
+          <label>Арсенал (через запятую — тянет реальные предметы из компендиумов)
+            <input type="text" value="{{weaponsText}}" data-nf-field="weapons">
+          </label>
+          <label>Киберхром (устанавливается автоматически)
+            <input type="text" value="{{cyberwareText}}" data-nf-field="cyberware">
+          </label>
+        </div>
+
+        <div class="gmc-grid-2">
+          <label>Район / Локация
+            <input type="text" value="{{bp.location}}" data-nf-field="location">
+          </label>
+          <label>Голос / Манера речи
+            <input type="text" value="{{bp.voice}}" data-nf-field="voice">
+          </label>
+        </div>
+
+        <label>Внешность
+          <input type="text" value="{{bp.appearance}}" data-nf-field="appearance">
+        </label>
+        <div class="gmc-grid-2">
+          <label>Мотив
+            <input type="text" value="{{bp.motivation}}" data-nf-field="motivation">
+          </label>
+          <label>Сюжетный крючок
+            <input type="text" value="{{bp.hook}}" data-nf-field="hook">
+          </label>
+        </div>
+
+        <div class="gmc-muted" style="font-size: 0.74rem;">
+          <strong>Тактика ГМ:</strong> {{bp.tactics}}
+          {{#if gearText}} · <strong>Снаряжение:</strong> {{gearText}}{{/if}}
+          {{#if bp.pocketLoot}} · <strong>В кармане:</strong> {{bp.pocketLoot}}{{/if}}
+        </div>
+      </section>
+    {{/if}}
+
+    {{#if isPresets}}
+      <div class="gmc-nf-presets">
+        {{#each presets}}
+          <article class="gmc-npc-card">
+            <strong>{{this.name}}</strong>
+            <div class="gmc-muted" style="font-size: 0.72rem;">{{this.desc}}</div>
+            <div class="gmc-row-inline" style="margin-top: auto;">
+              <button type="button" class="gmc-mini-btn" style="flex: 1;" data-action="pickPreset" data-preset-id="{{this.id}}">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i> Настроить
+              </button>
+              <button type="button" class="gmc-mini-btn primary" data-action="spawnPreset" data-preset-id="{{this.id}}" data-tooltip="Мгновенно создать актёра и выставить токен на сцену">
+                <i class="fa-solid fa-street-view" aria-hidden="true"></i> На сцену
+              </button>
+            </div>
+          </article>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if isSquad}}
+      <section class="gmc-hub-section">
+        <div class="gmc-nf-controls">
+          <label>Фракция отряда
+            <select data-sq="faction">
+              {{#each squadFactions}}
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Размер партии игроков (1–8)
+            <input type="number" data-sq="partySize" value="{{squadPartySize}}" min="1" max="8">
+          </label>
+          <label>Сложность стычки
+            <select data-sq="difficulty">
+              <option value="easy" {{#if (eq squadDifficulty "easy")}}selected{{/if}}>Лёгкая (разминка)</option>
+              <option value="standard" {{#if (eq squadDifficulty "standard")}}selected{{/if}}>Стандартная</option>
+              <option value="hard" {{#if (eq squadDifficulty "hard")}}selected{{/if}}>Опасная</option>
+              <option value="deadly" {{#if (eq squadDifficulty "deadly")}}selected{{/if}}>Смертельная (Мини-босс / Босс)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="gmc-row-inline">
+          <button type="button" class="gmc-btn" data-action="buildSquad">
+            <i class="fa-solid fa-dice" aria-hidden="true"></i> Пересобрать состав
+          </button>
+          <label class="gmc-check-row" style="margin-left: auto;">
+            <input type="checkbox" data-nf="spawnHidden" {{#if spawnHidden}}checked{{/if}}> Скрытно
+          </label>
+          <label class="gmc-check-row">
+            <input type="checkbox" data-nf="addToCombat" {{#if addToCombat}}checked{{/if}}> Сразу в бой
+          </label>
+        </div>
+      </section>
+
+      {{#if squadPlan}}
+        <section class="gmc-preview-box">
+          <div class="gmc-row-inline" style="justify-content: space-between;">
+            <strong>Отряд «{{squadPlan.faction.label}}» ({{squadPlan.totalCount}} бойцов)</strong>
+            <span class="gmc-badge">Угроза {{squadPlan.totalWeight}} vs {{squadPlan.partySize}} бегущих</span>
+          </div>
+          {{#each squadPlan.members}}
+            <div class="gmc-list-row">
+              <div>
+                <strong>{{this.count}}× {{this.bp.name}}</strong>
+                <div class="gmc-muted" style="font-size: 0.72rem;">
+                  {{this.bp.tierMeta.label}} · ПЗ {{this.bp.derived.hp}} · SP {{this.bp.armor.sp}} · {{this.bp.tactics}}
+                </div>
+              </div>
+              <span class="gmc-badge">{{this.bp.role}} {{this.bp.roleRank}}</span>
+            </div>
+          {{/each}}
+          <button type="button" class="gmc-btn primary" data-action="spawnSquad" style="margin-top: 0.35rem;">
+            <i class="fa-solid fa-street-view" aria-hidden="true"></i> Выставить весь отряд на сцену ({{squadPlan.totalCount}} токенов)
+          </button>
+        </section>
+      {{/if}}
+    {{/if}}
+  </div>
+
+  {{#if isBuilder}}
+    <div class="gmc-toolbar" style="border-top: 0.0625rem solid var(--gmc-line); border-bottom: none;">
+      <button type="button" class="gmc-btn" data-action="whisperCard" data-tooltip="Отправить статблок шёпотом ведущему в чат">
+        <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> В шёпот ГМ
+      </button>
+      <button type="button" class="gmc-btn" data-action="dropPocketLoot" data-tooltip="Выложить карманный лут НПС на стол в чат">
+        <i class="fa-solid fa-coins" aria-hidden="true"></i> Лут
+      </button>
+      {{#if hasAgentMod}}
+        <button type="button" class="gmc-btn" data-action="syncAgent" data-tooltip="Добавить контакт в телефон Агент OS">
+          <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> В Агент
+        </button>
+      {{/if}}
+      <button type="button" class="gmc-btn" data-action="createActor" data-tooltip="Создать полноценного актёра и открыть лист">
+        <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Создать актёра
+      </button>
+      <div class="gmc-row-inline" style="margin-left: auto;">
+        <label class="gmc-row-inline" data-tooltip="Сколько копий выставить на сцену">
+          <span class="gmc-muted">×</span>
+          <input type="number" data-nf="spawnCount" value="{{spawnCount}}" min="1" max="8" style="width: 3.1rem; text-align: center;">
+        </label>
+        <button type="button" class="gmc-btn primary" data-action="createAndSpawn">
+          <i class="fa-solid fa-street-view" aria-hidden="true"></i> На сцену
+        </button>
+      </div>
+    </div>
+  {{/if}}
+</div>

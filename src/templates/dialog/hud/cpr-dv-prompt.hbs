@@ -1,22 +1,12 @@
-<div class="dialog-sheet">
-  <div class="dialog-header flexcol">
-    <div class="text-normal text-center">
-      {{localize "CPR.dialog.dv.selectDvTable"}}
-    </div>
-  </div>
-  <hr/>
-  <div class="dialog-grid flexcol">
-    <ol class="dialog-list">
-      <li class="dialog-item flexrow">
-        <div class="dialog-item-name text-nowrap">
-          {{localize "CPR.dialog.dv.dvTable"}}:
-        </div>
-        <div class="dialog-item-input text-nowrap">
-          <select name="dvTable">
-            {{selectOptions dvTables selected=dvTable labelAttr="name" valueAttr="name" blank=(localize "CPR.global.generic.notApplicable")}}
-          </select>
-        </div>
-      </li>
-    </ol>
+<div class="cpr-dv-picker">
+  <label class="cpr-dv-select">
+    <span>{{localize "CPR.dialog.dv.selectDvTable"}}</span>
+    <select name="dvTable">
+      {{selectOptions dvTables selected=dvTable labelAttr="label" valueAttr="name" blank=(localize "CPR.dialog.dv.clearTable")}}
+    </select>
+  </label>
+  <div class="cpr-dv-range" hidden>
+    <div class="cpr-dv-caption">{{localize "CPR.dialog.dv.preview"}}</div>
+    <dl class="cpr-dv-bands" aria-live="polite"></dl>
   </div>
 </div>

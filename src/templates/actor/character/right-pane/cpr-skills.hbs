@@ -5,6 +5,7 @@
               class="cpr-hud-filter-pill {{#if (cprCompare hudData.skillFilterMode "===" "all")}}is-active{{/if}}"
               data-skill-filter="all"
               aria-pressed="{{#if (cprCompare hudData.skillFilterMode "===" "all")}}true{{else}}false{{/if}}">
+        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
         {{localize "CPR.characterSheet.hud.filterAll"}}
       </button>
       <button type="button"
@@ -40,6 +41,10 @@
         <i class="fa-solid fa-angles-up" aria-hidden="true"></i>
       </button>
     </div>
+  </div>
+  <div class="cpr-no-skills">
+    <i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i>
+    {{localize "CPR.characterSheet.wardrobe.noResults"}}
   </div>
   <div class="skills-container">
     <ol class="left-pane-skills items-list">

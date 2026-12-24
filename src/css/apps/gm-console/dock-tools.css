@@ -1,0 +1,344 @@
+/* Universal Dock Modules: Chase/NCPD, Downtime, Encounter Builder, Generators, NPC Forge */
+
+/* Chase & NCPD Alert Track */
+.gmc-chase-track {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.22rem;
+  margin: 0.45rem 0;
+}
+
+.gmc-chase-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8rem;
+  padding: 0.2rem;
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+  background: var(--gmc-plate-alt);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.gmc-chase-cell.active {
+  border-color: var(--gmc-accent);
+  background: var(--gmc-warn-soft);
+}
+
+.gmc-alert-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0.45rem 0;
+}
+
+.gmc-alert-step {
+  padding: 0.35rem 0.25rem;
+  text-align: center;
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+  background: var(--gmc-plate-alt);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gmc-alert-step.lit {
+  background: var(--gmc-warn-soft);
+  border-color: var(--gmc-warn);
+  color: var(--gmc-warn);
+}
+
+.gmc-alert-step.max {
+  background: var(--gmc-danger-soft);
+  border-color: var(--gmc-danger);
+  color: var(--gmc-danger);
+}
+
+/* Encounter Builder 2-column layout */
+.gmc-eb-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0.65rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.gmc-eb-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 0;
+}
+
+.gmc-eb-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 0;
+}
+
+/* Narrative check */
+.gmc-narrative {
+  .gmc-form {
+    display: grid;
+    padding: 1rem;
+    gap: 0.72rem;
+  }
+
+  .gmc-form small {
+    color: var(--gmc-hud-muted);
+    line-height: 1.45;
+  }
+
+  [data-dv] {
+    display: block;
+    padding: 0.6rem 0.8rem;
+    background: var(--gmc-plate);
+    border-left: 0.16rem solid var(--gmc-cyan);
+    font-size: 1.05rem;
+    color: var(--gmc-cyan);
+  }
+
+  .dialog-buttons {
+    padding: 0 1rem 1rem;
+  }
+
+  .dialog-buttons button {
+    font: inherit;
+  }
+
+  button[data-action="roll"] {
+    background: var(--gmc-accent);
+    color: var(--gmc-accent-ink);
+    font-weight: bold;
+  }
+}
+
+/* Downtime */
+.gmc-downtime {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+
+  .gmc-toolbar {
+    display: flex;
+    align-items: center;
+    padding: 0.68rem 0.9rem;
+    background: linear-gradient(104deg, var(--gmc-plate), transparent);
+    border-block: 0.0625rem solid var(--gmc-line);
+
+    .gmc-row-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .gmc-row-inline label {
+      margin-left: 0.42rem;
+    }
+
+    .gmc-mini-btn {
+      min-width: 2rem;
+      height: 1.75rem;
+    }
+
+    .gmc-btn {
+      min-height: 2rem;
+      padding-inline: 0.8rem;
+    }
+
+    strong {
+      color: var(--gmc-cyan);
+    }
+
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .gmc-toolbar small {
+    flex: 1 1 11rem;
+  }
+
+  .gmc-row-inline,
+  .gmc-btn {
+    margin-left: auto;
+  }
+
+  .gmc-scroll {
+    padding: 0.6rem;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  input[type="checkbox"] {
+    flex: none;
+    margin: 0;
+    accent-color: var(--gmc-cyan);
+  }
+
+  input[type="number"] {
+    width: 4rem;
+  }
+
+  .gmc-dt-row {
+    display: grid;
+    gap: 0.65rem;
+    padding: 0.8rem;
+    margin-bottom: 0.55rem;
+    background: var(--gmc-plate);
+    border: 0.0625rem solid var(--gmc-line);
+    border-left: 0.15rem solid var(--gmc-cyan);
+    font-size: 0.86rem;
+
+    &:has(.dt-error) {
+      border-left-color: var(--gmc-danger);
+    }
+  }
+
+  header,
+  .dt-bills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  header img {
+    width: 2.55rem;
+    height: 2.55rem;
+    object-fit: cover;
+    border: 0.0625rem solid var(--gmc-line);
+  }
+
+  header strong,
+  .dt-preview,
+  .dt-conditions strong,
+  .dt-conditions b {
+    color: var(--gmc-cyan);
+  }
+
+  header strong {
+    font-size: 1.04rem;
+  }
+
+  header b {
+    color: var(--gmc-warn);
+    margin-left: auto;
+  }
+
+  .dt-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.45rem;
+  }
+
+  .dt-options > * {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .dt-conditions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: 1rem;
+  }
+
+  .dt-conditions label {
+    margin-top: 0.36rem;
+    line-height: 1.3;
+  }
+
+  .dt-conditions b {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .dt-conditions > div:first-child :is(strong, b),
+  .dt-error {
+    color: var(--gmc-danger);
+  }
+
+  .dt-bills {
+    border-top: 0.0625rem solid var(--gmc-line);
+    padding-top: 0.52rem;
+  }
+}
+
+/* NPC Forge & Generators Cards */
+.gmc-preview-box {
+  padding: 0.6rem 0.75rem;
+  background: var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-cyan);
+  border-radius: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.gmc-nf-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.4rem;
+}
+
+.gmc-nf-derived {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.gmc-nf-stats {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.22rem;
+}
+
+.gmc-nf-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+  padding: 0.2rem 0.15rem;
+  background: var(--gmc-plate-alt);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.15rem;
+}
+
+.gmc-nf-stat span {
+  font-family: var(--gmc-font-head);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--gmc-cyan);
+}
+
+.gmc-nf-stat input {
+  width: 100%;
+  text-align: center;
+  padding: 0.1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.gmc-nf-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.45rem;
+}

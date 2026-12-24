@@ -1,3 +1,4 @@
+import { WARDROBE_COLOR_PRESETS } from "../../actor/sheet/blocks/character/character-wardrobe-data.js";
 import {
   CATALOG,
   HOUSING_LIST,
@@ -23,6 +24,12 @@ import {
   getEffStat,
   getRoleObj,
 } from "./character-wizard-engine.js";
+import {
+  createDefaultFashionPresetState,
+  hasChosenWizardClothing,
+  resolveWizardFashionToWardrobe,
+  suggestFashionPresetName,
+} from "./character-wizard-presets.js";
 
 /**
  * Pure HTML renderers for all 8 steps and the persistent Night City HUD shell
@@ -101,128 +108,135 @@ function weaponBadge(cls) {
   return `<span class="cpr-cw-badge">${esc(cls)}</span>`;
 }
 
+// Each 5 × 2 atlas tile has its own vertical crop for the short role cards.
+const PORTRAITS = {
+  solo: { tile: 0, align: 40 },
+  netrunner: { tile: 1, align: 50 },
+  tech: { tile: 2, align: 45 },
+  medtech: { tile: 3, align: 43 },
+  rockerboy: { tile: 4, align: 47 },
+  media: { tile: 5, align: 44 },
+  lawman: { tile: 6, align: 46 },
+  exec: { tile: 7, align: 40 },
+  fixer: { tile: 8, align: 44 },
+  nomad: { tile: 9, align: 42 },
+};
+
+export function rolePortrait(role) {
+  const { tile, align } = PORTRAITS[role] ?? PORTRAITS.solo;
+  return `<span aria-hidden="true" class="cpr-cw-portrait" style="--cw-align:${align}%;background-image:url('${imgUrl("role-atlas.png")}?v=3');background-position:${(tile % 5) * 25}% ${Math.floor(tile / 5) * 100}%"></span>`;
+}
+
+const STEP_LABELS = {
+  setup: "Роль",
+  lifepath: "История",
+  stats: "Параметры",
+  skills: "Навыки",
+  gear: "Снаряжение",
+  chrome: "Импланты",
+  life: "Быт",
+  sheet: "Итог",
+};
+
 function renderStepSetup(state) {
-  const roleObj = getRoleObj(state.role);
+  const role = getRoleObj(state.role);
   const methods = [
     {
       id: "complete",
       title: "Полный пакет",
-      badge: "POINT-BUY // РЕКОМЕНДУЕТСЯ",
-      desc: "62 очка на СТАТы (2–8), 86 очков на любые из 67 навыков, 2 550 eb на экипировку и хром + 800 eb на стиль.",
+      icon: "sliders",
+      hint: "Свободный выбор",
+      desc: "Характеристики от 2 до 8. На навыки — 86 очков, на снаряжение и импланты — 2 550 eb, на стиль — 800 eb.",
     },
     {
       id: "edgerunner",
       title: "Эджраннер",
-      badge: "БЫСТРО И ГРЯЗНО",
-      desc: "Броски 1d10 по столбцам таблицы роли, 86 очков на 20 профильных навыков, стартовый пакет + 500 eb.",
+      icon: "dice-d10",
+      hint: "Броски по таблице роли",
+      desc: "Бросьте 1d10 для каждой характеристики и распределите 86 очков между 20 навыками роли. Вы получите стартовый комплект и 500 eb.",
     },
     {
       id: "streetrat",
       title: "Уличная крыса",
-      badge: "ШАБЛОН // БЫСТРЫЙ СТАРТ",
-      desc: "Один бросок 1d10 на готовую строку СТАТов, фиксированные навыки и снаряжение роли + 500 eb.",
+      icon: "bolt",
+      hint: "Готовый шаблон",
+      desc: "Один бросок 1d10 определяет все характеристики. Навыки и снаряжение зависят от роли. На старте у вас будет 500 eb.",
     },
   ];
-
   return `
-    <section class="cpr-cw-panel">
-      <div class="cpr-cw-panel-hdr">
-        <div>
-          <div class="cpr-cw-kicker">STAGE 01 // IDENTITY &amp; ROLE PROTOCOL</div>
-          <h2 class="cpr-cw-title">${STEPS[0].title}</h2>
-          <p class="cpr-cw-sub">Все персонажи стартуют с <strong>4-м рангом</strong> Ролевой способности. В режиме <strong>2077</strong> выдаётся бесплатный <strong>Нейропорт (Поколение 3)</strong> и арсенал CEMK.</p>
-        </div>
-      </div>
-
-      <div class="cpr-cw-grid-2">
+    <section class="cpr-cw-panel cpr-cw-setup" aria-label="Создание персонажа">
+      <div class="cpr-cw-grid-2 cpr-cw-identity">
         <div class="cpr-cw-field">
-          <label for="cw-name">Псевдоним / Имя на Улице</label>
-          <input id="cw-name" type="text" class="cpr-cw-input" value="${esc(state.name)}" placeholder="Напр.: Ви, Дэвид, Блюскрин, Шрам" />
+          <label for="cw-name">Имя или псевдоним</label>
+          <input id="cw-name" type="text" class="cpr-cw-input" value="${esc(state.name)}" placeholder="Например, Шрам" />
         </div>
         <div class="cpr-cw-field">
-          <label for="cw-notes">Концепт / Девиз (опционально)</label>
-          <input id="cw-notes" type="text" class="cpr-cw-input" value="${esc(state.notes)}" placeholder="Напр.: Бывший техник Arasaka из Кабуки" />
+          <label for="cw-notes">Концепция <small>необязательно</small></label>
+          <input id="cw-notes" type="text" class="cpr-cw-input" value="${esc(state.notes)}" placeholder="Бывший техник «Арасаки» из Кабуки" />
         </div>
       </div>
-
-      <div>
-        <div class="cpr-cw-red-label" style="margin-bottom:0.35rem;">МЕТОД ГЕНЕРАЦИИ ПЕРСОНАЖА</div>
-        <div class="cpr-cw-grid-3">
-          ${methods
-            .map((m) => {
-              const sel = state.method === m.id;
-              return `
-                <label class="cpr-cw-card is-clickable ${sel ? "is-selected" : ""}">
-                  <div style="display:flex;align-items:center;gap:0.4rem;font-weight:800;">
-                    <input type="radio" name="cw_method" value="${m.id}" ${sel ? "checked" : ""} />
-                    <span>${esc(m.title)}</span>
-                  </div>
-                  <div class="cpr-cw-badge is-gold" style="margin:0.3rem 0;">${esc(m.badge)}</div>
-                  <div class="cpr-cw-sub" style="margin:0;">${esc(m.desc)}</div>
-                </label>
-              `;
-            })
-            .join("")}
+      <div role="radiogroup" aria-labelledby="cw-role-title">
+        <div class="cpr-cw-section-head">
+          <h2 class="cpr-cw-title" id="cw-role-title">Выберите роль</h2>
+          <span>${state.era2077 ? "<b>2077</b> · Нейропорт 3-го поколения бесплатно" : "<b>2045</b> · Базовые правила RED"}</span>
         </div>
+        <div class="cpr-cw-roles">
+          ${ROLES.map(
+            (
+              r,
+            ) => `<label class="cpr-cw-choice cpr-cw-role" title="${esc(r.short)}">
+            <input id="cw-role-${r.id}" type="radio" name="cw_role" value="${r.id}" ${state.role === r.id ? "checked" : ""} />
+            ${rolePortrait(r.id)}
+            <span class="cpr-cw-role-title">${esc(r.name)}</span>
+            <i aria-hidden="true" class="fa-solid fa-check"></i>
+          </label>`,
+          ).join("")}
+        </div>
+        <details class="cpr-cw-ability">
+          <summary>
+            <span class="cpr-cw-role-icon" aria-hidden="true">${ROLE_ICONS[role.id] || ""}</span>
+            <span><strong>${esc(role.ability)}</strong> ${esc(role.short)}</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </summary>
+          <p>${esc(role.desc2045)}</p>
+          ${state.era2077 ? `<p><strong>2077</strong> ${esc(role.upgrade2077)}</p>` : ""}
+        </details>
       </div>
-
-      ${
-        state.method === "complete"
-          ? `
-        <div class="cpr-cw-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
-          <div>
-            <strong>Ранг кампании (пул очков СТАТов, корбук стр. 79)</strong>
-            <div class="cpr-cw-sub" style="margin:0;">Стандарт баланса Cyberpunk RED — 62 очка.</div>
-          </div>
-          <select id="cw-stat-budget" class="cpr-cw-select" style="width:auto;min-width:15rem;">
+      <div role="radiogroup" aria-labelledby="cw-method-title">
+        <div class="cpr-cw-section-head">
+          <h2 id="cw-method-title" class="cpr-cw-title">Способ создания</h2>
+          ${
+            state.method === "complete"
+              ? `<label class="cpr-cw-rank" for="cw-stat-budget">Ранг кампании
+            <select id="cw-stat-budget" class="cpr-cw-select">
             ${[
-              [50, "50 — Второстепенный персонаж"],
-              [62, "62 — Стандартный эджраннер (Реком.)"],
-              [70, "70 — Главная роль второго плана"],
-              [75, "75 — Второстепенный герой"],
-              [80, "80 — Главный герой (легенда)"],
+              [50, "Второстепенный персонаж"],
+              [62, "Стандартный эджраннер"],
+              [70, "Главная роль второго плана"],
+              [75, "Второстепенный герой"],
+              [80, "Главный герой (легенда)"],
             ]
               .map(
                 ([v, l]) =>
-                  `<option value="${v}" ${state.statBudget === v ? "selected" : ""}>${l}</option>`,
+                  `<option value="${v}" ${state.statBudget === v ? "selected" : ""}>${v} — ${l}</option>`,
               )
               .join("")}
-          </select>
+            </select></label>`
+              : ""
+          }
         </div>
-      `
-          : ""
-      }
-
-      <div>
-        <div class="cpr-cw-red-label" style="margin-bottom:0.35rem;">ВЫБЕРИТЕ РОЛЬ (1 ИЗ 10)</div>
-        <div class="cpr-cw-grid-2">
-          ${ROLES.map((r) => {
-            const sel = state.role === r.id;
-            return `
-              <label class="cpr-cw-card is-clickable ${sel ? "is-selected" : ""}" style="display:flex;gap:0.55rem;align-items:flex-start;">
-                <input type="radio" name="cw_role" value="${r.id}" ${sel ? "checked" : ""} style="margin-top:0.2rem;" />
-                <span class="cpr-cw-role-svg" style="color:var(--cpr-hud-accent-secondary);flex-shrink:0;">${ROLE_ICONS[r.id] || ""}</span>
-                <div style="min-width:0;flex:1;">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;">
-                    <strong>${esc(r.name)}</strong>
-                    <span class="cpr-cw-badge is-cyan">${esc(r.ability)} 4</span>
-                  </div>
-                  <div class="cpr-cw-sub" style="margin-top:0.2rem;">${esc(r.short)}</div>
-                </div>
-              </label>
-            `;
-          }).join("")}
+        <div class="cpr-cw-grid-3 cpr-cw-methods">
+          ${methods
+            .map(
+              (m) => `<label class="cpr-cw-choice cpr-cw-method">
+            <input type="radio" id="cw-method-${m.id}" name="cw_method" value="${m.id}" ${state.method === m.id ? "checked" : ""} />
+            <i aria-hidden="true" class="fa-solid fa-${m.icon}"></i>
+            <span><strong>${m.title}</strong><small>${m.hint}</small></span>
+          </label>`,
+            )
+            .join("")}
         </div>
-      </div>
-
-      <div class="cpr-cw-card" style="border-left:0.2rem solid var(--cpr-hud-accent-primary);">
-        <div class="cpr-cw-kicker">ROLE ABILITY // ${esc(roleObj.name)} — «${esc(roleObj.ability)}» (РАНГ 4)</div>
-        <p class="cpr-cw-sub" style="color:var(--cpr-text-normal);">${esc(roleObj.desc2045)}</p>
-        ${
-          state.era2077
-            ? `<p class="cpr-cw-sub"><strong style="color:var(--cpr-hud-accent-secondary);">2077 UPGRADE:</strong> ${esc(roleObj.upgrade2077)}</p>`
-            : ""
-        }
+        <p class="cpr-cw-sub">${methods.find((m) => m.id === state.method)?.desc}</p>
       </div>
     </section>
   `;
@@ -238,7 +252,7 @@ function renderStepLifepath(state) {
     <div class="cpr-cw-field">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.3rem;">
         <label for="cw-lp-${field}">${esc(label)}</label>
-        <button type="button" class="cpr-cw-btn" style="padding:0.12rem 0.4rem;font-size:0.65rem;" data-action="roll-lp" data-field="${field}">🎲 1d${options.length}</button>
+        <button type="button" class="cpr-cw-btn" style="padding:0.12rem 0.4rem;font-size:0.65rem;" data-action="roll-lp" data-field="${field}"><i class="fa-solid fa-dice" aria-hidden="true"></i> 1d${options.length}</button>
       </div>
       <select id="cw-lp-${field}" data-lp-field="${field}" class="cpr-cw-select">
         ${options.map((o) => `<option value="${esc(o)}" ${value === o ? "selected" : ""}>${esc(o)}</option>`).join("")}
@@ -250,18 +264,17 @@ function renderStepLifepath(state) {
     <section class="cpr-cw-panel">
       <div class="cpr-cw-panel-hdr">
         <div>
-          <div class="cpr-cw-kicker">STAGE 02 // NCPD BACKGROUND DOSSIER</div>
-          <h2 class="cpr-cw-title">${STEPS[1].title}</h2>
-          <p class="cpr-cw-sub">Бросайте 1d10/1d6 или выбирайте вручную. <strong>Родной язык выдаётся на 4-м уровне БЕСПЛАТНО!</strong></p>
+          <h2 class="cpr-cw-title">Жизненный путь</h2>
+          <p class="cpr-cw-sub">Выберите детали вручную или бросьте кости. Родной язык даётся на 4-м уровне бесплатно.</p>
         </div>
-        <button type="button" class="cpr-cw-btn is-primary" data-action="roll-all-lp">🎲 Бросить весь путь</button>
+        <button type="button" class="cpr-cw-btn is-primary" data-action="roll-all-lp"><i class="fa-solid fa-dice" aria-hidden="true"></i> Создать историю</button>
       </div>
 
       <div class="cpr-cw-card cpr-cw-grid-2">
         <div class="cpr-cw-field">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <label for="cw-lp-culture">Культурное происхождение</label>
-            <button type="button" class="cpr-cw-btn" style="padding:0.12rem 0.4rem;font-size:0.65rem;" data-action="roll-culture">🎲 1d10</button>
+            <button type="button" class="cpr-cw-btn" style="padding:0.12rem 0.4rem;font-size:0.65rem;" data-action="roll-culture"><i class="fa-solid fa-dice" aria-hidden="true"></i> 1d10</button>
           </div>
           <select id="cw-lp-culture" class="cpr-cw-select">
             ${LIFEPATH.cultures.map((c, idx) => `<option value="${idx}" ${lp.cultureIdx === idx ? "selected" : ""}>${idx + 1}. ${esc(c.region)}</option>`).join("")}
@@ -294,7 +307,7 @@ function renderStepLifepath(state) {
       <div class="cpr-cw-card" style="display:flex;flex-direction:column;gap:0.5rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
           <div class="cpr-cw-red-label">РОЛЕВОЙ ПУТЬ: ${esc(roleObj.name)}</div>
-          <button type="button" class="cpr-cw-btn" style="padding:0.18rem 0.5rem;font-size:0.68rem;" data-action="roll-role-lp">🎲 Бросить ролевой путь</button>
+          <button type="button" class="cpr-cw-btn" style="padding:0.18rem 0.5rem;font-size:0.68rem;" data-action="roll-role-lp"><i class="fa-solid fa-dice" aria-hidden="true"></i> Случайный путь роли</button>
         </div>
         <div class="cpr-cw-grid-2">
           ${rlp
@@ -325,7 +338,7 @@ function renderStepLifepath(state) {
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span class="cpr-cw-red-label">${title} (${arr.length})</span>
                 <div style="display:flex;gap:0.2rem;">
-                  <button type="button" class="cpr-cw-btn" style="padding:0.12rem 0.35rem;font-size:0.64rem;" data-action="roll-conn" data-conn="${key}">🎲 1d10-7</button>
+                  <button type="button" class="cpr-cw-btn" style="padding:0.12rem 0.35rem;font-size:0.64rem;" data-action="roll-conn" data-conn="${key}"><i class="fa-solid fa-dice" aria-hidden="true"></i> 1d10-7</button>
                   <button type="button" class="cpr-cw-btn" style="padding:0.12rem 0.38rem;font-size:0.68rem;" data-action="add-conn" data-conn="${key}">+</button>
                 </div>
               </div>
@@ -371,7 +384,7 @@ function renderStepStats(state, drv) {
           <span class="cpr-cw-sub"> / ${state.statBudget} (границы 2–8)</span>
         </div>
         <div style="display:flex;gap:0.35rem;">
-          <button type="button" class="cpr-cw-btn is-primary" data-action="stats-rec">⚡ Билд: ${esc(roleObj.name)}</button>
+          <button type="button" class="cpr-cw-btn is-primary" data-action="stats-rec">Шаблон роли «${esc(roleObj.name)}»</button>
           <button type="button" class="cpr-cw-btn" data-action="stats-flat">Выровнять по 6</button>
         </div>
       </div>
@@ -408,7 +421,7 @@ function renderStepStats(state, drv) {
     body = `
       <div class="cpr-cw-card" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
         <span>Метод <strong>Уличная крыса</strong>: бросьте 1d10 или выберите готовую строку для роли <strong>${esc(roleObj.name)}</strong>.</span>
-        <button type="button" class="cpr-cw-btn is-primary" data-action="roll-streetrat">🎲 1d10 (строка ${state.streetratRow + 1})</button>
+        <button type="button" class="cpr-cw-btn is-primary" data-action="roll-streetrat"><i class="fa-solid fa-dice" aria-hidden="true"></i> 1d10 (строка ${state.streetratRow + 1})</button>
       </div>
       <div class="cpr-cw-list" style="overflow-x:auto;">
         <table class="cpr-cw-table">
@@ -440,7 +453,7 @@ function renderStepStats(state, drv) {
     body = `
       <div class="cpr-cw-card" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
         <span>Метод <strong>Эджраннер</strong>: бросьте 1d10 отдельно для каждого из 10 СТАТов по таблице роли <strong>${esc(roleObj.name)}</strong>.</span>
-        <button type="button" class="cpr-cw-btn is-primary" data-action="roll-edgerunner-all">🎲 Бросить все 10 СТАТов</button>
+        <button type="button" class="cpr-cw-btn is-primary" data-action="roll-edgerunner-all"><i class="fa-solid fa-dice" aria-hidden="true"></i> Бросить все 10 СТАТов</button>
       </div>
       <div class="cpr-cw-grid-2">
         ${STAT_KEYS.map((k, idx) => {
@@ -452,7 +465,7 @@ function renderStepStats(state, drv) {
                 <strong style="color:var(--cpr-hud-accent-primary);">${STAT_META[k].label}</strong> ${STAT_META[k].full}
                 <div class="cpr-cw-sub" style="margin:0;">Выпало 1d10 = ${r} → Значение <strong>${val}</strong></div>
               </div>
-              <button type="button" class="cpr-cw-btn" data-action="roll-edgerunner-one" data-idx="${idx}">🎲 Переброс</button>
+              <button type="button" class="cpr-cw-btn" data-action="roll-edgerunner-one" data-idx="${idx}"><i class="fa-solid fa-dice" aria-hidden="true"></i> Переброс</button>
             </div>
           `;
         }).join("")}
@@ -464,8 +477,7 @@ function renderStepStats(state, drv) {
     <section class="cpr-cw-panel">
       <div class="cpr-cw-panel-hdr">
         <div>
-          <div class="cpr-cw-kicker">STAGE 03 // BIO-METRICS &amp; DERIVED STATS</div>
-          <h2 class="cpr-cw-title">${STEPS[2].title}</h2>
+          <h2 class="cpr-cw-title">Характеристики и здоровье</h2>
           <p class="cpr-cw-sub">ПЗ = 10 + 5 × ⌈(ТЕЛ + ВОЛЯ)/2⌉ • Тяжёлое ранение = ⌈ПЗ/2⌉ • Человечность = ЭМП × 10 • РЕА 8+ = уклонение от пуль!</p>
         </div>
       </div>
@@ -521,15 +533,14 @@ function renderStepSkills(state, drv) {
     <section class="cpr-cw-panel">
       <div class="cpr-cw-panel-hdr">
         <div>
-          <div class="cpr-cw-kicker">STAGE 04 // NEURAL SKILL MATRIX (86 PTS)</div>
-          <h2 class="cpr-cw-title">${STEPS[3].title}</h2>
-          <p class="cpr-cw-sub">Бюджет ровно <strong>86 очков</strong> (макс. уровень 6, все 13 базовых ≥ 2, сложные ×2 стоят 2 очка за уровень). Родной язык (${esc(state.lifepath.nativeLang)}) на ур. 4 <strong>бесплатен</strong>!</p>
+          <h2 class="cpr-cw-title">Навыки и специализации</h2>
+          <p class="cpr-cw-sub">Доступно <strong>86 очков</strong> (макс. уровень 6, все 13 базовых ≥ 2, сложные ×2 стоят 2 очка за уровень). Родной язык (${esc(state.lifepath.nativeLang)}) на ур. 4 <strong>бесплатен</strong>!</p>
         </div>
         ${
           !isStreetrat
             ? `
           <div style="display:flex;gap:0.35rem;">
-            <button type="button" class="cpr-cw-btn is-primary" data-action="skills-template">⚡ Шаблон роли (86/86)</button>
+            <button type="button" class="cpr-cw-btn is-primary" data-action="skills-template">Шаблон роли (86/86)</button>
             <button type="button" class="cpr-cw-btn" data-action="skills-reset">Сбросить</button>
           </div>
         `
@@ -551,7 +562,7 @@ function renderStepSkills(state, drv) {
           .join("")}
       </div>
 
-      <input id="cw-skill-search" type="search" class="cpr-cw-input" value="${esc(state.ui.skillSearch)}" placeholder="Поиск навыка (напр. Пистолеты, Скрытность, Кибертехника)..." />
+      <input id="cw-skill-search" type="search" aria-label="Поиск навыка" class="cpr-cw-input" value="${esc(state.ui.skillSearch)}" placeholder="Поиск навыка (напр. Пистолеты, Скрытность, Кибертехника)..." />
 
       <div class="cpr-cw-list">
         ${list
@@ -589,7 +600,161 @@ function renderStepSkills(state, drv) {
   `;
 }
 
-function renderStepGear(state, drv) {
+function renderFashionPresetStudio(state, savedPresets = []) {
+  const fp = state.fashionPreset || createDefaultFashionPresetState();
+  const hasClothing = hasChosenWizardClothing(state);
+  const resolved = resolveWizardFashionToWardrobe(state);
+  const suggestedName = suggestFashionPresetName(state);
+  const inputVal = fp.name || "";
+  const isSavedCurrent = Boolean(fp.savedPresetId);
+  const bodyGender = resolved.bodyGender;
+  const slotIdx = Number(fp.wardrobeSlotIdx) || 0;
+
+  const savedListHtml =
+    savedPresets.length > 0
+      ? `
+        <div class="cpr-cw-saved-presets">
+          <div class="cpr-cw-red-label">СОХРАНЁННЫЕ ПРЕСЕТЫ ОДЕЖДЫ (${savedPresets.length})</div>
+          <div class="cpr-cw-saved-preset-grid">
+            ${savedPresets
+              .map((p) => {
+                const isActive = fp.savedPresetId === p.id;
+                const pal = WARDROBE_COLOR_PRESETS.find(
+                  (c) => c.id === p.paletteId,
+                );
+                return `
+                  <div class="cpr-cw-saved-preset-item${isActive ? " is-active" : ""}">
+                    <div class="cpr-cw-saved-preset-meta">
+                      <div class="cpr-cw-saved-preset-name" title="${esc(p.name)}">
+                        ${pal ? `<span class="cpr-cw-palette-dot" style="background:${esc(pal.primary)};"></span>` : ""}
+                        <strong>${esc(p.name)}</strong>
+                      </div>
+                      <div class="cpr-cw-sub" style="margin:0;">${p.itemCount} шт. · ${fmtEb(p.totalCost)} · Слот ${p.wardrobeSlotIdx + 1}</div>
+                    </div>
+                    <div class="cpr-cw-saved-preset-actions">
+                      <button type="button" class="cpr-cw-btn is-compact" data-action="load-fashion-preset" data-preset-id="${esc(p.id)}">Применить</button>
+                      <button type="button" class="cpr-cw-btn is-danger is-sq" data-action="delete-fashion-preset" data-preset-id="${esc(p.id)}" title="Удалить пресет">×</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `
+      : "";
+
+  if (!hasClothing) {
+    return `
+      <div class="cpr-cw-fashion-preset is-empty">
+        <div class="cpr-cw-fashion-empty-hint">
+          <div class="cpr-cw-kicker">ПРЕСЕТ ОДЕЖДЫ // ГАРДЕРОБ 2077</div>
+          <p class="cpr-cw-sub" style="margin:0.15rem 0 0;">Выберите нужную одежду в каталоге ниже — сразу после выбора здесь появится предпросмотр и кнопка <strong>«Сохранить этот пресет»</strong> для Гардероба 2077 и повторного использования.</p>
+        </div>
+        ${savedListHtml}
+      </div>
+    `;
+  }
+
+  const layersHtml = resolved.preview.layers
+    .map(
+      (layer) =>
+        `<img class="cpr-cw-fashion-layer" src="${esc(layer.asset)}" alt="" style="z-index:${layer.zIndex};filter:${esc(layer.tintFilter)};" />`,
+    )
+    .join("");
+
+  return `
+    <div class="cpr-cw-fashion-preset">
+      <div class="cpr-cw-fashion-preset-top">
+        <div class="cpr-cw-fashion-preview">
+          <div class="cpr-cw-fashion-preview-head">
+            <span class="cpr-cw-kicker">ОБРАЗ 2077</span>
+            <div class="cpr-cw-gender-switch">
+              <button type="button" class="cpr-cw-btn is-compact${bodyGender === "female" ? " is-primary" : ""}" data-action="fashion-gender" data-gender="female">Ж</button>
+              <button type="button" class="cpr-cw-btn is-compact${bodyGender === "male" ? " is-primary" : ""}" data-action="fashion-gender" data-gender="male">М</button>
+            </div>
+          </div>
+          <div class="cpr-cw-fashion-doll" aria-label="Предпросмотр выбранного пресета одежды">
+            <img class="cpr-cw-fashion-base" src="${esc(resolved.preview.baseMannequinImg)}" alt="" />
+            ${layersHtml}
+          </div>
+        </div>
+
+        <div class="cpr-cw-fashion-controls">
+          <div class="cpr-cw-fashion-hdr">
+            <div>
+              <div class="cpr-cw-kicker">ВЫБРАННАЯ ОДЕЖДА // СОХРАНЕНИЕ ПРЕСЕТА</div>
+              <div class="cpr-cw-fashion-title">Сохранить именно этот пресет одежды</div>
+            </div>
+            ${
+              isSavedCurrent
+                ? '<span class="cpr-cw-badge is-ok">✓ Пресет сохранён</span>'
+                : `<span class="cpr-cw-badge is-gold">${fmtEb(resolved.totalCost)}</span>`
+            }
+          </div>
+
+          <div class="cpr-cw-preset-chips">
+            ${resolved.items
+              .map(
+                (it) =>
+                  `<span class="cpr-cw-badge is-cyan">${esc(it.shortLabel)}${it.qty > 1 ? ` ×${it.qty}` : ""}</span>`,
+              )
+              .join("")}
+          </div>
+
+          <div class="cpr-cw-grid-2">
+            <div class="cpr-cw-field">
+              <label for="cw-fashion-preset-name">Название пресета</label>
+              <input
+                id="cw-fashion-preset-name"
+                type="text"
+                maxlength="64"
+                class="cpr-cw-input"
+                value="${esc(inputVal)}"
+                placeholder="${esc(suggestedName)}"
+              />
+            </div>
+            <div class="cpr-cw-field">
+              <label for="cw-fashion-palette">Цветовая гамма (Гардероб 2077)</label>
+              <select id="cw-fashion-palette" class="cpr-cw-select">
+                <option value="" ${!resolved.paletteId ? "selected" : ""}>Оригинальные цвета вещей</option>
+                ${WARDROBE_COLOR_PRESETS.map(
+                  (pal) =>
+                    `<option value="${esc(pal.id)}" ${resolved.paletteId === pal.id ? "selected" : ""}>${esc(pal.name)}</option>`,
+                ).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="cpr-cw-fashion-save-row">
+            <label class="cpr-cw-fashion-check" for="cw-fashion-save-wardrobe">
+              <input id="cw-fashion-save-wardrobe" type="checkbox" ${fp.saveToWardrobe !== false ? "checked" : ""} />
+              <span>Сохранить в Гардероб 2077 персонажа</span>
+            </label>
+            <div class="cpr-cw-fashion-slot-pick">
+              <label for="cw-fashion-preset-slot">Слот</label>
+              <select id="cw-fashion-preset-slot" class="cpr-cw-select is-compact" ${fp.saveToWardrobe === false ? "disabled" : ""}>
+                ${[0, 1, 2, 3, 4, 5]
+                  .map(
+                    (i) =>
+                      `<option value="${i}" ${slotIdx === i ? "selected" : ""}>Слот ${i + 1}</option>`,
+                  )
+                  .join("")}
+              </select>
+            </div>
+            <button type="button" class="cpr-cw-btn is-primary" data-action="save-fashion-preset">
+              <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+              <span>${isSavedCurrent ? "Обновить этот пресет" : "Сохранить этот пресет"}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      ${savedListHtml}
+    </div>
+  `;
+}
+
+function renderStepGear(state, drv, savedClothingPresets = []) {
   const tab = state.ui.gearTab || "weapons";
   const q = (state.ui.gearSearch || "").trim().toLowerCase();
   const tabs = [
@@ -680,8 +845,7 @@ function renderStepGear(state, drv) {
     <section class="cpr-cw-panel">
       <div class="cpr-cw-panel-hdr">
         <div>
-          <div class="cpr-cw-kicker">• СНАРЯЖЕНИЕ // ЭКИПИРОВКА &amp; НОЧНОЙ РЫНОК</div>
-          <h2 class="cpr-cw-title">${STEPS[4].title}</h2>
+          <h2 class="cpr-cw-title">Снаряжение и стиль</h2>
           <p class="cpr-cw-sub">${
             state.method === "complete"
               ? "Бюджет: <strong>2 550 eb</strong> (оружие, броня, снаряжение, хром) + <strong>800 eb</strong> строго на Одежду и Стилевые импланты."
@@ -741,12 +905,12 @@ function renderStepGear(state, drv) {
 
         <div class="cpr-cw-doll-stage">
           <div style="display:flex;justify-content:space-between;font-family:var(--cpr-font-display);font-size:0.64rem;color:var(--cpr-hud-accent-secondary);">
-            <span>HOLO // SCAN</span>
+            <span>СНАРЯЖЕНИЕ</span>
             <span>ЭМП ${drv.effEmp}</span>
           </div>
           <img class="cpr-cw-doll-img" src="${imgUrl("merc-holo.jpg")}" alt="Голограмма экипированного наёмника" />
           <div style="display:flex;justify-content:space-between;padding:0.25rem 0.45rem;background:var(--cpr-hud-surface-1);border:0.0625rem solid var(--cpr-hud-border-subtle);font-family:var(--cpr-font-display);font-size:0.72rem;font-weight:800;">
-            <span>${esc(cleanName)} // MERC</span>
+            <span>${esc(cleanName)}</span>
             <span style="color:var(--cpr-hud-accent-secondary);">◆ ${fmtEb(loadoutValue)}</span>
           </div>
         </div>
@@ -771,13 +935,22 @@ function renderStepGear(state, drv) {
               <span class="cpr-cw-red-label">ОСОБОЕ</span>
               <span class="cpr-cw-badge is-gold">${shieldItem ? "10 ПЗ" : hasDeck ? "DECK" : drv.hasNeuroport ? "NP-3" : "—"}</span>
             </div>
-            <div style="font-weight:700;font-size:0.76rem;margin-top:0.2rem;">${shieldItem ? esc(shieldItem.name) : hasDeck ? "Кибердека" : drv.hasNeuroport ? "Нейропорт Gen-3" : "Свободно"}</div>
+            <div style="font-weight:700;font-size:0.76rem;margin-top:0.2rem;">${shieldItem ? esc(shieldItem.name) : hasDeck ? "Кибердека" : drv.hasNeuroport ? "Нейропорт 3-го поколения" : "Свободно"}</div>
           </div>
           <div class="cpr-cw-slot-box" style="border-left-color:var(--cpr-hud-accent-primary);">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="cpr-cw-kicker" style="color:var(--cpr-hud-accent-primary);">СТИЛЬ</span>
               <span class="cpr-cw-badge is-cyan">${state.method === "complete" ? fmtEb(drv.fashionLeft) : "ПАКЕТ"}</span>
             </div>
+            ${
+              hasChosenWizardClothing(state)
+                ? `<div class="cpr-cw-sub" style="margin:0.2rem 0 0;font-size:0.68rem;">${
+                    state.fashionPreset?.savedPresetId
+                      ? `✓ Пресет «${esc(state.fashionPreset.name || suggestFashionPresetName(state))}»`
+                      : `Выбрано: ${Object.values(state.cartFashion || {}).reduce((s, q) => s + q, 0)} шт. — можно сохранить пресет`
+                  }</div>`
+                : ""
+            }
             <button type="button" class="cpr-cw-btn" style="width:100%;margin-top:0.3rem;padding:0.18rem;font-size:0.65rem;" data-action="gear-tab" data-tab="fashion">Гардероб 2077 →</button>
           </div>
         </div>
@@ -792,7 +965,9 @@ function renderStepGear(state, drv) {
           .join("")}
       </div>
 
-      <input id="cw-gear-search" type="search" class="cpr-cw-input" value="${esc(state.ui.gearSearch)}" placeholder="Поиск по Ночному Рынку (Unity, Nekomata, Бронекостюм, Кибердека)..." />
+      ${tab === "fashion" ? renderFashionPresetStudio(state, savedClothingPresets) : ""}
+
+      <input id="cw-gear-search" type="search" aria-label="Поиск снаряжения" class="cpr-cw-input" value="${esc(state.ui.gearSearch)}" placeholder="Поиск по Ночному Рынку (Unity, Nekomata, Бронекостюм, Кибердека)..." />
 
       <div class="cpr-cw-list">
         ${items
@@ -874,8 +1049,7 @@ function renderStepChrome(state, drv) {
     <section class="cpr-cw-panel">
       <div class="cpr-cw-panel-hdr">
         <div>
-          <div class="cpr-cw-kicker">• КИБЕРИМПЛАНТЫ // КЛИНИКА РИПЕРДОКА &amp; НЕЙРОПОРТ</div>
-          <h2 class="cpr-cw-title">${STEPS[5].title}</h2>
+          <h2 class="cpr-cw-title">Импланты и человечность</h2>
           <p class="cpr-cw-sub">При генерации используется <strong>фиксированная ПЧ</strong>. Каждый имплант с ПЧ &gt; 0 снижает <strong>Макс. Человечность</strong> на 2 (Боргирование — на 4).</p>
         </div>
       </div>
@@ -884,8 +1058,8 @@ function renderStepChrome(state, drv) {
       <div class="cpr-cw-ripper-hero">
         <div class="cpr-cw-ripper-img-wrap">
           <img class="cpr-cw-ripper-img" src="${imgUrl("ripper-scan.jpg")}" alt="Диагностическая схема киберимплантов рипердока" />
-          <span class="cpr-cw-map-tag is-tl" style="border-color:var(--cpr-hud-accent-secondary);color:var(--cpr-hud-accent-secondary);">RIPPERDOC // SCAN v2.077</span>
-          <span class="cpr-cw-map-tag is-br">ICE: ${s.selfIceCount > 0 ? `${s.selfIceCount} ЗАСЛ. · СЛ ${s.selfIceDv}` : state.era2077 ? "БАЗ. СЛ 6" : "2045 OFF"}</span>
+          <span class="cpr-cw-map-tag">Диагностика</span>
+          ${state.era2077 ? `<span class="cpr-cw-map-tag is-br">ЛЁД · СЛ ${s.selfIceDv || 6}</span>` : ""}
         </div>
 
         <div style="padding:0.65rem 0.75rem;display:flex;flex-direction:column;justify-content:space-between;gap:0.55rem;">
@@ -914,7 +1088,7 @@ function renderStepChrome(state, drv) {
             <label class="cpr-cw-card" style="display:flex;align-items:flex-start;gap:0.45rem;border-color:var(--cpr-hud-accent-secondary);cursor:pointer;">
               <input type="checkbox" id="cw-neuroport-2077" ${state.useNeuroport2077 ? "checked" : ""} />
               <div>
-                <strong style="color:var(--cpr-hud-accent-secondary);font-size:0.78rem;">NEUROPORT GEN-3 (БЕСПЛАТНО) — 0 eb / 0 ПЧ</strong>
+                <strong style="color:var(--cpr-hud-accent-secondary);font-size:0.78rem;">НЕЙРОПОРТ 3-ГО ПОКОЛЕНИЯ (БЕСПЛАТНО) — 0 eb / 0 ПЧ</strong>
                 <div class="cpr-cw-sub" style="margin:0.1rem 0 0;">Нейролинк (5 слотов), Голофон, Биомонитор, Вирту, HUD, 2 слота щепок.</div>
               </div>
             </label>
@@ -929,7 +1103,7 @@ function renderStepChrome(state, drv) {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
           <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-weight:800;font-size:0.78rem;">
             <input type="checkbox" id="cw-sell-soul" ${state.sellSoul ? "checked" : ""} />
-            <span>CONTRACT // «ПРОДАТЬ ДУШУ» (+1 500 eb на хром, корбук стр. 119)</span>
+            <span>Контракт «Продать душу» · +1 500 eb на импланты (книга правил, стр. 119)</span>
           </label>
           ${state.sellSoul ? `<span class="cpr-cw-badge is-danger">ОСТАТОК: ${fmtEb(drv.soulLeft)}</span>` : ""}
         </div>
@@ -962,7 +1136,7 @@ function renderStepChrome(state, drv) {
           .join("")}
       </div>
 
-      <input id="cw-chrome-search" type="search" class="cpr-cw-input" value="${esc(state.ui.chromeSearch)}" placeholder="Поиск хрома (Богомол, Горилла, Моноструна, Интра-ЛЁД, Сандевистан)..." />
+      <input id="cw-chrome-search" type="search" aria-label="Поиск имплантов" class="cpr-cw-input" value="${esc(state.ui.chromeSearch)}" placeholder="Поиск хрома (Богомол, Горилла, Моноструна, Интра-ЛЁД, Сандевистан)..." />
 
       <div class="cpr-cw-list">
         ${list
@@ -1166,8 +1340,7 @@ function renderStepLife(state) {
     <section class="cpr-cw-panel">
       <div class="cpr-cw-panel-hdr">
         <div>
-          <div class="cpr-cw-kicker">STAGE 07 // NIGHT CITY LIVING &amp; ROLE MODULES</div>
-          <h2 class="cpr-cw-title">${STEPS[6].title}</h2>
+          <h2 class="cpr-cw-title">Жильё и образ жизни</h2>
           <p class="cpr-cw-sub">Первый месяц жилья и питания <strong>бесплатен</strong> (корбук стр. 106), со 2-го месяца взимается аренда.</p>
         </div>
       </div>
@@ -1199,7 +1372,22 @@ function renderStepLife(state) {
   `;
 }
 
-function renderStepSheet(state, drv, hasActor, isApplying) {
+function renderChecks(messages) {
+  const icons = {
+    error: "circle-exclamation",
+    warn: "triangle-exclamation",
+    ok: "check",
+    info: "circle-info",
+  };
+  return `<ul class="cpr-cw-diag-list">
+                ${messages.map((v) => `<li><i class="fa-solid fa-${icons[v.level] || icons.info} is-${v.level}" aria-hidden="true"></i><span>${esc(v.msg)}</span></li>`).join("")}
+              </ul>`;
+}
+
+function renderStepSheet(state, drv, hasActor) {
+  const issues = drv.validations.filter(
+    (v) => v.level === "error" || v.level === "warn",
+  );
   const roleObj = getRoleObj(state.role);
   const hObj =
     HOUSING_LIST.find((h) => h.id === state.housing) || HOUSING_LIST[1];
@@ -1236,23 +1424,24 @@ function renderStepSheet(state, drv, hasActor, isApplying) {
     <section class="cpr-cw-panel">
       <div class="cpr-cw-panel-hdr">
         <div>
-          <div class="cpr-cw-kicker">STAGE 08 // AFTERLIFE MERCENARY DOSSIER</div>
-          <h2 class="cpr-cw-title">Финальное досье и перенос в Foundry VTT</h2>
-          <p class="cpr-cw-sub">Нажмите «Применить к персонажу», чтобы автоматически записать все СТАТы, 67 навыков, Роль 4 ранга, Жизненный путь, Евробаксы, оружие, броню и импланты прямо в лист актёра.</p>
+          <h2 class="cpr-cw-title">Итоговое досье</h2>
+          <p class="cpr-cw-sub">${hasActor ? "Проверьте досье. Кнопка «Применить к персонажу» перенесёт данные в лист." : "Проверьте досье и скопируйте его в формате Markdown."}</p>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
-          ${
-            hasActor
-              ? `<button type="button" class="cpr-cw-btn is-primary" data-action="apply-actor" ${isApplying ? "disabled" : ""}>${isApplying ? "⏳ Запись..." : "⚡ ПРИМЕНИТЬ К ПЕРСОНАЖУ"}</button>`
-              : ""
-          }
-          <button type="button" class="cpr-cw-btn" data-action="copy-md">📋 Markdown</button>
-        </div>
+        ${hasActor ? '<button type="button" class="cpr-cw-btn" data-action="copy-md"><i class="fa-solid fa-copy" aria-hidden="true"></i> Markdown</button>' : ""}
       </div>
 
-      <div class="cpr-cw-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+      ${
+        issues.length
+          ? `<section class="cpr-cw-issues ${issues.some((v) => v.level === "error") ? "has-errors" : ""}">
+          <strong>Проверьте перед переносом</strong>
+          ${renderChecks(issues)}
+        </section>`
+          : ""
+      }
+
+      <div class="cpr-cw-card cpr-cw-final-id">
         <div style="display:flex;align-items:center;gap:0.75rem;">
-          <img src="${imgUrl("merc-holo.jpg")}" alt="Портрет наёмника" style="width:3.8rem;height:4.8rem;object-fit:cover;object-position:top;border:0.0625rem solid var(--cpr-hud-accent-danger);background:var(--cpr-ripper-void);" />
+          <span class="cpr-cw-final-portrait">${rolePortrait(state.role)}</span>
           <div>
             <div class="cpr-cw-kicker">CYBERPUNK RED ${state.era2077 ? "2077 (CEMK)" : "2045"}</div>
             <div style="font-family:var(--cpr-font-display);font-size:1.35rem;font-weight:900;text-transform:uppercase;">${esc(state.name.trim() || "Безымянный Бегущий по Грани")}</div>
@@ -1324,26 +1513,52 @@ function renderStepSheet(state, drv, hasActor, isApplying) {
           </div>
         </div>
       </div>
+
+      ${(() => {
+        if (!hasChosenWizardClothing(state)) return "";
+        const fp = state.fashionPreset || createDefaultFashionPresetState();
+        const resolved = resolveWizardFashionToWardrobe(state);
+        const presetLabel = fp.name?.trim() || suggestFashionPresetName(state);
+        const slotNum = (Number(fp.wardrobeSlotIdx) || 0) + 1;
+        return `
+          <div class="cpr-cw-card cpr-cw-sheet-fashion">
+            <div class="cpr-cw-sheet-fashion-info">
+              <div class="cpr-cw-kicker">ОДЕЖДА И ПРЕСЕТ ГАРДЕРОБА 2077</div>
+              <div class="cpr-cw-preset-chips" style="margin-top:0.3rem;">
+                ${resolved.items
+                  .map(
+                    (it) =>
+                      `<span class="cpr-cw-badge is-cyan">${esc(it.shortLabel)}${it.qty > 1 ? ` ×${it.qty}` : ""}</span>`,
+                  )
+                  .join("")}
+              </div>
+              <div class="cpr-cw-sub" style="margin-top:0.25rem;">
+                Пресет: <strong>«${esc(presetLabel)}»</strong>
+                ${fp.saveToWardrobe !== false ? `· запишется в <strong>Гардероб 2077 (Слот ${slotNum})</strong>` : "· запись в Гардероб 2077 отключена"}
+              </div>
+            </div>
+            <div class="cpr-cw-sheet-fashion-actions">
+              ${
+                fp.savedPresetId
+                  ? '<span class="cpr-cw-badge is-ok">✓ Сохранён в библиотеку</span>'
+                  : '<button type="button" class="cpr-cw-btn is-primary" data-action="save-fashion-preset"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Сохранить этот пресет</button>'
+              }
+            </div>
+          </div>
+        `;
+      })()}
     </section>
   `;
 }
 
-export function renderWizardShellHtml(state, drv, { hasActor, isApplying }) {
+export function renderWizardShellHtml(
+  state,
+  drv,
+  { hasActor, isApplying, savedClothingPresets = [] },
+) {
   const roleObj = getRoleObj(state.role);
   const cleanName = state.name.trim() || "V";
   const isLast = state.step === STEPS.length - 1;
-  const pct = Math.round(((state.step + 1) / STEPS.length) * 100);
-
-  let iceText = state.era2077
-    ? `>_ НЕЙРОПОРТ // ICE СЛ ${drv.slots.selfIceDv || 6}`
-    : ">_ СЕТЬ 2045 // СТАБИЛЬНО";
-  let iceCls = "";
-  if (drv.psychStatus.level === "error") {
-    iceText = ">_ ТРЕВОГА ЛЬДА // КИБЕРПСИХОЗ";
-  } else if (drv.psychStatus.level === "warn") {
-    iceText = ">_ ВНИМАНИЕ // ПОГРАНИЧНЫЙ СБОЙ";
-    iceCls = "is-warn";
-  }
 
   let stepHtml = "";
   const id = STEPS[state.step].id;
@@ -1351,180 +1566,87 @@ export function renderWizardShellHtml(state, drv, { hasActor, isApplying }) {
   else if (id === "lifepath") stepHtml = renderStepLifepath(state);
   else if (id === "stats") stepHtml = renderStepStats(state, drv);
   else if (id === "skills") stepHtml = renderStepSkills(state, drv);
-  else if (id === "gear") stepHtml = renderStepGear(state, drv);
-  else if (id === "chrome") stepHtml = renderStepChrome(state, drv);
+  else if (id === "gear") {
+    stepHtml = renderStepGear(state, drv, savedClothingPresets);
+  } else if (id === "chrome") stepHtml = renderStepChrome(state, drv);
   else if (id === "life") stepHtml = renderStepLife(state);
   else if (id === "sheet") {
-    stepHtml = renderStepSheet(state, drv, hasActor, isApplying);
+    stepHtml = renderStepSheet(state, drv, hasActor);
   }
 
+  const statsOK =
+    state.method !== "complete" || drv.statSum === state.statBudget;
+  const next = STEPS[state.step + 1];
   return `
-    <div class="cpr-cw-root">
-      <!-- Row 1: Crimson Diagonal Breach Bar -->
-      <div class="cpr-cw-breach">
-        <div class="cpr-cw-breach-left">
-          <span class="cpr-cw-breach-title">ВЗЛОМАННЫЙ ПОРТ</span>
-          <span class="cpr-cw-breach-port">0X4F9C</span>
-          <span class="cpr-cw-breach-root">[${esc(roleObj.name.toUpperCase())}::ROOT]</span>
-          <span class="cpr-cw-hex-strip" aria-hidden="true">
-            <span class="cpr-cw-hex is-gold">1C</span>
-            <span class="cpr-cw-hex is-ok">BD</span>
-            <span class="cpr-cw-hex">E9</span>
-            <span class="cpr-cw-hex">55</span>
-            <span class="cpr-cw-hex is-alert">7A</span>
-          </span>
-        </div>
-        <div class="cpr-cw-breach-right">
-          <span class="cpr-cw-ice-pill ${iceCls}">${iceText}</span>
-        </div>
-      </div>
-
-      <!-- Row 2: Tactical Telemetry & Controls Bar -->
-      <div class="cpr-cw-topbar">
-        <div class="cpr-cw-topbar-left">
-          <span class="cpr-cw-brand-pill">CP77 // МАСТЕР ПЕРСОНАЖА</span>
-          <span class="cpr-cw-tele-pill is-${drv.psychStatus.level}">● ЭМП ${drv.effEmp} · ${esc(drv.psychStatus.text.toUpperCase())}</span>
-          <span class="cpr-cw-tele-pill">ГОЛ. ${drv.headSp} ОС | ТЕЛО ${drv.bodySp} ОС</span>
-          <span class="cpr-cw-tele-pill">ШАГ ${drv.effMove * 2}м / БЕГ ${drv.effMove * 4}м</span>
-        </div>
-        <div class="cpr-cw-topbar-right">
-          <label class="cpr-cw-era-toggle">
-            <input type="checkbox" id="cw-era-2077" ${state.era2077 ? "checked" : ""} />
-            <span>2077 CEMK</span>
-          </label>
-          ${
-            hasActor
-              ? '<button type="button" class="cpr-cw-btn" data-action="skip-to-sheet">Пропустить → Лист</button>'
-              : ""
-          }
-          <button type="button" class="cpr-cw-btn is-danger" data-action="reset-all">✕ Сброс</button>
-          <button type="button" class="cpr-cw-btn is-primary" data-action="${isLast && hasActor ? "apply-actor" : "next-step"}" ${isApplying ? "disabled" : ""}>
-            ${isLast && hasActor ? (isApplying ? "⏳ ЗАПИСЬ..." : "⚡ ПРИМЕНИТЬ В FOUNDRY") : "⚡ ДАЛЕЕ →"}
-          </button>
-        </div>
-      </div>
-
-      <!-- Main Split Workspace -->
+    <div class="cpr-cw-root" role="region" aria-label="${state.era2077 ? "CP77 // МАСТЕР ПЕРСОНАЖА" : "Мастер персонажа 2045"}">
+      <nav aria-label="Этапы создания персонажа">
+        <ol class="cpr-cw-tabs">
+          ${STEPS.map(
+            (s, idx) => `<li>
+            <button type="button" class="cpr-cw-step-btn" data-action="goto-step" data-step="${idx}" title="${esc(s.title)}" ${idx === state.step ? 'aria-current="step"' : ""}>
+              <span aria-hidden="true">${String(s.num).padStart(2, "0")}</span>${STEP_LABELS[s.id]}
+            </button>
+          </li>`,
+          ).join("")}
+        </ol>
+      </nav>
       <div class="cpr-cw-body">
-        <!-- Left Tactical HUD Column -->
-        <aside class="cpr-cw-aside" aria-label="Телеметрия персонажа">
-          <div class="cpr-cw-bezel">
-            <div class="cpr-cw-map-wrap">
-              <img class="cpr-cw-map-img" src="${imgUrl("nc-map.jpg")}" alt="Тактическая карта Найт-Сити" />
-              <span class="cpr-cw-map-tag is-tl">WATSON</span>
-              <span class="cpr-cw-map-tag is-bc">CITY CENTER</span>
-              <span class="cpr-cw-map-tag is-br">HEYWOOD</span>
-              <span class="cpr-cw-map-link">• LINK</span>
-              <span class="cpr-cw-map-role-icon" aria-hidden="true">${ROLE_ICONS[state.role] || ROLE_ICONS.solo}</span>
-            </div>
-
+        <aside class="cpr-cw-aside" aria-label="Досье персонажа">
+          <div class="cpr-cw-dossier">
+            ${rolePortrait(state.role)}
+            <div class="cpr-cw-id-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Найт-Сити &nbsp; / &nbsp; ${state.era2077 ? "2077" : "2045"}</div>
             <div class="cpr-cw-nameplate">
-              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(cleanName)} // MERC</span>
-              <span class="cpr-cw-era-pill">${state.era2077 ? "2077" : "2045"}</span>
+              <span>${esc(cleanName)}</span>
+              <strong>${esc(roleObj.name)} &nbsp; / &nbsp; Ранг 4</strong>
             </div>
-
-            <div class="cpr-cw-rolebar">${esc(roleObj.name)} // ${esc(roleObj.ability)} 4</div>
-
-            <div class="cpr-cw-hud-grid">
-              <div class="cpr-cw-well">
-                <div class="cpr-cw-well-label">ПЗ</div>
-                <div class="cpr-cw-well-val">${drv.hp} / ${drv.hp}</div>
+          </div>
+          <div class="cpr-cw-readout">
+            <div class="cpr-cw-vitals">
+              <div><small>Здоровье</small><b>${drv.hp}</b> / ${drv.hp}
                 <div class="cpr-cw-hp-bar" aria-hidden="true">${'<span class="cpr-cw-hp-seg"></span>'.repeat(10)}</div>
               </div>
-              <div class="cpr-cw-well">
-                <div class="cpr-cw-well-label">ЧЕЛОВЕЧН.</div>
-                <div class="cpr-cw-well-val is-cyan">${drv.curHum} / ${drv.maxHum}</div>
-                <div class="cpr-cw-hum-grid" aria-hidden="true">${renderHumSegments(state, drv, false)}</div>
-              </div>
-              <div class="cpr-cw-well">
-                <div class="cpr-cw-well-label">РАНЕНИЕ</div>
-                <div class="cpr-cw-well-val is-red">♥ ≤ ${drv.seriousWound}</div>
-              </div>
-              <div class="cpr-cw-well">
-                <div class="cpr-cw-well-label">ИСП. СМЕРТИ</div>
-                <div class="cpr-cw-well-val">&lt;${drv.deathSave} · ${drv.effMove * 2}м</div>
-              </div>
-              <div class="cpr-cw-well">
-                <div class="cpr-cw-well-label">СТАТы</div>
-                <div class="cpr-cw-well-val ${state.method === "complete" && drv.statSum !== state.statBudget ? "is-warn" : "is-cyan"}">${state.method === "complete" ? `${drv.statSum}/${state.statBudget}` : drv.statSum}</div>
-              </div>
-              <div class="cpr-cw-well">
-                <div class="cpr-cw-well-label">НАВЫКИ</div>
-                <div class="cpr-cw-well-val ${drv.skillPts === 86 ? "is-ok" : drv.skillPts > 86 ? "is-red" : "is-warn"}">${drv.skillPts} / 86</div>
+              <div><small>Человечность</small><b>${drv.curHum}</b> / ${drv.maxHum}
+                <div class="cpr-cw-humanity" aria-hidden="true" style="--cw-hum:${Math.min(100, Math.max(0, (100 * drv.curHum) / Math.max(1, drv.maxHum)))}%"></div>
               </div>
             </div>
-
-            <div class="cpr-cw-wallet">
-              <div class="cpr-cw-well-label">ЕВРОБАКСЫ</div>
-              <div class="cpr-cw-wallet-main" style="color:${drv.mainLeft < 0 ? "var(--cpr-hud-accent-danger)" : "var(--cpr-hud-accent-primary)"};">${fmtEb(drv.mainLeft)}</div>
-              ${
-                state.method === "complete"
-                  ? `<div class="cpr-cw-wallet-row"><span>СТИЛЬ (800):</span><strong style="color:var(--cpr-hud-accent-secondary);">${fmtEb(drv.fashionLeft)}</strong></div>`
-                  : ""
-              }
-              ${
-                state.sellSoul
-                  ? `<div class="cpr-cw-wallet-row" style="color:var(--cpr-hud-accent-danger);"><span>ДУША (ХРОМ):</span><strong>${fmtEb(drv.soulLeft)}</strong></div>`
-                  : ""
-              }
+            <div class="cpr-cw-ledger">
+              <div>Характеристики <b class="${statsOK ? "" : "is-warn"}">${drv.statSum}${state.method === "complete" ? ` / ${state.statBudget}` : ""}</b></div>
+              <div>Навыки <b class="${drv.skillPts > 86 ? "is-error" : drv.skillPts < 86 ? "is-warn" : ""}">${drv.skillPts} / 86</b></div>
+              <div>Евробаксы <b class="${drv.mainLeft < 0 ? "is-error" : ""}">${fmtEb(drv.mainLeft)}</b></div>
+              ${state.method === "complete" ? `<div>Стиль <b class="${drv.fashionLeft < 0 ? "is-error" : ""}">${fmtEb(drv.fashionLeft)}</b></div>` : ""}
+              ${state.sellSoul ? `<div>Душа · импланты <b class="is-error">${fmtEb(drv.soulLeft)}</b></div>` : ""}
             </div>
-          </div>
-
-          <div class="cpr-cw-bezel">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="cpr-cw-red-label">DIAGNOSTICS // ПРАВИЛА</span>
-              <span class="cpr-cw-kicker">LIVE</span>
+            <div class="cpr-cw-ledger">
+              <div>Броня · голова / тело <b>${drv.headSp} / ${drv.bodySp}</b></div>
+              <div>Шаг / бег <b>${drv.effMove * 2} м / ${drv.effMove * 4} м</b></div>
+              <div>Тяжёлая рана <b>≤ ${drv.seriousWound}</b></div>
+              <div>Испытание смерти <b>&lt; ${drv.deathSave}</b></div>
+              ${state.era2077 ? `<div>Нейропорт · защита <b>СЛ ${drv.slots.selfIceDv || 6}</b></div>` : ""}
+              <div>Эмпатия <b class="is-${drv.psychStatus.level}">${drv.effEmp} · ${esc(drv.psychStatus.text)}</b></div>
             </div>
-            <ul class="cpr-cw-diag-list">
-              ${drv.validations
-                .map((v) => {
-                  const tag =
-                    v.level === "error"
-                      ? "[ERR]"
-                      : v.level === "warn"
-                        ? "[WRN]"
-                        : v.level === "ok"
-                          ? "[OK]"
-                          : "[TIP]";
-                  return `<li><span class="cpr-cw-diag-tag is-${v.level}">${tag}</span><span>${esc(v.msg)}</span></li>`;
-                })
-                .join("")}
-            </ul>
+            <div class="cpr-cw-review">
+              <img src="${imgUrl("nc-map.jpg")}" class="cpr-cw-map" aria-hidden="true" alt=""/>
+              <span class="cpr-cw-kicker">Проверка персонажа</span>
+              ${renderChecks(drv.validations)}
+            </div>
           </div>
         </aside>
-
-        <!-- Right Main Stepper Workspace -->
-        <div class="cpr-cw-main">
-          <ol class="cpr-cw-tabs">
-            ${STEPS.map((s, idx) => {
-              const cur = idx === state.step;
-              const done = idx < state.step;
-              const numStr = String(s.num).padStart(2, "0");
-              return `
-                <li>
-                  <button type="button" class="cpr-cw-step-btn" data-action="goto-step" data-step="${idx}" ${cur ? 'aria-current="step"' : ""}>
-                    <span>${done ? "✓" : numStr}</span>
-                    <span>${esc(s.short)}</span>
-                  </button>
-                </li>
-              `;
-            }).join("")}
-          </ol>
-          <div class="cpr-cw-progress-track" aria-hidden="true">
-            <div class="cpr-cw-progress-fill" style="width:${pct}%;"></div>
-          </div>
-
-          <div class="cpr-cw-scroll">${stepHtml}</div>
-
-          <footer class="cpr-cw-footer">
-            <button type="button" class="cpr-cw-btn" data-action="prev-step" ${state.step === 0 ? "disabled" : ""}>← Назад</button>
-            <span class="cpr-cw-kicker">Этап 0${state.step + 1} / 0${STEPS.length} // ${esc(STEPS[state.step].short)}</span>
-            <button type="button" class="cpr-cw-btn is-primary" data-action="${isLast && hasActor ? "apply-actor" : "next-step"}" ${isApplying ? "disabled" : ""}>
-              ${isLast && hasActor ? (isApplying ? "⏳ Запись..." : "⚡ ПРИМЕНИТЬ К ПЕРСОНАЖУ") : isLast ? "📋 Копировать Markdown" : "Далее →"}
-            </button>
-          </footer>
-        </div>
+        <div class="cpr-cw-scroll">${stepHtml}</div>
       </div>
+      <footer class="cpr-cw-footer">
+        <div class="cpr-cw-era" role="radiogroup" aria-label="Эпоха">
+          <label><input type="radio" name="cw_era" id="cw-era-2045" value="2045" ${!state.era2077 ? "checked" : ""}/><span>2045</span></label>
+          <label><input type="radio" name="cw_era" id="cw-era-2077" value="2077" ${state.era2077 ? "checked" : ""}/><span>2077</span></label>
+        </div>
+        <button type="button" class="cpr-cw-btn cpr-cw-quiet" data-action="reset-all"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Сбросить</button>
+        ${hasActor ? '<button type="button" class="cpr-cw-btn cpr-cw-quiet" data-action="skip-to-sheet">Пропустить и открыть лист</button>' : ""}
+        <div class="cpr-cw-actions">
+          ${state.step ? '<button type="button" class="cpr-cw-btn" data-action="prev-step"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Назад</button>' : ""}
+          <button type="button" class="cpr-cw-btn is-primary" data-action="${isLast && hasActor ? "apply-actor" : "next-step"}" ${isApplying ? "disabled" : ""}>
+            ${isLast ? (hasActor ? (isApplying ? "Запись…" : "ПРИМЕНИТЬ К ПЕРСОНАЖУ") : "Копировать Markdown") : `Далее <span>· ${STEP_LABELS[next.id]}</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>`}
+          </button>
+        </div>
+      </footer>
     </div>
   `;
 }

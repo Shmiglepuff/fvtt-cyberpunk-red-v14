@@ -8,7 +8,7 @@
         {{#if rollData.isAutofire}}
           2d6 x{{rollData.autofireMultiplier}}
         {{else}}
-          {{rollData.formula}}
+          {{#if rollData.baseDamageFormula}}{{rollData.baseDamageFormula}}{{else}}{{rollData.formula}}{{/if}}
         {{/if}}
     </div>
   </div>

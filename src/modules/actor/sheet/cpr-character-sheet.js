@@ -1,3 +1,5 @@
+import { bindCharacterExtensions } from "./blocks/character/character-extensions.js";
+import { bindCharacterProfile } from "./blocks/character/character-profile.js";
 import CPRActorSheet from "./cpr-actor-sheet.js";
 import CPR from "../../system/config.js";
 import {
@@ -45,6 +47,7 @@ import {
 } from "./blocks/character/character-ripperdoc.js";
 import {
   buildGearLoadoutData,
+  openGearCatalog,
   openGearSlotPicker,
   setInventoryHeroMode,
   unequipGearItem,
@@ -53,6 +56,7 @@ import {
   attachHologramZoomPan,
   buildHologramWardrobeData,
   openWardrobe2077Modal,
+  saveActorWardrobeState,
   patchWardrobeDollInPlace,
 } from "./blocks/character/character-wardrobe.js";
 import {
@@ -65,6 +69,8 @@ import {
   computeNeuroportProfile,
   getWorldEraMode,
 } from "../../system/era-2077.js";
+import CPRNetrunningDeckApp from "../../apps/netrunning/cpr-netrunning-deck.js";
+import { canAccessNetrunningDeck } from "../../apps/netrunning/netrunning-engine.js";
 
 const { Tabs } = foundry.applications.ux;
 
@@ -88,9 +94,15 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
   static PARTS = {
     form: {
       template: `systems/${CPR.systemId}/templates/actor/cpr-character-sheet.hbs`,
-      scrollable: [".right-content-section", ".bottom-content-section"],
+      scrollable: [
+        ".right-content-section",
+        ".bottom-content-section",
+        ".cp-panel",
+      ],
     },
   };
+
+  #extensionContext;
 
   #rightTab = "skills";
 
@@ -146,13 +158,29 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       bodyVariant: this.#ripperBodyOverride,
     });
     const eraMode = getWorldEraMode();
+    const neuroport = computeNeuroportProfile(this.actor);
     const cp2077 = {
       eraMode,
       is2077: eraMode === "2077",
-      neuroport: computeNeuroportProfile(this.actor),
+      neuroport,
+      isNetrunner: neuroport.interfaceRank > 0,
+      canOpenNetDeck:
+        neuroport.interfaceRank > 0 &&
+        canAccessNetrunningDeck(this.actor, game?.user),
+    };
+    this.#extensionContext = {
+      hudData,
+      cp2077,
+      gearLoadoutData,
+      ripperdocData,
+      fightData: actorSheetData.fightData,
     };
     return {
       ...actorSheetData,
+      canCreatePackItems:
+        this.isEditable &&
+        (game.user.isGM ||
+          game.settings.get(game.system.id, "playersCreateInventory")),
       netRoleSelectOptions,
       hudData,
       ripperdocData,
@@ -495,6 +523,18 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
 
     // Ripperdoc Body-Map hover sync, silhouette toggle, focus toggle, manifest fold & catalog triggers.
     bindRipperdocHoverSync(root);
+    bindCharacterExtensions(this, sheetEl, this.#extensionContext, {
+      hack: executeQuickhack2077,
+      immuno: injectImmunoblocker2077,
+      program: executeCyberdeckProgram,
+    });
+    bindCharacterProfile(this, sheetEl, this.#extensionContext, {
+      wardrobe: openWardrobe2077Modal,
+      save: saveActorWardrobeState,
+      install: openZoneInstallPicker,
+      equip: openGearSlotPicker,
+      catalog: openGearCatalog,
+    });
     this._on(
       ".cpr-ripper-focus-btn",
       "click",
@@ -565,6 +605,13 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
         const zoneType = event.currentTarget?.dataset?.zoneType;
         if (zoneType) openZoneInstallPicker(this, zoneType);
       },
+      root,
+    );
+
+    this._on(
+      ".cpr-2077-open-netdeck-btn",
+      "click",
+      () => CPRNetrunningDeckApp.open(this.actor),
       root,
     );
 

@@ -1,3 +1,4 @@
+import { relief, passiveRelief } from "../../combat/npc-care.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 /**
@@ -100,8 +101,9 @@ export function calculateDerivedStats(actor) {
 
 export function getWoundStateMods(actor) {
   const state = actor.getWoundState();
-  if (state === "mortallyWounded") return -4;
-  if (state === "seriouslyWounded" && (actor.bonuses?.hasPainSuppression ?? 0) <= 0) {
+  if (state === "mortallyWounded") return relief(actor, true) ? 0 : -4;
+  if (state === "seriouslyWounded" && relief(actor)) return 0;
+  if (state === "seriouslyWounded" && !passiveRelief(actor)) {
     return -2;
   }
   return 0;

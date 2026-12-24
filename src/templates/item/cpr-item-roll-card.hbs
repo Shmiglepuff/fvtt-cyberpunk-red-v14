@@ -4,13 +4,28 @@
   </div>
   <div class="item-card-header">
     <div class="item-card-name text-large text-semi text-left text-padding-left">
-      {{trimName}}
+      {{#if (cprCompare type "===" "skill")}}
+        {{localize (cprGetLocalizedlNameKey name "skill")}}
+      {{else if (cprCompare type "===" "role")}}
+        {{localize (cprGetLocalizedlNameKey name "role")}}
+      {{else}}
+        {{name}}
+      {{/if}}
     </div>
     <div class="item-card-type text-left text-padding-left">
       {{localize (cprFindConfigValue "objectTypes" type)}}
     </div>
   </div>
-  <div class="item-card-description text-small text-left text-padding-left">
-    {{{trimDesc}}}
-  </div>
+  {{#if trimDesc}}
+    <div class="item-card-description text-small text-left text-padding-left">
+      {{#if (cprCompare trimDesc.length ">" 420)}}
+        <details class="cpr-card-description">
+          <summary>{{localize "CPR.global.generic.description"}}</summary>
+          {{{trimDesc}}}
+        </details>
+      {{else}}
+        {{{trimDesc}}}
+      {{/if}}
+    </div>
+  {{/if}}
 </div>

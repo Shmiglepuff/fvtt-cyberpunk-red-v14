@@ -47,8 +47,12 @@ export default function registerDevInternalSettings() {
 
   // Seed LOGGER flags immediately from persisted client settings so debug/trace
   // logging works on startup before the user toggles the setting again.
-  LOGGER.setDebugEnabled(Boolean(game.settings.get(game.system.id, "debugLogs")));
-  LOGGER.setTraceEnabled(Boolean(game.settings.get(game.system.id, "traceLogs")));
+  LOGGER.setDebugEnabled(
+    Boolean(game.settings.get(game.system.id, "debugLogs")),
+  );
+  LOGGER.setTraceEnabled(
+    Boolean(game.settings.get(game.system.id, "traceLogs")),
+  );
 
   game.settings.register(game.system.id, "dataModelVersion", {
     name: "CPR.settings.systemDataModelVersion.name",
@@ -129,6 +133,14 @@ export default function registerDevInternalSettings() {
   game.settings.register(game.system.id, "customWardrobeTemplates", {
     name: "Custom Wardrobe 2077 Templates",
     scope: "world",
+    config: false,
+    type: Array,
+    default: [],
+  });
+
+  game.settings.register(game.system.id, "wizardClothingPresets", {
+    name: "Character Wizard Saved Clothing Presets",
+    scope: "client",
     config: false,
     type: Array,
     default: [],

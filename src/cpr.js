@@ -11,6 +11,10 @@ import registerHandlebarsHelpers from "./modules/system/register-helpers.js";
 import overrideRulerFunctions from "./modules/system/overrides.js";
 import registerSystemSettings from "./modules/system/settings.js";
 import { ensureDefaultBlackIceActor } from "./modules/hooks/setup/create-black-ice-actor.js";
+import {
+  initGmConsoleReady,
+  registerGmConsoleInit,
+} from "./modules/gm-console/lazy-ui.js";
 
 Hooks.once("init", () => {
   LOGGER.log("THANK YOU TO EVERYONE WHO HELPED!!!!");
@@ -22,6 +26,7 @@ Hooks.once("init", () => {
   game.cpr.templatesReady = preloadHandlebarsTemplates();
   registerHandlebarsHelpers();
   registerSystemSettings();
+  registerGmConsoleInit();
 
   // Register a default CPR Turn Marker based on the user's selection after system settings have been loaded.
   CONFIG.Combat.fallbackTurnMarker = `systems/${game.system.id}/icons/hud/turn-marker_${game.settings.get(game.system.id, "tokenMarker")}.svg`;
@@ -42,6 +47,10 @@ Hooks.once("ready", async () => {
   CONFIG.Canvas.rulerClass.WAYPOINT_LABEL_TEMPLATE = `systems/${game.system.id}/templates/hud/waypoint-label-dv.hbs`;
 
   await game.cpr?.templatesReady;
+
+  // Initialize GM Console sockets, body GM class, and pinned HUD for ALL users
+  // before the activeGM-only migration guard below.
+  initGmConsoleReady();
 
   // Only the single active full GM should mutate world settings, run world migrations,
   // or seed first-run world documents.

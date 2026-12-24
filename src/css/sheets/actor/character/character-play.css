@@ -1,0 +1,2986 @@
+/* Keep all colors linked to the active HUD theme. */
+.actor-sheet.character
+  .cpr-profile
+  :is(.cpr-play-battle, .cpr-play-effects, .cpr-play-motion, .cpr-play-modes) {
+  display: none;
+}
+
+.actor-sheet.character[data-profile] .cpr-profile {
+  .cp-nav {
+    gap: 0.22rem;
+
+    .cp-identity {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+      flex: 0 1 24cqw;
+      margin-right: 1cqw;
+    }
+
+    button[data-portrait] {
+      padding: 0;
+      width: 2.55rem;
+      height: 2.55rem;
+      min-height: 0;
+      align-self: center;
+      flex: none;
+      border: 0.0625rem solid var(--cp-line);
+      background: var(--cp-plate);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 25%;
+        border: none;
+      }
+
+      &:hover {
+        border-color: var(--cp-ice);
+      }
+    }
+
+    .cp-persona {
+      min-width: 0;
+      display: grid;
+      gap: 0.18rem;
+
+      b,
+      small {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      b {
+        font:
+          italic 800 1.24rem/1.12 var(--cpr-font-hero),
+          sans-serif;
+        text-transform: uppercase;
+        color: var(--cp-ink);
+      }
+
+      small {
+        color: var(--cp-ice);
+        text-transform: uppercase;
+        font-family: var(--cpr-font-display), sans-serif;
+        letter-spacing: 0.06em;
+        font-size: 0.67rem;
+      }
+    }
+
+    [data-view] {
+      flex-shrink: 0;
+    }
+
+    [data-view] i {
+      font-size: 0.85em;
+    }
+
+    > span {
+      padding-left: 0.45rem;
+    }
+  }
+
+  .cp-nav button {
+    padding-inline: clamp(0.32rem, 0.9cqw, 0.8rem);
+    white-space: nowrap;
+  }
+
+  .cp-dock {
+    min-height: 3.65rem;
+    gap: 0.45rem;
+  }
+
+  .cp-weapon {
+    gap: 0.35rem;
+  }
+
+  .cp-dock button {
+    min-height: 2.25rem;
+  }
+
+  .cp-weapon .cpr-play-primary {
+    font-weight: 700;
+    background: var(--ca-wash, var(--cp-plate));
+    color: var(--cp-ice);
+    box-shadow: inset 0 0 0 0.0625rem var(--cp-ice);
+  }
+
+  .cpr-play-empty {
+    color: var(--cp-red);
+  }
+
+  .cp-dock:has(.cpr-play-primary) [data-init] {
+    background: var(--cp-gold);
+    color: var(--cpr-hud-accent-primary-ink);
+  }
+
+  .cp-nav [aria-pressed="true"],
+  button:focus-visible {
+    box-shadow: inset 0 -0.13rem var(--cp-ice);
+  }
+
+  @container profile (width < 55rem) {
+    .cp-nav [data-view] i,
+    .cp-equipped img {
+      display: none;
+    }
+
+    .cp-nav button,
+    .cp-dock button {
+      font-size: 0.75rem;
+      padding-inline: 0.35rem;
+    }
+  }
+
+  .cp-dock .cp-equipped .cpr-play-caption {
+    display: grid;
+    gap: 0.12rem;
+    text-align: left;
+  }
+
+  .cpr-play-caption b {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .cp-equipped .cpr-play-caption small {
+    font:
+      400 0.73rem var(--cpr-font-hero),
+      sans-serif;
+    color: var(--cp-soft);
+  }
+
+  .cp-dock .cp-equipped .cpr-play-empty {
+    font-weight: 600;
+    color: var(--cp-red);
+  }
+
+  .cp-weapon .cpr-play-primary:hover {
+    background: var(--cp-ice);
+    color: var(--cp-base);
+  }
+}
+
+.actor-sheet.character[data-profile="play"][data-play-tab]:has(
+    .cpr-profile .cp-atlas
+  ) {
+  grid-template-areas: "menu menu" "figure stats" "figure atlas" "health detail" "quick quick" "dock dock";
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  grid-template-columns: 40% minmax(0, 1fr);
+
+  .cp-stage {
+    margin-top: 0.6rem;
+  }
+
+  .cp-id {
+    display: contents;
+  }
+
+  > .right-pane {
+    display: none;
+  }
+
+  .cp-armor {
+    margin-inline: var(--cp-gap);
+    font-size: 0.77rem;
+    align-items: baseline;
+  }
+
+  .cp-heal {
+    margin-bottom: 2.08rem;
+    margin-right: 51.5%;
+  }
+
+  .cp-attrs button {
+    font-size: 0.73rem;
+    padding-block: 0.42rem;
+  }
+
+  .cpr-profile .cp-atlas {
+    --ca-cols: 2rem minmax(0, 1fr) auto clamp(4.5rem, 9cqw, 6.25rem) 4.5rem
+      1.8rem;
+
+    padding-block: 0.45rem 0.3rem;
+  }
+
+  .ca-tools {
+    margin-bottom: 0.4rem;
+  }
+
+  .ca-title {
+    min-height: 2.9rem;
+    gap: 0.7rem;
+    padding: 0.38rem 0.8rem;
+
+    svg:not(.ca-ghost) {
+      width: 2.1rem;
+    }
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-direction: row-reverse;
+    }
+
+    small {
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    strong {
+      font-size: 1.16rem;
+    }
+  }
+
+  .ca-columns {
+    span:first-child {
+      grid-column: 2/3;
+    }
+
+    span:nth-child(2) {
+      grid-area: 1/2;
+      justify-self: end;
+      width: 3.7rem;
+    }
+
+    span:nth-child(3) {
+      grid-column: 4;
+    }
+
+    padding: 0.53rem 0;
+  }
+
+  .ca-row {
+    min-height: 2.53rem;
+
+    .ca-name {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.885rem;
+    }
+
+    .ca-name small {
+      width: 3.7rem;
+      flex-shrink: 0;
+      text-align: center;
+      white-space: nowrap;
+      color: var(--cp-soft);
+    }
+
+    .ca-name small b {
+      color: var(--cp-ink);
+    }
+
+    .ca-bonus:empty {
+      padding: 0;
+    }
+
+    .ca-options-btn {
+      width: 100%;
+      color: var(--cp-soft);
+    }
+
+    .ca-options-btn[aria-expanded="true"] {
+      color: var(--cp-ice);
+    }
+
+    .ca-edit[hidden] {
+      display: none;
+    }
+
+    .ca-edit:not([hidden]) {
+      justify-content: end;
+      padding-bottom: 0.3rem;
+    }
+  }
+
+  .cpr-profile .ca-detail:not([hidden]) {
+    height: auto;
+    min-height: 4.7rem;
+    padding: 0.42rem 0.68rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-right: var(--cp-gap);
+
+    .ca-throw {
+      grid-area: 1/2/3/3;
+      padding: 0.45rem 0.75rem;
+      min-height: 2.7rem;
+    }
+
+    .ca-selected {
+      gap: 0.38rem;
+    }
+
+    .ca-selected svg {
+      width: 1.42rem;
+      display: none;
+    }
+
+    .ca-selected small {
+      display: none;
+    }
+
+    .ca-selected strong {
+      font-size: 1.05rem;
+    }
+
+    .ca-math {
+      font-size: 0.72rem;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+
+      > span {
+        display: flex;
+        align-items: baseline;
+        gap: 0.21rem;
+      }
+
+      small {
+        font-size: 0.63rem;
+      }
+
+      b {
+        font-size: 0.86rem;
+      }
+    }
+
+    background: none;
+    padding-inline: 0;
+    align-self: stretch;
+    align-content: center;
+    gap: 0.4rem;
+
+    .ca-math small {
+      text-transform: none;
+      font:
+        0.74rem var(--cpr-font-hero),
+        sans-serif;
+    }
+  }
+
+  &:is(
+    [data-play-tab="fight"],
+    [data-play-tab="effects"],
+    [data-play-tab="injuries"]
+  ) {
+    grid-template-areas: "menu menu" "figure stats" "figure atlas" "health atlas" "quick quick" "dock dock";
+
+    .cpr-profile :is(.ca-nodes, .ca-detail:not([hidden]), .cp-atlas),
+    .cpr-profile::after {
+      display: none;
+    }
+  }
+
+  &[data-play-tab="fight"] {
+    .cpr-profile .cpr-play-battle {
+      display: flex;
+    }
+
+    .cp-dock .cp-weapon {
+      display: none;
+    }
+
+    .cpr-play-selected .cpr-play-modes:not(:empty) {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      flex: 0 1 auto;
+      margin-block: 0.4rem;
+    }
+
+    .cp-stage .cpr-play-motion {
+      display: flex;
+      justify-content: space-between;
+      position: absolute;
+      inset: auto 0 0;
+      font-size: 0.79rem;
+      color: var(--cp-soft);
+      pointer-events: none;
+
+      b {
+        color: var(--cp-ice);
+      }
+
+      bottom: 14%;
+      gap: 1rem;
+    }
+
+    .cp-dock .cpr-play-context {
+      display: flex;
+      align-items: center;
+      color: var(--cp-soft);
+      gap: 0.55rem;
+
+      > i,
+      b {
+        color: var(--cp-ice);
+      }
+
+      button:disabled {
+        opacity: 0.42;
+      }
+
+      flex: 1;
+    }
+
+    .cp-stage .cpr-play-motion span,
+    .cp-stage .cpr-play-location {
+      display: grid;
+      padding: 0.45rem 0.68rem;
+      gap: 0.15rem;
+      align-content: center;
+      border-left: 0.1rem solid var(--cp-ice);
+      background: var(--cp-plate);
+      color: var(--cp-soft);
+      font-size: 0.77rem;
+
+      b {
+        font: 500 1rem var(--ca-label);
+        color: var(--cp-ice);
+      }
+    }
+
+    .cp-stage .cpr-play-location {
+      position: absolute;
+    }
+
+    .cp-stage .cpr-play-head {
+      left: 0;
+      top: 13%;
+    }
+
+    .cp-stage .cpr-play-body {
+      right: 0;
+      top: 34%;
+    }
+  }
+
+  &[data-play-tab="effects"] .cpr-profile .cpr-play-effects {
+    display: flex;
+  }
+
+  .cp-trauma,
+  .cpr-play-battle,
+  .cpr-play-effects {
+    grid-area: atlas;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    flex-direction: column;
+    margin-right: var(--cp-gap);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+
+    > * {
+      flex-shrink: 0;
+    }
+
+    button:hover {
+      background: var(--ca-wash);
+      color: var(--cp-ice);
+    }
+
+    img {
+      width: 3.15rem;
+      height: 2.6rem;
+      object-fit: contain;
+    }
+
+    gap: 0.69rem;
+    padding-block: 1.1rem 0.75rem;
+
+    .cpr-play-line h2 {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      font:
+        700 1.38rem/1.18 var(--cpr-font-hero),
+        sans-serif;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .cpr-play-line > small,
+    .cpr-play-line strong.cpr-play-empty {
+      color: var(--cp-ice);
+    }
+
+    .cpr-play-line strong.cpr-play-empty {
+      color: var(--cp-red);
+    }
+  }
+
+  .cpr-play-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+
+    h2 {
+      margin: 0;
+      border: none;
+      font: 700 1.08rem var(--ca-label);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cp-ink);
+    }
+
+    i,
+    .cpr-play-count {
+      color: var(--cp-ice);
+    }
+
+    .cpr-play-count {
+      font: 500 1rem var(--ca-label);
+    }
+  }
+
+  .cpr-play-weapons,
+  .cpr-play-effect-list {
+    display: grid;
+    gap: 0.24rem;
+  }
+
+  .cpr-play-gun {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 3.45rem minmax(0, 1fr) auto;
+    text-align: left;
+    gap: 0.6rem;
+    padding: 0.39rem 0.7rem;
+
+    b,
+    small {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    b {
+      font-size: 0.93rem;
+    }
+
+    small {
+      margin-top: 0.12rem;
+    }
+
+    .cpr-play-dice {
+      font: 500 1.03rem var(--ca-label);
+      color: var(--cp-gold);
+    }
+  }
+
+  :is(
+    .cpr-play-gun,
+    .cpr-play-filter button,
+    .cpr-play-modes button
+  )[aria-pressed="true"] {
+    background: linear-gradient(100deg, var(--ca-wash), var(--cp-plate));
+    color: var(--cp-ice);
+    box-shadow: inset 0.16rem 0 var(--cp-ice);
+  }
+
+  .cpr-play-selected {
+    padding: 0.63rem 0.8rem 0.75rem;
+    border: 0.0625rem solid var(--cp-line);
+    background: var(--ca-shade);
+
+    .cpr-play-title {
+      background: none;
+      padding: 0;
+      min-height: 1.6rem;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    strong {
+      white-space: nowrap;
+      font: 0.87rem var(--ca-label);
+      color: var(--cp-ice);
+    }
+
+    .cpr-play-empty {
+      color: var(--ca-trim);
+    }
+  }
+
+  .cpr-play-selected:empty {
+    display: none;
+  }
+
+  .cpr-play-selected.is-empty {
+    border-color: var(--ca-edge);
+  }
+
+  .cpr-play-mag {
+    background: var(--cp-line);
+    height: 0.24rem;
+    margin: 0.5rem 0 0.72rem;
+
+    > div {
+      height: 100%;
+      background: var(--cp-ice);
+    }
+  }
+
+  .cpr-play-commands,
+  .cpr-play-filter,
+  .cpr-play-defense {
+    display: flex;
+    gap: 0.36rem;
+    flex-wrap: wrap;
+  }
+
+  .cpr-play-commands {
+    margin-top: 0.4rem;
+
+    button {
+      min-height: 2.25rem;
+      flex: auto;
+    }
+
+    .cpr-play-primary {
+      order: -1;
+      background: var(--cp-gold);
+      color: var(--cpr-hud-accent-primary-ink);
+      font-weight: 700;
+    }
+
+    .cpr-play-primary:hover {
+      background: var(--cp-ice);
+      color: var(--cp-base);
+    }
+  }
+
+  .cpr-play-defense > :is(div, button),
+  .cpr-play-injuries {
+    flex: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--cp-plate);
+    padding: 0.65rem 0.8rem;
+    color: var(--cp-soft);
+    gap: 0.45rem;
+
+    b,
+    strong {
+      color: var(--cp-ink);
+      font: 500 1rem var(--ca-label);
+    }
+  }
+
+  .cpr-play-injuries {
+    flex: none;
+    padding-block: 0.28rem;
+  }
+
+  .cpr-play-injuries button,
+  .cpr-play-wound {
+    color: var(--cp-ice);
+  }
+
+  .cpr-play-filter button {
+    flex: auto;
+    min-height: 2.38rem;
+  }
+
+  .cpr-play-info {
+    margin: 0;
+    padding: 0.52rem 0.68rem;
+    background: var(--ca-shade);
+    font-size: 0.82rem;
+    color: var(--cp-soft);
+  }
+
+  .cpr-play-effect {
+    display: grid;
+    grid-template-columns: 3.3rem minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.75rem;
+    gap: 0.6rem;
+    background: var(--cp-plate);
+    border-left: 0.15rem solid var(--cp-ice);
+
+    &[data-state="inactive"] {
+      border-color: var(--cp-line);
+    }
+
+    &[data-state="inactive"] img {
+      opacity: 0.72;
+    }
+
+    &[data-state="situational"] {
+      border-color: var(--cp-gold);
+    }
+  }
+
+  .cpr-play-mods {
+    overflow-wrap: anywhere;
+
+    strong,
+    small {
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    strong {
+      font-size: 0.97rem;
+    }
+
+    .text-pill {
+      display: inline-block;
+      font-size: 0.79rem;
+      padding: 0.17rem 0.34rem;
+      margin: 0.12rem 0.22rem 0.12rem 0;
+      background: var(--ca-wash);
+      color: var(--cp-ice);
+      white-space: normal;
+    }
+  }
+
+  .cpr-play-controls {
+    display: grid;
+    justify-items: end;
+    gap: 0.18rem;
+
+    small {
+      max-width: 10rem;
+      text-align: right;
+      color: var(--cp-gold);
+    }
+
+    button {
+      min-height: 1.68rem;
+      padding: 0.18rem 0.4rem;
+      color: var(--cp-soft);
+    }
+
+    .cpr-play-toggle {
+      background: var(--ca-wash);
+      color: var(--cp-ice);
+      padding-inline: 0.65rem;
+    }
+
+    .cpr-play-tools {
+      display: flex;
+      gap: 0.08rem;
+    }
+  }
+
+  .cpr-play-create {
+    align-self: start;
+    color: var(--cp-ice);
+  }
+
+  @container profile (width < 55rem) {
+    .cpr-profile .cp-atlas {
+      --ca-cols: 1.6rem minmax(0, 1fr) auto 3.35rem 3.6rem 1.42rem;
+    }
+
+    .ca-row .ca-name {
+      font-size: 0.8rem;
+    }
+
+    .ca-title small,
+    .ca-selected svg {
+      display: none;
+    }
+
+    .ca-detail .ca-throw i {
+      display: none;
+    }
+
+    .cp-armor {
+      font-size: 0.63rem;
+    }
+
+    .cp-stage .cpr-play-motion span {
+      display: grid;
+    }
+  }
+
+  .cp-persona .cpr-play-alias {
+    color: var(--cp-soft);
+    font:
+      500 0.68em/1.2 var(--cpr-font-hero),
+      sans-serif;
+    text-transform: none;
+    letter-spacing: normal;
+    margin-inline-start: 0.2rem;
+  }
+
+  .cp-attrs button b {
+    font-size: 1.18rem;
+  }
+
+  .cp-vitals {
+    margin-bottom: 4rem;
+  }
+
+  .cp-vitals > div {
+    align-items: baseline;
+  }
+
+  .cp-armor span {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .cp-id .cp-armor b {
+    color: var(--cp-ice);
+    font-size: 1rem;
+  }
+
+  .cp-id .cpr-play-emp {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 var(--cp-gap) 2.12rem 51.5%;
+    align-self: end;
+    align-items: baseline;
+    grid-area: health;
+    font-size: 0.77rem;
+  }
+
+  .cp-id .cpr-play-emp b {
+    font: 500 0.93rem var(--ca-label);
+  }
+
+  .cp-id .cp-armor,
+  .cp-id .cpr-play-emp,
+  .cp-id .cp-vitals {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cp-stage .cp-figure {
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .cp-stage .cp-target {
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(94%, 84cqh);
+  }
+
+  .cp-stage::after {
+    display: none;
+  }
+
+  &[data-play-tab="skills"]:not(.cp-scanning) {
+    .cpr-profile .ca-nodes {
+      display: grid;
+      grid-template-columns: 32% 1fr 32%;
+      grid-template-rows: repeat(20, minmax(0, 1fr));
+      grid-auto-flow: row dense;
+      inset: 1% 0;
+      align-items: center;
+      justify-items: center;
+
+      button {
+        position: relative;
+        transform: none;
+        width: 100%;
+        height: calc(min(10cqh, 12cqw, 3rem) + 1.16em + 0.23rem);
+        align-items: center;
+        justify-content: flex-start;
+        font-size: clamp(0.62rem, 3cqw, 0.79rem);
+        gap: 0.23rem;
+
+        &:nth-child(odd) {
+          grid-column: 1;
+          grid-row: span 5;
+        }
+
+        &:nth-child(even) {
+          grid-column: 3;
+          grid-row: span 4;
+        }
+
+        &:nth-child(9) {
+          grid-area: 17 / 3 / 21 / 4;
+        }
+
+        &::after {
+          width: 9cqw;
+          top: calc(min(10cqh, 12cqw, 3rem) / 2);
+          left: calc(50% + 5cqw);
+        }
+
+        &:nth-child(even)::after {
+          transform: scaleX(-1) skewX(40deg);
+          left: auto;
+          right: calc(50% + 5cqw);
+        }
+
+        &:nth-child(9)::after {
+          left: auto;
+          right: calc(50% + 5cqw);
+          transform: scaleX(-1) skewX(40deg);
+        }
+
+        > span:first-child {
+          width: min(10cqh, 12cqw, 3rem);
+          flex-shrink: 0;
+        }
+
+        > span:last-child {
+          line-height: 1.16;
+          min-height: 1.16em;
+          text-shadow:
+            0 0 0.25rem var(--cp-base),
+            0 0 0.125rem var(--cp-base);
+          padding-inline: 0;
+        }
+      }
+    }
+  }
+
+  .ca-columns > span {
+    grid-row: 1;
+  }
+
+  .ca-columns span:first-child {
+    grid-area: 1/2;
+  }
+
+  .ca-columns span:nth-child(4) {
+    grid-area: 1/5;
+  }
+
+  .ca-row .ca-name {
+    font-size: 0.9rem;
+    white-space: normal;
+  }
+
+  .ca-row .ca-bonus {
+    grid-area: 1/3;
+  }
+
+  .ca-row:has(.ca-bonus:not(:empty)) .ca-name {
+    padding-left: 0;
+  }
+
+  .ca-rank .skill-input {
+    font-size: 0.98rem;
+  }
+
+  .cpr-play-battle {
+    > .cpr-play-line:first-child small {
+      margin-left: auto;
+    }
+
+    [data-equip="weapon"] {
+      color: var(--cp-ice);
+    }
+
+    .cpr-play-weapons .cpr-play-equip {
+      width: 100%;
+      min-height: 4.5rem;
+      border: 0.0625rem dashed var(--cp-line);
+      background: var(--ca-shade);
+      gap: 0.75rem;
+      color: var(--cp-ice);
+
+      &:hover {
+        background: var(--ca-wash);
+        border-color: var(--cp-ice);
+      }
+    }
+
+    .cpr-battle-skills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+      margin-top: 0.7rem;
+
+      button {
+        display: grid;
+        grid-template-columns: 1.2rem minmax(0, 1fr) auto;
+        gap: 0.48rem;
+        align-items: center;
+        text-align: left;
+        padding: 0.5rem 0.68rem;
+        min-height: 3.5rem;
+        border: 0.0625rem solid var(--cp-line);
+        background: var(--cp-plate);
+        font-size: 0.84rem;
+        line-height: 1.2;
+        white-space: normal;
+
+        i {
+          color: var(--cp-soft);
+          text-align: center;
+        }
+
+        b {
+          color: var(--cp-ice);
+          font: 500 1.05rem var(--ca-label);
+        }
+
+        &:hover {
+          border-color: var(--cp-ice);
+          background: var(--ca-wash);
+        }
+      }
+    }
+
+    .cpr-play-defense button {
+      position: relative;
+      text-align: left;
+      justify-content: flex-start;
+
+      > i {
+        color: var(--cp-soft);
+      }
+
+      b {
+        margin-left: auto;
+      }
+
+      small {
+        display: block;
+        margin-top: 0.18rem;
+        color: var(--cp-ink);
+      }
+
+      .cpr-armor-level {
+        position: absolute;
+        inset: auto auto 0 0;
+        height: 0.13rem;
+        background: currentcolor;
+        color: var(--cp-ice);
+      }
+
+      &.is-ablated :is(b, .cpr-armor-level) {
+        color: var(--cp-red);
+      }
+    }
+
+    @container profile (width < 55rem) {
+      .cpr-battle-skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cpr-battle-skills button {
+        min-height: 2.7rem;
+      }
+    }
+
+    .cpr-play-line h2 {
+      color: var(--cp-ink);
+    }
+
+    .cpr-play-gun {
+      min-height: 4rem;
+    }
+
+    .cpr-play-gun .cpr-play-dice {
+      color: var(--cp-soft);
+    }
+
+    .cpr-play-gun[aria-pressed="true"] .cpr-play-dice {
+      color: var(--cp-ice);
+      background: var(--ca-wash);
+      padding: 0.38rem;
+    }
+
+    .cpr-play-selected {
+      padding: 0.75rem 0.92rem;
+      border-width: 0 0 0 0.16rem;
+      border-color: var(--cp-ice);
+    }
+
+    .cpr-play-selected.is-empty {
+      border-color: var(--cp-red);
+    }
+
+    .cpr-play-selected .cpr-play-title i {
+      font-size: 0.75em;
+      margin-left: 0.4rem;
+    }
+
+    .cpr-play-selected .cpr-play-title {
+      min-height: 1.5rem;
+      line-height: 1.2;
+      margin: 0;
+      font-size: 0.97rem;
+    }
+
+    .cpr-play-selected .cpr-play-line {
+      min-height: 1.8rem;
+    }
+
+    .cpr-play-mag {
+      margin: 0.68rem 0;
+      height: 0.8rem;
+      background: var(--cp-line);
+      mask: linear-gradient(
+          to right,
+          var(--cp-ink) 0 calc(100% - 0.125rem),
+          transparent calc(100% - 0.125rem)
+        )
+        0 / calc(100% / var(--cpr-play-slots)) 100%;
+    }
+
+    .cpr-play-commands button {
+      font-size: 0.8rem;
+      min-height: 2.42rem;
+    }
+
+    .cpr-play-commands .cpr-play-primary,
+    .cpr-play-toggle {
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 0.55rem),
+        calc(100% - 0.55rem) 100%,
+        0 100%
+      );
+    }
+
+    .cpr-play-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--cp-soft);
+      margin-top: 0.2rem;
+    }
+
+    .cpr-play-rule::after {
+      content: "";
+      flex: 1;
+      height: 0.0625rem;
+      background: var(--cp-line);
+    }
+
+    .cpr-play-defense > :is(div, button) {
+      flex: 1;
+      min-width: 0;
+      border: 0.0625rem solid var(--cp-line);
+      min-height: 3.35rem;
+      font-size: 0.82rem;
+      overflow-wrap: anywhere;
+    }
+
+    .cpr-play-defense b {
+      white-space: nowrap;
+      color: var(--cp-ice);
+      font-size: 1.1rem;
+    }
+
+    .cpr-play-injuries {
+      flex-wrap: wrap;
+      background: none;
+      border-top: 0.0625rem solid var(--cp-line);
+      padding-inline: 0;
+    }
+
+    .cpr-play-injuries strong {
+      font-size: 0.92rem;
+      color: var(--cp-ice);
+    }
+  }
+
+  &:is([data-play-tab="effects"], [data-play-tab="injuries"]) {
+    .cp-stage .cp-target {
+      display: none;
+    }
+
+    .cp-stage .cp-figure {
+      width: min(78%, 50cqh);
+    }
+
+    .cp-stage .cp-scan .cp-dot:not(:has(img)) {
+      opacity: 0.67;
+    }
+
+    .cpr-play-effects {
+      gap: 0.92rem;
+    }
+
+    .cpr-play-effects .cpr-play-filter button {
+      flex: 0 1 auto;
+      padding-inline: 1rem;
+    }
+
+    .cpr-play-info {
+      border-left: 0.125rem solid var(--cp-line);
+      padding: 0.84rem 0.92rem;
+      font-size: 0.93rem;
+      color: var(--cp-ink);
+    }
+
+    .cpr-play-info small {
+      display: block;
+      color: var(--cp-soft);
+      margin-top: 0.4rem;
+    }
+
+    .cpr-play-effect {
+      min-height: 5rem;
+      gap: 0.82rem;
+      border-bottom: 0.0625rem solid var(--cp-line);
+    }
+
+    .cpr-play-effect[data-state="inactive"] {
+      background: none;
+      border-left-color: transparent;
+    }
+
+    .cpr-play-mods strong {
+      font-size: 1.02rem;
+    }
+
+    .cpr-play-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.24rem;
+      flex-wrap: wrap;
+      justify-content: end;
+      max-width: 11.5rem;
+    }
+
+    .cpr-play-controls small {
+      width: 100%;
+      color: var(--cp-soft);
+    }
+
+    .cpr-play-controls .cpr-play-condition {
+      font-size: 0.78rem;
+      text-align: right;
+      font-weight: 450;
+    }
+
+    .cpr-play-toggle {
+      background: var(--cp-gold);
+      color: var(--cpr-hud-accent-primary-ink);
+      font-weight: 650;
+      padding: 0.55rem 0.9rem;
+    }
+
+    .cpr-play-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 0.0625rem solid var(--cp-line);
+      padding-top: 0.7rem;
+    }
+
+    .cpr-play-footer button {
+      flex-shrink: 0;
+    }
+  }
+
+  @container profile (height < 46rem) {
+    .cpr-play-battle {
+      gap: 0.4rem;
+      padding-block: 0.6rem;
+    }
+
+    .cpr-play-battle .cpr-play-gun {
+      min-height: 3rem;
+      padding-block: 0.18rem;
+    }
+
+    .cpr-play-battle .cpr-play-defense > :is(div, button) {
+      min-height: 2.45rem;
+    }
+
+    .ca-row {
+      min-height: 2.25rem;
+    }
+
+    .cp-attrs button {
+      padding-block: 0.22rem;
+    }
+
+    .cpr-profile .ca-detail:not([hidden]) {
+      min-height: 3.5rem;
+    }
+  }
+
+  @container (width < 21rem) {
+    .cp-stage .cpr-play-motion span,
+    .cp-stage .cpr-play-location {
+      padding: 0.32rem;
+    }
+
+    .cp-stage .cpr-play-motion span b,
+    .cp-stage .cpr-play-location b {
+      font-size: 0.8rem;
+    }
+  }
+
+  @container (height < 17rem) {
+    .cpr-profile .ca-nodes button > span:last-child {
+      font-size: 0.58rem;
+    }
+
+    .cpr-profile .ca-nodes button::after {
+      display: none;
+    }
+  }
+
+  &.cp-scanning .cp-stage {
+    mix-blend-mode: screen;
+  }
+
+  .cpr-play-controls .cpr-play-tools {
+    justify-content: end;
+  }
+
+  .cpr-play-controls .cpr-play-condition {
+    max-width: 8rem;
+  }
+
+  .cpr-play-effect .cpr-play-mods .text-pill {
+    font-size: 0.82rem;
+  }
+
+  .cpr-play-effects > .cpr-play-footer {
+    margin-top: auto;
+  }
+
+  .cpr-play-battle .cpr-play-gun-title b {
+    font-weight: 550;
+  }
+
+  .cpr-profile .cp-dock .cp-equipped .cpr-play-empty {
+    font-size: 0.78rem;
+    color: var(--cp-red);
+  }
+
+  @container profile (height < 44rem) {
+    .ca-row,
+    .ca-row button {
+      min-height: 1.9rem;
+    }
+
+    .ca-tools {
+      margin-block: 0 0.2rem;
+    }
+
+    .ca-title {
+      min-height: 2.25rem;
+      padding-block: 0.19rem;
+    }
+
+    .ca-columns {
+      padding-block: 0.32rem;
+    }
+
+    .ca-row .ca-name {
+      font-size: 0.81rem;
+      padding-block: 0.13rem;
+    }
+
+    .cpr-play-battle .cpr-play-commands button {
+      min-height: 1.9rem;
+    }
+
+    .cpr-play-effects .cpr-play-effect {
+      padding: 0.52rem;
+      min-height: 4rem;
+    }
+  }
+
+  @container profile (width < 49rem) {
+    .cp-weapon .cpr-play-caption > small {
+      display: none;
+    }
+
+    .cp-dock .cp-equipped .cpr-play-empty {
+      font-size: 0.72rem;
+    }
+
+    .cpr-play-effect .cpr-play-controls {
+      max-width: 8.1rem;
+    }
+  }
+}
+
+/* Display-only enhancements for the system's existing D10 cards. */
+.chat-message .rollcard.cpr-play-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0.65rem;
+  gap: 0.35rem 0.5rem;
+  font-family: var(--cpr-font-hero), sans-serif;
+  background: var(--cpr-hud-surface-2);
+  color: var(--cpr-text-chat-normal);
+  border-left: 0.2rem solid var(--cpr-hud-accent-secondary);
+  border-block: 0.0625rem solid var(--cpr-hud-border-subtle);
+
+  .rollcard-bottom,
+  .rollcard-bottom > .cpr-block,
+  .d10-rollcard-data {
+    display: contents;
+  }
+
+  .rollcard-top {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .rollcard-top > .cpr-block {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    clip-path: none;
+    box-shadow: none;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .rollcard-top .text-center {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .rollcard-top .text-normal {
+    font-size: 1.04rem;
+    line-height: 1.25;
+    font-weight: 650;
+  }
+
+  .rollcard-top .text-small {
+    font-size: 0.8rem;
+    color: var(--cpr-text-hint);
+  }
+
+  .d10-number-div {
+    grid-area: 1/2;
+    min-height: 0;
+    font:
+      600 2.45rem/1.1 var(--cpr-font-display),
+      sans-serif;
+    text-align: right;
+    padding: 0;
+  }
+
+  .d10-data-div {
+    grid-area: 2/1/3/-1;
+    padding: 0;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .cpr-play-equation {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 0.0625rem solid var(--cpr-hud-border-subtle);
+    padding: 0.55rem 0 0.4rem;
+    margin-top: 0.3rem;
+    color: var(--cpr-text-hint);
+    font-size: 0.875rem;
+
+    span {
+      display: grid;
+      gap: 0.15rem;
+      text-align: center;
+    }
+
+    small {
+      font:
+        400 0.78rem/1.15 var(--cpr-font-hero),
+        sans-serif;
+    }
+
+    b {
+      color: var(--cpr-text-chat-normal);
+      font:
+        600 1rem/1.15 var(--cpr-font-display),
+        sans-serif;
+    }
+  }
+
+  button.cpr-play-show-roll {
+    color: var(--cpr-hud-accent-secondary);
+    background: transparent;
+    border: 0;
+    padding: 0.28rem 0;
+    margin: 0;
+    min-height: 1.45rem;
+    height: auto;
+    font:
+      500 0.825rem/1.2 var(--cpr-font-hero),
+      sans-serif;
+    justify-content: start;
+    box-shadow: none;
+
+    &::before {
+      content: "⌄";
+      display: inline-block;
+    }
+
+    &[aria-expanded="true"]::before {
+      transform: rotate(180deg);
+    }
+
+    &:hover {
+      color: var(--cpr-hud-accent-primary);
+    }
+  }
+
+  .d10-dice-div {
+    display: flex;
+    margin: 0.25rem auto 0.5rem;
+  }
+
+  .d10-data-details {
+    padding: 0.25rem 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* One shared grid for the category controls and the local scanner. */
+.actor-sheet.character
+  .cpr-profile
+  :is(.cpr-play-context, .cpr-play-location, .cpr-play-emp) {
+  display: none;
+}
+
+/* Shared layout for full-width lists within the profile. */
+.actor-sheet.character .cpr-profile :is(.cp-pack, .cp-registry, .cp-trauma) {
+  display: none;
+}
+
+.actor-sheet.character[data-profile="play"]:is(
+    [data-play-tab="backpack"],
+    [data-play-tab="relations"],
+    [data-play-tab="registry"]
+  ):has(.cpr-profile .cp-atlas) {
+  grid-template-areas: "menu" "pack" "quick" "dock";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+
+  .cpr-profile > :is(.cp-stage, .cp-id, .cp-atlas, .ca-detail:not([hidden])),
+  .cpr-profile::after {
+    display: none;
+  }
+
+  .cp-dock [data-backpack][aria-pressed="true"] {
+    color: var(--cp-ice);
+    background: var(--ca-wash);
+    box-shadow: inset 0 -0.13rem var(--cp-ice);
+  }
+
+  &[data-play-tab="backpack"] .cpr-profile .cp-pack,
+  &[data-play-tab="registry"] .cpr-profile .cp-registry {
+    display: grid;
+  }
+
+  .cpr-profile :is(.cp-pack, .cp-registry) {
+    grid-area: pack;
+    grid-template-columns: clamp(12rem, 23cqw, 20rem) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 0.8rem var(--cp-gap);
+    padding: 0.8rem var(--cp-gap);
+    min-height: 0;
+
+    [hidden],
+    [data-pack-hidden] {
+      display: none;
+    }
+
+    button[aria-pressed="true"] {
+      color: var(--cp-ice);
+      background: var(--ca-wash);
+    }
+
+    button:hover {
+      color: var(--cp-ice);
+      background: var(--cpr-hud-surface-hover);
+    }
+
+    .cp-pack-heading {
+      grid-column: 1/-1;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding-bottom: 0.7rem;
+      border-bottom: 0.0625rem solid var(--cp-line);
+
+      h2 {
+        font:
+          800 italic 1.45rem var(--cpr-font-hero),
+          sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        border: none;
+        margin: 0 auto 0 0;
+        color: var(--cp-ink);
+
+        i {
+          color: var(--cp-ice);
+          font-size: 1.15rem;
+        }
+      }
+
+      span {
+        color: var(--cp-soft);
+      }
+
+      b {
+        font: 500 1rem var(--ca-label);
+        margin-left: 0.4rem;
+        color: var(--cp-gold);
+      }
+
+      :is([data-catalog], .cpr-ripper-open-catalog) {
+        color: var(--cp-ice);
+        border: 0.0625rem solid var(--cp-ice);
+        background: var(--ca-wash);
+      }
+
+      :is([data-catalog], .cpr-ripper-open-catalog):hover {
+        color: var(--cp-base);
+        background: var(--cp-ice);
+      }
+    }
+
+    .cp-pack-types,
+    .cp-registry-list,
+    .cp-pack-list {
+      min-height: 0;
+      overflow: auto;
+      scrollbar-width: thin;
+      overscroll-behavior: contain;
+    }
+
+    .cp-pack-types {
+      grid-row: 2/4;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      border-right: 0.0625rem solid var(--cp-line);
+      padding-right: 0.68rem;
+
+      > div {
+        display: flex;
+        flex: none;
+      }
+
+      button {
+        min-height: clamp(2rem, 4.8cqh, 3.2rem);
+        background: transparent;
+      }
+
+      .item-create {
+        color: var(--cp-soft);
+        padding-inline: 0.5rem;
+      }
+
+      :is([data-pack-type], [data-region]) {
+        flex: 1;
+        justify-content: start;
+        gap: 0.7rem;
+        text-align: left;
+        color: var(--cp-soft);
+        font-weight: 550;
+
+        i {
+          width: 1.15rem;
+          text-align: center;
+        }
+
+        b {
+          margin-left: auto;
+          font: 500 0.9rem var(--ca-label);
+        }
+      }
+
+      > :is([data-pack-type], [data-region]) {
+        flex: none;
+      }
+
+      [aria-pressed="true"] {
+        box-shadow: inset 0.16rem 0 var(--cp-ice);
+      }
+    }
+
+    .cp-pack-tools {
+      display: flex;
+      gap: 0.32rem;
+
+      label {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+        padding: 0 0.6rem;
+        gap: 0.48rem;
+        background: var(--ca-shade);
+        border: 0.0625rem solid var(--cp-line);
+        color: var(--cp-soft);
+
+        &:focus-within {
+          border-color: var(--cp-ice);
+        }
+      }
+
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+        color: var(--cp-ink);
+        background: none;
+        border: none;
+        box-shadow: none;
+        outline: none;
+      }
+
+      button {
+        min-height: 2.35rem;
+        white-space: nowrap;
+      }
+
+      [aria-pressed="true"] {
+        box-shadow: inset 0 -0.125rem var(--cp-ice);
+      }
+    }
+
+    .cp-pack-empty:not([hidden]) {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      min-height: 70%;
+      gap: 1rem;
+      color: var(--cp-soft);
+
+      i {
+        font-size: 2.5rem;
+        color: var(--cp-ice);
+      }
+    }
+
+    .cp-pack-list {
+      > ol,
+      > ol > .collapsible > ol {
+        margin: 0;
+        list-style: none;
+        padding: 0;
+        overflow: visible;
+        height: auto;
+      }
+
+      > ol > .collapsible:not([data-pack-hidden]) {
+        display: block;
+        margin: 0 0 0.8rem;
+
+        > .items-header,
+        > ol > li.item:not([data-pack-hidden]) {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 7.3rem 16.5rem;
+          align-items: center;
+          column-gap: 0.5rem;
+          padding: 0.55rem 0.75rem;
+          height: auto;
+          border: 0;
+          margin: 0;
+          text-align: left;
+          line-height: 1.25;
+
+          > .gear-name {
+            grid-column: 1;
+            grid-row: 1;
+            min-width: 0;
+            max-width: none;
+          }
+
+          > .gear-amount {
+            grid-column: 2;
+            grid-row: 1;
+            text-align: center;
+          }
+
+          > .gear-actions {
+            grid-column: 3;
+            grid-row: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.28rem;
+            flex-wrap: wrap;
+          }
+
+          > .sub-list {
+            grid-column: 1/-1;
+          }
+        }
+
+        > .items-header {
+          background: linear-gradient(90deg, var(--ca-wash), transparent);
+          border-bottom: 0.0625rem solid var(--cp-line);
+          color: var(--cp-ice);
+          font-size: 0.75rem;
+          text-transform: uppercase;
+
+          > .gear-name {
+            font-weight: 700;
+            pointer-events: none;
+            cursor: default;
+          }
+
+          .gear-data,
+          i,
+          .item-create {
+            display: none;
+          }
+        }
+
+        > ol > li.item {
+          background: var(--ca-shade);
+          color: var(--cp-ink);
+          border-bottom: 0.0625rem solid var(--cp-line);
+          min-height: 3.85rem;
+
+          &[data-pack-state="equipped"] {
+            box-shadow: inset 0.13rem 0 var(--cp-ice);
+          }
+
+          &:hover {
+            background: var(--cp-plate);
+          }
+
+          .gear-name {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 0.4rem;
+          }
+
+          .gear-name .name,
+          .gear-name .name .item-edit {
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            gap: 0.75rem;
+            text-align: left;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            min-width: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.25;
+          }
+
+          .item-thumb {
+            position: relative;
+            flex: none;
+            width: 2.65rem;
+            height: 2.65rem;
+            display: grid;
+            place-items: center;
+            background: var(--cp-plate);
+            border: 0.0625rem solid var(--cp-line);
+
+            img {
+              object-fit: contain;
+              height: 100%;
+              width: 100%;
+            }
+
+            i {
+              position: absolute;
+              bottom: 0;
+              right: 0;
+            }
+          }
+
+          .gear-data {
+            grid-column: 1/-1;
+            grid-row: 2;
+            min-width: 0;
+            margin-left: 3.4rem;
+            color: var(--cp-soft);
+            font-size: 0.76rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+
+          .gear-amount {
+            font: 500 0.86rem var(--ca-label);
+            color: var(--cp-ice);
+          }
+
+          .gear-amount-input {
+            width: 3.15rem;
+            height: 1.8rem;
+            background: var(--cp-plate);
+            border: 0.0625rem solid var(--cp-line);
+            color: var(--cp-ink);
+            text-align: center;
+          }
+
+          .gear-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cp-soft);
+            min-width: 1.72rem;
+            height: 1.9rem;
+
+            i {
+              margin: 0;
+              padding: 0;
+            }
+
+            .pinned {
+              color: var(--cp-gold);
+            }
+
+            &[data-action-type="delete"]:hover {
+              color: var(--cp-red);
+            }
+          }
+
+          .gear-actions .equip {
+            padding-inline: 0.5rem;
+            gap: 0.38rem;
+            background: var(--cp-plate);
+
+            &::after {
+              content: attr(data-caption);
+              font-size: 0.75rem;
+            }
+          }
+
+          &[data-pack-state="equipped"] .equip {
+            color: var(--cp-ice);
+            background: var(--ca-wash);
+          }
+
+          a:hover {
+            color: var(--cp-ice);
+            text-shadow: none;
+          }
+        }
+      }
+    }
+
+    @container profile (width < 56rem) {
+      .cp-pack-tools button {
+        padding-inline: 0.45rem;
+      }
+
+      .cp-pack-types :is([data-pack-type], [data-region]) {
+        font-size: 0.74rem;
+        gap: 0.4rem;
+        padding-inline: 0.4rem;
+      }
+
+      .cp-pack-list > ol > .collapsible:not([data-pack-hidden]) {
+        > ol > li.item .gear-actions .equip::after {
+          display: none;
+        }
+
+        > .items-header,
+        > ol > li.item:not([data-pack-hidden]) {
+          padding-inline: 0.5rem;
+          grid-template-columns: minmax(0, 1fr) 6.9rem 10.8rem;
+        }
+      }
+    }
+  }
+}
+
+.actor-sheet.character[data-profile="play"][data-play-tab="registry"]
+  .cpr-profile
+  .cp-registry {
+  .cp-pack-heading h2 {
+    font-size: clamp(1.05rem, 2cqw, 1.42rem);
+    line-height: 1.15;
+  }
+
+  .cp-pack-heading span {
+    white-space: nowrap;
+  }
+
+  .cp-pack-tools {
+    align-items: center;
+
+    label {
+      align-self: stretch;
+    }
+
+    span {
+      margin-inline: 0.6rem;
+      color: var(--cp-soft);
+    }
+
+    b {
+      color: var(--cp-ice);
+      margin-left: 0.5rem;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+    }
+  }
+
+  .cp-pack-types [data-region] {
+    flex: 1;
+    overflow-wrap: anywhere;
+    line-height: 1.12;
+  }
+
+  .cp-pack-types > [data-region] {
+    flex: none;
+  }
+
+  .cp-pack-types .cpr-ripper-slot-add {
+    color: var(--cp-ice);
+    padding-inline: 0.45rem;
+  }
+
+  .cp-registry-list {
+    [data-zone-list] {
+      margin-bottom: 0.9rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.2rem 0.6rem 0.2rem 0.85rem;
+      background: linear-gradient(90deg, var(--ca-wash), transparent);
+      border-bottom: 0.0625rem solid var(--cp-line);
+      color: var(--cp-ice);
+
+      b {
+        text-transform: uppercase;
+        font-size: 0.78rem;
+      }
+
+      span {
+        color: var(--cp-soft);
+        font-size: 0.78rem;
+      }
+
+      button {
+        margin-left: auto;
+        background: transparent;
+        color: var(--cp-ice);
+      }
+    }
+
+    ol.items-list {
+      height: auto;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .cp-zone-empty {
+      padding: 2rem;
+      color: var(--cp-soft);
+      text-align: center;
+      background: var(--ca-shade);
+    }
+
+    .item:not([hidden]) {
+      display: grid;
+      grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      gap: 0.24rem 0.75rem;
+      align-items: center;
+      padding: 0.7rem 0.85rem;
+      margin: 0;
+      height: auto;
+      min-height: 4.15rem;
+      background: var(--ca-shade);
+      border: none;
+      border-bottom: 0.0625rem solid var(--cp-line);
+      box-shadow: inset 0.12rem 0 var(--cp-ice);
+
+      &:hover {
+        background: var(--cp-plate);
+      }
+
+      > img {
+        grid-column: 1;
+        grid-row: 1/3;
+        width: 2.75rem;
+        height: 2.75rem;
+        object-fit: contain;
+        background: var(--cp-plate);
+        border: 0.0625rem solid var(--cp-line);
+      }
+
+      .cyberware-name,
+      .cyberware-data {
+        grid-column: 2;
+        min-width: 0;
+        max-width: none;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.2;
+        text-align: left;
+      }
+
+      .cyberware-name {
+        grid-row: 1;
+        align-self: end;
+        font-size: 0.98rem;
+        font-weight: 650;
+
+        .name {
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+      }
+
+      .cyberware-data {
+        grid-row: 2;
+        align-self: start;
+        color: var(--cp-soft);
+        font-size: 0.78rem;
+      }
+
+      .cyberware-actions {
+        grid-column: 3;
+        grid-row: 1/3;
+        max-width: 15rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: end;
+        gap: 0.4rem;
+
+        a {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.24rem;
+          color: var(--cp-soft);
+          padding: 0.48rem;
+          background: var(--cp-plate);
+          font-size: 0.78rem;
+          white-space: normal;
+        }
+
+        a:hover {
+          color: var(--cp-ice);
+          background: var(--ca-wash);
+        }
+
+        .install-remove-cyberware:hover {
+          color: var(--cp-red);
+        }
+      }
+
+      &.cp-option {
+        margin-left: 1.65rem;
+        box-shadow: inset 0.1rem 0 var(--cp-line);
+
+        .cyberware-name {
+          color: var(--cp-soft);
+        }
+      }
+    }
+  }
+
+  @container profile (width < 56rem) {
+    .cp-pack-heading {
+      gap: 0.55rem;
+    }
+
+    .cp-pack-heading button {
+      font-size: 0.73rem;
+    }
+
+    .cp-pack-types [data-region] {
+      font-size: 0.72rem;
+    }
+
+    .cp-registry-list .item:not([hidden]) .cyberware-actions {
+      max-width: 9rem;
+    }
+  }
+}
+
+.actor-sheet.character[data-profile="play"][data-play-tab="injuries"]:has(
+    .cpr-profile .cp-atlas
+  ) {
+  .cp-stage .cp-scan .cp-dot:not(.cp-hurt) {
+    display: none;
+  }
+
+  .cp-stage .cp-scan .cp-dot.cp-hurt {
+    opacity: 1;
+    color: var(--cp-ink);
+    background: var(--cp-red);
+  }
+
+  .cpr-profile .cp-trauma {
+    display: flex;
+
+    .cpr-play-line h2 {
+      font-size: clamp(1.08rem, 2cqw, 1.38rem);
+    }
+
+    [data-return] {
+      white-space: nowrap;
+      color: var(--cp-ice);
+    }
+
+    .cp-triage {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem;
+      background: var(--ca-shade);
+      border-left: 0.13rem solid var(--cp-ice);
+
+      b {
+        display: block;
+        color: var(--cp-ice);
+        margin-top: 0.2rem;
+      }
+    }
+
+    .cp-trauma-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+
+      button {
+        min-height: 2.5rem;
+        flex: auto;
+      }
+
+      .roll-critical-injury {
+        background: var(--cp-gold);
+        color: var(--cpr-hud-accent-primary-ink);
+        font-weight: 700;
+      }
+
+      .roll-critical-injury:hover {
+        background: var(--cp-ice);
+        color: var(--cp-base);
+      }
+    }
+
+    .cp-trauma-empty {
+      display: grid;
+      justify-items: center;
+      gap: 1rem;
+      padding: 3rem 0;
+      color: var(--cp-soft);
+      border: 0.0625rem dashed var(--cp-line);
+
+      i {
+        font-size: 2rem;
+        color: var(--cp-ice);
+      }
+    }
+
+    .cp-injury {
+      &:focus-within {
+        box-shadow: inset 0 0 0 0.0625rem var(--cp-ice);
+      }
+
+      padding: 0.72rem 0.92rem;
+      background: var(--ca-shade);
+      border-left: 0.15rem solid var(--cp-red);
+      overflow-wrap: anywhere;
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .item-edit {
+        justify-content: start;
+        padding: 0;
+        background: transparent;
+        font-size: 1rem;
+        font-weight: 650;
+        text-align: left;
+      }
+
+      .item-edit img {
+        width: 2.6rem;
+        height: 2.6rem;
+        object-fit: contain;
+      }
+
+      header small {
+        margin-left: auto;
+      }
+
+      .item-action:hover {
+        color: var(--cp-red);
+      }
+
+      strong {
+        display: block;
+        color: var(--cp-red);
+        font-size: 0.85rem;
+      }
+
+      p {
+        font-size: 0.86rem;
+        line-height: 1.36;
+        white-space: pre-line;
+      }
+
+      .cp-care {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+        border-top: 0.0625rem solid var(--cp-line);
+        margin-top: 0.65rem;
+        padding-top: 0.6rem;
+        font-size: 0.84rem;
+
+        small {
+          display: block;
+          margin-bottom: 0.28rem;
+          color: var(--cp-ice);
+        }
+      }
+    }
+  }
+}
+
+/* Connections use the same content area as the backpack. */
+.actor-sheet.character .cpr-profile .cp-relations {
+  display: none;
+}
+
+.actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav:has([data-view="relations"]) {
+  .cp-identity {
+    flex-basis: 21cqw;
+  }
+
+  @container profile (width < 62rem) {
+    [data-view] i {
+      display: none;
+    }
+
+    [data-view] {
+      padding-inline: 0.35rem;
+    }
+  }
+}
+
+.actor-sheet.character[data-profile="play"][data-play-tab="relations"]
+  .cpr-profile
+  .cp-relations {
+  display: grid;
+  grid-area: pack;
+  grid-template-columns: minmax(12rem, 30%) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1rem var(--cp-gap);
+  padding: 0.95rem var(--cp-gap);
+  min-height: 0;
+
+  [hidden] {
+    display: none;
+  }
+
+  button {
+    min-height: 2.25rem;
+  }
+
+  button:hover {
+    color: var(--cp-ice);
+    background: var(--ca-wash);
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  button.cr-primary {
+    color: var(--cpr-hud-accent-primary-ink);
+    background: var(--cp-gold);
+    font-weight: 700;
+    clip-path: var(--rb-cut);
+    background-image: repeating-linear-gradient(
+      116deg,
+      transparent 0 0.11rem,
+      var(--rb-button-ink) 0.11rem 0.17rem
+    );
+    background-size: 0.65rem 100%;
+    background-position: right -0.25rem top;
+    background-repeat: no-repeat;
+
+    &:enabled:hover {
+      background: var(--cp-ice);
+      color: var(--cp-base);
+    }
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 0.0625rem solid var(--cp-line);
+    grid-column: 1/-1;
+
+    > button,
+    h2 {
+      flex: none;
+      white-space: nowrap;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font:
+        800 italic clamp(1.1rem, 2cqw, 1.42rem) var(--cpr-font-hero),
+        sans-serif;
+      color: var(--cp-ink);
+      margin: 0 auto 0 0;
+      border: none;
+    }
+
+    h2 b {
+      font: 600 1rem var(--rb-num);
+      color: var(--cp-ice);
+    }
+
+    span,
+    h2 i {
+      color: var(--cp-ice);
+    }
+
+    span {
+      margin-inline: 0.6rem;
+      font-size: 0.85rem;
+    }
+  }
+
+  aside {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 0.75rem;
+    border-right: 0.0625rem solid var(--cp-line);
+    padding-right: var(--cp-gap);
+
+    > button {
+      flex: none;
+      min-height: 2.6rem;
+    }
+
+    p {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--cp-soft);
+      margin: 0;
+      padding-top: 0.8rem;
+      border-top: 0.0625rem solid var(--cp-line);
+    }
+  }
+
+  .cr-list,
+  .cr-main {
+    overflow: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+    min-height: 0;
+  }
+
+  .cr-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+
+    > small {
+      text-align: center;
+      padding: 1.2rem 0;
+    }
+
+    button {
+      flex: none;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 2.8rem minmax(0, 1fr) 1rem;
+      text-align: left;
+      padding: 0.58rem;
+      gap: 0.65rem;
+      overflow-wrap: anywhere;
+      background: var(--ct-grain), var(--cp-plate);
+      box-shadow: inset 0 0.0625rem var(--cp-line);
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 0.55rem),
+        calc(100% - 0.55rem) 100%,
+        0 100%
+      );
+
+      img {
+        clip-path: var(--rb-cut);
+      }
+
+      .cr-type,
+      .cr-type i {
+        color: var(--rb-color);
+      }
+
+      .cr-type {
+        font-size: 0.83rem;
+        font-weight: 600;
+      }
+
+      &[aria-pressed="true"],
+      &.rb-lit {
+        box-shadow:
+          inset 0.17rem 0 var(--rb-color),
+          inset 0 0 0 0.0625rem
+            color-mix(in srgb, var(--rb-color) 45%, transparent);
+        background:
+          linear-gradient(
+            112deg,
+            color-mix(in srgb, var(--rb-color) 17%, transparent),
+            transparent
+          ),
+          var(--ct-grain), var(--cp-plate);
+        color: var(--cp-ink);
+
+        > i {
+          color: var(--rb-color);
+        }
+      }
+
+      small {
+        display: block;
+        margin-top: 0.24rem;
+      }
+
+      .cr-scope {
+        color: var(--cp-soft);
+        font-size: 0.75rem;
+
+        &.cr-personal,
+        &.cr-personal i {
+          color: var(--cp-gold);
+        }
+      }
+
+      i {
+        font-size: 0.78rem;
+        color: var(--cp-soft);
+      }
+    }
+  }
+
+  img {
+    width: 2.8rem;
+    height: 2.8rem;
+    object-fit: cover;
+    object-position: 50% 24%;
+    border: 0.0625rem solid var(--cp-line);
+  }
+
+  .cr-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+
+    > * {
+      flex: none;
+    }
+
+    h3 {
+      border: none;
+      margin: 0;
+      font:
+        700 1.4rem var(--cpr-font-hero),
+        sans-serif;
+      color: var(--cp-gold);
+      overflow-wrap: anywhere;
+    }
+
+    .cr-meta {
+      color: var(--cp-ice);
+      overflow-wrap: anywhere;
+    }
+
+    .cr-note {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 0;
+      line-height: 1.5;
+      color: var(--cp-ink);
+      padding: 0.95rem 1rem;
+      border-left: 0.14rem solid var(--cp-ice);
+      background: var(--ca-shade);
+    }
+  }
+
+  .cr-pair {
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding: 0.9rem;
+    background: linear-gradient(100deg, var(--ca-wash), var(--ca-shade));
+    border: 0.0625rem solid var(--cp-line);
+
+    > i {
+      font-size: 1.35rem;
+      color: var(--cp-ice);
+    }
+
+    .cr-person {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+
+      b {
+        overflow-wrap: anywhere;
+        font-size: 1rem;
+      }
+
+      img {
+        width: clamp(3rem, 7cqw, 5.25rem);
+        height: clamp(3rem, 7cqw, 5.25rem);
+        flex: none;
+      }
+
+      &:last-child {
+        flex-direction: row-reverse;
+        text-align: right;
+      }
+    }
+  }
+
+  .cr-main > .rb-stage {
+    flex: 1;
+    min-height: 13rem;
+    background-color: var(--cp-base);
+    border-color: var(--cp-line);
+  }
+
+  .rb-stage .rb-zoom button {
+    min-height: 1.75rem;
+    min-width: 1.8rem;
+    padding: 0.3rem;
+    color: var(--rb-sub);
+  }
+
+  .rb-stage .rb-zoom button:hover {
+    color: var(--cp-ice);
+  }
+
+  .cr-summary {
+    display: flex;
+
+    .cr-symbol {
+      display: grid;
+      place-items: center;
+      width: 2.55rem;
+      aspect-ratio: 1;
+      color: var(--rb-color);
+      background: color-mix(in srgb, var(--rb-color) 12%, transparent);
+      clip-path: var(--rb-cut);
+      font-size: 1.1rem;
+    }
+
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    gap: 0.6rem;
+    background: var(--ct-rail), var(--cp-plate);
+    border-top: 0.0625rem solid var(--cp-line);
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+
+    > div {
+      flex: 1;
+    }
+
+    b {
+      color: var(--cp-gold);
+    }
+
+    small {
+      display: block;
+      color: var(--cp-soft);
+      margin-top: 0.25rem;
+    }
+
+    button {
+      flex: none;
+    }
+  }
+
+  header [data-rel="board"] span {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+  }
+
+  @container profile (width < 62rem) {
+    header [data-rel="board"] span {
+      display: none;
+    }
+
+    .cr-summary .cr-symbol {
+      display: none;
+    }
+
+    .cr-summary button {
+      font-size: 0.77rem;
+    }
+  }
+
+  .cr-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 2.35rem;
+    flex: 0 1 32rem;
+    gap: 0.45rem;
+    min-width: 0;
+
+    button {
+      padding: 0;
+      color: var(--cp-ice);
+    }
+
+    select.cr-active {
+      color: var(--cp-ice);
+      border-color: var(--cp-ice);
+    }
+  }
+
+  select.rb-maps {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    color: var(--cp-ice);
+    border: 0.0625rem solid var(--cp-line);
+    background: var(--cp-plate);
+    padding: 0.3rem 0.6rem;
+    font:
+      600 0.85rem/1.35 var(--cpr-font-hero),
+      sans-serif;
+    height: 2.3rem;
+    border-radius: 0;
+    color-scheme: dark;
+  }
+
+  header select.rb-maps {
+    width: min(35%, 18rem);
+  }
+
+  .cr-filters,
+  .cr-fields {
+    select,
+    input,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      height: 2.35rem;
+      background: var(--cp-plate);
+      border: 0.0625rem solid var(--cp-line);
+      border-radius: 0;
+      color: var(--cp-ink);
+      box-shadow: none;
+      padding: 0.42rem 0.64rem;
+      font:
+        500 0.91rem/1.35 var(--cpr-font-hero),
+        sans-serif;
+
+      &:focus {
+        outline: 0.0625rem solid var(--cp-ice);
+        outline-offset: -0.0625rem;
+      }
+    }
+  }
+
+  .cr-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+
+    label {
+      display: grid;
+      gap: 0.34rem;
+      min-width: 0;
+      color: var(--cp-soft);
+      font-size: 0.8rem;
+    }
+
+    .cr-label,
+    .cr-notes {
+      grid-column: 1/-1;
+    }
+
+    textarea {
+      height: clamp(5rem, 15cqh, 12rem);
+      resize: vertical;
+    }
+  }
+
+  .cr-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.58rem;
+    margin-top: auto;
+    padding-top: 0.72rem;
+    border-top: 0.0625rem solid var(--cp-line);
+
+    button {
+      padding-inline: 1.05rem;
+      min-height: 2.5rem;
+    }
+
+    [data-rel="del"]:hover {
+      color: var(--cp-red);
+    }
+  }
+
+  > i,
+  .cr-status {
+    grid-area: 1/1/-1/-1;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .cr-status,
+  .cr-empty {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    color: var(--cp-soft);
+    text-align: center;
+
+    > i {
+      font-size: 2rem;
+      color: var(--cp-ice);
+    }
+  }
+
+  &.cr-intro .cr-main {
+    grid-column: 1/-1;
+  }
+
+  aside > strong {
+    color: var(--cp-ice);
+    padding: 0.6rem;
+  }
+
+  .cr-empty {
+    img {
+      width: 6.5rem;
+      height: 6.5rem;
+      border: 0.1rem solid var(--cp-ice);
+    }
+
+    p {
+      max-width: 28rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    button {
+      padding: 0.85rem 1.65rem;
+    }
+
+    height: 100%;
+    padding: 1rem;
+  }
+
+  @container profile (height < 45rem) {
+    .cr-main {
+      gap: 0.6rem;
+    }
+
+    .cr-fields {
+      gap: 0.45rem 0.7rem;
+    }
+
+    .cr-fields textarea {
+      height: 4.7rem;
+    }
+
+    .cr-fields input,
+    .cr-fields select {
+      height: 2.1rem;
+    }
+
+    .cr-pair {
+      padding: 0.5rem;
+    }
+
+    .cr-pair .cr-person img {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    .cr-actions {
+      padding-top: 0.45rem;
+    }
+  }
+
+  @container profile (width < 55rem) {
+    header {
+      gap: 0.35rem;
+    }
+
+    .cr-filters select {
+      font-size: 0.81rem;
+      padding-inline: 0.38rem;
+    }
+
+    header span {
+      margin-inline: 0;
+      font-size: 0.76rem;
+    }
+
+    header button {
+      font-size: 0.75rem;
+    }
+
+    .cr-pair {
+      gap: 0.45rem;
+      padding: 0.6rem;
+    }
+
+    .cr-pair .cr-person {
+      gap: 0.45rem;
+    }
+
+    .cr-pair .cr-person b {
+      font-size: 0.85rem;
+    }
+
+    .cr-fields {
+      gap: 0.5rem;
+    }
+  }
+}

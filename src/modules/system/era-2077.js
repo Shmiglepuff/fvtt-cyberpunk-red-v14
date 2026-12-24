@@ -256,9 +256,18 @@ export function computeNeuroportProfile(actor) {
   let hasNeuroport = false;
   let hasDeckPort = false;
   let selfIceCount = 0;
+  let megadriveCount = 0;
 
+  // A disabled Self-ICE or MegaDrive stays installed but grants no benefit.
+  const offline = new Set(
+    Array.from(actor?.effects ?? []).flatMap((e) =>
+      e.disabled || e.isExpired
+        ? []
+        : (e.flags?.[sysId]?.quickhack2077?.disabledCyberwareIds ?? []),
+    ),
+  );
   for (const cw of cyberware) {
-    if (!isCyberwareInstalled(cw)) continue;
+    if (!isCyberwareInstalled(cw) || offline.has(cw.id ?? cw._id)) continue;
     const label = getItemLabelForMatch(cw);
     const flags = cw?.flags?.[sysId] ?? {};
 
@@ -280,6 +289,10 @@ export function computeNeuroportProfile(actor) {
 
     if (flags.isSelfIce2077 || /self[\s-]*ice|интра[\s-]*л[её]д/i.test(label)) {
       selfIceCount += 1;
+    }
+
+    if (flags.isMegadrive2077 || /\bmegadrive\b|мегадиск/i.test(label)) {
+      megadriveCount += 1;
     }
   }
 
@@ -314,10 +327,32 @@ export function computeNeuroportProfile(actor) {
     }
   }
 
+  const equippedDeck =
+    decks.find((d) => d?.system?.equipped === "equipped") ?? null;
   const hasCyberdeck = Boolean(
-    actor?.hasItemTypeEquipped?.("cyberdeck") ||
-    decks.some((d) => d?.system?.equipped === "equipped"),
+    actor?.hasItemTypeEquipped?.("cyberdeck") || equippedDeck,
   );
+  const programs = actor?.itemTypes?.program ?? [];
+  const deckInstalledIds = new Set(
+    equippedDeck?.system?.installedItems?.list ?? [],
+  );
+  const equippedBlackIce = programs
+    .filter((p) => {
+      if (p?.system?.class !== "blackice") return false;
+      const pid = p.id ?? p._id;
+      return deckInstalledIds.size > 0
+        ? deckInstalledIds.has(pid)
+        : Boolean(p?.system?.isInstalled || p?.system?.isRezzed);
+    })
+    .map((p) => ({
+      id: p.id ?? p._id ?? "",
+      name: p.name || "Black ICE",
+      atk: Number(p.system?.atk) || 6,
+      def: Number(p.system?.def) || 4,
+      spd: Number(p.system?.spd) || 4,
+      rez: Number(p.system?.rez?.value ?? p.system?.rez?.max) || 10,
+      damage: p.system?.damage?.blackIce || p.system?.damage?.standard || "2d6",
+    }));
 
   const willValue = Number(actor?.system?.stats?.will?.value) || 0;
   const localizedConc = String(
@@ -345,6 +380,7 @@ export function computeNeuroportProfile(actor) {
     hasNeuroport,
     hasDeckPort,
     selfIceCount: Math.min(3, selfIceCount),
+    megadriveCount,
     passwalls: selfIce.passwalls,
     firewallDv: selfIce.breachDv,
     interfaceRank,
@@ -352,8 +388,11 @@ export function computeNeuroportProfile(actor) {
     netActions,
     quickhackRange,
     netArchRange,
-    autoBypassBaseFirewall: interfaceRank >= 4,
+    autoBypassBaseFirewall: interfaceRank >= 3,
     hasCyberdeck,
+    equippedDeckName: equippedDeck?.name || "",
+    equippedBlackIce,
+    hasBlackIce: equippedBlackIce.length > 0,
     canQuickhack: interfaceRank > 0 && hasCyberdeck,
     willValue,
     concentrationLevel,

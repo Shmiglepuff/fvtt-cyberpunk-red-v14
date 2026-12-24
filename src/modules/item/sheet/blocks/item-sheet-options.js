@@ -1,3 +1,4 @@
+import { dvTableLabel } from "../../../hud/dv-display.js";
 import CPR from "../../../system/config.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
 import { applyUpgradeValue } from "../../mixins/cpr-upgradable.js";
@@ -23,9 +24,7 @@ const UPGRADE_ADJUSTED_FIELDS = {
 export function getChipSystem(item) {
   const baseSystem = item.system;
   const isActorUpgraded =
-    item.isOwned &&
-    item.actor?.type !== "container" &&
-    baseSystem.isUpgraded;
+    item.isOwned && item.actor?.type !== "container" && baseSystem.isUpgraded;
   if (!isActorUpgraded) return baseSystem;
 
   const chipSystem = { ...baseSystem };
@@ -52,7 +51,7 @@ export function getChipSystem(item) {
 export async function getWeaponDVSelectOptions() {
   const dvTablesNames = (await SystemUtils.GetDvTables()).map((t) => ({
     value: t.name,
-    label: t.name,
+    label: dvTableLabel(t.name),
   }));
   return [
     {

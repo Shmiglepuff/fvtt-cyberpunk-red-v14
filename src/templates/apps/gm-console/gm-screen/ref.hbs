@@ -1,0 +1,184 @@
+<section class="gs-col gs-col-ref">
+  <div class="gs-col-head">
+    <h3><i class="fa-solid fa-book-open" aria-hidden="true"></i> Справочник CPR &amp; Заметки</h3>
+    <div class="gmc-row-inline">
+      <button type="button" class="gmc-mini-btn" data-action="quickTable" data-kind="critHead" data-tooltip="Критическая травма (Голова)">
+        <i class="fa-solid fa-head-side-virus" aria-hidden="true"></i> Крит Г
+      </button>
+      <button type="button" class="gmc-mini-btn" data-action="quickTable" data-kind="critBody" data-tooltip="Критическая травма (Тело)">
+        <i class="fa-solid fa-bone" aria-hidden="true"></i> Крит Т
+      </button>
+      <button type="button" class="gmc-mini-btn" data-action="quickTable" data-kind="weather" data-tooltip="Случайная погода Найт-Сити">
+        <i class="fa-solid fa-cloud-bolt" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="gs-scroll">
+    <div class="gs-ref-block">
+      <div class="gs-ref-title">
+        <span>Шкала сложности DV (успех: Итог &gt; DV)</span>
+        <span class="gmc-muted">клик → DV</span>
+      </div>
+      <div class="gs-dc-strip" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 3rem), 1fr));">
+        {{#each difficulties}}
+          <button
+            type="button"
+            class="gs-dc-btn"
+            data-action="pickDc"
+            data-dv="{{this.value}}"
+            data-tooltip="DV {{this.value}} · {{this.label}}"
+            aria-label="DV {{this.value}} · {{this.label}}"
+            style="min-width: 0; height: auto; line-height: 1.2;"
+          >
+            <strong>{{this.value}}</strong>
+            <span style="max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--gmc-font-body, sans-serif); font-size: 0.6875rem;">{{this.short}}</span>
+          </button>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="gs-ref-block">
+      <div class="gs-ref-title">
+        <span>Модификаторы ситуаций (клик → ±Мод)</span>
+        <button type="button" class="gmc-mini-btn" data-action="resetMod" data-tooltip="Сбросить поправку в 0">Сброс 0</button>
+      </div>
+      {{#each modGroups}}
+        <div class="gmc-muted" style="font-size: 0.68rem;">{{this.title}}</div>
+        <div class="gs-mod-grid">
+          {{#each this.items}}
+            <button
+              type="button"
+              class="gmc-mini-btn"
+              data-action="pickMod"
+              data-mod="{{this.value}}"
+              data-tooltip="{{this.tooltip}}"
+            >
+              {{this.label}}
+            </button>
+          {{/each}}
+        </div>
+      {{/each}}
+    </div>
+
+    <details class="gs-ref-block">
+      <summary class="gs-ref-title" style="cursor: pointer;">
+        <span>Матрица дистанций стрельбы (DV по метрам)</span>
+        <span class="gmc-muted">клик по ячейке → DV</span>
+      </summary>
+      <div style="overflow-x: auto; margin-top: 0.35rem;">
+        <table class="gs-range-table">
+          <thead>
+            <tr>
+              <th>Оружие</th>
+              {{#each rangeDvBands}}
+                <th>{{this}}</th>
+              {{/each}}
+            </tr>
+          </thead>
+          <tbody>
+            {{#each rangeDvRows}}
+              <tr>
+                <td>{{this.label}}</td>
+                {{#each this.dvs}}
+                  {{#if this}}
+                    <td class="gs-range-cell" data-action="pickDc" data-dv="{{this}}">{{this}}</td>
+                  {{else}}
+                    <td class="gmc-muted">—</td>
+                  {{/if}}
+                {{/each}}
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    {{#if era2077}}
+      <details class="gs-ref-block">
+        <summary class="gs-ref-title" style="cursor: pointer;">
+          <span>Нетраннинг 2077 (CEMK Quickhacks &amp; Иммуно)</span>
+          <span class="gmc-muted">50м · 1–5 NET</span>
+        </summary>
+        <div class="gmc-muted" style="font-size: 0.72rem; margin-top: 0.3rem;">
+          Взлом Нейропорта: DV 6 (нет Self-ICE), DV 10 (1), DV 12 (2), DV 14 (3+). Иммуноблокатор: +2d6 Чел., откат DV 21.
+        </div>
+        <div class="gmc-table-compact" style="margin-top: 0.25rem;">
+          {{#each quickhacks}}
+            <div class="gmc-list-row">
+              <span><strong>{{this.name}}</strong> <small class="gmc-muted">(IF ≥ {{this.minRank}})</small></span>
+              <span class="gmc-mono">DV {{this.dv}} · {{this.dmg}}</span>
+            </div>
+          {{/each}}
+        </div>
+      </details>
+    {{/if}}
+
+    <div class="gs-ref-block gs-notes">
+      <div class="gs-notes-tabs">
+        <button type="button" class="gmc-mini-btn {{#if isSceneTab}}active{{/if}}" data-action="setNotesTab" data-tab="scene">
+          <i class="fa-solid fa-map" aria-hidden="true"></i> Сцена
+        </button>
+        <button type="button" class="gmc-mini-btn {{#if isPinsTab}}active{{/if}}" data-action="setNotesTab" data-tab="pins">
+          <i class="fa-solid fa-thumbtack" aria-hidden="true"></i> Закрепы ({{pins.length}})
+        </button>
+        <button type="button" class="gmc-mini-btn {{#if isWorldTab}}active{{/if}}" data-action="setNotesTab" data-tab="world">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i> Мир
+        </button>
+
+        {{#if isSceneTab}}
+          <button type="button" class="gmc-mini-btn" style="margin-left: auto;" data-action="toggleNotesPreview">
+            {{#if sceneNotesPreview}}
+              <i class="fa-solid fa-pen" aria-hidden="true"></i> Редактор
+            {{else}}
+              <i class="fa-solid fa-eye" aria-hidden="true"></i> Просмотр тегов
+            {{/if}}
+          </button>
+        {{/if}}
+        {{#if isPinsTab}}
+          <button type="button" class="gmc-mini-btn primary" style="margin-left: auto;" data-action="pinQuick" data-tooltip="Закрепить выделенный токен или выбрать документ">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Закрепить
+          </button>
+        {{/if}}
+      </div>
+
+      {{#if isSceneTab}}
+        <div class="gmc-muted" style="font-size: 0.7rem;">Сцена: <strong>{{sceneName}}</strong> · поддерживаются теги <code>[[/check]]</code>, <code>[[/damage]]</code>, <code>@UUID[...]</code></div>
+        {{#if hasScene}}
+          {{#if sceneNotesPreview}}
+            <div class="gs-notes-preview">{{{enrichedSceneNotes}}}</div>
+          {{else}}
+            <textarea data-gs-notes="scene" placeholder="Заметки по текущей сцене, ключевые DV, скрытые улики, теги [[/check perception 15]]...">{{sceneNotes}}</textarea>
+          {{/if}}
+        {{else}}
+          <div class="gmc-empty">Откройте или активируйте сцену для привязки заметок.</div>
+        {{/if}}
+      {{/if}}
+
+      {{#if isPinsTab}}
+        {{#if pins.length}}
+          <div class="gmc-form">
+            {{#each pins}}
+              <div class="gmc-list-row">
+                <button type="button" class="gmc-mini-btn" style="flex: 1; justify-content: flex-start;" data-action="openPin" data-uuid="{{this.uuid}}">
+                  <img src="{{this.img}}" alt="" style="width: 1.1rem; height: 1.1rem; object-fit: cover; border-radius: 0.12rem;">
+                  <span>{{this.name}}</span>
+                  <small class="gmc-muted" style="margin-left: auto;">{{this.type}}</small>
+                </button>
+                <button type="button" class="gmc-mini-btn danger" data-action="removePin" data-uuid="{{this.uuid}}" data-tooltip="Открепить">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+            {{/each}}
+          </div>
+        {{else}}
+          <div class="gmc-empty">Нет закреплённых документов. Выделите токен и нажмите «Закрепить».</div>
+        {{/if}}
+      {{/if}}
+
+      {{#if isWorldTab}}
+        <textarea data-gs-notes="world" placeholder="Глобальные заметки ведущего по кампании (сохраняются автоматически)...">{{worldNotes}}</textarea>
+      {{/if}}
+    </div>
+  </div>
+</section>

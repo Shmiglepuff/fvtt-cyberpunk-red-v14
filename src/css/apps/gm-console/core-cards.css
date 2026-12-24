@@ -1,0 +1,396 @@
+/* Core GM Console 2.0 window frame, controls, and chat card styles */
+
+.application.cpr-gmc .window-content {
+  padding: 0;
+  background: var(--gmc-bg);
+  color: var(--gmc-text);
+  font-family: var(--gmc-font-body);
+  font-size: 0.8125rem;
+}
+
+@supports (-moz-appearance: none) {
+  .application.cpr-gmc .window-content {
+    backdrop-filter: none;
+  }
+}
+
+.cpr-gmc * {
+  box-sizing: border-box;
+}
+
+.cpr-gmc select,
+.cpr-gmc input[type="text"],
+.cpr-gmc input[type="number"],
+.cpr-gmc input[type="search"],
+.cpr-gmc textarea {
+  background: var(--gmc-field);
+  color: var(--gmc-text);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+  font-family: var(--gmc-font-body);
+  font-size: 0.8125rem;
+  padding: 0.25rem 0.45rem;
+}
+
+.cpr-gmc select {
+  height: 1.75rem;
+}
+
+.cpr-gmc select:focus,
+.cpr-gmc input:focus,
+.cpr-gmc textarea:focus {
+  outline: none;
+  background: var(--gmc-field-focus);
+  border-color: var(--gmc-cyan);
+  box-shadow: 0 0 0 0.0625rem var(--gmc-glow-cyan);
+}
+
+.gmc-btn,
+.gmc-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.58rem;
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+  background: var(--gmc-plate-alt);
+  color: var(--gmc-text);
+  font-family: var(--gmc-font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.gmc-mini-btn {
+  padding: 0.16rem 0.38rem;
+  font-size: 0.7rem;
+}
+
+.gmc-btn:hover,
+.gmc-mini-btn:hover {
+  border-color: var(--gmc-cyan);
+  background: var(--gmc-hover);
+}
+
+.gmc-btn.primary,
+.gmc-mini-btn.primary {
+  background: var(--gmc-accent);
+  color: var(--gmc-accent-ink);
+  border-color: var(--gmc-accent);
+}
+
+.gmc-btn.primary:hover,
+.gmc-mini-btn.primary:hover {
+  box-shadow: 0 0 0.45rem var(--gmc-glow-accent);
+}
+
+.gmc-btn.danger,
+.gmc-mini-btn.danger {
+  background: var(--gmc-danger);
+  color: var(--gmc-danger-ink);
+  border-color: var(--gmc-danger);
+}
+
+.gmc-btn.cyan,
+.gmc-mini-btn.cyan {
+  background: var(--gmc-cyan-soft);
+  color: var(--gmc-cyan);
+  border-color: var(--gmc-cyan);
+}
+
+.gmc-btn.on,
+.gmc-mini-btn.on {
+  background: var(--gmc-accent);
+  color: var(--gmc-accent-ink);
+  border-color: var(--gmc-accent);
+}
+
+.gmc-btn:disabled,
+.gmc-mini-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gmc-muted {
+  color: var(--gmc-ash);
+  font-size: 0.75rem;
+}
+
+.gmc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.08rem 0.38rem;
+  border-radius: 0.1875rem;
+  border: 0.0625rem solid var(--gmc-line);
+  background: var(--gmc-plate-alt);
+  color: var(--gmc-text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gmc-tag.ok {
+  background: var(--gmc-ok-soft);
+  border-color: var(--gmc-ok);
+  color: var(--gmc-ok);
+}
+
+.gmc-tag.bad,
+.gmc-tag.danger {
+  background: var(--gmc-danger-soft);
+  border-color: var(--gmc-danger);
+  color: var(--gmc-danger);
+}
+
+.gmc-tag.warn {
+  background: var(--gmc-warn-soft);
+  border-color: var(--gmc-warn);
+  color: var(--gmc-warn);
+}
+
+.gmc-tag.cyan,
+.gmc-tag.info {
+  background: var(--gmc-cyan-soft);
+  border-color: var(--gmc-cyan);
+  color: var(--gmc-cyan);
+}
+
+/* Shared Tool Window Header */
+.gmc-tool-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.gmc-tool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--gmc-head-bg);
+  color: var(--gmc-head-ink);
+  border-bottom: 0.125rem solid var(--gmc-accent);
+  flex-shrink: 0;
+}
+
+.gmc-tool-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--gmc-font-head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gmc-head-ink);
+}
+
+.gmc-tool-title i {
+  color: var(--gmc-accent);
+}
+
+.gmc-tool-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.4rem 0.75rem 0;
+  background: var(--gmc-plate);
+  border-bottom: 0.0625rem solid var(--gmc-line);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.gmc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.7rem;
+  border: 0.0625rem solid var(--gmc-line);
+  border-bottom: none;
+  border-radius: 0.1875rem 0.1875rem 0 0;
+  background: var(--gmc-plate-alt);
+  color: var(--gmc-ash);
+  font-family: var(--gmc-font-head);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gmc-tab:hover {
+  color: var(--gmc-text);
+  border-color: var(--gmc-cyan);
+}
+
+.gmc-tab.active {
+  background: var(--gmc-accent);
+  color: var(--gmc-accent-ink);
+  border-color: var(--gmc-accent);
+}
+
+.gmc-tool-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.7rem 0.75rem;
+  min-height: 0;
+}
+
+.gmc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.gmc-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.gmc-form .gmc-check-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+}
+
+.gmc-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.gmc-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  background: var(--gmc-plate);
+  border: 0.0625rem solid var(--gmc-line);
+  border-radius: 0.1875rem;
+}
+
+/* Unified Chat Cards */
+.gmc-card {
+  border: 0.0625rem solid var(--gmc-edge);
+  border-left: 0.22rem solid var(--gmc-accent);
+  border-radius: 0.2rem;
+  background: var(--gmc-plate);
+  color: var(--gmc-text);
+  overflow: hidden;
+  font-family: var(--gmc-font-body);
+  font-size: 0.8rem;
+}
+
+.gmc-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.55rem;
+  background: var(--gmc-head-bg);
+  color: var(--gmc-head-ink);
+  border-bottom: 0.0625rem solid var(--gmc-line);
+}
+
+.gmc-card-img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: cover;
+  border-radius: 0.1875rem;
+  border: 0.0625rem solid var(--gmc-accent);
+  flex-shrink: 0;
+}
+
+.gmc-card-glyph {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.1875rem;
+  background: var(--gmc-cyan-soft);
+  color: var(--gmc-accent);
+  border: 0.0625rem solid var(--gmc-cyan);
+  flex-shrink: 0;
+}
+
+.gmc-card-ident {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gmc-card-name {
+  font-family: var(--gmc-font-head);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gmc-head-ink);
+  line-height: 1.15;
+}
+
+.gmc-card-sub {
+  font-size: 0.7rem;
+  color: var(--gmc-head-muted);
+}
+
+.gmc-card-body {
+  padding: 0.5rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.gmc-card-body p {
+  margin: 0;
+}
+
+.gmc-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+}
+
+.gmc-check-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gmc-check-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.22rem 0.4rem;
+  border-radius: 0.15rem;
+  background: var(--gmc-plate-alt);
+  font-variant-numeric: tabular-nums;
+}
+
+.gmc-check-row-item.ok {
+  border-left: 0.1875rem solid var(--gmc-ok);
+}
+
+.gmc-check-row-item.bad {
+  border-left: 0.1875rem solid var(--gmc-danger);
+}
+
+/* Directory & TokenHUD launch buttons */
+.gmc-dir-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}

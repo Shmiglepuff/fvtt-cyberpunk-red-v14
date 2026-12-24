@@ -1,0 +1,250 @@
+<div class="gmc-body" style="height: 100%; overflow: hidden;">
+  <div class="gmc-toolbar">
+    <div class="gmc-tabs">
+      <button type="button" class="gmc-tab {{#if isPlan}}active{{/if}}" data-action="switchTab" data-tab="plan">
+        <i class="fa-solid fa-clapperboard" aria-hidden="true"></i> План сессии
+      </button>
+      <button type="button" class="gmc-tab {{#if isLog}}active{{/if}}" data-action="switchTab" data-tab="log">
+        <i class="fa-solid fa-scroll" aria-hidden="true"></i> Хроника ({{log.length}})
+      </button>
+      <button type="button" class="gmc-tab {{#if isNpcs}}active{{/if}}" data-action="switchTab" data-tab="npcs">
+        <i class="fa-solid fa-address-book" aria-hidden="true"></i> Реестр НИП ({{npcs.length}})
+      </button>
+      <button type="button" class="gmc-tab" data-action="openRelations">
+        <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> {{relationsLabel}}
+      </button>
+      <button type="button" class="gmc-tab {{#if isArcs}}active{{/if}}" data-action="switchTab" data-tab="arcs">
+        <i class="fa-solid fa-fire" aria-hidden="true"></i> Фронты ({{arcs.length}})
+      </button>
+    </div>
+    <button type="button" class="gmc-btn primary" style="margin-left: auto;" data-action="endSession">
+      <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Конец сессии (30с)
+    </button>
+  </div>
+
+  <div class="gmc-scroll">
+    {{#if isPlan}}
+      <section class="gmc-hub-section">
+        <div class="gmc-grid-2">
+          <label>Номер сессии
+            <input type="number" min="1" value="{{hub.sessionNo}}" data-hub-field="sessionNo">
+          </label>
+          <label>Название сессии
+            <input type="text" value="{{hub.sessionTitle}}" data-hub-field="sessionTitle">
+          </label>
+        </div>
+        <label>Сильный старт (Strong Start / сцена открытия)
+          <textarea rows="3" data-hub-field="strongStart" placeholder="С чего начинается сессия в первые 30 секунд...">{{hub.strongStart}}</textarea>
+        </label>
+      </section>
+
+      <section class="gmc-hub-section">
+        <div class="gmc-hub-section-head">
+          <h4><i class="fa-solid fa-play" aria-hidden="true"></i> Эпизоды и 8-шаговый запуск сцен</h4>
+          <button type="button" class="gmc-mini-btn primary" data-action="addBeat">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Добавить эпизод
+          </button>
+        </div>
+        {{#if beats.length}}
+          {{#each beats}}
+            <div class="gmc-beat-row {{#if this.done}}done{{/if}}">
+              <button type="button" class="gmc-mini-btn" data-action="toggleBeat" data-beat-id="{{this.id}}" data-tooltip="Отметить выполненным">
+                <i class="fa-solid {{#if this.done}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i>
+              </button>
+              <div style="flex: 1; min-width: 0;">
+                <strong>{{this.title}}</strong>
+                {{#if this.note}}
+                  <div class="gmc-muted" style="font-size: 0.72rem;">{{this.note}}</div>
+                {{/if}}
+                {{#if this.tags.length}}
+                  <div class="gmc-chips" style="margin-top: 0.2rem;">
+                    {{#each this.tags}}
+                      <span class="gmc-badge">{{this}}</span>
+                    {{/each}}
+                  </div>
+                {{/if}}
+              </div>
+              <button type="button" class="gmc-mini-btn primary" data-action="launchBeat" data-beat-id="{{this.id}}" data-tooltip="Запустить все шаги эпизода разом">
+                <i class="fa-solid fa-play" aria-hidden="true"></i> Запуск
+              </button>
+              <button type="button" class="gmc-mini-btn" data-action="editBeat" data-beat-id="{{this.id}}" data-tooltip="Настроить шаги">
+                <i class="fa-solid fa-pen" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="gmc-mini-btn danger" data-action="deleteBeat" data-beat-id="{{this.id}}" data-tooltip="Удалить">
+                <i class="fa-solid fa-trash" aria-hidden="true"></i>
+              </button>
+            </div>
+          {{/each}}
+        {{else}}
+          <div class="gmc-empty">Создайте эпизод — кнопка «Запуск» разом переключит сцену, темноту, погоду, музыку, SFX, отряд, арт и часы.</div>
+        {{/if}}
+      </section>
+
+      <section class="gmc-hub-section">
+        <div class="gmc-hub-section-head">
+          <h4><i class="fa-solid fa-key" aria-hidden="true"></i> Тайны и улики (Lazy DM)</h4>
+          <button type="button" class="gmc-mini-btn primary" data-action="addSecret">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Добавить улику
+          </button>
+        </div>
+        {{#if secrets.length}}
+          {{#each secrets}}
+            <div class="gmc-beat-row {{#if this.revealed}}done{{/if}}">
+              <button type="button" class="gmc-mini-btn" data-action="toggleSecret" data-secret-id="{{this.id}}">
+                <i class="fa-solid {{#if this.revealed}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i>
+              </button>
+              <span style="flex: 1;">{{this.text}}</span>
+              <button type="button" class="gmc-mini-btn danger" data-action="deleteSecret" data-secret-id="{{this.id}}">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          {{/each}}
+        {{else}}
+          <div class="gmc-empty">Добавьте 5–10 улик и секретов, которые игроки смогут найти в этой сессии.</div>
+        {{/if}}
+      </section>
+    {{/if}}
+
+    {{#if isLog}}
+      <section class="gmc-hub-section">
+        <div class="gmc-hub-section-head">
+          <h4>Авто-хроника сессии #{{hub.sessionNo}}</h4>
+          <div class="gmc-row-inline">
+            <button type="button" class="gmc-mini-btn" data-action="copyDiscord">
+              <i class="fa-brands fa-discord" aria-hidden="true"></i> Копировать Discord MD
+            </button>
+            <button type="button" class="gmc-mini-btn" data-action="saveLogJournal">
+              <i class="fa-solid fa-book" aria-hidden="true"></i> В Журнал
+            </button>
+          </div>
+        </div>
+        <div class="gmc-row-inline">
+          <input type="text" data-hub="new-log" placeholder="Добавить заметку в хронику..." style="flex: 1;">
+          <button type="button" class="gmc-btn primary" data-action="addLogEntry">Записать</button>
+        </div>
+        {{#if log.length}}
+          {{#each log}}
+            <div class="gmc-list-row">
+              <span><code class="gmc-mono">{{this.time}}</code> {{this.text}}</span>
+              <button type="button" class="gmc-mini-btn danger" data-action="deleteLogEntry" data-log-id="{{this.id}}">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          {{/each}}
+        {{else}}
+          <div class="gmc-empty">Хроника заполняется автоматически при запуске эпизодов, начале/конце боёв и выдаче наград.</div>
+        {{/if}}
+      </section>
+    {{/if}}
+
+    {{#if isNpcs}}
+      <section class="gmc-hub-section">
+        <div class="gmc-hub-section-head">
+          <h4>Реестр НИП Найт-Сити</h4>
+          <div class="gmc-row-inline">
+            <input type="search" data-hub="npc-search" value="{{npcQuery}}" placeholder="Фильтр по имени, району, банде, роли..." style="width: 16rem;">
+            <button type="button" class="gmc-mini-btn primary" data-action="openNpcForge">
+              <i class="fa-solid fa-user-gear" aria-hidden="true"></i> Генератор НПС
+            </button>
+          </div>
+        </div>
+        {{#if npcs.length}}
+          <div class="gmc-npc-grid">
+            {{#each npcs}}
+              <article class="gmc-npc-card" data-search="{{this.search}}">
+                <div class="gmc-row-inline">
+                  <img src="{{this.img}}" alt="" style="width: 2rem; height: 2rem; border-radius: 0.18rem; object-fit: cover;">
+                  <div style="flex: 1; min-width: 0;">
+                    <strong>{{this.name}}</strong>
+                    <div class="gmc-muted" style="font-size: 0.7rem;">
+                      {{#if this.role}}{{this.role}}{{/if}}{{#if this.faction}} · {{this.faction}}{{/if}}
+                    </div>
+                  </div>
+                  <span class="gmc-badge">{{this.statusLabel}}</span>
+                </div>
+                {{#if (or this.location this.voice)}}
+                  <div class="gmc-muted" style="font-size: 0.72rem;">
+                    {{#if this.location}}<i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{this.location}}{{/if}}
+                    {{#if this.voice}} · <em>{{this.voice}}</em>{{/if}}
+                  </div>
+                {{/if}}
+                {{#if this.notes}}
+                  <div style="font-size: 0.74rem;">{{this.notes}}</div>
+                {{/if}}
+                <div class="gmc-row-inline" style="margin-top: auto;">
+                  <button type="button" class="gmc-mini-btn" data-action="editNpcMeta" data-actor-id="{{this.id}}" data-tooltip="Редактировать досье CRM">
+                    <i class="fa-solid fa-pen" aria-hidden="true"></i> Досье
+                  </button>
+                  <button type="button" class="gmc-mini-btn" data-action="openNpcSheet" data-actor-id="{{this.id}}" data-tooltip="Лист актёра">
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="gmc-mini-btn" data-action="spotlightNpc" data-actor-id="{{this.id}}" data-tooltip="Показать портрет игрокам">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="gmc-mini-btn" data-action="spawnNpcToken" data-actor-id="{{this.id}}" data-tooltip="Выставить токен на сцену">
+                    <i class="fa-solid fa-street-view" aria-hidden="true"></i>
+                  </button>
+                  {{#if ../canSyncAgent}}
+                    <button type="button" class="gmc-mini-btn" data-action="syncNpcAgent" data-actor-id="{{this.id}}" data-tooltip="Добавить контакт в Агент OS">
+                      <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                    </button>
+                  {{/if}}
+                </div>
+              </article>
+            {{/each}}
+          </div>
+        {{else}}
+          <div class="gmc-empty">В мире пока нет НИП/мобов. Создайте первого через «⚡ Прохожий на коленке» или Кузницу НИП.</div>
+        {{/if}}
+      </section>
+    {{/if}}
+
+    {{#if isArcs}}
+      <section class="gmc-hub-section">
+        <div class="gmc-hub-section-head">
+          <h4>Сюжетные арки и Фронты</h4>
+          <button type="button" class="gmc-mini-btn primary" data-action="addArc">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Новый фронт
+          </button>
+        </div>
+        {{#if arcs.length}}
+          {{#each arcs}}
+            <div class="gmc-hub-section" style="margin-bottom: 0.4rem;">
+              <div class="gmc-hub-section-head">
+                <div>
+                  <strong>{{this.title}}</strong>
+                  {{#if this.faction}}<span class="gmc-muted"> · {{this.faction}}</span>{{/if}}
+                  {{#if this.clockLabel}}<span class="gmc-badge">{{this.clockLabel}}</span>{{/if}}
+                </div>
+                <div class="gmc-row-inline">
+                  <button type="button" class="gmc-mini-btn" data-action="addPortent" data-arc-id="{{this.id}}">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> Шаг
+                  </button>
+                  <button type="button" class="gmc-mini-btn danger" data-action="deleteArc" data-arc-id="{{this.id}}">
+                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              {{#if this.doom}}
+                <div class="gmc-muted" style="font-size: 0.74rem;"><strong>Исход:</strong> {{this.doom}}</div>
+              {{/if}}
+              {{#each this.portents}}
+                <div class="gmc-beat-row {{#if this.done}}done{{/if}}">
+                  <button type="button" class="gmc-mini-btn" data-action="togglePortent" data-arc-id="{{../id}}" data-portent-id="{{this.id}}" data-tooltip="Выполнение шага автоматически сдвигает связанные Часы +1">
+                    <i class="fa-solid {{#if this.done}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i>
+                  </button>
+                  <span style="flex: 1;">{{this.text}}</span>
+                  <button type="button" class="gmc-mini-btn danger" data-action="deletePortent" data-arc-id="{{../id}}" data-portent-id="{{this.id}}">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                  </button>
+                </div>
+              {{/each}}
+            </div>
+          {{/each}}
+        {{else}}
+          <div class="gmc-empty">Создайте Фронт и привяжите его к Часам прогресса: отметка каждого шага автоматически двигает часы на +1.</div>
+        {{/if}}
+      </section>
+    {{/if}}
+  </div>
+</div>

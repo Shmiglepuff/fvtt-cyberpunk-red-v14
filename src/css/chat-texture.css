@@ -1,0 +1,727 @@
+/* Compact surfaces for messages in the sidebar, popout and chat overlay.
+   Keep the core header, whisper recipients and native visibility controls. */
+.chat-message:has(
+  .message-content :is(.rollcard, .item-card-grid-container, .dice-roll)
+) {
+  --cc-face: var(--cpr-font-hero), sans-serif;
+  --cc-num: var(--cpr-font-display), sans-serif;
+  --cc-yellow: var(--cpr-hud-accent-primary);
+  --cc-base: var(--cpr-hud-surface-0);
+  --cc-hint: var(--cpr-text-hint);
+  --cc-trim: var(--cpr-hud-border-subtle);
+  --cc-grid: radial-gradient(
+      circle,
+      var(--ct-edge) 0.04rem,
+      transparent 0.055rem
+    )
+    right top / 0.46rem 0.46rem;
+  --cc-glass:
+    linear-gradient(112deg, var(--ct-tint), transparent 65%), var(--ct-rail),
+    var(--ct-face);
+  --cc-panel:
+    var(--ct-grain),
+    linear-gradient(124deg, var(--ct-shine) -46%, transparent 84%),
+    var(--cc-base);
+  --cc-corner: linear-gradient(var(--ct-aqua), var(--ct-aqua));
+
+  font-family: var(--cc-face);
+  font-variant-numeric: tabular-nums;
+  padding: 0.42rem;
+  border: 0.0625rem solid var(--cc-trim);
+  border-radius: 0.18rem;
+  background: var(--cc-panel);
+  box-shadow:
+    inset 0 0.0625rem var(--ct-shine),
+    0 0.14rem 0.26rem var(--ct-dim);
+
+  &:is(.blind, .whisper) {
+    border-left: 0.18rem dashed var(--cc-yellow);
+
+    .whisper-to {
+      color: var(--cc-yellow);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .message-header {
+    row-gap: 0.12rem;
+    margin: 0 0 0.35rem;
+    padding: 0 0.15rem;
+    align-items: center;
+
+    .message-sender {
+      min-width: 0;
+      font: 600 0.8rem/1.26 var(--cc-face);
+      color: var(--ct-ink);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.26;
+      margin-right: 0.32rem;
+    }
+
+    .message-metadata {
+      flex: 0 0 auto;
+      align-items: center;
+      color: var(--cc-hint);
+      font: 500 0.69rem/1.2 var(--cc-face);
+    }
+
+    .message-timestamp {
+      white-space: nowrap;
+    }
+  }
+
+  .message-content {
+    container: chatcard / inline-size;
+    min-width: 0;
+    font: 400 0.86rem/1.42 var(--cc-face);
+    color: var(--ct-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .message-content :is(.rollcard, .item-card-grid-container) {
+    min-width: 0;
+    position: relative;
+    isolation: isolate;
+    padding: 0.62rem 0.64rem;
+    border: 0;
+    border-left: 0.17rem solid var(--ct-aqua);
+    box-shadow: var(--ct-bevel);
+    background: var(--cc-glass);
+    color: var(--ct-ink);
+    font-family: var(--cc-face);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 42%;
+      height: 4.75rem;
+      max-height: 100%;
+      background: var(--cc-grid);
+      z-index: -1;
+      mask: linear-gradient(222deg, var(--ct-ink), transparent 74%);
+      pointer-events: none;
+    }
+  }
+
+  .message-content .dice-roll {
+    min-width: 0;
+    max-width: 100%;
+
+    .dice-result {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .dice-tooltip .part-header {
+      flex-wrap: wrap;
+    }
+
+    .dice-formula,
+    .dice-total {
+      border: 0;
+      border-radius: 0.1rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+
+    .dice-formula {
+      padding: 0.35rem 0.44rem;
+      box-shadow: var(--ct-well);
+      background: var(--cc-base);
+      color: var(--ct-aqua);
+      font: 500 0.84rem/1.25 var(--cc-face);
+    }
+
+    .dice-total {
+      padding: 0.34rem;
+      box-shadow: var(--ct-bevel);
+      background: var(--cc-glass);
+      font: 600 1.3rem/1.15 var(--cc-num);
+    }
+  }
+
+  .message-content > .dice-roll {
+    padding: 0.45rem;
+    background: var(--ct-rail), var(--ct-face);
+    box-shadow:
+      inset 0.16rem 0 var(--ct-aqua),
+      var(--ct-bevel);
+  }
+
+  .message-content .item-card-grid-container {
+    display: grid;
+    grid-template-columns: 3.38rem minmax(0, 1fr);
+    gap: 0 0.63rem;
+    align-items: center;
+
+    .item-card-icon {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 3.38rem;
+      height: 3.38rem;
+      box-shadow: var(--ct-well);
+      background:
+        var(--cc-corner) left top / 0.55rem 0.09rem no-repeat,
+        var(--cc-corner) left top / 0.09rem 0.55rem no-repeat,
+        var(--cc-corner) right bottom / 0.55rem 0.09rem no-repeat,
+        var(--cc-corner) right bottom / 0.09rem 0.55rem no-repeat,
+        var(--cc-grid),
+        radial-gradient(circle, var(--ct-tint), transparent),
+        var(--cc-base);
+    }
+
+    .item-card-icon-img {
+      width: 86%;
+      height: 86%;
+      filter: drop-shadow(0 0.14rem 0.12rem var(--ct-pit));
+    }
+
+    .item-card-header {
+      min-width: 0;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 0.21rem;
+    }
+
+    .item-card-type,
+    .item-card-name {
+      padding: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-family: var(--cc-face);
+    }
+
+    .item-card-type {
+      color: var(--ct-aqua);
+      font-size: 0.74rem;
+      line-height: 1.2;
+      font-weight: 550;
+    }
+
+    .item-card-name {
+      font: 800 italic clamp(0.88rem, 5.25cqw, 1.08rem)/1.16 var(--cc-face);
+      text-wrap: balance;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0.12rem 0.16rem var(--ct-pit);
+    }
+
+    .item-card-description {
+      font: 400 0.86rem/1.48 var(--cc-face);
+      width: 100%;
+      min-width: 0;
+      margin-top: 0.56rem;
+      padding: 0.55rem 0.05rem 0.06rem;
+      background: var(--ct-ridges) top / 100% 0.19rem no-repeat;
+
+      p {
+        margin: 0.38rem 0;
+      }
+
+      p:first-child {
+        margin-top: 0;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      :is(b, strong) {
+        color: var(--ct-aqua);
+      }
+
+      :is(img, video, table) {
+        max-width: 100%;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+
+      :is(a, code) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .cpr-card-description {
+        summary {
+          cursor: pointer;
+          padding: 0.41rem 0.55rem;
+          color: var(--ct-aqua);
+          box-shadow: var(--ct-bevel);
+          background: var(--ct-rail), var(--ct-face);
+          font: 550 0.81rem/1.32 var(--cc-face);
+
+          &:hover {
+            color: var(--cc-yellow);
+          }
+        }
+
+        &[open] summary {
+          margin-bottom: 0.55rem;
+        }
+      }
+    }
+  }
+}
+
+/* Card contents stay in Foundry's native message. Results retain their
+   original links and their listeners, including per-target damage controls. */
+.chat-message .message-content .rollcard {
+  --cc-icon: var(--ct-d10-mask);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.47rem;
+
+  &:has(.d6-rollcard-data, .d6-number-div) {
+    --cc-icon: var(--ct-d6-mask);
+  }
+
+  > br,
+  .rollcard-bottom > .cpr-block > br {
+    display: none;
+  }
+
+  > .rollcard-top,
+  > .rollcard-bottom {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  :is(.rollcard-top, .rollcard-bottom) > .cpr-block {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    clip-path: none;
+    box-shadow: none;
+    min-width: 0;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  > .rollcard-top:first-child {
+    grid-area: 1/1;
+    align-self: center;
+    display: grid;
+    grid-template-columns: 1.9rem minmax(0, 1fr);
+    gap: 0.55rem;
+    align-items: center;
+
+    &::before {
+      content: "";
+      width: 1.9rem;
+      height: 2.05rem;
+      background: var(--ct-aqua);
+      mask: var(--cc-icon) center/contain no-repeat;
+    }
+  }
+
+  .rollcard-top .cpr-block {
+    .text-center {
+      text-align: left;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      padding: 0;
+    }
+
+    .text-normal {
+      font: 650 0.96rem/1.23 var(--cc-face);
+      text-shadow: 0 0.08rem 0.14rem var(--ct-pit);
+      text-wrap: pretty;
+    }
+
+    .text-small {
+      font: 500 0.76rem/1.23 var(--cc-face);
+      color: var(--ct-aqua);
+      margin-top: 0.18rem;
+    }
+
+    .rollcard-subtitle {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "subtitle-center subtitle-right" "subtitle-2-center subtitle-right";
+      gap: 0 0.18rem;
+      align-items: center;
+    }
+
+    :is(.rollcard-subtitle-center, .rollcard-subtitle-2-center) {
+      justify-self: start;
+      min-width: 0;
+      text-align: left;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    .rollcard-subtitle-2-center {
+      color: var(--cc-hint);
+    }
+  }
+
+  :is(.rollcard-subtitle-right, .rollcard-subtitle-2-right) {
+    align-self: center;
+  }
+
+  > .rollcard-top:first-child:has(.rollcard-subtitle-right) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &::before {
+      display: none;
+    }
+
+    .text-normal {
+      font-size: 0.92rem;
+      text-wrap: balance;
+    }
+
+    .rollcard-subtitle {
+      margin-top: 0.26rem;
+      grid-template-columns: 1.42rem minmax(0, 1fr) auto;
+      grid-template-areas: "die subtitle-center subtitle-right" "die subtitle-2-center subtitle-right";
+      column-gap: 0.36rem;
+
+      &::before {
+        content: "";
+        grid-area: die;
+        width: 1.42rem;
+        height: 1.5rem;
+        background: var(--ct-aqua);
+        mask: var(--cc-icon) center/contain no-repeat;
+      }
+
+      .text-small {
+        margin-top: 0;
+      }
+    }
+  }
+
+  a.clickable:is(
+      [data-action="rollDamage"],
+      [data-action="applyDamage"],
+      [data-action="reverseDamage"]
+    ) {
+    display: inline-grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.66rem;
+    color: var(--cc-yellow);
+    font-size: 0.87rem;
+    box-shadow: var(--ct-bevel);
+    background: var(--ct-rail), var(--cc-base);
+    vertical-align: middle;
+    text-decoration: none;
+
+    i {
+      margin: 0;
+      color: inherit;
+    }
+
+    &:hover {
+      background-color: var(--ct-aqua);
+      color: var(--ct-pit);
+    }
+
+    &:active {
+      box-shadow: var(--ct-press);
+    }
+  }
+
+  :is(.d10-rollcard-data, .d6-rollcard-data) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+  }
+
+  :is(.d10-number-div, .d6-number-div) {
+    min-height: 0;
+    align-self: center;
+    text-align: center;
+    padding: 0.3rem 0.44rem;
+    font: 600 clamp(1.63rem, 12.5cqw, 2.1rem)/1.06 var(--cc-num);
+    min-width: 2.96rem;
+    color: var(--cc-yellow);
+    text-shadow: 0 0.12rem 0.19rem var(--ct-pit);
+    background: var(--ct-roll), var(--cc-base);
+    box-shadow:
+      var(--ct-well),
+      inset 0 -0.13rem var(--cc-yellow);
+
+    a,
+    span {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .clickable:hover {
+      color: var(--ct-aqua);
+    }
+  }
+
+  :is(.d10-data-div, .d6-data-div) {
+    min-width: 0;
+    text-align: left;
+    padding: 0;
+
+    > .text-normal {
+      color: var(--ct-aqua);
+      margin: 0.16rem 0 0.32rem;
+    }
+  }
+
+  :is(.d10-data-details, .d6-data-details):not(.hide) {
+    margin-top: 0.4rem;
+    padding: 0.46rem 0.52rem;
+    text-align: left;
+    background: var(--cc-panel);
+    box-shadow: var(--ct-well);
+
+    :is(.text-normal, .text-right, .text-nowrap) {
+      font: 500 0.81rem/1.38 var(--cc-face);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .text-right .text-semi {
+      color: var(--ct-aqua);
+    }
+
+    :is(.d10-dice-div, .d6-dice-div) {
+      margin: 0 0 0.42rem;
+    }
+
+    .dice-total {
+      font-size: 1.06rem;
+    }
+
+    .dice-tooltip .dice-rolls {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  :is(.d10-dice-div, .d6-dice-div) {
+    min-width: 0;
+  }
+
+  :is(.roll-success, .roll-failure) {
+    grid-column: 1/-1;
+    font: 700 1rem/1.22 var(--cc-face);
+    text-transform: uppercase;
+  }
+
+  .rollcard-critinjury-data {
+    min-width: 0;
+    padding: 0.4rem 0.5rem;
+    background: var(--cc-base);
+    box-shadow: var(--ct-well);
+    gap: 0.4rem;
+    color: var(--ct-aqua);
+
+    .rollcard-critinjury-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+      object-fit: contain;
+    }
+  }
+
+  &:is(.cpr-play-result, .cpr-d6-result, .cpr-damage-receipt) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+
+    > .rollcard-top:first-child + .rollcard-bottom {
+      &,
+      > .cpr-block,
+      :is(.d10-rollcard-data, .d6-rollcard-data) {
+        display: contents;
+      }
+    }
+
+    :is(.d10-number-div, .d6-number-div) {
+      grid-area: 1/2;
+    }
+
+    :is(.d10-data-div, .d6-data-div) {
+      grid-area: auto/1/auto/-1;
+    }
+
+    .cpr-damage-faces,
+    .cpr-play-equation {
+      display: flex;
+      gap: 0.28rem;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--cc-panel);
+      padding: 0.47rem 0.5rem;
+      margin: 0 0 0.45rem;
+      border: 0;
+      box-shadow: var(--ct-well);
+      color: var(--cc-hint);
+      font: 500 0.85rem/1.23 var(--cc-face);
+    }
+
+    .cpr-play-equation {
+      span {
+        min-width: 0;
+        gap: 0.15rem;
+      }
+
+      small {
+        color: var(--cc-hint);
+        font: 500 0.72rem/1.12 var(--cc-face);
+      }
+
+      b {
+        font: 600 1.03rem/1.14 var(--cc-num);
+      }
+
+      span:first-child b {
+        color: var(--ct-aqua);
+      }
+
+      span:last-child b {
+        color: var(--cc-yellow);
+      }
+    }
+
+    .cpr-damage-faces {
+      grid-column: 1/-1;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.38rem;
+      margin: 0;
+
+      span {
+        background: var(--ct-rail), var(--ct-face);
+        border: 0.0625rem solid var(--cc-trim);
+        box-shadow: var(--ct-bevel);
+        display: grid;
+        place-items: center;
+        width: 1.7rem;
+        aspect-ratio: 1;
+        border-radius: 0.22rem;
+        color: var(--ct-ink);
+        font: 600 0.99rem/1 var(--cc-num);
+
+        &.max {
+          color: var(--cc-yellow);
+          border-color: currentcolor;
+        }
+      }
+    }
+
+    button.cpr-play-show-roll {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: auto;
+      min-height: 1.86rem;
+      padding: 0.4rem 0.54rem;
+      border: 0;
+      border-radius: 0;
+      margin: 0;
+      color: var(--ct-aqua);
+      background: var(--ct-rail), var(--ct-face);
+      box-shadow: var(--ct-bevel);
+      font: 550 0.77rem/1.24 var(--cc-face);
+
+      &::before {
+        content: "";
+        width: 0.44rem;
+        height: 0.44rem;
+        border-right: 0.12rem solid currentcolor;
+        border-bottom: 0.12rem solid currentcolor;
+        transform: rotate(45deg);
+        margin: 0 0.14rem 0.23rem 0;
+        order: 1;
+      }
+
+      &[aria-expanded="true"] {
+        background: var(--cc-glass);
+      }
+
+      &[aria-expanded="true"]::before {
+        transform: rotate(225deg);
+        margin: 0.23rem 0.14rem 0 0;
+      }
+
+      &:hover {
+        color: var(--cc-yellow);
+      }
+
+      &:active {
+        box-shadow: var(--ct-press);
+      }
+
+      &:focus-visible {
+        outline: 0.125rem solid var(--ct-aqua);
+        outline-offset: -0.125rem;
+      }
+    }
+  }
+
+  > .rollcard-top:not(:first-child),
+  > .rollcard-top:not(:first-child) + .rollcard-bottom {
+    grid-column: 1/-1;
+
+    .text-normal,
+    .text-small {
+      font: 500 0.79rem/1.28 var(--cc-face);
+    }
+
+    .text-normal {
+      color: var(--cc-hint);
+    }
+
+    .text-left {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.28rem;
+    }
+
+    .text-left + br {
+      display: none;
+    }
+  }
+
+  &.cpr-damage-receipt {
+    .d6-dice-div {
+      display: none;
+    }
+
+    .rollcard-bottom > .cpr-block > .text-normal {
+      grid-column: 1/-1;
+    }
+  }
+
+  @container chatcard (width < 15rem) {
+    > .rollcard-top:first-child {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    > .rollcard-top:first-child::before {
+      display: none;
+    }
+
+    .rollcard-top .cpr-block .text-normal {
+      font-size: 0.85rem;
+    }
+
+    :is(.d10-number-div, .d6-number-div) {
+      min-width: 2.46rem;
+      padding: 0.28rem;
+    }
+  }
+}
