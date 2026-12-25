@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 /**
  * Unit-test config for the Foundry-light layer of the system.
  *
@@ -30,8 +32,9 @@ export default {
     alias: [
       {
         find: /^.+devMode\.js$/,
-        replacement: new URL("./tests/unit/stubs/dev-mode.js", import.meta.url)
-          .pathname,
+        replacement: fileURLToPath(
+          new URL("./tests/unit/stubs/dev-mode.js", import.meta.url),
+        ),
       },
     ],
     coverage: {
