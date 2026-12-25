@@ -12,31 +12,31 @@
     },
     "Arrow (Biotoxin)": {
       "name": "Стрела (с биотоксином)",
-      "description": "<p>\n  No immediate damage. Does not ablate armor. On a hit, the target rolls a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{DV15 Resist Torture/Drugs}.\n  On a failure, the target takes [[/r 3d6dmg#Biotoxin Damage]]{3d6 Damage}\n  directly.\n</p>\n<blockquote><p>Does not affect inorganic targets.</p></blockquote>\n"
+      "description": "<p>Прямого урона и износа брони нет. При попадании цель проходит проверку [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{СЛ 15 · Сопротивление пыткам и наркотикам}. При провале цель получает [[/r 3d6dmg#Biotoxin Damage]]{3d6 урона} в обход брони. Не действует на неорганические цели.</p>"
     },
     "Arrow (Expansive)": {
       "name": "Стрела (экспансивная)",
-      "description": "<p>\n  If the victim rolls the Foreign object Critical Injury (see pg. 187), they\n  also roll for a second (different) Critical Injury.\n</p>\n<blockquote>\n  <p>The second Critical Injury does not deal bonus damage.</p>\n</blockquote>\n"
+      "description": "<p>Если выпало критическое ранение «Инородное тело» (стр. 187), бросьте ещё раз для определения второго, отличного от первого, ранения. Второе ранение не наносит дополнительного урона.</p>"
     },
     "Arrow (Incendiary)": {
       "name": "Стрела (зажигательная)",
-      "description": "<p>\n  If damage dealt to target they are set <strong>On Fire (Mild)</strong>. Target\n  takes 2 damage to HP at end of their turn unless they use action to extinguish\n  flames.\n</p>\n<blockquote><p>Fire effects do not stack.</p></blockquote>\n"
+      "description": "<p>Если цель получила урон, на ней загорается <strong>слабое пламя</strong>. В конце каждого своего хода она теряет 2 ПЗ, пока не потратит действие на тушение. Эффекты горения не складываются.</p>"
     },
     "Arrow (Poison)": {
       "name": "Стрела (с ядом)",
-      "description": "<p>\n  No immediate damage. Does not ablate armor. On a hit, the target rolls a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{DV13 Resist Torture/Drugs}.\n  On a failure, the target takes [[/r 2d6dmg#Poison Damage]]{2d6 Damage}\n  directly.\n</p>\n<blockquote><p>Does not affect inorganic targets.</p></blockquote>\n"
+      "description": "<p>Прямого урона и износа брони нет. При попадании цель проходит проверку [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{СЛ 13 · Сопротивление пыткам и наркотикам}. При провале цель получает [[/r 2d6dmg#Poison Damage]]{2d6 урона} в обход брони. Не действует на неорганические цели.</p>"
     },
     "Arrow (Rubber)": {
       "name": "Стрела (резиновая)",
-      "description": "<p>\n  Does not cause Critical Injury. Does not ablate armor. Leaves target at\n  minimum 1hp. Counts as Basic ammo for exotic weapons.\n</p>\n<blockquote>\n  <p>Non-lethal damage not currently supported by system.</p>\n</blockquote>\n"
+      "description": "<p>Не вызывает критических ранений и не изнашивает броню. Оставляет цели минимум 1 ПЗ. Для экзотического оружия считается обычным боеприпасом. Несмертельный урон нужно учитывать вручную.</p>"
     },
     "Arrow (Sleep)": {
       "name": "Стрела (усыпляющая)",
-      "description": "<p>\n  Deals no damage. Target rolls a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{DV13 Resist Torture/Drugs}.\n  On a failure, the target falls <strong>Prone</strong> (see pg. 169) and\n  unconscious for 1 minute. Can be woken by damage or another person using an\n  action to touch/shake them.\n</p>\n<blockquote><p>Does not affect inorganic targets.</p></blockquote>\n"
+      "description": "<p>Не наносит урона. Цель проходит проверку [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{СЛ 13 · Сопротивление пыткам и наркотикам}. При провале она падает на землю (стр. 169) и теряет сознание на 1 минуту. Получение урона пробуждает цель. Другой персонаж может потратить действие и растолкать её. Не действует на неорганические цели.</p>"
     },
     "Arrow (Smart)": {
       "name": "Стрела (умная)",
-      "description": "<p>\n  If you miss a single shot attack by 4 or less, make a\n  [[/r 1d10red+10 #Smart Ammo Attack]]{Smart Ammo} attack roll. Your target can\n  still attempt to dodge the second roll as normal.\n</p>\n<blockquote>\n  <p>\n    Requires\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{Targeting Scope Cyberware}\n    - Not enforced by system.\n  </p>\n</blockquote>\n"
+      "description": "<p>Если при одиночном выстреле до попадания не хватило 4 или меньше, повторите атаку броском [[/r 1d10red+10 #Smart Ammo Attack]]{Умный боеприпас}. Цель вправе уклониться как обычно. Нужен @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{прицельный имплант}. Система не проверяет его наличие.</p>"
     },
     "Battery Pack": {
       "name": "Аккумулятор",
@@ -48,35 +48,35 @@
     },
     "Grenade (Biotoxin)": {
       "name": "Граната (с биотоксином)",
-      "description": "<p>\n  No immediate damage. Does not ablate armor. On a hit, the target rolls a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{DV15 Resist Torture/Drugs}.\n  On a failure, the target takes [[/r 3d6dmg#Biotoxin Damage]]{3d6 Damage}\n  directly.\n</p>\n<blockquote><p>Does not affect inorganic targets.</p></blockquote>\n"
+      "description": "<p>Прямого урона и износа брони нет. При попадании цель проходит проверку [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{СЛ 15 · Сопротивление пыткам и наркотикам}. При провале цель получает [[/r 3d6dmg#Biotoxin Damage]]{3d6 урона} в обход брони. Не действует на неорганические цели.</p>"
     },
     "Grenade (EMP)": {
       "name": "Граната (ЭМИ)",
-      "description": "<p>\n  On a hit, roll\n  [[/r 1d10red+@stats.tech+@skills.Cybertech #DV15 Cybertech]]{DV15 Cybertech}.\n  On a failure, 2 pieces of Cyberware or carried electronics (GM's choice) stop\n  working for 1 minute. Cyberlimbs hang loosely like a dismembered meat arm see\n  pg. 187.\n</p>\n<blockquote>\n  <p>\n    @UUID[Compendium.cyberpunk-red-core.other_macros.Macro.z8NN97JkdZUUFYud]{Get Random EMP'd Items}\n  </p>\n</blockquote>\n"
+      "description": "<p>При попадании выполните проверку [[/r 1d10red+@stats.tech+@skills.Cybertech #DV15 Cybertech]]{СЛ 15 · Кибертехника}. При провале 2 импланта или электронных устройства на выбор ГМ выходят из строя на 1 минуту. Киберконечности безвольно повисают (стр. 187). @UUID[Compendium.cyberpunk-red-core.other_macros.Macro.z8NN97JkdZUUFYud]{Выбрать случайные устройства под действием ЭМИ}</p>"
     },
     "Grenade (Flashbang)": {
       "name": "Граната (светошумовая)",
-      "description": "<p>\n  Deals no damage. Does not ablate armor. On a hit, targets roll\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{DV15 Resist Torture/Drugs}\n  On a failure, targets suffer the\n  @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.qoegLCfpEOQifeZq]{Damaged Eye}\n  and\n  @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.qRkCxq0KTuBnw2wj]{Damaged Ear}\n  Critical injuries (see pg. 188) for 1 minute.\n</p>\n<blockquote><p>Does not affect inorganic targets.</p></blockquote>\n"
+      "description": "<p>Не наносит урона и не изнашивает броню. При попадании цели проходят проверку [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV15 Resist Torture/Drugs]]{СЛ 15 · Сопротивление пыткам и наркотикам}. При провале они получают критические ранения @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.qoegLCfpEOQifeZq]{Повреждение глаза} и @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.qRkCxq0KTuBnw2wj]{Повреждение уха} (стр. 188) на 1 минуту. Не действует на неорганические цели.</p>"
     },
     "Grenade (Incendiary)": {
       "name": "Граната (зажигательная)",
-      "description": "<p>\n  If damage dealt to target they are set <strong>On Fire (Mild)</strong>. Target\n  takes 2 damage to HP at end of their turn unless they use action to extinguish\n  flames.\n</p>\n<blockquote><p>Fire effects do not stack.</p></blockquote>\n"
+      "description": "<p>Если цель получила урон, на ней загорается <strong>слабое пламя</strong>. В конце каждого своего хода она теряет 2 ПЗ, пока не потратит действие на тушение. Эффекты горения не складываются.</p>"
     },
     "Grenade (Poison)": {
       "name": "Граната (с ядом)",
-      "description": "<p>\n  No immediate damage. Does not ablate armor. On a hit, the target rolls a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{DV13 Resist Torture/Drugs}.\n  On a failure, the target takes [[/r 2d6dmg#Poison Damage]]{2d6 Damage}\n  directly.\n</p>\n<blockquote><p>Does not affect inorganic targets.</p></blockquote>\n"
+      "description": "<p>Прямого урона и износа брони нет. При попадании цель проходит проверку [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{СЛ 13 · Сопротивление пыткам и наркотикам}. При провале цель получает [[/r 2d6dmg#Poison Damage]]{2d6 урона} в обход брони. Не действует на неорганические цели.</p>"
     },
     "Grenade (Sleep)": {
       "name": "Граната (усыпляющая)",
-      "description": "<p>\n  Deals no damage. Target rolls a\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{DV13 Resist Torture/Drugs}.\n  On a failure, the target falls <strong>Prone</strong> (see pg. 169) and\n  unconscious for 1 minute. Can be woken by damage or another person using an\n  action to touch/shake them.\n</p>\n<blockquote><p>Does not affect inorganic targets.</p></blockquote>\n"
+      "description": "<p>Не наносит урона. Цель проходит проверку [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{СЛ 13 · Сопротивление пыткам и наркотикам}. При провале она падает на землю (стр. 169) и теряет сознание на 1 минуту. Получение урона пробуждает цель. Другой персонаж может потратить действие и растолкать её. Не действует на неорганические цели.</p>"
     },
     "Grenade (Smoke)": {
       "name": "Граната (дымовая)",
-      "description": "<p>Deals no Damage. Fills a 10m/yd x 10m/yd with smoke for 1 minute.</p>\n<blockquote>\n  <p>Tasks obscured by smoke have a <strong>-4 penalty</strong>.</p>\n</blockquote>\n"
+      "description": "<p>Урона нет. Область 10 × 10 м заполняется дымом на 1 минуту. Штраф за помехи видимости от дыма составляет -4.</p>"
     },
     "Grenade (Teargas)": {
       "name": "Граната (со слезоточивым газом)",
-      "description": "<p>\n  Deals no Damage. Does not deal bonus critical damage. Targets roll\n  [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{DV13 Resist Torture/Drugs}.\n  On failure, the target suffers\n  @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.qoegLCfpEOQifeZq]{Damaged Eye}\n  Critical Injury for 1 minute.\n</p>\n<blockquote><p>Does not affect inorganic targets.</p></blockquote>\n"
+      "description": "<p>Не наносит обычного и дополнительного критического урона. Цель проходит проверку [[/r 1d10red+@stats.will+@skills.resistTortureOrDrugs #DV13 Resist Torture/Drugs]]{СЛ 13 · Сопротивление пыткам и наркотикам}. При провале она получает критическое ранение @UUID[Compendium.cyberpunk-red-core.core_critical-injuries-head.Item.qoegLCfpEOQifeZq]{Повреждение глаза} на 1 минуту. Не действует на неорганические цели.</p>"
     },
     "Heavy Pistol (Armor-Piercing)": {
       "name": "Для пистолета крупного калибра (бронебойный)",
@@ -88,19 +88,19 @@
     },
     "Heavy Pistol (Expansive)": {
       "name": "Для пистолета крупного калибра (экспансивный)",
-      "description": "<p>\n  If the victim rolls the Foreign object Critical Injury (see pg. 187), they\n  also roll for a second (different) Critical Injury.\n</p>\n<blockquote>\n  <p>The second Critical Injury does not deal bonus damage.</p>\n</blockquote>\n"
+      "description": "<p>Если выпало критическое ранение «Инородное тело» (стр. 187), бросьте ещё раз для определения второго, отличного от первого, ранения. Второе ранение не наносит дополнительного урона.</p>"
     },
     "Heavy Pistol (Incendiary)": {
       "name": "Для пистолета крупного калибра (зажигательный)",
-      "description": "<p>\n  If damage dealt to target they are set <strong>On Fire (Mild)</strong>. Target\n  takes 2 damage to HP at end of their turn unless they use action to extinguish\n  flames.\n</p>\n<blockquote><p>Fire effects do not stack.</p></blockquote>\n"
+      "description": "<p>Если цель получила урон, на ней загорается <strong>слабое пламя</strong>. В конце каждого своего хода она теряет 2 ПЗ, пока не потратит действие на тушение. Эффекты горения не складываются.</p>"
     },
     "Heavy Pistol (Rubber)": {
       "name": "Для пистолета крупного калибра (резиновый)",
-      "description": "<p>\n  Does not cause Critical Injury. Does not ablate armor. Leaves target at\n  minimum 1hp. Counts as Basic ammo for exotic weapons.\n</p>\n<blockquote>\n  <p>Non-lethal damage not currently supported by system.</p>\n</blockquote>\n"
+      "description": "<p>Не вызывает критических ранений и не изнашивает броню. Оставляет цели минимум 1 ПЗ. Для экзотического оружия считается обычным боеприпасом. Несмертельный урон нужно учитывать вручную.</p>"
     },
     "Heavy Pistol (Smart)": {
       "name": "Для пистолета крупного калибра (умный)",
-      "description": "<p>\n  If you miss a single shot attack by 4 or less, make a\n  [[/r 1d10red+10 #Smart Ammo Attack]]{Smart Ammo} attack roll. Your target can\n  still attempt to dodge the second roll as normal.\n</p>\n<blockquote>\n  <p>\n    Requires\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{Targeting Scope Cyberware}\n    - Not enforced by system.\n  </p>\n</blockquote>\n"
+      "description": "<p>Если при одиночном выстреле до попадания не хватило 4 или меньше, повторите атаку броском [[/r 1d10red+10 #Smart Ammo Attack]]{Умный боеприпас}. Цель вправе уклониться как обычно. Нужен @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{прицельный имплант}. Система не проверяет его наличие.</p>"
     },
     "Medium Pistol (Armor-Piercing)": {
       "name": "Для пистолета среднего калибра (бронебойный)",
@@ -112,27 +112,27 @@
     },
     "Medium Pistol (Expansive)": {
       "name": "Для пистолета среднего калибра (экспансивный)",
-      "description": "<p>\n  If the victim rolls the Foreign object Critical Injury (see pg. 187), they\n  also roll for a second (different) Critical Injury.\n</p>\n<blockquote>\n  <p>The second Critical Injury does not deal bonus damage.</p>\n</blockquote>\n"
+      "description": "<p>Если выпало критическое ранение «Инородное тело» (стр. 187), бросьте ещё раз для определения второго, отличного от первого, ранения. Второе ранение не наносит дополнительного урона.</p>"
     },
     "Medium Pistol (Incendiary)": {
       "name": "Для пистолета среднего калибра (зажигательный)",
-      "description": "<p>\n  If damage dealt to target they are set <strong>On Fire (Mild)</strong>. Target\n  takes 2 damage to HP at end of their turn unless they use action to extinguish\n  flames.\n</p>\n<blockquote><p>Fire effects do not stack.</p></blockquote>\n"
+      "description": "<p>Если цель получила урон, на ней загорается <strong>слабое пламя</strong>. В конце каждого своего хода она теряет 2 ПЗ, пока не потратит действие на тушение. Эффекты горения не складываются.</p>"
     },
     "Medium Pistol (Rubber)": {
       "name": "Для пистолета среднего калибра (резиновый)",
-      "description": "<p>\n  Does not cause Critical Injury. Does not ablate armor. Leaves target at\n  minimum 1hp. Counts as Basic ammo for exotic weapons.\n</p>\n<blockquote>\n  <p>Non-lethal damage not currently supported by system.</p>\n</blockquote>\n"
+      "description": "<p>Не вызывает критических ранений и не изнашивает броню. Оставляет цели минимум 1 ПЗ. Для экзотического оружия считается обычным боеприпасом. Несмертельный урон нужно учитывать вручную.</p>"
     },
     "Medium Pistol (Smart)": {
       "name": "Для пистолета среднего калибра (умный)",
-      "description": "<p>\n  If you miss a single shot attack by 4 or less, make a\n  [[/r 1d10red+10 #Smart Ammo Attack]]{Smart Ammo} attack roll. Your target can\n  still attempt to dodge the second roll as normal.\n</p>\n<blockquote>\n  <p>\n    Requires\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{Targeting Scope Cyberware}\n    - Not enforced by system.\n  </p>\n</blockquote>\n"
+      "description": "<p>Если при одиночном выстреле до попадания не хватило 4 или меньше, повторите атаку броском [[/r 1d10red+10 #Smart Ammo Attack]]{Умный боеприпас}. Цель вправе уклониться как обычно. Нужен @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{прицельный имплант}. Система не проверяет его наличие.</p>"
     },
     "Paintball (Acid)": {
       "name": "Пейнтбольный шарик (с кислотой)",
-      "description": "<p>\n  Paintballs filled with acid. Deals no damage but ablates armour by 1 SP on\n  hit.\n</p>\n<blockquote>\n  <p><em>Not currently supported, manually reduce armour on hit</em></p>\n</blockquote>\n"
+      "description": "<p>Шарики с кислотой не наносят урона. При попадании вручную уменьшите ОС брони на 1.</p>"
     },
     "Paintball (Basic)": {
       "name": "Пейнтбольный шарик (стандартный)",
-      "description": "<p>Regular paintballs that don't do any damage. Can obstruct vision.</p>\n"
+      "description": "<p>Обычные шарики с краской без урона. Могут затруднить обзор.</p>"
     },
     "Rifle (Armor-Piercing)": {
       "name": "Винтовочный (бронебойный)",
@@ -144,7 +144,7 @@
     },
     "Rifle (Expansive)": {
       "name": "Винтовочный (экспансивный)",
-      "description": "<p>\n  If the victim rolls the Foreign object Critical Injury (see pg. 187), they\n  also roll for a second (different) Critical Injury.\n</p>\n<blockquote>\n  <p>The second Critical Injury does not deal bonus damage.</p>\n</blockquote>\n"
+      "description": "<p>Если выпало критическое ранение «Инородное тело» (стр. 187), бросьте ещё раз для определения второго, отличного от первого, ранения. Второе ранение не наносит дополнительного урона.</p>"
     },
     "Rifle (Incendiary)": {
       "name": "Винтовочный (зажигательный)",
@@ -152,11 +152,11 @@
     },
     "Rifle (Rubber)": {
       "name": "Винтовочный (резиновый)",
-      "description": "<p>\n  Does not cause Critical Injury. Does not ablate armor. Leaves target at\n  minimum 1hp. Counts as Basic ammo for exotic weapons.\n</p>\n<blockquote>\n  <p>Non-lethal damage not currently supported by system.</p>\n</blockquote>\n"
+      "description": "<p>Не вызывает критических ранений и не изнашивает броню. Оставляет цели минимум 1 ПЗ. Для экзотического оружия считается обычным боеприпасом. Несмертельный урон нужно учитывать вручную.</p>"
     },
     "Rifle (Smart)": {
       "name": "Винтовочный (умный)",
-      "description": "<p>\n  If you miss a single shot attack by 4 or less, make a\n  [[/r 1d10red+10 #Smart Ammo Attack]]{Smart Ammo} attack roll. Your target can\n  still attempt to dodge the second roll as normal.\n</p>\n<blockquote>\n  <p>\n    Requires\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{Targeting Scope Cyberware}\n    - Not enforced by system.\n  </p>\n</blockquote>\n"
+      "description": "<p>Если при одиночном выстреле до попадания не хватило 4 или меньше, повторите атаку броском [[/r 1d10red+10 #Smart Ammo Attack]]{Умный боеприпас}. Цель вправе уклониться как обычно. Нужен @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{прицельный имплант}. Система не проверяет его наличие.</p>"
     },
     "Rocket (Armor-Piercing)": {
       "name": "Ракета (бронебойная)",
@@ -164,15 +164,15 @@
     },
     "Rocket (Smart)": {
       "name": "Ракета (умная)",
-      "description": "<p>\n  If you miss a single shot attack by 4 or less, make a\n  [[/r 1d10red+10 #Smart Ammo Attack]]{Smart Ammo} attack roll. Your target can\n  still attempt to dodge the second roll as normal.\n</p>\n<blockquote>\n  <p>\n    Requires\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{Targeting Scope Cyberware}\n    - Not enforced by system.\n  </p>\n</blockquote>\n"
+      "description": "<p>Если при одиночном выстреле до попадания не хватило 4 или меньше, повторите атаку броском [[/r 1d10red+10 #Smart Ammo Attack]]{Умный боеприпас}. Цель вправе уклониться как обычно. Нужен @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{прицельный имплант}. Система не проверяет его наличие.</p>"
     },
     "Shotgun Shell (Basic)": {
       "name": "Дробь (стандартная)",
-      "description": "<p>Basic ammo, deals damage to all targets in a 6x6 m/yds area.</p>\n"
+      "description": "<p>Стандартная дробь наносит урон всем целям в области 6 × 6 м.</p>"
     },
     "Shotgun Shell (Incendiary)": {
       "name": "Дробь (зажигательная)",
-      "description": "<p>\n  If damage dealt to target they are set <strong>On Fire (Mild)</strong>. Target\n  takes 2 damage to HP at end of their turn unless they use action to extinguish\n  flames.\n</p>\n<blockquote><p>Fire effects do not stack.</p></blockquote>\n"
+      "description": "<p>Если цель получила урон, на ней загорается <strong>слабое пламя</strong>. В конце каждого своего хода она теряет 2 ПЗ, пока не потратит действие на тушение. Эффекты горения не складываются.</p>"
     },
     "Shotgun Slug (Armor-Piercing)": {
       "name": "Жакан (бронебойный)",
@@ -180,23 +180,23 @@
     },
     "Shotgun Slug (Basic)": {
       "name": "Жакан (стандартный)",
-      "description": "<p>Basic ammo, single target only.</p>\n"
+      "description": "<p>Обычный боеприпас поражает одну цель.</p>"
     },
     "Shotgun Slug (Expansive)": {
       "name": "Жакан (экспансивный)",
-      "description": "<p>\n  If the victim rolls the Foreign object Critical Injury (see pg. 187), they\n  also roll for a second (different) Critical Injury.\n</p>\n<blockquote>\n  <p>The second Critical Injury does not deal bonus damage.</p>\n</blockquote>\n"
+      "description": "<p>Если выпало критическое ранение «Инородное тело» (стр. 187), бросьте ещё раз для определения второго, отличного от первого, ранения. Второе ранение не наносит дополнительного урона.</p>"
     },
     "Shotgun Slug (Incendiary)": {
       "name": "Жакан (зажигательный)",
-      "description": "<p>\n  If damage dealt to target they are set <strong>On Fire (Mild)</strong>. Target\n  takes 2 damage to HP at end of their turn unless they use action to extinguish\n  flames.\n</p>\n<blockquote><p>Fire effects do not stack.</p></blockquote>\n"
+      "description": "<p>Если цель получила урон, на ней загорается <strong>слабое пламя</strong>. В конце каждого своего хода она теряет 2 ПЗ, пока не потратит действие на тушение. Эффекты горения не складываются.</p>"
     },
     "Shotgun Slug (Rubber)": {
       "name": "Жакан (резиновый)",
-      "description": "<p>\n  Does not cause Critical Injury. Does not ablate armor. Leaves target at\n  minimum 1hp. Counts as Basic ammo for exotic weapons.\n</p>\n<blockquote>\n  <p>Non-lethal damage not currently supported by system.</p>\n</blockquote>\n"
+      "description": "<p>Не вызывает критических ранений и не изнашивает броню. Оставляет цели минимум 1 ПЗ. Для экзотического оружия считается обычным боеприпасом. Несмертельный урон нужно учитывать вручную.</p>"
     },
     "Shotgun Slug (Smart)": {
       "name": "Жакан (умный)",
-      "description": "<p>\n  If you miss a single shot attack by 4 or less, make a\n  [[/r 1d10red+10 #Smart Ammo Attack]]{Smart Ammo} attack roll. Your target can\n  still attempt to dodge the second roll as normal.\n</p>\n<blockquote>\n  <p>\n    Requires\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{Targeting Scope Cyberware}\n    - Not enforced by system.\n  </p>\n</blockquote>\n"
+      "description": "<p>Если при одиночном выстреле до попадания не хватило 4 или меньше, повторите атаку броском [[/r 1d10red+10 #Smart Ammo Attack]]{Умный боеприпас}. Цель вправе уклониться как обычно. Нужен @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{прицельный имплант}. Система не проверяет его наличие.</p>"
     },
     "Very Heavy Pistol (Armor-Piercing)": {
       "name": "Для пистолета сверхкрупного калибра (бронебойный)",
@@ -208,19 +208,19 @@
     },
     "Very Heavy Pistol (Expansive)": {
       "name": "Для пистолета сверхкрупного калибра (экспансивный)",
-      "description": "<p>\n  If the victim rolls the Foreign object Critical Injury (see pg. 187), they\n  also roll for a second (different) Critical Injury.\n</p>\n<blockquote>\n  <p>The second Critical Injury does not deal bonus damage.</p>\n</blockquote>\n"
+      "description": "<p>Если выпало критическое ранение «Инородное тело» (стр. 187), бросьте ещё раз для определения второго, отличного от первого, ранения. Второе ранение не наносит дополнительного урона.</p>"
     },
     "Very Heavy Pistol (Incendiary)": {
       "name": "Для пистолета сверхкрупного калибра (зажигательный)",
-      "description": "<p>\n  If damage dealt to target they are set <strong>On Fire (Mild)</strong>. Target\n  takes 2 damage to HP at end of their turn unless they use action to extinguish\n  flames.\n</p>\n<blockquote><p>Fire effects do not stack.</p></blockquote>\n"
+      "description": "<p>Если цель получила урон, на ней загорается <strong>слабое пламя</strong>. В конце каждого своего хода она теряет 2 ПЗ, пока не потратит действие на тушение. Эффекты горения не складываются.</p>"
     },
     "Very Heavy Pistol (Rubber)": {
       "name": "Для пистолета сверхкрупного калибра (резиновый)",
-      "description": "<p>\n  Does not cause Critical Injury. Does not ablate armor. Leaves target at\n  minimum 1hp. Counts as Basic ammo for exotic weapons.\n</p>\n<blockquote>\n  <p>Non-lethal damage not currently supported by system.</p>\n</blockquote>\n"
+      "description": "<p>Не вызывает критических ранений и не изнашивает броню. Оставляет цели минимум 1 ПЗ. Для экзотического оружия считается обычным боеприпасом. Несмертельный урон нужно учитывать вручную.</p>"
     },
     "Very Heavy Pistol (Smart)": {
       "name": "Для пистолета сверхкрупного калибра (умный)",
-      "description": "<p>\n  If you miss a single shot attack by 4 or less, make a\n  [[/r 1d10red+10 #Smart Ammo Attack]]{Smart Ammo} attack roll. Your target can\n  still attempt to dodge the second roll as normal.\n</p>\n<blockquote>\n  <p>\n    Requires\n    @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{Targeting Scope Cyberware}\n    - Not enforced by system.\n  </p>\n</blockquote>\n"
+      "description": "<p>Если при одиночном выстреле до попадания не хватило 4 или меньше, повторите атаку броском [[/r 1d10red+10 #Smart Ammo Attack]]{Умный боеприпас}. Цель вправе уклониться как обычно. Нужен @UUID[Compendium.cyberpunk-red-core.core_cyberware.Item.wFp72x2FXhipZXPj]{прицельный имплант}. Система не проверяет его наличие.</p>"
     }
   }
 }

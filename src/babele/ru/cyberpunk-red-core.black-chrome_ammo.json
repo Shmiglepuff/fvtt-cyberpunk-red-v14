@@ -1,42 +1,42 @@
 {
-  "label": "Ammo",
+  "label": "Боеприпасы",
   "mapping": {},
   "entries": {
     "Arasaka Acid": {
-      "name": "Arasaka Acid",
-      "description": "<p>\n  A proprietary weapon coating for use with\n  @UUID[Compendium.cyberpunk-red-core.black-chrome_weapons.Item.Ifp6KgNYeZ0wfKSN]{Arasaka Weeping Reaver Katana}\n  that improves armor ablation.\n</p>\n<blockquote>\n  <ul>\n    <li><p>Coating lasts for 1 minute.</p></li>\n  </ul>\n</blockquote>\n"
+      "name": "Арасака Кислота",
+      "description": "<p> Запатентованное оружейное покрытие для использования @UUID[Compendium.cyberpunk-red-core.black-chrome_weapons.Item.Ifp6KgNYeZ0wfKSN]{Арасака Плачет Ривер Катана} Это улучшает броню. </p>\n<blockquote>\n  <ul>\n    <li><p>Нанесение покрытий 1 Минутку.</p></li>\n  </ul>\n</blockquote>\n"
     },
     "Arasaka Fire": {
-      "name": "Arasaka Fire",
-      "description": "<p>\n  A proprietary weapon coating for use with\n  @UUID[Compendium.cyberpunk-red-core.black-chrome_weapons.Item.Ifp6KgNYeZ0wfKSN]{Arasaka Weeping Reaver Katana}\n  that lights the target <strong>On</strong> <strong>Fire (Mild)</strong>.\n</p>\n<blockquote>\n  <ul>\n    <li><p>Coating lasts for 1 minute.</p></li>\n  </ul>\n</blockquote>\n"
+      "name": "Пожар в Арасаке",
+      "description": "<p> Запатентованное оружейное покрытие для использования @UUID[Compendium.cyberpunk-red-core.black-chrome_weapons.Item.Ifp6KgNYeZ0wfKSN]{Арасака Плачет Ривер Катана} который освещает цель <strong>Включено</strong> <strong>Огонь (Милд)</strong>.\n</p>\n<blockquote>\n  <ul>\n    <li><p>Нанесение покрытий 1 Минутку.</p></li>\n  </ul>\n</blockquote>\n"
     },
     "Arasaka Wound Salt": {
-      "name": "Arasaka Wound Salt",
-      "description": "<p>\n  A proprietary weapon coating for use with\n  @UUID[Compendium.cyberpunk-red-core.black-chrome_weapons.Item.Ifp6KgNYeZ0wfKSN]{Arasaka Weeping Reaver Katana}\n  that adds a second critical injury when applying Critical Damage.\n</p>\n<blockquote>\n  <ul>\n    <li><p>Coating lasts for 1 minute.</p></li>\n    <li><p>Does not deal any additional Critical Damage.</p></li>\n  </ul>\n</blockquote>\n"
+      "name": "Арасака Ранняя соль",
+      "description": "<p> Запатентованное оружейное покрытие для использования @UUID[Compendium.cyberpunk-red-core.black-chrome_weapons.Item.Ifp6KgNYeZ0wfKSN]{Арасака Плачет Ривер Катана} , что добавляет вторую критическую травму при применении критической травмы. </p>\n<blockquote>\n  <ul>\n    <li><p>Нанесение покрытий 1 Минутку.</p></li>\n    <li><p>Не имеет отношения к какому-либо дополнительному критическому урону.</p></li>\n  </ul>\n</blockquote>\n"
     },
     "Doberman 500 Marking Scent": {
-      "name": "Doberman 500 Marking Scent",
-      "description": "<p>\n  Unique form of ammunition for the\n  @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.iSyf14qCf2US6im1]{Air Pistol}.\n  Provides specialized scent marking on target.\n</p>\n"
+      "name": "Доберман 500 отметок",
+      "description": "<p> Уникальная форма боеприпасов для @UUID[Compendium.cyberpunk-red-core.core_weapons.Item.iSyf14qCf2US6im1]{Пневматический пистолет}. Указывается специализированная маркировка запаха на объекте. </p>\n"
     },
     "Grenade (Arachnid)": {
-      "name": "Grenade (Arachnid)",
-      "description": "<p>\n  A very sticky grenade. Creates a sticky web that entangles target. Must be\n  destroyed or be torn by anyone in melee range making a\n  [[/r 1d10red+@stats.dex+@skills.brawling #DV15 Brawling]]{DV15 Brawling}\n  check.\n</p>\n"
+      "name": "Гренада (Аракнид)",
+      "description": "<p> Очень липкая граната, создаёт липкую паутину, которая запутывает цель, должна быть уничтожена или разорвана любым в радиусе действия, чтобы сделать [[/r 1d10red+@stats.dex+@skills.brawling #DV15 Brawling]]{СЛ 15 Драконий} Шах. </p>\n"
     },
     "Grenade (KTech Security)": {
-      "name": "Grenade (KTech Security)",
-      "description": "<p>Armor piercing Grenade. Deals damage to targets, but not to cover.</p>\n"
+      "name": "Гренада (охрана КТеха)",
+      "description": "<p>Армия пронзила Гренада, повредила мишени, но не для покрытия.</p>\n"
     },
     "Grenade (Shuriken Tornado)": {
-      "name": "Grenade (Shuriken Tornado)",
-      "description": "<p><em>A literal explosion of shurikens.</em></p>\n<blockquote><p>Roll damage individually for each target.</p></blockquote>\n"
+      "name": "Гренада (Сурикен Торнадо)",
+      "description": "<p><em>Буквальный взрыв сурикен.</em></p>\n<blockquote><p>Повреждения от качения по отдельности для каждой цели.</p></blockquote>\n"
     },
     "Net": {
-      "name": "Net",
-      "description": "<p>\n  A retractable net for the net launcher that <strong>Grapples</strong> the\n  target on hit. Targets may escape with by rolling\n  [[/r 1d10red+@stats.dex+@skills.contortionist #DV13 Contortionist]]{DV13Contortionist}\n  if they are trapped in the net. Targets may be freed if an ally rolls\n  [[/r 1d10red+@stats.dex+@skills.brawling #DV13 Brawling]]{DV13 Brawling}\n</p>\n<blockquote>\n  <p>The Net has 15hp and is destroyed when reduced to 0.</p>\n</blockquote>\n"
+      "name": "Чистый",
+      "description": "<p> Убирающаяся сеть для сетевой ракеты-носителя, которая <strong>Яблоки</strong> Цель может ускользнуть с помощью прокатки [[/r 1d10red+@stats.dex+@skills.contortionist #DV13 Contortionist]]{DV13Contortionist} Если они застряли в сети, цели могут быть освобождены, если союзник рулит [[/r 1d10red+@stats.dex+@skills.brawling #DV13 Brawling]]{СЛ 13 Драконий}\n</p>\n<blockquote>\n  <p>Сеть имеет 15 часов и уничтожается при сокращении до 0.</p>\n</blockquote>\n"
     },
     "Rocks": {
-      "name": "Rocks",
-      "description": "<p>\n  Ammunition that can be used with the\n  @UUID[Compendium.cyberpunk-red-core.black-chrome_weapons.Item.MGWv5ebRm7FzFt9C]{Nomad Rocker}.\n</p>\n<blockquote>\n  <p>\n    Ammunition is considered free and available if small rocks are able to be\n    collected in the area the user is in.\n  </p>\n</blockquote>\n"
+      "name": "Скалы",
+      "description": "<p> Боеприпасы, которые могут быть использованы @UUID[Compendium.cyberpunk-red-core.black-chrome_weapons.Item.MGWv5ebRm7FzFt9C]{Номад Рокер}.\n</p>\n<blockquote>\n  <p> Боеприпасы считаются бесплатными и доступными, если в районе, в котором находится пользователь, можно собрать небольшие камни. </p>\n</blockquote>\n"
     }
   }
 }

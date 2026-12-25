@@ -11,7 +11,7 @@
         <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Контракт (Гиг)
       </button>
       <button type="button" class="gmc-tab {{#if isNet}}active{{/if}}" data-action="switchTab" data-tab="net">
-        <i class="fa-solid fa-network-wired" aria-hidden="true"></i> NET-Архитектура
+        <i class="fa-solid fa-network-wired" aria-hidden="true"></i> сетевую архитектура
       </button>
     </div>
   </div>
@@ -20,12 +20,12 @@
     {{#if isLoot}}
       <section class="gmc-hub-section">
         <div class="gmc-grid-2">
-          <label>Макс. цена предмета (eb)
+          <label>Макс. цена предмета (€$)
             <select data-gen="lootTier">
-              <option value="100" {{#if (eq lootTier 100)}}selected{{/if}}>Уличный (до 100 eb)</option>
-              <option value="500" {{#if (eq lootTier 500)}}selected{{/if}}>Стандартный (до 500 eb)</option>
-              <option value="1000" {{#if (eq lootTier 1000)}}selected{{/if}}>Дорогой (до 1 000 eb)</option>
-              <option value="5000" {{#if (eq lootTier 5000)}}selected{{/if}}>Люкс / Корпо (до 5 000 eb)</option>
+              <option value="100" {{#if (eq lootTier 100)}}selected{{/if}}>Уличный (до 100 €$)</option>
+              <option value="500" {{#if (eq lootTier 500)}}selected{{/if}}>Стандартный (до 500 €$)</option>
+              <option value="1000" {{#if (eq lootTier 1000)}}selected{{/if}}>Дорогой (до 1 000 €$)</option>
+              <option value="5000" {{#if (eq lootTier 5000)}}selected{{/if}}>Люкс / Корпо (до 5 000 €$)</option>
             </select>
           </label>
           <label>Количество предметов
@@ -33,7 +33,7 @@
           </label>
         </div>
         <button type="button" class="gmc-btn primary" data-action="rollLoot">
-          <i class="fa-solid fa-dice" aria-hidden="true"></i> Собрать лут из компендиумов CPR
+          <i class="fa-solid fa-dice" aria-hidden="true"></i> Собрать добычу из компендиумов
         </button>
       </section>
 
@@ -72,8 +72,8 @@
           <select data-gen="scalerTier">
             <option value="rookie" {{#if (eq scalerTier "rookie")}}selected{{/if}}>Новичок (−1 к статам, ×0.75 ПЗ)</option>
             <option value="standard" {{#if (eq scalerTier "standard")}}selected{{/if}}>Боец (без изменений)</option>
-            <option value="hardened" {{#if (eq scalerTier "hardened")}}selected{{/if}}>Закалённый (+1 к статам, ×1.25 ПЗ, флаг Hardened)</option>
-            <option value="boss" {{#if (eq scalerTier "boss")}}selected{{/if}}>Киберпсих / Босс (+2 к статам, ×1.6 ПЗ, Hardened)</option>
+            <option value="hardened" {{#if (eq scalerTier "hardened")}}selected{{/if}}>Закалённый (+1 к статам, ×1.25 ПЗ, закалённый)</option>
+            <option value="boss" {{#if (eq scalerTier "boss")}}selected{{/if}}>Киберпсих / Босс (+2 к статам, ×1.6 ПЗ, закалённый)</option>
           </select>
         </label>
         <button type="button" class="gmc-btn primary" data-action="scaleMook">
@@ -110,15 +110,15 @@
           </label>
           <label>Сложность узла
             <select data-gen="netDiff">
-              <option value="basic" {{#if (eq netDiff "basic")}}selected{{/if}}>Базовая (DV 6)</option>
-              <option value="standard" {{#if (eq netDiff "standard")}}selected{{/if}}>Стандартная (DV 8)</option>
-              <option value="uncommon" {{#if (eq netDiff "uncommon")}}selected{{/if}}>Необычная (DV 10)</option>
-              <option value="advanced" {{#if (eq netDiff "advanced")}}selected{{/if}}>Корпоративная (DV 12)</option>
+              <option value="basic" {{#if (eq netDiff "basic")}}selected{{/if}}>Базовая (СЛ 6)</option>
+              <option value="standard" {{#if (eq netDiff "standard")}}selected{{/if}}>Стандартная (СЛ 8)</option>
+              <option value="uncommon" {{#if (eq netDiff "uncommon")}}selected{{/if}}>Необычная (СЛ 10)</option>
+              <option value="advanced" {{#if (eq netDiff "advanced")}}selected{{/if}}>Корпоративная (СЛ 12)</option>
             </select>
           </label>
         </div>
         <button type="button" class="gmc-btn primary" data-action="rollNet">
-          <i class="fa-solid fa-network-wired" aria-hidden="true"></i> Сгенерировать NET-Архитектуру
+          <i class="fa-solid fa-network-wired" aria-hidden="true"></i> Сгенерировать сетевую архитектуру
         </button>
       </section>
 

@@ -43,7 +43,9 @@ export async function GetCompendiumDoc(cname, dname) {
   if (comp.index.size === 0) {
     await comp.getIndex();
   }
-  const entry = comp.index.find((i) => i.name === dname);
+  const entry = comp.index.find(
+    (i) => i.name === dname || i.flags?.babele?.originalName === dname,
+  );
   if (!entry) {
     LOGGER.warn(
       `GetCompendiumDoc: Document "${dname}" not found in "${cname}".`,

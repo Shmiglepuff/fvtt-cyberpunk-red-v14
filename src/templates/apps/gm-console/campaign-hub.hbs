@@ -33,7 +33,7 @@
             <input type="text" value="{{hub.sessionTitle}}" data-hub-field="sessionTitle">
           </label>
         </div>
-        <label>Сильный старт (Strong Start / сцена открытия)
+        <label>Сильный старт · сцена открытия
           <textarea rows="3" data-hub-field="strongStart" placeholder="С чего начинается сессия в первые 30 секунд...">{{hub.strongStart}}</textarea>
         </label>
       </section>
@@ -76,13 +76,13 @@
             </div>
           {{/each}}
         {{else}}
-          <div class="gmc-empty">Создайте эпизод — кнопка «Запуск» разом переключит сцену, темноту, погоду, музыку, SFX, отряд, арт и часы.</div>
+          <div class="gmc-empty">Создайте эпизод — кнопка «Запуск» разом переключит сцену, темноту, погоду, музыку, звуки, отряд, арт и часы.</div>
         {{/if}}
       </section>
 
       <section class="gmc-hub-section">
         <div class="gmc-hub-section-head">
-          <h4><i class="fa-solid fa-key" aria-hidden="true"></i> Тайны и улики (Lazy DM)</h4>
+          <h4><i class="fa-solid fa-key" aria-hidden="true"></i> Тайны и улики</h4>
           <button type="button" class="gmc-mini-btn primary" data-action="addSecret">
             <i class="fa-solid fa-plus" aria-hidden="true"></i> Добавить улику
           </button>
@@ -111,7 +111,7 @@
           <h4>Авто-хроника сессии #{{hub.sessionNo}}</h4>
           <div class="gmc-row-inline">
             <button type="button" class="gmc-mini-btn" data-action="copyDiscord">
-              <i class="fa-brands fa-discord" aria-hidden="true"></i> Копировать Discord MD
+              <i class="fa-brands fa-discord" aria-hidden="true"></i> Скопировать для Дискорда
             </button>
             <button type="button" class="gmc-mini-btn" data-action="saveLogJournal">
               <i class="fa-solid fa-book" aria-hidden="true"></i> В Журнал

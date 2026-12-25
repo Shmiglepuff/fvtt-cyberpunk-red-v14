@@ -53,8 +53,8 @@
           <label>Тип листа
             <select data-nf="sheetType">
               <option value="auto" {{#if (eq sheetType "auto")}}selected{{/if}}>Авто ({{bp.sheetType}})</option>
-              <option value="mook" {{#if (eq sheetType "mook")}}selected{{/if}}>Фуфел (mook)</option>
-              <option value="character" {{#if (eq sheetType "character")}}selected{{/if}}>Персонаж (character)</option>
+              <option value="mook" {{#if (eq sheetType "mook")}}selected{{/if}}>Рядовой противник</option>
+              <option value="character" {{#if (eq sheetType "character")}}selected{{/if}}>Персонаж</option>
             </select>
           </label>
         </div>
@@ -91,7 +91,7 @@
         <div class="gmc-nf-derived">
           <span class="gmc-fact"><b>ПЗ</b> {{bp.derived.hp}}</span>
           <span class="gmc-fact"><b>Серьёз. ранение</b> {{bp.derived.seriouslyWounded}}</span>
-          <span class="gmc-fact"><b>Броня SP</b> {{bp.armor.sp}} ({{bp.armor.body}})</span>
+          <span class="gmc-fact"><b>Броня ОС</b> {{bp.armor.sp}} ({{bp.armor.body}})</span>
           <span class="gmc-fact"><b>Чел.</b> {{bp.derived.humanity}}/{{bp.derived.humanityMax}}</span>
           <span class="gmc-fact"><b>Ходьба / Бег</b> {{bp.derived.walk}}м / {{bp.derived.run}}м</span>
           <span class="gmc-fact"><b>Лут</b> {{coinsText}}</span>

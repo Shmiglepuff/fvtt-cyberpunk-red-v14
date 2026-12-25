@@ -10,7 +10,7 @@
     <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.65rem">
       <div>
         <div class="gmc-hub-section-head"><h4>{{#if mission}}{{mission}}{{else}}Сцена{{/if}}</h4>
-        <button type="button" class="gmc-mini-btn" data-action="vary" data-mode="scene"><i class="fa-solid fa-rotate"></i> Подобрать NPC</button></div>
+        <button type="button" class="gmc-mini-btn" data-action="vary" data-mode="scene"><i class="fa-solid fa-rotate"></i> Подобрать НИП</button></div>
         {{#if mission}}{{brief}}{{else}}«Новый бой» подберёт цель, состав, построение и сеть. Поиск слева ограничивает выбор NPC.{{/if}}
       </div>
       <div>
@@ -58,7 +58,7 @@
             </div>
           {{/each}}
         {{else}}
-          <div class="gmc-empty">Создайте мобов (mook), Black ICE или Демонов в списке актёров мира.</div>
+          <div class="gmc-empty">Создайте рядовых противников, Чёрный ЛЁД или демонов в списке актёров мира.</div>
         {{/if}}
       </div>
     </section>

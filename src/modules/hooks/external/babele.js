@@ -1,3 +1,4 @@
+import { localizeSystemPacks } from "../../system/russian-packs.js";
 const InitializeBabeleIntegration = () => {
   /**
    * Babele Module Integration (supports Babele v3 `babele.init` and v2 `init`).
@@ -6,8 +7,10 @@ const InitializeBabeleIntegration = () => {
    * @public
    * @memberof hookEvents
    */
+  Hooks.once("setup", localizeSystemPacks);
   let configured = false;
   const applyTranslationsDir = (babeleInstance) => {
+    if (game.i18n?.lang?.startsWith("ru")) return;
     if (configured || !babeleInstance?.setSystemTranslationsDir) return;
     babeleInstance.setSystemTranslationsDir("babele");
     configured = true;

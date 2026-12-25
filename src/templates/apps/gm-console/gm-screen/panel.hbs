@@ -11,7 +11,7 @@
         <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
         <div>
           <h2>Генератор НПС и отрядов</h2>
-          <div class="gs-panel-sub">По корбуку Cyberpunk RED / 2077 CEMK · 66 навыков и реальные предметы из компендиумов</div>
+          <div class="gs-panel-sub">По правилам Киберпанк 2045 / 2077 · 66 навыков и реальные предметы из компендиумов</div>
         </div>
       </div>
 
@@ -61,8 +61,8 @@
             <label>Тип листа
               <select data-gs-npc="sheetType">
                 <option value="auto" {{#if (eq npc.sheetType "auto")}}selected{{/if}}>Авто ({{npc.bp.sheetType}})</option>
-                <option value="mook" {{#if (eq npc.sheetType "mook")}}selected{{/if}}>Фуфел (mook)</option>
-                <option value="character" {{#if (eq npc.sheetType "character")}}selected{{/if}}>Персонаж (character)</option>
+                <option value="mook" {{#if (eq npc.sheetType "mook")}}selected{{/if}}>Рядовой противник</option>
+                <option value="character" {{#if (eq npc.sheetType "character")}}selected{{/if}}>Персонаж</option>
               </select>
             </label>
           </div>
@@ -92,7 +92,7 @@
           <div class="gmc-nf-derived">
             <span class="gmc-fact"><b>ПЗ</b> {{npc.bp.derived.hp}}</span>
             <span class="gmc-fact"><b>Серьёз. ранение</b> {{npc.bp.derived.seriouslyWounded}}</span>
-            <span class="gmc-fact"><b>Броня SP</b> {{npc.bp.armor.sp}} ({{npc.bp.armor.body}})</span>
+            <span class="gmc-fact"><b>Броня ОС</b> {{npc.bp.armor.sp}} ({{npc.bp.armor.body}})</span>
             <span class="gmc-fact"><b>Чел.</b> {{npc.bp.derived.humanity}}/{{npc.bp.derived.humanityMax}}</span>
             <span class="gmc-fact"><b>Ходьба / Бег</b> {{npc.bp.derived.walk}}м / {{npc.bp.derived.run}}м</span>
             <span class="gmc-fact"><b>Лут</b> {{npc.coinsText}}</span>
@@ -227,7 +227,7 @@
         <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
         <div>
           <h2>Тактический пульт боя и погони</h2>
-          <div class="gs-panel-sub">Молния, залпы, правка токенов, волны столкновений и розыск NCPD / MaxTac</div>
+          <div class="gs-panel-sub">Молния, залпы, правка токенов, волны столкновений и розыск полиции и Макс-так</div>
         </div>
       </div>
       <div class="gmc-row-inline">
@@ -376,7 +376,7 @@
         <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
         <div>
           <h2>Звуковая панель и атмосфера</h2>
-          <div class="gs-panel-sub">18 процедурных киберпанк-SFX, пользовательские пэды и плейлисты настроений</div>
+          <div class="gs-panel-sub">18 процедурных киберпанк-звуки, пользовательские пэды и плейлисты настроений</div>
         </div>
       </div>
       <div class="gmc-row-inline">
@@ -391,7 +391,7 @@
       <div class="gs-deck-grid-2">
         <div class="gs-deck-card">
           <div class="gs-deck-card-head">
-            <h3><i class="fa-solid fa-waveform-lines" aria-hidden="true"></i> Сигналы SFX (всем игрокам)</h3>
+            <h3><i class="fa-solid fa-waveform-lines" aria-hidden="true"></i> Сигналы звуки (всем игрокам)</h3>
           </div>
           {{#each audio.sfxGroups}}
             <div class="gmc-muted" style="font-size: 0.7rem; text-transform: uppercase;">{{this.title}}</div>
@@ -461,7 +461,7 @@
               </div>
             {{/each}}
           {{else}}
-            <div class="gmc-empty">Архив раздаток пуст. Откройте «Полный редактор», чтобы создать щепку, скримшит N54, досье или зашифрованный NET-файл.</div>
+            <div class="gmc-empty">Архив раздаток пуст. Откройте «Полный редактор», чтобы создать щепку, скримшит Н54, досье или зашифрованный сетевой файл.</div>
           {{/if}}
         </div>
 
@@ -469,7 +469,7 @@
           <div class="gs-deck-card-head">
             <h3><i class="fa-solid fa-image" aria-hidden="true"></i> Арт-спотлайт (Проектор)</h3>
           </div>
-          <p class="gmc-muted" style="margin: 0;">Быстро вывести портрет актёра сцены или любую картинку на весь экран игрокам (или через кнопку в TokenHUD):</p>
+          <p class="gmc-muted" style="margin: 0;">Быстро вывести портрет актёра сцены или любую картинку на весь экран игрокам (или через кнопку в панель токена):</p>
           <div class="gmc-form">
             <label>URL или путь к изображению <input type="text" data-gs-art="img" placeholder="systems/... или https://..."></label>
             <div class="gmc-grid-2">
@@ -527,7 +527,7 @@
                 </div>
               {{/each}}
             {{else}}
-              <div class="gmc-empty">Добавьте эпизоды в «Полном Хабе» — запуск разом сменит сцену, темноту, погоду, музыку, SFX, отряд и часы.</div>
+              <div class="gmc-empty">Добавьте эпизоды в «Полном Хабе» — запуск разом сменит сцену, темноту, погоду, музыку, звуки, отряд и часы.</div>
             {{/if}}
           </div>
 
@@ -557,7 +557,7 @@
           <div class="gs-deck-card-head">
             <h3><i class="fa-solid fa-scroll" aria-hidden="true"></i> Авто-хроника сессии #{{campaign.hub.sessionNo}}</h3>
             <button type="button" class="gmc-mini-btn primary" data-action="campCopyDiscord">
-              <i class="fa-brands fa-discord" aria-hidden="true"></i> Копировать Discord MD
+              <i class="fa-brands fa-discord" aria-hidden="true"></i> Скопировать для Дискорда
             </button>
           </div>
           <div class="gmc-row-inline">
