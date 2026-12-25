@@ -2,6 +2,20 @@
 
 # Changelog
 
+## Version 0.103.0
+
+### Character sheet and creation wizard
+
+- Use the sliders button to edit base stats, resources, profile and lifepath directly on the sheet.
+- Override movement and the serious wound threshold, or clear the fields to restore automatic values.
+- Reopen the wizard with the wand button and customize stat and skill budgets, starting funds, rank and reputation.
+- Reapplying unchanged settings keeps the current balance and avoids duplicate equipment. Remove unwanted items in the backpack.
+
+### Russian localization
+
+- Add built-in Russian translations for 59 system compendiums without requiring Babele.
+- Update the character sheet, wizard and GM tools. Some descriptions are machine translated.
+
 ## Version 0.102.1
 
 ### New Features
