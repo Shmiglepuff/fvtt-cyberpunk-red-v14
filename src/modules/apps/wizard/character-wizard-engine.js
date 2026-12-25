@@ -35,7 +35,7 @@ export function esc(str) {
 }
 
 export function fmtEb(n) {
-  return `${Number(n || 0).toLocaleString("ru-RU")} eb`;
+  return `${Number(n || 0).toLocaleString("ru-RU")} €$`;
 }
 
 export function getRoleObj(id) {
@@ -66,6 +66,16 @@ export function createDefaultWizardState(initialName = "") {
     era2077,
     method: "complete",
     statBudget: 62,
+    skillBudget: 86,
+    cashBudget: 2550,
+    kitBudget: 500,
+    fashionBudget: 800,
+    soulBudget: 1500,
+    statCap: 8,
+    skillCap: 6,
+    roleRank: 4,
+    startIP: 0,
+    startRep: 0,
     name: initialName,
     notes: "",
     role: defaultRole,
@@ -245,7 +255,10 @@ export function applyMethodRules(
     } else {
       const next = {};
       for (const id of Object.keys(tpl)) {
-        next[id] = Math.max(2, Math.min(6, state.skills[id] || tpl[id]));
+        next[id] = Math.max(
+          2,
+          Math.min(state.skillCap, state.skills[id] || tpl[id]),
+        );
       }
       state.skills = next;
     }
@@ -258,6 +271,7 @@ export function applyMethodRules(
 
 export function switchRole(state, newRole) {
   const roleChanged = state.role !== newRole;
+  if (roleChanged) state.roleRank = 4;
   state.role = newRole;
   if (newRole === "exec") {
     state.housing = "corp_conapt";
@@ -461,16 +475,17 @@ export function computeDerived(state) {
   }
 
   const totalFashionSpent = spentFashionClothes + spentFashionChrome;
-  const fashionPool = state.method === "complete" ? 800 : 0;
+  const fashionPool = state.method === "complete" ? state.fashionBudget : 0;
   const fashionLeft = Math.max(0, fashionPool - totalFashionSpent);
   const fashionOverflow = Math.max(0, totalFashionSpent - fashionPool);
 
-  const soulPool = state.sellSoul ? 1500 : 0;
+  const soulPool = state.sellSoul ? state.soulBudget : 0;
   const soulUsed = Math.min(soulPool, spentRealChrome);
   const soulLeft = soulPool - soulUsed;
   const chromeOverflow = Math.max(0, spentRealChrome - soulPool);
 
-  const mainPool = state.method === "complete" ? 2550 : 500;
+  const mainPool =
+    state.method === "complete" ? state.cashBudget : state.kitBudget;
   const mainSpent =
     spentWeapons + spentArmor + spentGear + chromeOverflow + fashionOverflow;
   const mainLeft = mainPool - mainSpent;
@@ -502,19 +517,34 @@ export function computeDerived(state) {
     addV("ok", `СТАТы по таблице роли (${statSum} очк.).`);
   }
 
+  if (
+    state.method === "complete" &&
+    Object.values(state.stats).some((v) => v > state.statCap)
+  ) {
+    addV("warn", `Характеристика выше выбранного предела (${state.statCap}).`);
+  }
+  if (
+    state.method !== "streetrat" &&
+    Object.values(state.skills).some((v) => v > state.skillCap)
+  ) {
+    addV("warn", `Навык выше выбранного предела (${state.skillCap}).`);
+  }
   if (missingBasics.length) {
     addV(
       "error",
       `Базовые навыки ниже 2: ${missingBasics.slice(0, 3).join(", ")}${missingBasics.length > 3 ? "…" : ""}`,
     );
   }
-  if (skillPts !== 86) {
+  if (skillPts !== state.skillBudget) {
     addV(
-      skillPts > 86 ? "error" : "warn",
-      `Навыки: потрачено ${skillPts} из 86 очков.`,
+      skillPts > state.skillBudget ? "error" : "warn",
+      `Навыки: потрачено ${skillPts} из ${state.skillBudget} очков.`,
     );
   } else if (!missingBasics.length) {
-    addV("ok", "Навыки: ровно 86/86 очков, все 13 базовых ≥ 2.");
+    addV(
+      "ok",
+      `Навыки: все ${state.skillBudget} очков распределены, базовые навыки ≥ 2.`,
+    );
   }
 
   if (mainLeft < 0) {
@@ -578,19 +608,19 @@ export function computeDerived(state) {
   if (bodySp < 11) {
     addV(
       "info",
-      "Совет: в бою стандартом выживания считается Лёгкий бронекостюм (ОС 11, 100 eb, 0 штрафов).",
+      "Совет: в бою стандартом выживания считается Лёгкий бронекостюм (ОС 11, 100 €$, 0 штрафов).",
     );
   }
   if (state.role === "netrunner" && state.era2077 && !allChrome.c77_deckport) {
     addV(
       "info",
-      "Совет Нетраннеру 2077: купите Порт Нейропорта для Кибердеки (100 eb) ради дальности 50 м!",
+      "Совет Нетраннеру 2077: купите Порт Нейропорта для Кибердеки (100 €$) ради дальности 50 м!",
     );
   }
   if (state.role === "netrunner" && !allGear.g_deck) {
     addV(
       "warn",
-      "Нетраннеру нужна Кибердека (500 eb в Снаряжении) для взлома!",
+      "Нетраннеру нужна Кибердека (500 €$ в Снаряжении) для взлома!",
     );
   }
 

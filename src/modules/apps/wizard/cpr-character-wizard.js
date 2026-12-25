@@ -17,7 +17,11 @@ import {
   rollDie,
   switchRole,
 } from "./character-wizard-engine.js";
-import { applyWizardToActor } from "./character-wizard-apply.js";
+import {
+  applyWizardToActor,
+  resumeWizard,
+  previewExistingActor,
+} from "./character-wizard-apply.js";
 import {
   applySavedClothingPresetToWizardState,
   createDefaultFashionPresetState,
@@ -59,7 +63,7 @@ export default class CPRCharacterWizard extends ApplicationV2 {
    * @param {Actor|null} actor
    * @returns {CPRCharacterWizard}
    */
-  static open(actor = null) {
+  static open(actor = null, { resume = false } = {}) {
     const appId = actor?.id
       ? `cpr-character-wizard-${actor.id}`
       : "cpr-character-wizard-standalone";
@@ -80,7 +84,7 @@ export default class CPRCharacterWizard extends ApplicationV2 {
 
     let wizard;
     try {
-      wizard = new CPRCharacterWizard({ actor, id: appId });
+      wizard = new CPRCharacterWizard({ actor, resume, id: appId });
     } catch (err) {
       LOGGER.error(
         "CPRCharacterWizard: failed to construct wizard window",
@@ -105,7 +109,7 @@ export default class CPRCharacterWizard extends ApplicationV2 {
   }
 
   constructor(options = {}) {
-    const { actor = null, ...appOptions } = options;
+    const { actor = null, resume = false, ...appOptions } = options;
     super(appOptions);
     this.actor = actor;
     const rawName = this.actor?.name || "";
@@ -114,6 +118,13 @@ export default class CPRCharacterWizard extends ApplicationV2 {
       /^new actor$/i.test(rawName) ||
       /^новый акт[её]р$/i.test(rawName);
     this.wizardState = createDefaultWizardState(isGenericName ? "" : rawName);
+    this.previous = null;
+    if (
+      actor &&
+      (resume || actor.getFlag?.(game.system.id, "charWizardDone"))
+    ) {
+      this.previous = resumeWizard(actor, this.wizardState);
+    }
     this._isApplying = false;
     this._boundContent = null;
     this._renderPromise = null;
@@ -132,7 +143,7 @@ export default class CPRCharacterWizard extends ApplicationV2 {
   get title() {
     const base =
       game?.i18n?.localize?.("CPR.characterWizard.title") ||
-      "Мастер создания персонажа — Cyberpunk RED 2077";
+      "Мастер создания персонажа — Киберпанк 2077";
     const who = this.wizardState?.name?.trim() || this.actor?.name;
     return who ? `${base} // ${who}` : base;
   }
@@ -140,6 +151,8 @@ export default class CPRCharacterWizard extends ApplicationV2 {
   /** @override */
   async _renderHTML() {
     const drv = computeDerived(this.wizardState);
+    if (this.previous)
+      previewExistingActor(this.actor, this.wizardState, this.previous, drv);
     return renderWizardShellHtml(this.wizardState, drv, {
       hasActor: Boolean(this.actor),
       isApplying: this._isApplying,
@@ -212,12 +225,16 @@ export default class CPRCharacterWizard extends ApplicationV2 {
     this._isApplying = true;
     this._rerender();
     try {
-      const summary = await applyWizardToActor(this.actor, this.wizardState);
+      const summary = await applyWizardToActor(
+        this.actor,
+        this.wizardState,
+        this.previous,
+      );
       const presetNote = summary.fashionPresetName
         ? `, пресет «${summary.fashionPresetName}» → Гардероб (Слот ${summary.fashionPresetSlot + 1})`
         : "";
       globalThis.ui?.notifications?.info(
-        `Персонаж «${summary.name}» создан: ПЗ ${summary.hp}, ЧЛ ${summary.humanity}/${summary.maxHumanity}, наличные ${summary.cashLeft} eb${presetNote}.`,
+        `Персонаж «${summary.name}» сохранён: ПЗ ${summary.hp}, ЧЛ ${summary.humanity}/${summary.maxHumanity}, наличные ${summary.cashLeft} €$${presetNote}.`,
       );
       const targetActor = this.actor;
       await this.close();
@@ -392,12 +409,23 @@ export default class CPRCharacterWizard extends ApplicationV2 {
       const delta = act === "stat-inc" ? 1 : -1;
       this.wizardState.stats[k] = Math.max(
         2,
-        Math.min(8, (this.wizardState.stats[k] || 6) + delta),
+        Math.min(
+          this.wizardState.statCap,
+          (this.wizardState.stats[k] ?? 6) + delta,
+        ),
       );
       this._rerender();
     } else if (act === "stats-flat") {
       STAT_KEYS.forEach((k, i) => {
-        this.wizardState.stats[k] = i < 2 ? 7 : 6;
+        const { statBudget, statCap } = this.wizardState;
+        this.wizardState.stats[k] = Math.min(
+          statCap,
+          Math.max(
+            2,
+            Math.floor(statBudget / STAT_KEYS.length) +
+              Number(i < statBudget % STAT_KEYS.length),
+          ),
+        );
       });
       this._rerender();
     } else if (act === "stats-rec") {
@@ -432,7 +460,10 @@ export default class CPRCharacterWizard extends ApplicationV2 {
       const delta = act === "skill-inc" ? 1 : -1;
       this.wizardState.skills[id] = Math.max(
         minL,
-        Math.min(6, (this.wizardState.skills[id] || 0) + delta),
+        Math.min(
+          this.wizardState.skillCap,
+          (this.wizardState.skills[id] || 0) + delta,
+        ),
       );
       this._rerender();
     } else if (act === "skills-template") {
@@ -502,14 +533,19 @@ export default class CPRCharacterWizard extends ApplicationV2 {
       const k = btn.dataset.k;
       const tm = this.wizardState.roleOptions.techMaker;
       const sum = tm.field + tm.upgrade + tm.fabrication + tm.invention;
-      if (act === "tech-inc" && sum < 8 && tm[k] < 4) tm[k] += 1;
+      if (
+        act === "tech-inc" &&
+        sum < this.wizardState.roleRank * 2 &&
+        tm[k] < this.wizardState.roleRank
+      )
+        tm[k] += 1;
       if (act === "tech-dec" && tm[k] > 0) tm[k] -= 1;
       this._rerender();
     } else if (act === "med-inc" || act === "med-dec") {
       const k = btn.dataset.k;
       const mp = this.wizardState.roleOptions.medtechPts;
       const sum = mp.surgery + mp.pharma + mp.cryo;
-      if (act === "med-inc" && sum < 4) mp[k] += 1;
+      if (act === "med-inc" && sum < this.wizardState.roleRank) mp[k] += 1;
       if (act === "med-dec" && mp[k] > 0) {
         mp[k] -= 1;
         if (
@@ -527,7 +563,45 @@ export default class CPRCharacterWizard extends ApplicationV2 {
   _handleChange(event) {
     const t = event.target;
     if (!t) return;
-    if (t.name === "cw_era") {
+    if (t.dataset?.statEntry || t.dataset?.skillEntry) {
+      const target = t.dataset.statEntry
+        ? this.wizardState.stats
+        : this.wizardState.skills;
+      const key = t.dataset.statEntry || t.dataset.skillEntry;
+      if (!Object.hasOwn(target, key) && !SKILL_MAP[key]) return;
+      if (Number.isSafeInteger(t.valueAsNumber) && t.checkValidity())
+        target[key] = t.valueAsNumber;
+      else t.value = String(target[key] ?? 0);
+      this._rerender();
+    } else if (
+      t.dataset?.budget &&
+      [
+        "roleRank",
+        "statBudget",
+        "skillBudget",
+        "cashBudget",
+        "kitBudget",
+        "fashionBudget",
+        "soulBudget",
+        "statCap",
+        "skillCap",
+        "startIP",
+        "startRep",
+      ].includes(t.dataset.budget)
+    ) {
+      if (
+        !Number.isSafeInteger(t.valueAsNumber) ||
+        t.valueAsNumber < Number(t.min)
+      ) {
+        t.value = String(this.wizardState[t.dataset.budget]);
+        globalThis.ui?.notifications?.warn(
+          game.i18n.localize("CPR.manual.invalid"),
+        );
+        return;
+      }
+      this.wizardState[t.dataset.budget] = t.valueAsNumber;
+      this._rerender();
+    } else if (t.name === "cw_era") {
       this.wizardState.era2077 = t.value === "2077";
       pruneIncompatibleCartItems(this.wizardState);
       this._rerender();

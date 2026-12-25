@@ -146,21 +146,21 @@ function renderStepSetup(state) {
       title: "Полный пакет",
       icon: "sliders",
       hint: "Свободный выбор",
-      desc: "Характеристики от 2 до 8. На навыки — 86 очков, на снаряжение и импланты — 2 550 eb, на стиль — 800 eb.",
+      desc: "Распределите очки вручную и выберите покупки.",
     },
     {
       id: "edgerunner",
       title: "Эджраннер",
       icon: "dice-d10",
       hint: "Броски по таблице роли",
-      desc: "Бросьте 1d10 для каждой характеристики и распределите 86 очков между 20 навыками роли. Вы получите стартовый комплект и 500 eb.",
+      desc: "Бросьте 1d10 для каждой характеристики и распределите очки между 20 навыками роли. Вы получите стартовый комплект и деньги.",
     },
     {
       id: "streetrat",
       title: "Уличная крыса",
       icon: "bolt",
       hint: "Готовый шаблон",
-      desc: "Один бросок 1d10 определяет все характеристики. Навыки и снаряжение зависят от роли. На старте у вас будет 500 eb.",
+      desc: "Один бросок 1d10 определяет все характеристики. Навыки и снаряжение зависят от роли. Сумму на старте можно изменить.",
     },
   ];
   return `
@@ -209,6 +209,7 @@ function renderStepSetup(state) {
             state.method === "complete"
               ? `<label class="cpr-cw-rank" for="cw-stat-budget">Ранг кампании
             <select id="cw-stat-budget" class="cpr-cw-select">
+            <option value="" disabled ${[50, 62, 70, 75, 80].includes(state.statBudget) ? "" : "selected"}>Свой бюджет</option>
             ${[
               [50, "Второстепенный персонаж"],
               [62, "Стандартный эджраннер"],
@@ -238,6 +239,37 @@ function renderStepSetup(state) {
         </div>
         <p class="cpr-cw-sub">${methods.find((m) => m.id === state.method)?.desc}</p>
       </div>
+      <section class="cpr-cw-card">
+        <h2 class="cpr-cw-title">Стартовые условия</h2>
+        ${state.resuming ? '<p class="cpr-cw-sub">Редактирование персонажа. Добавятся только новые покупки. Ранее выданные вещи останутся в рюкзаке. Для продажи используйте инвентарь.</p>' : ""}
+        <div class="cpr-cw-grid-3">
+          ${[
+            ...(state.method === "complete"
+              ? [
+                  ["statBudget", "Очки характеристик"],
+                  ["statCap", "Предел характеристики", 2],
+                  ["cashBudget", "Деньги, €$"],
+                  ["fashionBudget", "Стиль, €$"],
+                ]
+              : [["kitBudget", "Деньги к комплекту, €$"]]),
+            ...(state.method !== "streetrat"
+              ? [
+                  ["skillBudget", "Очки навыков"],
+                  ["skillCap", "Предел навыка", 2],
+                ]
+              : []),
+            ["soulBudget", "Бонус за контракт, €$"],
+            ["roleRank", "Ранг роли"],
+            ["startIP", "Очки развития"],
+            ["startRep", "Репутация"],
+          ]
+            .map(
+              ([key, title, min = 0]) =>
+                `<label class="cpr-cw-sub">${title}<input type="number" class="cpr-cw-input" data-budget="${key}" min="${min}" step="1" value="${Number(state[key])}"></label>`,
+            )
+            .join("")}
+        </div>
+      </section>
     </section>
   `;
 }
@@ -381,11 +413,11 @@ function renderStepStats(state, drv) {
         <div>
           ОСТАТОК ОЧКОВ:
           <strong style="font-size:1rem;color:${left === 0 ? "var(--cpr-hud-accent-success)" : left < 0 ? "var(--cpr-hud-accent-danger)" : "var(--cpr-hud-accent-warn)"};">${left}</strong>
-          <span class="cpr-cw-sub"> / ${state.statBudget} (границы 2–8)</span>
+          <span class="cpr-cw-sub"> / ${state.statBudget} (границы 2–${state.statCap})</span>
         </div>
         <div style="display:flex;gap:0.35rem;">
           <button type="button" class="cpr-cw-btn is-primary" data-action="stats-rec">Шаблон роли «${esc(roleObj.name)}»</button>
-          <button type="button" class="cpr-cw-btn" data-action="stats-flat">Выровнять по 6</button>
+          <button type="button" class="cpr-cw-btn" data-action="stats-flat">Разделить поровну</button>
         </div>
       </div>
 
@@ -409,8 +441,8 @@ function renderStepStats(state, drv) {
               </div>
               <div style="display:flex;align-items:center;gap:0.3rem;flex-shrink:0;">
                 <button type="button" class="cpr-cw-btn is-sq" data-action="stat-dec" data-stat="${k}" ${val <= 2 ? "disabled" : ""}>−</button>
-                <strong style="width:1.4rem;text-align:center;font-size:1rem;">${val}</strong>
-                <button type="button" class="cpr-cw-btn is-sq" data-action="stat-inc" data-stat="${k}" ${val >= 8 ? "disabled" : ""}>+</button>
+                <input class="cpr-cw-input" style="width:3.3rem;text-align:center;padding:0.1rem" type="number" step="1" min="2" max="${state.statCap}" data-stat-entry="${k}" value="${val}" aria-label="${esc(m.label)}">
+                <button type="button" class="cpr-cw-btn is-sq" data-action="stat-inc" data-stat="${k}" ${val >= state.statCap ? "disabled" : ""}>+</button>
               </div>
             </div>
           `;
@@ -498,7 +530,7 @@ function renderStepSkills(state, drv) {
   const tpl = ROLE_SKILL_TEMPLATES[state.role] || {};
   const cat = state.ui.skillCat || "all";
   const q = (state.ui.skillSearch || "").trim().toLowerCase();
-  const left = 86 - drv.skillPts;
+  const left = state.skillBudget - drv.skillPts;
 
   const list = SKILLS.filter((sk) => {
     if (isEdgerunner && !(sk.id in tpl)) return false;
@@ -534,13 +566,13 @@ function renderStepSkills(state, drv) {
       <div class="cpr-cw-panel-hdr">
         <div>
           <h2 class="cpr-cw-title">Навыки и специализации</h2>
-          <p class="cpr-cw-sub">Доступно <strong>86 очков</strong> (макс. уровень 6, все 13 базовых ≥ 2, сложные ×2 стоят 2 очка за уровень). Родной язык (${esc(state.lifepath.nativeLang)}) на ур. 4 <strong>бесплатен</strong>!</p>
+          <p class="cpr-cw-sub">Доступно <strong>${state.skillBudget} очков</strong> (макс. уровень ${state.skillCap}, все 13 базовых ≥ 2, сложные ×2 стоят 2 очка за уровень). Родной язык (${esc(state.lifepath.nativeLang)}) на ур. 4 <strong>бесплатен</strong>!</p>
         </div>
         ${
           !isStreetrat
             ? `
           <div style="display:flex;gap:0.35rem;">
-            <button type="button" class="cpr-cw-btn is-primary" data-action="skills-template">Шаблон роли (86/86)</button>
+            <button type="button" class="cpr-cw-btn is-primary" data-action="skills-template">Шаблон роли</button>
             <button type="button" class="cpr-cw-btn" data-action="skills-reset">Сбросить</button>
           </div>
         `
@@ -549,7 +581,7 @@ function renderStepSkills(state, drv) {
       </div>
 
       <div class="cpr-cw-card" style="display:flex;justify-content:space-between;align-items:center;">
-        <span>ОСТАТОК ОЧКОВ НАВЫКОВ: <strong style="font-size:1rem;color:${left === 0 ? "var(--cpr-hud-accent-success)" : left < 0 ? "var(--cpr-hud-accent-danger)" : "var(--cpr-hud-accent-warn)"};">${left}</strong> / 86</span>
+        <span>ОСТАТОК ОЧКОВ НАВЫКОВ: <strong style="font-size:1rem;color:${left === 0 ? "var(--cpr-hud-accent-success)" : left < 0 ? "var(--cpr-hud-accent-danger)" : "var(--cpr-hud-accent-warn)"};">${left}</strong> / ${state.skillBudget}</span>
         <span class="cpr-cw-badge is-ok">Родной язык: ${esc(state.lifepath.nativeLang)} = 4 + ИНТ (${state.stats.INT + 4})</span>
       </div>
 
@@ -587,8 +619,8 @@ function renderStepSkills(state, drv) {
                 </div>
                 <div class="cpr-cw-row-controls">
                   <button type="button" class="cpr-cw-btn is-sq" data-action="skill-dec" data-skill="${sk.id}" ${isStreetrat || lvl <= minLvl ? "disabled" : ""}>−</button>
-                  <strong style="width:1.4rem;text-align:center;">${lvl}</strong>
-                  <button type="button" class="cpr-cw-btn is-sq" data-action="skill-inc" data-skill="${sk.id}" ${isStreetrat || lvl >= 6 ? "disabled" : ""}>+</button>
+                  <input class="cpr-cw-input" style="width:3.3rem;text-align:center;padding:0.1rem" type="number" step="1" min="${minLvl}" max="${state.skillCap}" data-skill-entry="${sk.id}" value="${lvl}" aria-label="${esc(sk.name)}" ${isStreetrat ? "disabled" : ""}>
+                  <button type="button" class="cpr-cw-btn is-sq" data-action="skill-inc" data-skill="${sk.id}" ${isStreetrat || lvl >= state.skillCap ? "disabled" : ""}>+</button>
                   <span style="width:3.2rem;text-align:right;font-family:var(--cpr-font-display);">= <strong style="color:var(--cpr-hud-accent-primary);">${total}</strong></span>
                 </div>
               </div>
@@ -761,7 +793,7 @@ function renderStepGear(state, drv, savedClothingPresets = []) {
     { id: "weapons", label: "Оружие и Боеприпасы" },
     { id: "armor", label: "Броня и Щиты" },
     { id: "gear", label: "Снаряжение и Софт" },
-    { id: "fashion", label: "Одежда и Стиль (800 eb)" },
+    { id: "fashion", label: "Одежда и стиль" },
   ];
   const cartKeyMap = {
     weapons: "cartWeapons",
@@ -848,8 +880,8 @@ function renderStepGear(state, drv, savedClothingPresets = []) {
           <h2 class="cpr-cw-title">Снаряжение и стиль</h2>
           <p class="cpr-cw-sub">${
             state.method === "complete"
-              ? "Бюджет: <strong>2 550 eb</strong> (оружие, броня, снаряжение, хром) + <strong>800 eb</strong> строго на Одежду и Стилевые импланты."
-              : "Стартовый пакет роли выдан <strong>бесплатно</strong>. Докупите вещи на <strong>500 eb</strong>."
+              ? `Снаряжение и импланты — <strong>${drv.mainPool} €$</strong>. Одежда и стиль — <strong>${drv.fashionPool} €$</strong>.`
+              : `Стартовый пакет роли выдан <strong>бесплатно</strong>. На покупки доступно <strong>${drv.mainPool} €$</strong>.`
           }</p>
         </div>
         <span class="cpr-cw-badge is-gold" style="font-size:0.8rem;padding:0.25rem 0.55rem;">${fmtEb(drv.mainLeft)}</span>
@@ -1011,7 +1043,7 @@ function renderStepChrome(state, drv) {
   const s = drv.slots;
 
   const tabs = [
-    ...(state.era2077 ? [{ id: "2077", label: "Новинки 2077 (CEMK)" }] : []),
+    ...(state.era2077 ? [{ id: "2077", label: "Новинки 2077" }] : []),
     { id: "fashion", label: "Стилевые (0 ПЧ)" },
     { id: "neural", label: "Нейроимпланты" },
     { id: "sense", label: "Оптика и Аудио" },
@@ -1088,7 +1120,7 @@ function renderStepChrome(state, drv) {
             <label class="cpr-cw-card" style="display:flex;align-items:flex-start;gap:0.45rem;border-color:var(--cpr-hud-accent-secondary);cursor:pointer;">
               <input type="checkbox" id="cw-neuroport-2077" ${state.useNeuroport2077 ? "checked" : ""} />
               <div>
-                <strong style="color:var(--cpr-hud-accent-secondary);font-size:0.78rem;">НЕЙРОПОРТ 3-ГО ПОКОЛЕНИЯ (БЕСПЛАТНО) — 0 eb / 0 ПЧ</strong>
+                <strong style="color:var(--cpr-hud-accent-secondary);font-size:0.78rem;">НЕЙРОПОРТ 3-ГО ПОКОЛЕНИЯ (БЕСПЛАТНО) — 0 €$ / 0 ПЧ</strong>
                 <div class="cpr-cw-sub" style="margin:0.1rem 0 0;">Нейролинк (5 слотов), Голофон, Биомонитор, Вирту, HUD, 2 слота щепок.</div>
               </div>
             </label>
@@ -1103,7 +1135,7 @@ function renderStepChrome(state, drv) {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
           <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-weight:800;font-size:0.78rem;">
             <input type="checkbox" id="cw-sell-soul" ${state.sellSoul ? "checked" : ""} />
-            <span>Контракт «Продать душу» · +1 500 eb на импланты (книга правил, стр. 119)</span>
+            <span>Контракт «Продать душу» · +${state.soulBudget} €$ на импланты (книга правил, стр. 119)</span>
           </label>
           ${state.sellSoul ? `<span class="cpr-cw-badge is-danger">ОСТАТОК: ${fmtEb(drv.soulLeft)}</span>` : ""}
         </div>
@@ -1151,7 +1183,7 @@ function renderStepChrome(state, drv) {
                     <strong>${esc(it.name)}</strong>
                     ${it.era === "2077" ? '<span class="cpr-cw-badge is-gold">2077</span>' : ""}
                     ${it.borg ? '<span class="cpr-cw-badge is-danger">БОРГ (-4 МАКС)</span>' : ""}
-                    ${it.fashion ? '<span class="cpr-cw-badge is-ok">СТИЛЬ (800 eb)</span>' : ""}
+                    ${it.fashion ? '<span class="cpr-cw-badge is-ok">СТИЛЬ</span>' : ""}
                     <span class="cpr-cw-badge ${it.hl >= 14 ? "is-danger" : ""}">ПЧ ${it.hl}</span>
                     ${it.slots ? `<span class="cpr-cw-badge is-cyan">${it.slots} сл.</span>` : ""}
                     ${freeQty > 0 ? `<span class="cpr-cw-badge is-ok">Пакет ×${freeQty}</span>` : ""}
@@ -1193,8 +1225,8 @@ function renderStepLife(state) {
     rolePanel = `
       <div class="cpr-cw-card" style="display:flex;flex-direction:column;gap:0.5rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>Специализации Мастера (Техник Ранг 4 → 8 очков, макс. 4 в ветку)</strong>
-          <span class="cpr-cw-badge ${sum === 8 ? "is-ok" : "is-warn"}">${sum} / 8</span>
+          <strong>Специализации Мастера (ранг ${state.roleRank}, до ${state.roleRank} в ветку)</strong>
+          <span class="cpr-cw-badge ${sum === state.roleRank * 2 ? "is-ok" : "is-warn"}">${sum} / ${state.roleRank * 2}</span>
         </div>
         <div class="cpr-cw-grid-2">
           ${fields
@@ -1205,7 +1237,7 @@ function renderStepLife(state) {
               <div style="display:flex;align-items:center;gap:0.3rem;">
                 <button type="button" class="cpr-cw-btn is-sq" data-action="tech-dec" data-k="${k}" ${tm[k] <= 0 ? "disabled" : ""}>−</button>
                 <strong style="width:1.2rem;text-align:center;">${tm[k]}</strong>
-                <button type="button" class="cpr-cw-btn is-sq" data-action="tech-inc" data-k="${k}" ${tm[k] >= 4 || sum >= 8 ? "disabled" : ""}>+</button>
+                <button type="button" class="cpr-cw-btn is-sq" data-action="tech-inc" data-k="${k}" ${tm[k] >= state.roleRank || sum >= state.roleRank * 2 ? "disabled" : ""}>+</button>
               </div>
             </div>
           `,
@@ -1227,8 +1259,8 @@ function renderStepLife(state) {
     rolePanel = `
       <div class="cpr-cw-card" style="display:flex;flex-direction:column;gap:0.5rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>Очки Медицины (Медтехник Ранг 4 → 4 очка)</strong>
-          <span class="cpr-cw-badge ${sum === 4 ? "is-ok" : "is-warn"}">${sum} / 4</span>
+          <strong>Очки Медицины (ранг ${state.roleRank})</strong>
+          <span class="cpr-cw-badge ${sum === state.roleRank ? "is-ok" : "is-warn"}">${sum} / ${state.roleRank}</span>
         </div>
         <div class="cpr-cw-grid-3">
           ${[
@@ -1243,7 +1275,7 @@ function renderStepLife(state) {
               <div style="display:flex;align-items:center;gap:0.25rem;">
                 <button type="button" class="cpr-cw-btn is-sq" data-action="med-dec" data-k="${k}" ${mp[k] <= 0 ? "disabled" : ""}>−</button>
                 <strong>${mp[k]}</strong>
-                <button type="button" class="cpr-cw-btn is-sq" data-action="med-inc" data-k="${k}" ${sum >= 4 ? "disabled" : ""}>+</button>
+                <button type="button" class="cpr-cw-btn is-sq" data-action="med-inc" data-k="${k}" ${sum >= state.roleRank ? "disabled" : ""}>+</button>
               </div>
             </div>
           `,
@@ -1309,9 +1341,9 @@ function renderStepLife(state) {
     ];
     rolePanel = `
       <div class="cpr-cw-card" style="display:flex;flex-direction:column;gap:0.45rem;">
-        <strong>Семейный автопарк Кочевника (Мото Ранг 4 → 4 выбора)</strong>
+        <strong>Семейный автопарк Кочевника (ранг ${state.roleRank})</strong>
         <div class="cpr-cw-grid-2">
-          ${[0, 1, 2, 3]
+          ${Array.from({ length: Math.min(20, state.roleRank) }, (_, i) => i)
             .map(
               (i) => `
             <div class="cpr-cw-field">
@@ -1329,7 +1361,7 @@ function renderStepLife(state) {
   } else {
     rolePanel = `
       <div class="cpr-cw-card">
-        <strong>${esc(roleObj.name)} — «${esc(roleObj.ability)}» (Ранг 4)</strong>
+        <strong>${esc(roleObj.name)} — «${esc(roleObj.ability)}» (Ранг ${state.roleRank})</strong>
         <p class="cpr-cw-sub">${esc(roleObj.desc2045)}</p>
         ${state.era2077 ? `<p class="cpr-cw-sub" style="color:var(--cpr-hud-accent-secondary);">${esc(roleObj.upgrade2077)}</p>` : ""}
       </div>
@@ -1425,9 +1457,9 @@ function renderStepSheet(state, drv, hasActor) {
       <div class="cpr-cw-panel-hdr">
         <div>
           <h2 class="cpr-cw-title">Итоговое досье</h2>
-          <p class="cpr-cw-sub">${hasActor ? "Проверьте досье. Кнопка «Применить к персонажу» перенесёт данные в лист." : "Проверьте досье и скопируйте его в формате Markdown."}</p>
+          <p class="cpr-cw-sub">${hasActor ? "Проверьте досье. Кнопка «Применить к персонажу» перенесёт данные в лист." : "Проверьте досье и скопируйте его в текстовом формате."}</p>
         </div>
-        ${hasActor ? '<button type="button" class="cpr-cw-btn" data-action="copy-md"><i class="fa-solid fa-copy" aria-hidden="true"></i> Markdown</button>' : ""}
+        ${hasActor ? '<button type="button" class="cpr-cw-btn" data-action="copy-md"><i class="fa-solid fa-copy" aria-hidden="true"></i> Копировать текст</button>' : ""}
       </div>
 
       ${
@@ -1443,9 +1475,9 @@ function renderStepSheet(state, drv, hasActor) {
         <div style="display:flex;align-items:center;gap:0.75rem;">
           <span class="cpr-cw-final-portrait">${rolePortrait(state.role)}</span>
           <div>
-            <div class="cpr-cw-kicker">CYBERPUNK RED ${state.era2077 ? "2077 (CEMK)" : "2045"}</div>
+            <div class="cpr-cw-kicker">КИБЕРПАНК ${state.era2077 ? "2077" : "2045"}</div>
             <div style="font-family:var(--cpr-font-display);font-size:1.35rem;font-weight:900;text-transform:uppercase;">${esc(state.name.trim() || "Безымянный Бегущий по Грани")}</div>
-            <div class="cpr-cw-sub" style="margin:0;"><strong style="color:var(--cpr-hud-accent-primary);">${esc(roleObj.name)}</strong> (${esc(roleObj.ability)} Ранг 4) ${state.notes.trim() ? `• ${esc(state.notes.trim())}` : ""}</div>
+            <div class="cpr-cw-sub" style="margin:0;"><strong style="color:var(--cpr-hud-accent-primary);">${esc(roleObj.name)}</strong> (${esc(roleObj.ability)} Ранг ${state.roleRank}) ${state.notes.trim() ? `• ${esc(state.notes.trim())}` : ""}</div>
           </div>
         </div>
         <div class="cpr-cw-well" style="text-align:right;min-width:11rem;">
@@ -1597,12 +1629,12 @@ export function renderWizardShellHtml(
             <div class="cpr-cw-id-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Найт-Сити &nbsp; / &nbsp; ${state.era2077 ? "2077" : "2045"}</div>
             <div class="cpr-cw-nameplate">
               <span>${esc(cleanName)}</span>
-              <strong>${esc(roleObj.name)} &nbsp; / &nbsp; Ранг 4</strong>
+              <strong>${esc(roleObj.name)} &nbsp; / &nbsp; Ранг ${state.roleRank}</strong>
             </div>
           </div>
           <div class="cpr-cw-readout">
             <div class="cpr-cw-vitals">
-              <div><small>Здоровье</small><b>${drv.hp}</b> / ${drv.hp}
+              <div><small>Здоровье</small><b>${drv.health ?? drv.hp}</b> / ${drv.hp}
                 <div class="cpr-cw-hp-bar" aria-hidden="true">${'<span class="cpr-cw-hp-seg"></span>'.repeat(10)}</div>
               </div>
               <div><small>Человечность</small><b>${drv.curHum}</b> / ${drv.maxHum}
@@ -1611,7 +1643,7 @@ export function renderWizardShellHtml(
             </div>
             <div class="cpr-cw-ledger">
               <div>Характеристики <b class="${statsOK ? "" : "is-warn"}">${drv.statSum}${state.method === "complete" ? ` / ${state.statBudget}` : ""}</b></div>
-              <div>Навыки <b class="${drv.skillPts > 86 ? "is-error" : drv.skillPts < 86 ? "is-warn" : ""}">${drv.skillPts} / 86</b></div>
+              <div>Навыки <b class="${drv.skillPts > state.skillBudget ? "is-error" : drv.skillPts < state.skillBudget ? "is-warn" : ""}">${drv.skillPts} / ${state.skillBudget}</b></div>
               <div>Евробаксы <b class="${drv.mainLeft < 0 ? "is-error" : ""}">${fmtEb(drv.mainLeft)}</b></div>
               ${state.method === "complete" ? `<div>Стиль <b class="${drv.fashionLeft < 0 ? "is-error" : ""}">${fmtEb(drv.fashionLeft)}</b></div>` : ""}
               ${state.sellSoul ? `<div>Душа · импланты <b class="is-error">${fmtEb(drv.soulLeft)}</b></div>` : ""}
@@ -1643,7 +1675,7 @@ export function renderWizardShellHtml(
         <div class="cpr-cw-actions">
           ${state.step ? '<button type="button" class="cpr-cw-btn" data-action="prev-step"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Назад</button>' : ""}
           <button type="button" class="cpr-cw-btn is-primary" data-action="${isLast && hasActor ? "apply-actor" : "next-step"}" ${isApplying ? "disabled" : ""}>
-            ${isLast ? (hasActor ? (isApplying ? "Запись…" : "ПРИМЕНИТЬ К ПЕРСОНАЖУ") : "Копировать Markdown") : `Далее <span>· ${STEP_LABELS[next.id]}</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>`}
+            ${isLast ? (hasActor ? (isApplying ? "Запись…" : "ПРИМЕНИТЬ К ПЕРСОНАЖУ") : "Копировать текст") : `Далее <span>· ${STEP_LABELS[next.id]}</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>`}
           </button>
         </div>
       </footer>

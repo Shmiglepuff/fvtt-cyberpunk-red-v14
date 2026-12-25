@@ -1,3 +1,4 @@
+import { bindManualEditor } from "./character-manual.js";
 import { bindSheetRelations } from "../../../../gm-console/relations/sheet.js";
 import { bindBackpack } from "./character-backpack.js";
 import {
@@ -499,6 +500,7 @@ export function bindCharacterProfile(
   let state = profiles.get(sheet);
   state?.stopRelations?.();
   if (!sheet.isEditable || !panel || !gear || !ripper) return;
+  bindManualEditor(sheet, panel);
   if (!state) {
     state = selectProfileView({});
     profiles.set(sheet, state);

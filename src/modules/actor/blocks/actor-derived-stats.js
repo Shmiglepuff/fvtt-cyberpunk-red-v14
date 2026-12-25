@@ -80,6 +80,16 @@ export function calculateDerivedStats(actor) {
   );
   derivedStats.seriouslyWounded = Math.ceil(derivedStats.hp.max / 2);
 
+  const overrides = actor.flags?.["cyberpunk-red-core"]?.manualDerived;
+  if (overrides && actor.type === "character") {
+    for (const key of ["walk", "run", "seriouslyWounded"]) {
+      const value = overrides[key];
+      if (!Number.isSafeInteger(value) || value < 0) continue;
+      if (key === "seriouslyWounded") derivedStats.seriouslyWounded = value;
+      else derivedStats[key].value = value;
+    }
+  }
+
   let basePenalty = 0;
   for (const criticalInjury of actor.itemTypes.criticalInjury ?? []) {
     if (criticalInjury.system.deathSaveIncrease) {

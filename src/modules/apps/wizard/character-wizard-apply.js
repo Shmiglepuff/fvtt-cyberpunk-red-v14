@@ -557,7 +557,7 @@ function buildCharacterNotesHtml(state, drv) {
   );
   if (state.sellSoul) {
     parts.push(
-      `<p><strong>Контракт «Продал душу» (+1 500 eb на хром):</strong> ${esc(state.soulPatron)}</p>`,
+      `<p><strong>Контракт «Продал душу» (+${state.soulBudget} €$ на хром):</strong> ${esc(state.soulPatron)}</p>`,
     );
   }
   if (state.role === "tech") {
@@ -590,6 +590,181 @@ function buildCharacterNotesHtml(state, drv) {
   return parts.join("");
 }
 
+// A snapshot is only a starting point. The actor is authoritative after play.
+export function resumeWizard(actor, state) {
+  const saved = actor.getFlag?.(game.system.id, "creationChoices");
+  const source = actor._source?.system ?? actor.system;
+  const roles = actor.itemTypes?.role ?? [];
+  const skills = actor.itemTypes?.skill ?? [];
+  if (
+    !saved &&
+    !roles.length &&
+    !skills.some((s) => s.system.level > 0) &&
+    !source.wealth?.value &&
+    !source.improvementPoints?.value &&
+    !source.reputation?.value &&
+    !source.information?.notes &&
+    !source.information?.history &&
+    !Array.from(actor.items ?? []).some(
+      (item) => !["skill", "cyberware"].includes(item.type),
+    ) &&
+    !actor.getFlag?.(game.system.id, "charWizardEra") &&
+    Object.values(source.stats ?? {}).every((stat) => stat.value === 6)
+  )
+    return null;
+  if (typeof saved === "string") {
+    const choices = JSON.parse(saved);
+    for (const key of Object.keys(state)) {
+      if (key !== "step" && key !== "ui" && Object.hasOwn(choices, key))
+        state[key] = choices[key];
+    }
+  }
+  state.resuming = true;
+  state.name = actor.name;
+  state.startIP = source.improvementPoints?.value ?? 0;
+  state.startRep = source.reputation?.value ?? 0;
+  const role =
+    roles.find((r) => r.name === source.roleInfo?.activeRole) ?? roles[0];
+  const match = Object.entries(FVTT_ROLE_NAMES).find(
+    ([, name]) => norm(name) === norm(getOriginalItemName(role)),
+  );
+  if (match) {
+    state.role = match[0];
+    state.roleRank = role.system.rank;
+  }
+  for (const key of Object.keys(state.stats)) {
+    const stat = source.stats?.[key.toLowerCase()];
+    state.stats[key] = stat?.max ?? stat?.value ?? state.stats[key];
+  }
+  for (const [id, mapping] of Object.entries(FVTT_SKILL_NAMES)) {
+    const name =
+      typeof mapping === "string"
+        ? mapping
+        : mapping.prefix +
+          " (" +
+          (state.skillSpecs[id] || mapping.defaultSpec) +
+          ")";
+    const skill = skills.find(
+      (s) => norm(getOriginalItemName(s)) === norm(name),
+    );
+    if (skill)
+      state.skills[id] = skill._source?.system.level ?? skill.system.level;
+  }
+  state.housing =
+    HOUSING_LIST.find((h) => h.name === source.lifestyle?.housing?.description)
+      ?.id ?? state.housing;
+  state.lifestyle =
+    LIFESTYLE_LIST.find(
+      (l) => l.name === source.lifestyle?.lifeStyle?.description,
+    )?.id ?? state.lifestyle;
+  const drv = computeDerived(state);
+  if (!saved) {
+    state.statBudget = drv.statSum;
+    state.statCap = Math.max(state.statCap, ...Object.values(state.stats));
+    state.skillCap = Math.max(state.skillCap, ...Object.values(state.skills));
+    state.skillBudget = Math.max(state.skillBudget, drv.skillPts);
+    state.cashBudget = Math.max(0, source.wealth?.value ?? 0);
+  }
+  return structuredClone(state);
+}
+
+export function additionalPurchases(cart, previous = {}) {
+  return Object.entries(cart).map(([id, qty]) => [
+    id,
+    Math.max(0, qty - (previous[id] ?? 0)),
+  ]);
+}
+
+export function previewExistingActor(actor, state, previous, drv) {
+  const prior = computeDerived(previous);
+  const patch = { "system.lifepath": buildLifepathPayload(state) };
+  preserveProgress(actor, state, previous, patch, drv, prior);
+  const { hp, humanity } = actor.system.derivedStats;
+  drv.hp = patch["system.derivedStats.hp.max"] ?? hp.max;
+  drv.health = patch["system.derivedStats.hp.value"] ?? hp.value;
+  drv.seriousWound = Math.ceil(drv.hp / 2);
+  drv.maxHum = patch["system.derivedStats.humanity.max"] ?? humanity.max;
+  drv.curHum = patch["system.derivedStats.humanity.value"] ?? humanity.value;
+  drv.effEmp = patch["system.stats.emp.value"] ?? actor.system.stats.emp.value;
+  drv.mainLeft = patch["system.wealth.value"] ?? actor.system.wealth.value;
+  drv.validations = drv.validations.filter(
+    (v) => !v.msg.startsWith("Бюджет в норме"),
+  );
+}
+function preserveProgress(actor, state, previous, patch, drv, prior) {
+  const sys = actor.system;
+  for (const key of Object.keys(patch)) {
+    if (
+      key.startsWith("system.derivedStats.") ||
+      key === "system.wealth.transactions" ||
+      key === "system.information.notes" ||
+      key === "system.stats.emp.value" ||
+      key === "system.stats.luck.value"
+    )
+      delete patch[key];
+    if (key.startsWith("system.stats.")) {
+      const stat = key.split(".")[2].toUpperCase();
+      if (state.stats[stat] === previous.stats[stat]) delete patch[key];
+    }
+    if (
+      key.startsWith("system.lifestyle.housing.") &&
+      state.housing === previous.housing
+    )
+      delete patch[key];
+    if (
+      key.startsWith("system.lifestyle.lifeStyle.") &&
+      state.lifestyle === previous.lifestyle
+    )
+      delete patch[key];
+  }
+  if (state.stats.LUCK !== previous.stats.LUCK) {
+    const luck = sys.stats.luck;
+    patch["system.stats.luck.value"] = Math.max(
+      0,
+      state.stats.LUCK - (luck.max - luck.value),
+    );
+  }
+  if (state.name === previous.name) {
+    delete patch.name;
+    delete patch["prototypeToken.name"];
+  }
+  if (state.startIP === previous.startIP)
+    delete patch["system.improvementPoints.value"];
+  if (state.startRep === previous.startRep)
+    delete patch["system.reputation.value"];
+  if (state.notes !== previous.notes && state.notes.trim())
+    patch["system.information.notes"] =
+      (sys.information.notes ?? "") + "<p>" + esc(state.notes) + "</p>";
+  const before = buildLifepathPayload(previous);
+  for (const [key, value] of Object.entries(patch["system.lifepath"])) {
+    if (value !== before[key]) patch["system.lifepath." + key] = value;
+  }
+  delete patch["system.lifepath"];
+  const delta =
+    drv.mainPool -
+    prior.mainPool -
+    Math.max(0, drv.mainSpent - prior.mainSpent);
+  if (delta)
+    patch["system.wealth.value"] = Math.max(0, sys.wealth.value + delta);
+  else delete patch["system.wealth.value"];
+  for (const [key, change, loss] of [
+    ["hp", drv.hp - prior.hp, 0],
+    ["humanity", drv.maxHum - prior.maxHum, drv.curHum - prior.curHum],
+  ]) {
+    if (!change && !loss) continue;
+    const { value, max } = sys.derivedStats[key];
+    const nextMax = Math.max(0, max + change);
+    const next = Math.min(
+      nextMax,
+      value + (key === "hp" ? (value === max ? change : 0) : loss),
+    );
+    patch["system.derivedStats." + key + ".max"] = nextMax;
+    patch["system.derivedStats." + key + ".value"] = next;
+    if (key === "humanity")
+      patch["system.stats.emp.value"] = Math.floor(next / 10);
+  }
+}
+
 /**
  * Commit all wizard selections onto a Foundry VTT `CPRActor`.
  *
@@ -597,9 +772,12 @@ function buildCharacterNotesHtml(state, drv) {
  * @param {object} state - Wizard state
  * @returns {Promise<object>} Summary of applied updates
  */
-export async function applyWizardToActor(actor, state) {
+export async function applyWizardToActor(actor, state, previous = null) {
   if (!actor) throw new Error("CPRCharacterWizard: target actor is missing");
 
+  if (actor.isOwner === false)
+    throw new Error(game.i18n.localize("ERROR.NoPermission"));
+  const prior = previous ? computeDerived(previous) : null;
   const drv = computeDerived(state);
   const sysId = game?.system?.id || "cyberpunk-red-core";
   const compCache = new Map();
@@ -632,10 +810,12 @@ export async function applyWizardToActor(actor, state) {
     "system.derivedStats.humanity.max": drv.maxHum,
     "system.derivedStats.humanity.value": drv.curHum,
     "system.wealth.value": cashLeft,
+    "system.improvementPoints.value": state.startIP,
+    "system.reputation.value": state.startRep,
     "system.wealth.transactions": [
       [
         `Стартовый капитал (Мастер RED ${state.era2077 ? "2077" : "2045"})`,
-        `${cashLeft} eb`,
+        `${cashLeft} €$`,
       ],
     ],
     "system.lifestyle.housing.cost": hObj.rent,
@@ -647,16 +827,27 @@ export async function applyWizardToActor(actor, state) {
     [`flags.${sysId}.charWizardDone`]: true,
     [`flags.${sysId}.charWizardEra`]: state.era2077 ? "2077" : "2045",
   };
+  if (previous)
+    preserveProgress(actor, state, previous, actorUpdate, drv, prior);
   await actor.update(actorUpdate);
 
   // 2. Role Item (pull from core_roles compendium so native Role Abilities work!)
   const fvttRoleName = FVTT_ROLE_NAMES[state.role] || "Solo";
   const existingRoles = actor.itemTypes?.role ?? [];
+  const currentRole = existingRoles.find(
+    (r) => norm(getOriginalItemName(r)) === norm(fvttRoleName),
+  );
+  if (currentRole && previous && state.roleRank !== previous.roleRank) {
+    await currentRole.update({ "system.rank": state.roleRank });
+  }
   const hasMatchingRole = existingRoles.some(
     (r) => norm(getOriginalItemName(r)) === norm(fvttRoleName),
   );
-  if (!hasMatchingRole) {
-    if (existingRoles.length > 0) {
+  if (
+    !hasMatchingRole &&
+    (!previous || previous.role !== state.role || !existingRoles.length)
+  ) {
+    if (!previous && existingRoles.length > 0) {
       await actor.deleteEmbeddedDocuments(
         "Item",
         existingRoles.map((r) => r.id),
@@ -674,14 +865,14 @@ export async function applyWizardToActor(actor, state) {
         type: "role",
         img: `systems/${sysId}/icons/compendium/roles/${state.role}.svg`,
         system: {
-          rank: 4,
+          rank: state.roleRank,
           mainRoleAbility: roleObj.ability,
           description: { value: `<p>${esc(roleObj.desc2045)}</p>` },
         },
       };
     } else {
       roleDoc.system = roleDoc.system || {};
-      roleDoc.system.rank = 4;
+      roleDoc.system.rank = state.roleRank;
       // Apply Tech Maker or Medtech sub-ability points when present
       if (state.role === "tech" && Array.isArray(roleDoc.system.abilities)) {
         const tm = state.roleOptions.techMaker;
@@ -731,6 +922,12 @@ export async function applyWizardToActor(actor, state) {
   const skillsToCreate = [];
 
   for (const sk of SKILLS) {
+    if (
+      previous &&
+      state.skills[sk.id] === previous.skills[sk.id] &&
+      state.skillSpecs[sk.id] === previous.skillSpecs[sk.id]
+    )
+      continue;
     const lvl = Number(state.skills[sk.id] || 0);
     const mapping = FVTT_SKILL_NAMES[sk.id];
     if (!mapping) continue;
@@ -743,7 +940,8 @@ export async function applyWizardToActor(actor, state) {
           sk.id === "local_expert_home" &&
           state.skillSpecs.local_expert_home?.trim()
         ) {
-          upd.name = `Local Expert (${state.skillSpecs.local_expert_home.trim()})`;
+          upd["flags.babele.originalName"] = mapping;
+          upd.name = `Знание района (${state.skillSpecs.local_expert_home.trim()})`;
         }
         skillUpdates.push(upd);
       } else if (lvl > 0) {
@@ -767,7 +965,12 @@ export async function applyWizardToActor(actor, state) {
         skillUpdates.push({ _id: existing.id, "system.level": lvl });
       } else {
         skillsToCreate.push({
-          name: fullName,
+          name: fullName
+            .replace("Language (", "Язык (")
+            .replace("Science (", "Наука (")
+            .replace("Martial Arts (", "Боевые искусства (")
+            .replace("Play Instrument (", "Игра на инструменте ("),
+          flags: { babele: { originalName: fullName } },
           type: "skill",
           system: {
             level: lvl,
@@ -785,29 +988,32 @@ export async function applyWizardToActor(actor, state) {
 
   // Free Native Language (Level 4)
   const nativeLang = (state.lifepath.nativeLang || "English").trim();
-  const nativeSkillName = `Language (${nativeLang})`;
-  const existingNative = skillByOrig.get(norm(nativeSkillName));
-  if (existingNative) {
-    skillUpdates.push({
-      _id: existingNative.id,
-      "system.level": Math.max(4, Number(existingNative.system?.level || 0)),
-    });
-  } else {
-    skillsToCreate.push({
-      name: nativeSkillName,
-      type: "skill",
-      system: {
-        level: 4,
-        stat: "int",
-        category: "educationSkills",
-        difficulty: "typical",
-        skillType: "language",
-        core: false,
-        basic: false,
-      },
-    });
+  const nativeSkillName = `Язык (${nativeLang})`;
+  const existingNative =
+    skillByOrig.get(norm(nativeSkillName)) ??
+    skillByOrig.get(norm(`Language (${nativeLang})`));
+  if (!previous || previous.lifepath.nativeLang !== nativeLang) {
+    if (existingNative) {
+      skillUpdates.push({
+        _id: existingNative.id,
+        "system.level": Math.max(4, Number(existingNative.system?.level || 0)),
+      });
+    } else {
+      skillsToCreate.push({
+        name: nativeSkillName,
+        type: "skill",
+        system: {
+          level: 4,
+          stat: "int",
+          category: "educationSkills",
+          difficulty: "typical",
+          skillType: "language",
+          core: false,
+          basic: false,
+        },
+      });
+    }
   }
-
   if (skillUpdates.length > 0) {
     await actor.updateEmbeddedDocuments("Item", skillUpdates);
   }
@@ -818,7 +1024,10 @@ export async function applyWizardToActor(actor, state) {
   // 4. Weapons, Armor, Gear, and Fashion/Clothing
   const itemsToCreate = [];
 
-  for (const [id, qty] of Object.entries(drv.allWeapons)) {
+  for (const [id, qty] of additionalPurchases(
+    drv.allWeapons,
+    prior?.allWeapons,
+  )) {
     if (!qty) continue;
     const item = findCatalogItem("weapons", id);
     if (!item) continue;
@@ -875,7 +1084,7 @@ export async function applyWizardToActor(actor, state) {
     }
   }
 
-  for (const [id, qty] of Object.entries(drv.allArmor)) {
+  for (const [id, qty] of additionalPurchases(drv.allArmor, prior?.allArmor)) {
     if (!qty) continue;
     const item = findCatalogItem("armor", id);
     if (!item) continue;
@@ -894,7 +1103,7 @@ export async function applyWizardToActor(actor, state) {
     }
   }
 
-  for (const [id, qty] of Object.entries(drv.allGear)) {
+  for (const [id, qty] of additionalPurchases(drv.allGear, prior?.allGear)) {
     if (!qty) continue;
     const item = findCatalogItem("gear", id);
     if (!item) continue;
@@ -912,7 +1121,10 @@ export async function applyWizardToActor(actor, state) {
     itemsToCreate.push(doc);
   }
 
-  for (const [id, qty] of Object.entries(state.cartFashion || {})) {
+  for (const [id, qty] of additionalPurchases(
+    state.cartFashion || {},
+    previous?.cartFashion,
+  )) {
     if (!qty) continue;
     const item = findCatalogItem("fashion", id);
     if (!item) continue;
@@ -924,7 +1136,7 @@ export async function applyWizardToActor(actor, state) {
     ["ce_subdermal", "Subdermal Armor", 11],
     ["ce_skinweave", "Skin Weave", 7],
   ]) {
-    if ((drv.allChrome[chromeId] || 0) > 0) {
+    if ((drv.allChrome[chromeId] || 0) > (prior?.allChrome[chromeId] ?? 0)) {
       let dermalDoc = await resolveCompendiumItem(
         "core_armor",
         armorName,
@@ -958,14 +1170,17 @@ export async function applyWizardToActor(actor, state) {
       (/\bneuroport\b|нейропорт/i.test(cw.name || "") &&
         !/cyberdeck\s*port|порт.*кибердек/i.test(cw.name || "")),
   );
-  if (!drv.hasNeuroport && existingNeuroport) {
+  if (!previous && !drv.hasNeuroport && existingNeuroport) {
     await actor.deleteEmbeddedDocuments("Item", [existingNeuroport.id]);
   }
 
   const foundationalPayloads = [];
   const optionPayloads = [];
 
-  for (const [id, qty] of Object.entries(drv.allChrome)) {
+  for (const [id, qty] of additionalPurchases(
+    drv.allChrome,
+    prior?.allChrome,
+  )) {
     if (!qty) continue;
     if (id === "c77_neuroport" && existingNeuroport) continue;
     const item = findCatalogItem("cyberware", id);
@@ -1052,15 +1267,36 @@ export async function applyWizardToActor(actor, state) {
     "system.derivedStats.humanity.max": drv.maxHum,
     "system.derivedStats.humanity.value": drv.curHum,
   };
-  if (wardrobeUpdate) {
+  if (previous) {
+    for (const key of Object.keys(finalActorUpdate))
+      delete finalActorUpdate[key];
+    for (const [key, value] of Object.entries(actorUpdate)) {
+      if (
+        key.startsWith("system.derivedStats.") ||
+        key === "system.stats.emp.value"
+      )
+        finalActorUpdate[key] = value;
+    }
+  }
+  if (
+    wardrobeUpdate &&
+    (!previous ||
+      JSON.stringify(previous.fashionPreset) !==
+        JSON.stringify(state.fashionPreset))
+  ) {
     finalActorUpdate[`flags.${sysId}.==wardrobe2077`] =
       wardrobeUpdate.wardrobeState;
     finalActorUpdate[`flags.${sysId}.ripperdocBodyVariant`] =
       wardrobeUpdate.bodyGender;
   }
+  finalActorUpdate[`flags.${sysId}.creationChoices`] = JSON.stringify({
+    ...state,
+    step: 0,
+    ui: undefined,
+  });
   await actor.update(finalActorUpdate);
 
-  if (typeof actor.updateTrackedArmor === "function") {
+  if (!previous && typeof actor.updateTrackedArmor === "function") {
     const equippedArmors = (actor.itemTypes?.armor ?? []).filter(
       (a) => a.system?.equipped === "equipped",
     );
@@ -1105,10 +1341,10 @@ export async function applyWizardToActor(actor, state) {
 
   return {
     name: finalName,
-    hp: drv.hp,
-    humanity: drv.curHum,
-    maxHumanity: drv.maxHum,
-    cashLeft,
+    hp: previous ? actor.system.derivedStats.hp.value : drv.hp,
+    humanity: previous ? actor.system.derivedStats.humanity.value : drv.curHum,
+    maxHumanity: previous ? actor.system.derivedStats.humanity.max : drv.maxHum,
+    cashLeft: previous ? actor.system.wealth.value : cashLeft,
     fashionPresetName: wardrobeUpdate?.presetName || "",
     fashionPresetSlot: wardrobeUpdate?.slotIdx ?? null,
   };

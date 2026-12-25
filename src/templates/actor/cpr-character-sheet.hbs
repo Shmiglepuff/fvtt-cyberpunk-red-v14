@@ -11,7 +11,7 @@
           <button type="button" data-portrait aria-label="{{actor.name}}" data-tooltip="{{actor.name}}"><img src="{{actor.img}}" alt=""/></button>
           <div class="cp-persona" title="{{actor.name}}">
             <b>{{actor.name}}</b>
-            <small>{{#each actor.itemTypes.role as |role|}}{{role.name}} {{role.system.rank}} {{else}}{{localize "TYPES.Actor.character"}}{{/each}}</small>
+            <small>{{#each actor.itemTypes.role as |role|}}{{localize (cprGetLocalizedlNameKey role)}} {{role.system.rank}} {{else}}{{localize "TYPES.Actor.character"}}{{/each}}</small>
           </div>
         </div>
         <button type="button" data-view="skills"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> {{localize "CPR.characterSheet.rightPane.skills.title"}}</button>
@@ -20,8 +20,11 @@
         <button type="button" data-view="chrome"><i class="fa-solid fa-microchip" aria-hidden="true"></i> {{localize "CPR.characterSheet.inventory.cyberwareBtn"}}</button>
         <button type="button" data-view="effects"><i class="fa-solid fa-bolt" aria-hidden="true"></i> {{localize "CPR.characterSheet.rightPane.effects.title"}}</button>
         <button type="button" data-view="relations"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i> <span class="cp-rel-label"></span></button>
+        <button type="button" data-edit-character aria-expanded="false" aria-label="{{localize "CPR.manual.title"}}" data-tooltip="{{localize "CPR.manual.title"}}"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+        <button type="button" data-open-wizard aria-label="{{localize "CPR.manual.wizard"}}" data-tooltip="{{localize "CPR.manual.wizard"}}"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></button>
         <span>{{cprNumberFormat gearLoadoutData.stats.eurobucks}} €$</span>
       </div>
+      <section hidden class="cp-manual" aria-label="{{localize "CPR.manual.title"}}"></section>
       <div class="cp-id">
         <div class="cp-kit">
           <div class="cp-caption">{{localize "CPR.characterSheet.inventory.weaponsTitle"}}</div>

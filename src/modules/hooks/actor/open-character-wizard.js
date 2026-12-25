@@ -113,7 +113,7 @@ function injectSheetWizardButton(app, element) {
   btn.addEventListener("click", (ev) => {
     ev.preventDefault();
     ev.stopPropagation();
-    CPRCharacterWizard.open(app.actor);
+    CPRCharacterWizard.open(app.actor, { resume: true });
   });
 
   host.prepend(btn);
@@ -187,7 +187,8 @@ export function prioritizeCharacterInCreateDialog(element) {
 const OpenCharacterWizard = () => {
   Hooks.once("ready", () => {
     if (game?.cpr) {
-      game.cpr.openCharacterWizard = (actor) => CPRCharacterWizard.open(actor);
+      game.cpr.openCharacterWizard = (actor, options) =>
+        CPRCharacterWizard.open(actor, options);
       game.cpr.openCharacterCreationPrompt = (actor) =>
         CPRCharacterCreationPrompt.open(actor);
     }

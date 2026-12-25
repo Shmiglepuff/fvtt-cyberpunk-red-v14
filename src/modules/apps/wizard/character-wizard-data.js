@@ -1999,7 +1999,7 @@ export const CATALOG = {
     {
       id: "w77_carnage",
       era: "2077",
-      name: "Budget Arms Carnage",
+      name: "Бюджет Армс Карнаж",
       cls: "Силовое · Дробовик",
       skill: "shoulder_arms",
       dmg: "5d6 / 3d6 дробь",
@@ -2011,7 +2011,7 @@ export const CATALOG = {
     {
       id: "w77_unity",
       era: "2077",
-      name: "Constitutional Arms Unity",
+      name: "Конституционал Армс Юнити",
       cls: "Силовое · Т. Пистолет",
       skill: "handgun",
       dmg: "3d6 (4d6 приц.)",
@@ -2023,7 +2023,7 @@ export const CATALOG = {
     {
       id: "w77_yukimura",
       era: "2077",
-      name: "Arasaka HJKE-11 Yukimura",
+      name: "Арасака HJKE-11 Юкимура",
       cls: "Умное · ПП",
       skill: "handgun",
       dmg: "3d6 (3 пули)",
@@ -2035,7 +2035,7 @@ export const CATALOG = {
     {
       id: "w77_masamune",
       era: "2077",
-      name: "Arasaka HJSH-18 Masamune",
+      name: "Арасака HJSH-18 Масамунэ",
       cls: "Силовое · Шт. винтовка",
       skill: "shoulder_arms",
       dmg: "5d6 (3 пули)",
@@ -2047,7 +2047,7 @@ export const CATALOG = {
     {
       id: "w77_omaha",
       era: "2077",
-      name: "Militech M-76e Omaha",
+      name: "Милитех M-76e Омаха",
       cls: "Электромагн. · Т. Пистолет",
       skill: "handgun",
       dmg: "3d6 (1/2 ОС зар.)",
@@ -2059,7 +2059,7 @@ export const CATALOG = {
     {
       id: "w77_satara",
       era: "2077",
-      name: "Rostovic DB-2 Satara",
+      name: "Ростович DB-2 Сатара",
       cls: "Электромагн. · Дробовик",
       skill: "shoulder_arms",
       dmg: "5d6 / 3d6 дробь",
@@ -2071,7 +2071,7 @@ export const CATALOG = {
     {
       id: "w77_grad",
       era: "2077",
-      name: "Techtronika SPT32 Град",
+      name: "Техтроника SPT32 Град",
       cls: "Силовое · Сн. винтовка",
       skill: "shoulder_arms",
       dmg: "5d6",
@@ -2083,7 +2083,7 @@ export const CATALOG = {
     {
       id: "w77_shingen",
       era: "2077",
-      name: "Arasaka TKI-20 Shingen",
+      name: "Арасака TKI-20 Сингэн",
       cls: "Умное · Т. ПП (2-ручн.)",
       skill: "handgun",
       dmg: "3d6 (3 пули)",
@@ -2095,7 +2095,7 @@ export const CATALOG = {
     {
       id: "w77_zhuo",
       era: "2077",
-      name: "Kang Tao L-69 Zhuo",
+      name: "Кан Тао L-69 Чжо",
       cls: "Умное · Дробовик",
       skill: "shoulder_arms",
       dmg: "4d6 дробь (8 патр.)",
@@ -2107,7 +2107,7 @@ export const CATALOG = {
     {
       id: "w77_crusher",
       era: "2077",
-      name: "Militech Crusher (207X)",
+      name: "Милитех Крашер (207X)",
       cls: "Силовое · ОТ Пист.-дробовик",
       skill: "shoulder_arms",
       dmg: "3d6 дробь",
@@ -2119,7 +2119,7 @@ export const CATALOG = {
     {
       id: "w77_lexington",
       era: "2077",
-      name: "Militech M-10AF Lexington",
+      name: "Милитех M-10AF Лексингтон",
       cls: "Силовое · Т. Пистолет",
       skill: "handgun",
       dmg: "3d6",
@@ -2131,7 +2131,7 @@ export const CATALOG = {
     {
       id: "w77_burya",
       era: "2077",
-      name: "Techtronika RT-46 Буря",
+      name: "Техтроника RT-46 Буря",
       cls: "Электромагн. · ОТ Пистолет",
       skill: "handgun",
       dmg: "4d6 (1/2 ОС)",
@@ -2143,7 +2143,7 @@ export const CATALOG = {
     {
       id: "w77_nekomata",
       era: "2077",
-      name: "Tsunami Arms Nekomata",
+      name: "Цунами Армс Нэкомата",
       cls: "Электромагн. · Сн. винтовка",
       skill: "shoulder_arms",
       dmg: "5d6 (1/2 ОС зар.)",
@@ -2761,31 +2761,31 @@ export const CATALOG = {
     },
     {
       id: "f_gen_set",
-      name: "Комплект: Generic Chic / Цвета банды (полный)",
+      name: "Комплект: Повседневный шик / Цвета банды (полный)",
       cost: 140,
       note: "Штаны 50 + Верх 20 + Куртка 50 + Обувь 20.",
     },
     {
       id: "f_leis_set",
-      name: "Комплект: Leisurewear / Спортивный (полный)",
+      name: "Комплект: Спортивная одежда / Спортивный (полный)",
       cost: 270,
       note: "Штаны 100 + Верх 20 + Куртка 100 + Обувь 50.",
     },
     {
       id: "f_nomad_set",
-      name: "Комплект: Кожа Кочевников / Asia Pop / Urban Flash",
+      name: "Комплект: Кожа Кочевников / Азиатская поп-культура / Уличный шик",
       cost: 320,
       note: "Штаны 100 + Верх 20 + Куртка 100 + Обувь 100.",
     },
     {
       id: "f_biz_jacket",
-      name: "Деловой пиджак / Костюм-верх (Businesswear)",
+      name: "Деловой пиджак / Костюм-верх",
       cost: 500,
       note: "Авторитетный корп-стиль.",
     },
     {
       id: "f_biz_shirt",
-      name: "Деловая рубашка (Businesswear)",
+      name: "Деловая рубашка",
       cost: 50,
       note: "Базовый элемент корп-гардероба.",
     },
@@ -2846,7 +2846,7 @@ export const CATALOG = {
       id: "c77_selfice",
       era: "2077",
       cat: "Нейропорт 2077",
-      name: "Интра-ЛЁД (Self-ICE)",
+      name: "Интра-ЛЁД",
       cost: 500,
       hl: 3,
       maxHumLoss: 2,
