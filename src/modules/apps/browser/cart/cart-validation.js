@@ -1,3 +1,5 @@
+import { enabled } from "../../../system/corgo/rules.js";
+import { iconic } from "../../../system/corgo/gear.js";
 import Rules from "../../../utils/cpr-rules.js";
 
 /**
@@ -21,6 +23,10 @@ export async function prepareCartCopies(character, cartSnapshot) {
 
   for (const { line, doc } of resolvedDocs) {
     if (!doc) continue;
+    if (enabled("iconic") && iconic(doc)) {
+      Rules.lawyer(false, "CPR.corgo.error.iconic");
+      continue;
+    }
     if (doc.type === "clothing" && !game.user.isGM) {
       Rules.lawyer(false, "CPR.characterSheet.wardrobe.mapOnly");
       continue;

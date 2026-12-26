@@ -1,3 +1,4 @@
+import { packPenalty, weightPenalty } from "../../system/corgo/gear.js";
 /**
  * Read-only armor lookup, SP/penalty calculation, and upgrade-aware max/tracked
  * armor metric helpers for CPRActor.
@@ -52,7 +53,11 @@ export function getArmorPenaltyMods(actor, stat) {
       }
     }
   }
-  return Math.min(...penaltyMods);
+  return (
+    Math.min(...penaltyMods) +
+    packPenalty(actor, stat) +
+    weightPenalty(actor, stat)
+  );
 }
 
 /**

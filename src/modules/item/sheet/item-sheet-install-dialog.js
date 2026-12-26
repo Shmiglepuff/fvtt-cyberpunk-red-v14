@@ -1,3 +1,4 @@
+import { effectiveUsed } from "../../system/corgo/gear.js";
 import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import { cprFormPrompt } from "../../dialog/cpr-dialog.js";
@@ -46,8 +47,7 @@ export async function selectInstallableItems(sheet, itemType = false) {
   const installedItems = installTarget.getInstalledItems(itemType);
   const installedIdSet = new Set(installedItems.map((i) => i.id));
   const availableSlots = installTarget.availableInstallSlots();
-  const totalSlots =
-    availableSlots + installTarget.system.installedItems.usedSlots;
+  const totalSlots = availableSlots + effectiveUsed(installTarget);
 
   const typeList = [];
   for (const item of installableItems) {

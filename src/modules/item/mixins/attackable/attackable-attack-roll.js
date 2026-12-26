@@ -1,3 +1,5 @@
+import { fireProfile, tune } from "../../../system/corgo/gear.js";
+import { enabled, recovery, text } from "../../../system/corgo/rules.js";
 import * as CPRRolls from "../../../rolls/cpr-rolls.js";
 import Rules from "../../../utils/cpr-rules.js";
 import CPRMod from "../../../rolls/cpr-modifiers.js";
@@ -289,7 +291,18 @@ export function createAttackRoll(item, type, actor) {
     ]);
   }
 
-  if (fumbleRecovery) {
+  if (enabled("recovery") && recovery(actor) >= 5) cprRoll.corgoRecovery = true;
+  const tuning = tune(item);
+  if (tuning.attack)
+    cprRoll.addMod([
+      {
+        value: tuning.attack,
+        source: text("tuning"),
+        category: "combat",
+        key: "bonuses.universalAttack",
+      },
+    ]);
+  if (fumbleRecovery || fireProfile(item).noFumble) {
     cprRoll.ignoreCritFail = true;
   }
 

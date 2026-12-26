@@ -1,3 +1,5 @@
+import { enabled, text } from "../../../../system/corgo/rules.js";
+import { iconic } from "../../../../system/corgo/gear.js";
 import CPRItem from "../../../../item/cpr-item.js";
 import SystemUtils from "../../../../utils/cpr-systemUtils.js";
 import { cprFormPrompt } from "../../../../dialog/cpr-dialog.js";
@@ -10,6 +12,8 @@ import { getItemQuantity, getUnitMarketCost } from "./container-pricing.js";
  */
 
 export async function purchaseContainerItem(sheet, item, all) {
+  if (enabled("iconic") && iconic(item))
+    return ui.notifications.warn(text("error.iconic"));
   if (SystemUtils.hasMixin(item.type, "stackable") && item.system.amount < 1) {
     return;
   }

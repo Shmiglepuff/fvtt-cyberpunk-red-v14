@@ -1,3 +1,4 @@
+import { bindCorgo } from "../../../../system/corgo/actions.js";
 import { bindManualEditor } from "./character-manual.js";
 import { bindSheetRelations } from "../../../../gm-console/relations/sheet.js";
 import { bindBackpack } from "./character-backpack.js";
@@ -501,6 +502,7 @@ export function bindCharacterProfile(
   state?.stopRelations?.();
   if (!sheet.isEditable || !panel || !gear || !ripper) return;
   bindManualEditor(sheet, panel);
+  bindCorgo(sheet.actor, panel);
   if (!state) {
     state = selectProfileView({});
     profiles.set(sheet, state);

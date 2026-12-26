@@ -1,3 +1,4 @@
+import { registerCorgo } from "../corgo/menu.js";
 import CPRCompendiaSettings from "../../apps/settings/cpr-compendia-settings.js";
 import CPRBrowserCompendiaSettings from "../../apps/settings/cpr-browser-compendia-settings.js";
 import CPRBrowserIndex from "../../apps/browser/cpr-browser-index.js";
@@ -11,6 +12,7 @@ import LOGGER from "../../utils/cpr-logger.js";
  * combat/critical injury rules settings.
  */
 export default function registerGameplaySettings() {
+  registerCorgo();
   game.settings.registerMenu(game.system.id, "compendiumSettingsMenu", {
     name: "CPR.settings.compendiumMenu.name",
     label: "CPR.settings.compendiumMenu.button",

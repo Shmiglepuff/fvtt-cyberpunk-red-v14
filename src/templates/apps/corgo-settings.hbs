@@ -1,0 +1,36 @@
+<div class="c77-wrap">
+  <header class="c77-hero">
+    <i class="fa-solid fa-book-open"></i>
+    <div><h2>{{localize "CPR.corgo.title"}}</h2><p>{{localize "CPR.corgo.subtitle"}}</p></div>
+    <div class="c77-count"><b data-total>0</b> / {{count}}<small>{{localize "CPR.corgo.enabled"}}</small></div>
+  </header>
+  <nav class="c77-groups">
+    <button type="button" data-group="" aria-pressed="true">{{localize "CPR.corgo.all"}}</button>
+    {{#each groups}}<button type="button" data-group="{{group}}" aria-pressed="false"><i class="fa-solid fa-{{icon}}"></i>{{title}}</button>{{/each}}
+  </nav>
+  <div class="c77-search"><input type="search" aria-label="{{localize "CPR.corgo.search"}}" placeholder="{{localize "CPR.corgo.search"}}"/>
+    <button type="button" data-switch="on">{{localize "CPR.corgo.enable"}}</button>
+    <button type="button" data-switch="off">{{localize "CPR.corgo.disable"}}</button>
+  </div>
+  <div class="c77-scroll">
+    {{#if companion}}<p class="c77-note">{{localize "CPR.corgo.companion"}}</p>{{/if}}
+    <p data-empty hidden>{{localize "CPR.corgo.empty"}}</p>
+    {{#each groups}}
+    <section data-group="{{group}}">
+      <h3>{{title}}</h3>
+      {{#each rows}}
+      <label class="c77-rule">
+        <span><b>{{name}}</b><small>{{hint}}</small></span>
+        <span class="c77-page">{{localize "CPR.corgo.page"}} {{page}}</span>
+        <input type="checkbox" role="switch" name="{{key}}" {{checked active}}/>
+      </label>
+      {{/each}}
+    </section>
+    {{/each}}
+  </div>
+  <footer class="c77-footer">
+    <small>{{localize "CPR.corgo.footer"}}</small>
+    <button type="button" data-cancel>{{localize "CPR.corgo.cancel"}}</button>
+    <button type="submit" class="c77-save"><i class="fa-solid fa-check"></i>{{localize "CPR.corgo.save"}}</button>
+  </footer>
+</div>

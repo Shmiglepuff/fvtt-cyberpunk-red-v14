@@ -140,6 +140,7 @@ export class CPRRoll extends Roll {
         for (const term of this.dice) {
           term.options ??= {};
           term.options.cprIgnoreCritFail = true;
+          if (this.corgoRecovery) term.options.corgoRecovery = true;
         }
       }
       if (!this.calculateCritical && stripRedModifiersFromDice(this.dice)) {

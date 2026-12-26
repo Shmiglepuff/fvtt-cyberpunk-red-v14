@@ -108,7 +108,10 @@ export class CPRDamageRoll extends CPRRoll {
   _computeBase() {
     if (this.isAutofire) {
       const maxMult = Math.max(1, Number(this.autofireMultiplierMax) || 1);
-      const rawMult = Number(this.autofireMultiplier);
+      const rawMult = Math.max(
+        this.corgoMinimum ?? 1,
+        Number(this.autofireMultiplier),
+      );
       this.autofireMultiplier = Number.isFinite(rawMult)
         ? Math.max(1, Math.min(Math.floor(rawMult), maxMult))
         : 1;
@@ -133,12 +136,12 @@ export class CPRDamageRoll extends CPRRoll {
     }
     this.isAutofire = true;
     const autofireFormula = CPRRoll.appendDieModifier(
-      "2d6",
+      this.corgoAutoDie ?? "2d6",
       CPRDamageRoll.dmgModifier(this.critConfig ?? {}, 6),
     );
     this.terms = this.constructor.parse(autofireFormula, this.data);
     this._formula = this.constructor.getFormula(this.terms);
-    this.baseDamageFormula = "2d6";
+    this.baseDamageFormula = this.corgoAutoDie ?? "2d6";
     this.die = "d6";
     this._evaluated = false;
   }
@@ -172,7 +175,8 @@ export class CPRDamageRoll extends CPRRoll {
         ? Number(ammoOverride.minimum)
         : 1;
       this.autofireMultiplierMax = Math.max(
-        (Number(autofireMultiplierMax) || 0) + (Number(ammoOverride.value) || 0),
+        (Number(autofireMultiplierMax) || 0) +
+          (Number(ammoOverride.value) || 0),
         minBound,
       );
     } else if (autofireMultiplierMax > this.autofireMultiplierMax) {

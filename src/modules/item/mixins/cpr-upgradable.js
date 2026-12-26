@@ -1,3 +1,5 @@
+import { enabled } from "../../system/corgo/rules.js";
+import { bookMagazine, info, tune } from "../../system/corgo/gear.js";
 /**
  * Apply an upgrade result to a base stat value, preserving the system's
  * modifier/override semantics: a numeric override replaces the base, a numeric
@@ -56,10 +58,22 @@ const Upgradable = function Upgradable() {
       this.system.isUpgraded
     ) {
       const { installedUpgrades } = this.system;
+      const mag = dataPoint === "magazine" && this.type === "weapon";
+      const fixed = mag && enabled("locked") && info(this).lockedMag;
+      const capacity = mag && enabled("capacity");
       installedUpgrades.forEach((upgrade) => {
-        if (typeof upgrade.system.modifiers[dataPoint] !== "undefined") {
-          const modType = upgrade.system.modifiers[dataPoint].type;
-          const modValue = upgrade.system.modifiers[dataPoint].value;
+        const modifier =
+          (capacity && bookMagazine(this, upgrade)) ||
+          upgrade.system.modifiers[dataPoint];
+        if (modifier) {
+          const { type: modType, value: modValue } = modifier;
+          if (
+            fixed &&
+            (modType === "override"
+              ? modValue > this.system.magazine.max
+              : modValue > 0)
+          )
+            return;
           if (typeof modValue === "number" && modValue !== 0) {
             if (modType === "override") {
               baseOverride = modValue > baseOverride ? modValue : baseOverride;
@@ -77,6 +91,7 @@ const Upgradable = function Upgradable() {
         upgradeData.value = baseOverride;
       }
     }
+    if (dataPoint === "slots") upgradeData.value += tune(this).slots ?? 0;
     return upgradeData;
   };
 
@@ -135,7 +150,9 @@ const Upgradable = function Upgradable() {
       });
 
       const buildMod = (upgrade, index) => {
-        const mod = foundry.utils.duplicate(upgrade.system.modifiers[dataPoint]);
+        const mod = foundry.utils.duplicate(
+          upgrade.system.modifiers[dataPoint],
+        );
         mod.id = `${upgrade.name}-${key}-${index}`;
         mod.source = upgrade.name;
         mod.key = key;

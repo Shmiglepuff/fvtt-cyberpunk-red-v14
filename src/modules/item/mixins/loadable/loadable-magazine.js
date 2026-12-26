@@ -1,3 +1,4 @@
+import { fireProfile, fireCost } from "../../../system/corgo/gear.js";
 import * as CPRRolls from "../../../rolls/cpr-rolls.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
 
@@ -39,13 +40,12 @@ export function getMagazineSpace() {
 }
 
 export function bulletConsumption(cprRoll) {
-  if (
-    cprRoll instanceof CPRRolls.CPRAutofireRoll ||
-    cprRoll instanceof CPRRolls.CPRSuppressiveFireRoll
-  ) {
-    return 10;
-  }
-  return 1;
+  let mode = "single";
+  if (cprRoll instanceof CPRRolls.CPRAutofireRoll) mode = "auto";
+  else if (cprRoll instanceof CPRRolls.CPRSuppressiveFireRoll)
+    mode = "suppress";
+  else if (cprRoll instanceof CPRRolls.CPRAimedAttackRoll) mode = "aim";
+  return fireCost(fireProfile(this), mode);
 }
 
 export function hasAmmo(cprRoll) {

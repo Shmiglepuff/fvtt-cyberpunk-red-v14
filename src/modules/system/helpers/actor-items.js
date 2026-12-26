@@ -1,3 +1,4 @@
+import { powerSize, effectiveUsed } from "../corgo/gear.js";
 import CPR from "../config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import renderInstalledTree from "../../utils/cpr-installed-tree.js";
@@ -105,13 +106,18 @@ export default function registerActorItemHelpers() {
   Handlebars.registerHelper(
     "cprIndentCyberware",
     (depth) =>
-      new Handlebars.SafeString(`style="padding-left:${Number(depth) || 0}rem;"`),
+      new Handlebars.SafeString(
+        `style="padding-left:${Number(depth) || 0}rem;"`,
+      ),
   );
 
   Handlebars.registerHelper("cprShowUpgrade", (obj, dataPoint) => {
     if (!obj) return "";
     const itemType = obj.type;
-    if (SystemUtils.hasMixin(itemType, "upgradable") && obj.system?.isUpgraded) {
+    if (
+      SystemUtils.hasMixin(itemType, "upgradable") &&
+      obj.system?.isUpgraded
+    ) {
       const upgradeData = obj.getTotalUpgradeValues(dataPoint);
       if (upgradeData.value !== 0 && upgradeData.value !== "") {
         const modSource =
@@ -128,6 +134,8 @@ export default function registerActorItemHelpers() {
     return "";
   });
 
+  Handlebars.registerHelper("cprItemSize", powerSize);
+  Handlebars.registerHelper("cprUsedSlots", effectiveUsed);
   Handlebars.registerHelper("cprApplyUpgrade", (obj, baseValue, dataPoint) => {
     if (!obj) return baseValue;
     const upgrade =

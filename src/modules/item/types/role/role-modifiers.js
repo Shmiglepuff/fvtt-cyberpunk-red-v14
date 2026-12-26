@@ -1,3 +1,4 @@
+import { enabled, roleKey } from "../../../system/corgo/rules.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
 
 /**
@@ -34,11 +35,7 @@ function buildRoleBonusEntry({
   };
 }
 
-export function collectRoleMods(
-  roleItem,
-  bonusName,
-  isUniversalBonus = false,
-) {
+export function collectRoleMods(roleItem, bonusName, isUniversalBonus = false) {
   let key = `bonuses.${SystemUtils.slugify(bonusName)}`;
   let category = "skill";
   if (isUniversalBonus) {
@@ -74,7 +71,13 @@ export function collectRoleMods(
         buildRoleBonusEntry({
           id: `${ability.name}-${key}-${roleItem.id}-${index}`,
           rank: ability.rank,
-          bonusRatio: ability.bonusRatio,
+          bonusRatio:
+            isUniversalBonus &&
+            bonusName === "fumbleRecovery" &&
+            enabled("recovery") &&
+            roleKey(roleItem) === "solo"
+              ? 3
+              : ability.bonusRatio,
           source: ability.name,
           key,
           category,

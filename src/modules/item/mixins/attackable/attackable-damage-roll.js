@@ -1,3 +1,5 @@
+import { text } from "../../../system/corgo/rules.js";
+import { fireProfile, shotDamage, tune } from "../../../system/corgo/gear.js";
 import * as CPRRolls from "../../../rolls/cpr-rolls.js";
 import CPRMod from "../../../rolls/cpr-modifiers.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
@@ -130,6 +132,15 @@ export function createDamageRoll(item, type, actor) {
     critConfig.bonus =
       (critConfig.bonus ?? 5) + WEAPON_TECH_RULES.power.critBonusDelta;
   }
+  const profile = fireProfile(item);
+  if (profile.noCrit) {
+    critConfig.count = 0;
+    critConfig.bonus = 0;
+  }
+  if (profile.crit && critConfig.count)
+    critConfig.threshold = Math.min(critConfig.threshold || 6, profile.crit);
+  if (profile.cb && critConfig.bonus > 0) critConfig.bonus += profile.cb;
+  damage = shotDamage(damage, profile);
   Hooks.callAll("cprDamageCrit", { item, actor, config: critConfig });
 
   const cprRoll = CPRRolls.CPRDamageRoll.create(
@@ -151,7 +162,13 @@ export function createDamageRoll(item, type, actor) {
   }
 
   const autofireOverride = item._getLoadedAmmoProp("overrides")?.autofire;
-  cprRoll.configureAutofire(1, autoFireMax, autofireOverride);
+  cprRoll.corgoAutoDie = profile.autoDie;
+  cprRoll.corgoMinimum = profile.minAF ?? 1;
+  cprRoll.configureAutofire(
+    cprRoll.corgoMinimum,
+    autoFireMax,
+    autofireOverride,
+  );
 
   switch (type) {
     case CPRRolls.rollTypes.AIMED:
@@ -213,6 +230,17 @@ export function createDamageRoll(item, type, actor) {
   roleMods = roleMods.filter(
     (m) => !m.isSituational || (m.isSituational && m.onByDefault),
   );
+  const tuning = tune(item);
+  if (tuning.bonus)
+    cprRoll.addMod([
+      {
+        value: tuning.bonus,
+        source: text("tuning"),
+        category: "combat",
+        key: "bonuses.universalDamage",
+      },
+    ]);
+  if (tuning.ablate) cprRoll.rollCardExtraArgs.ablationValue += tuning.ablate;
   cprRoll.addMod(roleMods);
   cprRoll.addMod(relevantUpgradeMods.filter((m) => m.type !== "override"));
 

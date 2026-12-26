@@ -1,3 +1,5 @@
+import { enabled, rank, text } from "../../../../system/corgo/rules.js";
+import { iconic } from "../../../../system/corgo/gear.js";
 import SystemUtils from "../../../../utils/cpr-systemUtils.js";
 import { cprConfirm } from "../../../../dialog/cpr-dialog.js";
 import { ContainerUtils } from "../../../../item/mixins/cpr-container.js";
@@ -32,6 +34,8 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
     return;
   }
 
+  if (enabled("iconic") && iconic(item) && rank(tradePartnerActor, "fixer") < 9)
+    return ui.notifications.warn(text("error.fixer"));
   if (item.system?.core) {
     SystemUtils.DisplayMessage(
       "warn",

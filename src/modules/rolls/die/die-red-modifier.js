@@ -35,6 +35,12 @@ export async function applyRedModifier(die, modifier) {
       bonus.cprBonus = true;
       bonus.cprSuccess = true;
       bonus.cprParentIndex = parentIndex;
+    } else if (
+      result.result === 1 &&
+      ignoreCritFail &&
+      die.options.corgoRecovery
+    ) {
+      result.count = 2;
     } else if (result.result === 1 && !ignoreCritFail) {
       const penalty = await die.roll();
       penalty.cprProcessed = true;

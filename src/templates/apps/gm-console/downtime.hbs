@@ -44,7 +44,7 @@
       </div>
       {{#if repair}}<label><input type="checkbox" data-field="half" {{checked p.half}}>{{../t.half}}</label>{{/if}}
       {{#if dv}}<div><button type="button" class="gmc-mini-btn" data-action="stabilize"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> {{../t.stabilize}} · DV {{dv}}</button></div>{{/if}}
-      {{#if p.doctor}}<label title="{{../t.suppressHint}}"><input type="checkbox" data-field="drug" {{checked p.drug}}>{{../t.drug}}</label>{{/if}}
+      {{#if allowDrug}}{{#if p.doctor}}<label title="{{../t.suppressHint}}"><input type="checkbox" data-field="drug" {{checked p.drug}}>{{../t.drug}}</label>{{/if}}{{/if}}
       <div class="dt-bills">
         <label title="{{../t.bills}}"><input type="checkbox" data-field="housing" {{checked p.housing}} {{disabled paidHousing}}>{{../t.housingOnly}} · {{#if paidHousing}}{{../t.paid}}{{else}}{{housing}}{{/if}}</label>
         <label title="{{../t.bills}}"><input type="checkbox" data-field="food" {{checked p.food}} {{disabled paidFood}}>{{../t.foodOnly}} · {{#if paidFood}}{{../t.paid}}{{else}}{{food}}{{/if}}</label>

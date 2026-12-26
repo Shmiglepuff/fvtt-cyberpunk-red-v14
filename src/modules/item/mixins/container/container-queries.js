@@ -1,3 +1,9 @@
+import { settings, text } from "../../../system/corgo/rules.js";
+import {
+  powerSize,
+  effectiveUsed,
+  conflicts,
+} from "../../../system/corgo/gear.js";
 import LOGGER from "../../../utils/cpr-logger.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
 import {
@@ -20,7 +26,7 @@ export function availableInstallSlots() {
         ? upgradeData.value
         : totalSlots + upgradeData.value;
   }
-  return parseInt(totalSlots - this.system.installedItems.usedSlots, 10);
+  return parseInt(totalSlots - effectiveUsed(this), 10);
 }
 
 export function getInstalledItems(type = false) {
@@ -87,6 +93,25 @@ export function canInstallItems(itemList) {
     return false;
   }
 
+  const opts = settings();
+  if (
+    this.documentName === "Item" &&
+    (opts.underbarrel ||
+      opts.tuning ||
+      opts.capacity ||
+      opts.locked ||
+      opts.weaponMods ||
+      opts.armor ||
+      opts.shields ||
+      opts.chrome ||
+      opts.vehicle)
+  ) {
+    const error = conflicts(this, this.getInstalledItems(), itemList, opts);
+    if (error) {
+      SystemUtils.DisplayMessage("warn", text("error." + error));
+      return false;
+    }
+  }
   let result = this.system.installedItems.allowed;
   const alreadyInstalledIds = new Set(this.system.installedItems.list ?? []);
   let totalInstallationSize = 0;
@@ -123,12 +148,15 @@ export function canInstallItems(itemList) {
       this.system.installedItems.allowedTypes.includes(item.type) &&
       SystemUtils.getMixins(item.type).includes("installable")
     ) {
-      totalInstallationSize += item.system.size ?? 0;
+      totalInstallationSize += powerSize(item);
       if (item.type === "itemUpgrade") {
         const slotMod = item.system.modifiers?.slots;
         if (typeof slotMod?.value === "number" && slotMod.value !== 0) {
           if (slotMod.type === "override") {
-            incomingSlotOverride = Math.max(incomingSlotOverride, slotMod.value);
+            incomingSlotOverride = Math.max(
+              incomingSlotOverride,
+              slotMod.value,
+            );
           } else {
             incomingSlotBonus += slotMod.value;
           }
@@ -150,7 +178,7 @@ export function canInstallItems(itemList) {
     let availableSlots = this.availableInstallSlots();
     if (incomingSlotOverride !== -100000) {
       const baseSlots = this.system.installedItems.slots ?? 0;
-      const used = this.system.installedItems.usedSlots ?? 0;
+      const used = effectiveUsed(this);
       availableSlots = Math.max(availableSlots, incomingSlotOverride - used);
       if (incomingSlotOverride > baseSlots) {
         availableSlots = incomingSlotOverride - used;

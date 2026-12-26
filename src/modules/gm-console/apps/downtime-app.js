@@ -1,3 +1,4 @@
+import { enabled } from "../../system/corgo/rules.js";
 import {
   CSS_ROOT,
   SYSTEM_ID,
@@ -155,6 +156,7 @@ function details(actor, p, q, party) {
       pick(i.id, i.name + " · " + formatEb(i.system.price.market), p.armor),
     ),
     therapy: q.therapy,
+    allowDrug: enabled("therapy"),
     cost: q.cost ? formatEb(q.cost) : "",
     preview: preview.join("   /   "),
     housing: formatEb(q.bills.housing),
@@ -290,7 +292,8 @@ async function resolve(actor, p, q, party) {
       if (p.doctor) {
         const doctor = party.find((a) => a.id === p.doctor);
         const resultCheck = await roll(
-          "1d10red + " + (doctorBase(doctor) + (p.drug ? 2 : 0)),
+          "1d10red + " +
+            (doctorBase(doctor) + (enabled("therapy") && p.drug ? 2 : 0)),
         );
         ok = resultCheck > q.dv;
         pieces.push(

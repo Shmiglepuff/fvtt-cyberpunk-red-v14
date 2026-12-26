@@ -1,3 +1,5 @@
+import { original } from "../../../system/corgo/gear.js";
+import { enabled, text } from "../../../system/corgo/rules.js";
 import LOGGER from "../../../utils/cpr-logger.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
 import { lookupContainerItem } from "./container-utils.js";
@@ -96,6 +98,18 @@ export async function uninstallItems(
   }
 
   const validList = uninstallList.filter(Boolean);
+  if (
+    this.type === "weapon" &&
+    enabled("tuning") &&
+    validList.some(
+      (i) =>
+        this.system.installedItems.list.includes(i.id) &&
+        original(i) === "Weapon Tuning",
+    )
+  ) {
+    ui.notifications.warn(text("error.permanent"));
+    return [];
+  }
   const containerTypes = SystemUtils.getDocTypesFromMixin("container");
   const actor = this.isOwned ? this.actor : false;
   const installedIds = foundry.utils.duplicate(this.system.installedItems.list);

@@ -1,3 +1,5 @@
+import { enabled } from "../../system/corgo/rules.js";
+import { iconic } from "../../system/corgo/gear.js";
 import {
   FVTT_COMPENDIUM_LOOKUP,
   FVTT_ROLE_NAMES,
@@ -69,6 +71,7 @@ async function resolveCompendiumItem(packKey, targetName, cache) {
 
   const doc = await pack.getDocument(hit._id);
   if (!doc) return null;
+  if (enabled("iconic") && iconic(doc)) return null;
   const obj = doc.toObject();
   delete obj._id;
   return obj;

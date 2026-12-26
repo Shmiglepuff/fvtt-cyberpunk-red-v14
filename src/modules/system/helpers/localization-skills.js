@@ -1,3 +1,4 @@
+import { enabled } from "../corgo/rules.js";
 import CPR from "../config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
@@ -112,6 +113,8 @@ export default function registerLocalizationSkillHelpers() {
           localizedKey = `CPR.global.itemType.skill.${slug}`;
           break;
         case "role":
+          if (enabled("rocker") && /^(rockerboy|рокербой|рокер)$/iu.test(name))
+            return "CPR.corgo.rockerLabel";
           localizedKey = `CPR.global.role.${slug}.name`;
           break;
         case "roleAbility": {

@@ -1,3 +1,4 @@
+import { shieldReduction, enabled } from "../../system/corgo/rules.js";
 import CPRChat from "../../chat/cpr-chat.js";
 import { ablateArmor, getEquippedArmors } from "./actor-armor.js";
 
@@ -124,8 +125,12 @@ export async function tryInterceptWithShield(
     return { intercepted: false, shieldAblation: 0 };
   }
 
+  const protection =
+    safeFormData.damageReductionRole && enabled("shield")
+      ? shieldReduction(actor)
+      : 0;
   const shieldAblation = Math.min(
-    damage + bonusDamage,
+    Math.max(0, damage + bonusDamage - protection),
     shield.system.shieldHitPoints.value,
   );
   // Ablate only the selected highest-HP shield rather than every equipped shield.
@@ -147,6 +152,7 @@ export async function tryInterceptWithShield(
       location,
       armorData,
       ablation: 0,
+      totalDamageReduction: protection,
       shieldAblation,
     });
     return { intercepted: true, shieldAblation };

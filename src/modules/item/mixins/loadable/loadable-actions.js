@@ -1,3 +1,5 @@
+import { text } from "../../../system/corgo/rules.js";
+import { reloadExtra } from "../../../system/corgo/gear.js";
 import { cprFormPrompt } from "../../../dialog/cpr-dialog.js";
 import CPR from "../../../system/config.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
@@ -61,8 +63,7 @@ export async function loadWeapon() {
     ];
     const showAmmoType = !ammoTypeSubstrings.some(
       (substring) =>
-        substring &&
-        ammo.name.toLowerCase().includes(substring.toLowerCase()),
+        substring && ammo.name.toLowerCase().includes(substring.toLowerCase()),
     );
 
     let label = ammo.name;
@@ -134,6 +135,8 @@ export async function reloadWeapon() {
     );
   }
 
+  const extra = reloadExtra(this);
+  if (extra) ui.notifications.info(text("reload") + " · " + extra);
   const roundsToLoad = Math.min(loadedAmmo.system.amount, magazineSpace);
   const newMagValue = this.system.magazine.value + roundsToLoad;
   const newAmmoAmount = Math.max(0, loadedAmmo.system.amount - roundsToLoad);

@@ -8,7 +8,7 @@
       {{localize "CPR.dialog.install.availableSlots"}}:
       {{cprMath "subtract" (
         cprApplyUpgrade target target.system.installedItems.slots "slots")
-        target.system.installedItems.usedSlots~}}
+        (cprUsedSlots target)~}}
         /
         {{~cprApplyUpgrade target target.system.installedItems.slots "slots"
       }}
@@ -46,7 +46,7 @@
                   {{/if}}
                 </div>
                 <div class="dialog-item-detail flex-width-10">
-                  {{item.system.size}}
+                  {{cprItemSize item}}
                 </div>
                 <div class="dialog-item-input flex-width-15">
                   <input type="checkbox"
