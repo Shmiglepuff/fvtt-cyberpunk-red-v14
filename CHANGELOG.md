@@ -2,6 +2,14 @@
 
 # Changelog
 
+## Version 0.106.1
+
+### Russian clothing names
+
+- Localized all 1,600 Wardrobe 2077 items, 14 iconic sets and clothing bonuses. The inventory also shows Russian names for 92 items from the core game and expansions.
+- Previously purchased clothes display their translated names automatically. Player edits to names and descriptions and custom dyes are preserved.
+- Search accepts both Russian and original English names. Update Night City Map to version 4.17.2 for matching names and stock in all ten boutiques.
+
 ## Version 0.106.0
 
 ### Combat and downtime
