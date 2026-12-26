@@ -1,0 +1,95 @@
+{
+  "_id": "c20d6ca523c96222",
+  "_key": "!items!c20d6ca523c96222",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "PerfectFit Cyberfoot"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/dlc/cyberware/perfectfit_cyberfoot.svg",
+  "name": "Киберстопа «Идеальная посадка»",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 100 €$ (Премиум) • Установка: Клиника ПЧ: 2 (1d6/2 округляется вверх) Опция для Киберноги. Действием пользователь может изменить размеры своей киберстопы на любой размер в диапазоне от маленькой до очень широкой стопы.</p><p>Современный гидравлический каблук обеспечивает отличную поддержку, а микронастройка подошвы позволяет любым туфлям в коллекции идеально сидеть и быть удобными для любой активности. В паре с этим киберимплантом снимаются любые штрафы за ношение неподходящей или непрактичной обуви в ситуациях, не связанных с модой.</p><p>Может быть установлен как единственный киберимплант в мясной ноге.</p>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "roll": "1d3",
+      "static": 2
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installLocation": "clinic",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 100
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 146
+      }
+    ],
+    "type": "cyberLeg",
+    "unarmedAutomaticCalculation": true,
+    "usage": "toggled",
+    "usesType": "magazine",
+    "weaponSkill": "",
+    "weaponType": ""
+  },
+  "type": "cyberware"
+}

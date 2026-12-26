@@ -1,0 +1,89 @@
+{
+  "_id": "8edb036fb8eb11e9",
+  "_key": "!items!8edb036fb8eb11e9",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Crusher"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/dlc/weapons/militech-crusher.svg",
+  "name": "Милитех «Крушитель»",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [
+      "shotgunShell"
+    ],
+    "attackmod": 0,
+    "brand": "Militech",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "3d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 500 €$ (Дорогое) Милитех Крушитель — это экзотический очень тяжёлый пистолет с магазином на 6 выстрелов, который стреляет исключительно дробью.</p>"
+    },
+    "dvTable": "DV Pistol",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 1,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo",
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 6,
+      "value": 0
+    },
+    "price": {
+      "market": 500
+    },
+    "quality": "standard",
+    "revealed": true,
+    "rof": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 144
+      }
+    ],
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Handgun",
+    "weaponType": "vHeavyPistol"
+  },
+  "type": "weapon"
+}

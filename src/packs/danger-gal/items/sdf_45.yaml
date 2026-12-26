@@ -1,0 +1,88 @@
+{
+  "_id": "06676817f7919c21",
+  "_key": "!items!06676817f7919c21",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "SDF-45"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/compendium/weapons/RocketLauncher.svg",
+  "name": "Миднайт Армс СДФ-45",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [
+      "rocket"
+    ],
+    "attackmod": 0,
+    "brand": "Midnight Arms",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "8d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 1000 €$ (Очень Дорогое) СДФ-45 — это экзотический ракетомёт с максимальной дальностью 400 м. Его магазин вмещает 4 бронебойные ракеты. При атаке из этого оружия оно выпускает сразу две ракеты по цели. Однако вместо того, чтобы стрелок выполнял проверку навыка Крупнокалиберное Оружие, Мастер решает, куда попадут обе ракеты.</p><p>Уклонение от взрыва, вызванного этим оружием, требует Проверки Уклонения СЛ15, которую может попытаться выполнить только Защищающийся, способный уклоняться от пуль. При успехе цель оказывается вне зоны взрыва. При выборе мест попадания двух ракет Мастер обязан указать две точки в пределах 50 м от намеченной цели, причём эти точки должны находиться не ближе 10 м друг от друга.</p><p>Оружие не может быть модифицировано Техником так, чтобы убрать эту особенность прицеливания, зависящую от Мастера.</p>"
+    },
+    "dvTable": "DV Rocket Launcher",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 2,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 4,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "quality": "standard",
+    "revealed": true,
+    "rof": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 144
+      }
+    ],
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Heavy Weapons",
+    "weaponType": "rocketLauncher"
+  },
+  "type": "weapon"
+}

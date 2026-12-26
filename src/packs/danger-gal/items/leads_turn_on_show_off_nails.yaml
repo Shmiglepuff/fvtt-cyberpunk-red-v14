@@ -1,0 +1,152 @@
+{
+  "_id": "f49bbaf0f95fbf32",
+  "_key": "!items!f49bbaf0f95fbf32",
+  "effects": [
+    {
+      "_id": "bdd81h7DDz3cziaK",
+      "_key": "!items.effects!f49bbaf0f95fbf32.bdd81h7DDz3cziaK",
+      "_stats": {
+        "compendiumSource": null,
+        "coreVersion": "13.351",
+        "createdTime": 1794261612167,
+        "duplicateSource": null,
+        "exportSource": null,
+        "lastModifiedBy": "L5BVRBGb798QfKk9",
+        "modifiedTime": 1794550431281,
+        "systemId": "cyberpunk-red-core",
+        "systemVersion": "DUMMY_VALUE"
+      },
+      "changes": [
+        {
+          "key": "bonuses.wardrobeAndStyle",
+          "mode": 2,
+          "value": "2"
+        }
+      ],
+      "description": "",
+      "disabled": true,
+      "duration": {
+        "combat": null,
+        "rounds": null,
+        "seconds": null,
+        "startRound": null,
+        "startTime": null,
+        "startTurn": null,
+        "turns": null
+      },
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "skill"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/dlc/cyberware/leads_turn_on_show_off_nails.svg",
+      "name": "Легкие татуировки",
+      "sort": 0,
+      "statuses": [],
+      "system": {},
+      "tint": "#ffffff",
+      "transfer": true,
+      "type": "base"
+    }
+  ],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Lead's Turn-On-Show-Off Nails"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/dlc/cyberware/leads_turn_on_show_off_nails.svg",
+  "name": "Ногти «Включи, удиви, отключи»",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "Lead",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 100 €$ (Премиум) • Установка: Молл ПЧ: 0 (не применяется) Стилёвый Имплант. Полный набор из 10 программируемых светящихся ногтей позволяет пользователю воплотить любой дизайн маникюра своей мечты. Каждая покупка идёт в комплекте с набором световых ручек для создания новых пресетов.</p><p>Также пресеты можно скачать из городская сеть. Считается как установка Светящейся Татуировки для получения бонуса +2 к Гардеробу и Стилю (см. Основные правила стр. 358). Может быть установлено как на органические, так и на киберруки.</p>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "roll": "0",
+      "static": 0
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installLocation": "mall",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 100
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 146
+      }
+    ],
+    "type": "fashionware",
+    "unarmedAutomaticCalculation": true,
+    "usage": "toggled",
+    "usesType": "magazine",
+    "weaponSkill": "",
+    "weaponType": ""
+  },
+  "type": "cyberware"
+}

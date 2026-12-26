@@ -1,0 +1,89 @@
+{
+  "_id": "b3a018eb40c58dfc",
+  "_key": "!items!b3a018eb40c58dfc",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Nova Model 757 Cityhunter"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/compendium/weapons/heavyPistol.svg",
+  "name": "Нова 757 «Городской охотник»",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [
+      "custom"
+    ],
+    "attackmod": 0,
+    "brand": "Nova Arms",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "3d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 1000 €$ (Очень Дорогое) Нова 757 «Городской охотник» — это экзотический тяжёлый пистолет с магазином на 18 выстрелов и Коннектором Смартлинка. Несмотря на то, что это экзотическое оружие, оно может использовать умные боеприпасы.</p><p>Боеприпасы, купленные для этого пистолета, могут использоваться только им и продаются наборами по 18 штук, но стоят они столько же, сколько обычные боеприпасы, приобретаемые наборами по 10.</p><p>Встроенный коннектор смартлинка. Бонус к атаке применяется только при подключении.</p>"
+    },
+    "dvTable": "DV Pistol",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 1,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo",
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 2,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 18,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "quality": "standard",
+    "revealed": true,
+    "rof": 2,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 145
+      }
+    ],
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Handgun",
+    "weaponType": "heavyPistol"
+  },
+  "type": "weapon"
+}

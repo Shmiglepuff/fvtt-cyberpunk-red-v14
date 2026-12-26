@@ -1,0 +1,88 @@
+{
+  "_id": "449c397111e21e6b",
+  "_key": "!items!449c397111e21e6b",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Nomad Pneumatic Bolt Gun"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/compendium/weapons/SniperRifle.svg",
+  "name": "Пневматический гвоздомёт кочевников",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [
+      "arrow"
+    ],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "4d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 500 €$ (Дорогое) Гвоздомёт Кочевников — это экзотическая снайперская винтовка с магазином на 8 выстрелов, наносящая 4d6 урона за один выстрел. Вместо пуль стреляет болтами (стрелами). Несмотря на то, что это экзотическое оружие, оно может использовать все виды нестандартных боеприпасов.</p>"
+    },
+    "dvTable": "DV Sniper Rifle",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 2,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 8,
+      "value": 0
+    },
+    "price": {
+      "market": 500
+    },
+    "quality": "standard",
+    "revealed": true,
+    "rof": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 145
+      }
+    ],
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Shoulder Arms",
+    "weaponType": "sniperRifle"
+  },
+  "type": "weapon"
+}

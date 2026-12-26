@@ -1,0 +1,69 @@
+{
+  "_id": "69e09dd45e7a45a6",
+  "_key": "!items!69e09dd45e7a45a6",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Arrow (Junk)"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/dlc/ammo/bow_junk.svg",
+  "name": "Мусорные патроны · стрелы",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ablationValue": 1,
+    "amount": 50,
+    "brand": "",
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p>Цена: 10 €$ (Дешёвка) за 50 шт Тип Боеприпасов: Стрелы, Пули, Жаканы Урон оружия, заряженного бракованными боеприпасами, снижается на 1d6 (минимум 1d6) против любой цели с ОС 1 или выше, если стреляют одиночным выстрелом.</p><p>Кроме того, скорострельность автоогня любого оружия с такими боеприпасами уменьшается на 1 (но не ниже Автоогня 3). Любое оружие, способное стрелять базовыми боеприпасами, может использовать и бракованные боеприпасы.</p>"
+    },
+    "favorite": false,
+    "ignoredByBrowser": false,
+    "installLocation": "mall",
+    "overrides": {
+      "autofire": {
+        "minimum": 3,
+        "mode": "modify",
+        "value": -1
+      },
+      "crit": {
+        "bonus": 5,
+        "count": 2,
+        "override": false,
+        "threshold": 0
+      },
+      "damage": {
+        "minimum": "1d6",
+        "mode": "modify",
+        "value": "-1d6"
+      }
+    },
+    "price": {
+      "market": 10
+    },
+    "size": 0,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 147
+      }
+    ],
+    "type": "special",
+    "variety": "arrow"
+  },
+  "type": "ammo"
+}

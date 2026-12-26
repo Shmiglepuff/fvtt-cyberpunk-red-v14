@@ -1,0 +1,87 @@
+{
+  "_id": "dfcd9acbc4b13ed6",
+  "_key": "!items!dfcd9acbc4b13ed6",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Molotov Cocktail"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/dlc/weapons/molotov-cocktail.svg",
+  "name": "Коктейль Молотова",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "5d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 20 €$ (Повседневно) Зажигательная граната, наносящая 5d6 урона. Если персонаж носит с собой коктейль Молотова и получает урон, который пробивает его броню, то все коктейли Молотова при нём имеют 50% шанс быть уничтоженными без возможности ремонта.</p><p>Если это происходит, коктейль не взрывается, но поджигает чумбу, накладывая состояние Смертельно Горит (см. Основные правила стр. 180) и уничтожает все остальные коктейли Молотова, которые он носит.</p>"
+    },
+    "dvTable": "DV Thrown Weapon",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 1,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade",
+        "ammo"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 20
+    },
+    "quality": "standard",
+    "revealed": true,
+    "rof": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 145
+      }
+    ],
+    "unarmedAutomaticCalculation": true,
+    "usage": "toggled",
+    "usesType": "magazine",
+    "weaponSkill": "Athletics",
+    "weaponType": "thrownWeapon"
+  },
+  "type": "weapon"
+}

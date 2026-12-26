@@ -1,0 +1,95 @@
+{
+  "_id": "a4a41a55825ba334",
+  "_key": "!items!a4a41a55825ba334",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "OptiShield"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/dlc/cyberware/kiroshi_optishield.svg",
+  "name": "Кироси «Оптищит»",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "Kiroshi Optics",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 500 €$ (Дорогое) • Установка: Клиника ПЧ: 7 (2d6) Внешний киберимплант. Встраиваемые в бровь зеркальные очки с антибликовым покрытием, которые можно выпустить или втянуть действием. При активированных зеркальных очках пользователь полностью защищён от слепоты и других эффектов, вызванных опасными вспышками света — например, светошумовыми гранатами.</p>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "roll": "2d6",
+      "static": 7
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installLocation": "clinic",
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": false,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 500
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 145
+      }
+    ],
+    "type": "cyberwareExternal",
+    "unarmedAutomaticCalculation": true,
+    "usage": "toggled",
+    "usesType": "magazine",
+    "weaponSkill": "",
+    "weaponType": ""
+  },
+  "type": "cyberware"
+}

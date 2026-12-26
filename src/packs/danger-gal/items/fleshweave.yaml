@@ -1,0 +1,95 @@
+{
+  "_id": "38aaf1cb5e3c579e",
+  "_key": "!items!38aaf1cb5e3c579e",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "FleshWeave"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/dlc/armor/sycust_fleshweave.svg",
+  "name": "Сайкаст «Живая ткань»",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "Sycust",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 1000 €$ (Очень Дорогое) • Установка: Госпиталь ПЧ: 7 (2d6) Внешний Киберимплант. Тканекожа. Тело и голова пользователя получают ОС 7. Значение ОС в любой зоне определяется наибольшим источником ОС в этой зоне. Дополнительно, когда броня в какой-либо зоне уменьшается, все источники ОС в этой зоне уменьшаются одновременно.</p><p>Через 10 минут без серьёзной физической активности встроенные наномашины восстанавливают броню Живая ткань как для тела, так и для головы до полного значения ОС.</p>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "roll": "2d6",
+      "static": 7
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installLocation": "hospital",
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 146
+      }
+    ],
+    "type": "cyberwareExternal",
+    "unarmedAutomaticCalculation": true,
+    "usage": "toggled",
+    "usesType": "magazine",
+    "weaponSkill": "",
+    "weaponType": ""
+  },
+  "type": "cyberware"
+}

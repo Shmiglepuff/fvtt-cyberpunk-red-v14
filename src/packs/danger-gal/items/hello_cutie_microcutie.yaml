@@ -1,0 +1,89 @@
+{
+  "_id": "cdd587855c5be70c",
+  "_key": "!items!cdd587855c5be70c",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Hello Cutie MicroCutie"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/compendium/weapons/mediumPistol_excellent.svg",
+  "name": "Санру «Микромилашка»",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [
+      "medPistol"
+    ],
+    "attackmod": 1,
+    "brand": "Sanroo",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "2d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 1000 €$ (Очень Дорогое) Экзотический Средний Пистолет Отличного Качества с магазином на 10 патронов. За Действие можно активировать или деактивировать режим Гипермурр™. В режиме Гипермурр™ Микромилашка имеет СКА 1, издаёт мурлыкающий звук и наносит 4d6 урона, но для одного выстрела тратит все оставшиеся патроны в магазине.</p><p>Оружие автоматически отключает Гипермурр™, если в магазине остаётся меньше 4 патронов. Гипермурр™ нельзя использовать для прицельных выстрелов.</p>"
+    },
+    "dvTable": "DV Pistol",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 1,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo",
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 3,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 10,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "quality": "excellent",
+    "revealed": true,
+    "rof": 2,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 145
+      }
+    ],
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Handgun",
+    "weaponType": "medPistol"
+  },
+  "type": "weapon"
+}

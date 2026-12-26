@@ -49,6 +49,16 @@
   ],
   "packFolders": [
     {
+      "name": "Досье «Дэнджер Гэл»",
+      "sorting": "m",
+      "color": "#f54e85",
+      "packs": [
+        "danger-gal_actors",
+        "danger-gal_items",
+        "danger-gal_journal"
+      ]
+    },
+    {
       "name": "Cyberpunk 2077: CEMK",
       "sorting": "m",
       "color": "#fcee0a",
@@ -141,6 +151,48 @@
     }
   ],
   "packs": [
+    {
+      "label": "Персонажи",
+      "type": "Actor",
+      "name": "danger-gal_actors",
+      "path": "packs/danger-gal/actors",
+      "system": "cyberpunk-red-core",
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "NONE",
+        "GAMEMASTER": "OWNER"
+      }
+    },
+    {
+      "label": "Снаряжение и транспорт",
+      "type": "Item",
+      "name": "danger-gal_items",
+      "path": "packs/danger-gal/items",
+      "system": "cyberpunk-red-core",
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "NONE",
+        "GAMEMASTER": "OWNER"
+      }
+    },
+    {
+      "label": "Фракции и руководство ГМа",
+      "type": "JournalEntry",
+      "name": "danger-gal_journal",
+      "path": "packs/danger-gal/journal",
+      "system": "cyberpunk-red-core",
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "NONE",
+        "GAMEMASTER": "OWNER"
+      }
+    },
     {
       "name": "cp2077_weapons",
       "label": "Weapons (2077 CEMK)",

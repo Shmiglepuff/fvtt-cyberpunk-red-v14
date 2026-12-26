@@ -1,0 +1,96 @@
+{
+  "_id": "4e1d513dfe25687f",
+  "_key": "!items!4e1d513dfe25687f",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Reflex Co-Processor"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/black-chrome/cyberware/reflex-co-processor.svg",
+  "name": "Сопроцессор рефлексов",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 500 €$ (Дорогое) • Установка: Клиника ПЧ: 14 (4d6) Нейроимплант. Помогает Нейролинку в обработке данных, освобождая его для полного сосредоточения на улучшении рефлексов пользователя. С этим сопроцессором персонаж может уклоняться от пуль, независимо от его РЕФ.</p>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "roll": "4d6",
+      "static": 14
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installLocation": "hospital",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade",
+        "ammo"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 500
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 146
+      }
+    ],
+    "type": "neuralWare",
+    "unarmedAutomaticCalculation": true,
+    "usage": "installed",
+    "usesType": "magazine",
+    "weaponSkill": "Archery",
+    "weaponType": "assaultRifle"
+  },
+  "type": "cyberware"
+}

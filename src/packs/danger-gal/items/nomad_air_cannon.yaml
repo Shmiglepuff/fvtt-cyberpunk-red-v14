@@ -1,0 +1,88 @@
+{
+  "_id": "f7ac7a521fda0cf9",
+  "_key": "!items!f7ac7a521fda0cf9",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Nomad Air Cannon"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/dlc/weapons/nomad-air-cannon.svg",
+  "name": "Воздушка кочевников",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [
+      "paintball"
+    ],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "5d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 1000 €$ (Очень Дорогое) Пушка, стреляющая жидкостью. Механически считается экзотическим дробовиком с 1-зарядным магазином, который использует альтернативный режим стрельбы дробью. Вместо нанесения урона она покрывает любую цель, попавшую под разброс, жидкостью.</p><p>Обычно заряжается краской или водой. Если зарядить кислотой — вся броня цели теряет 1 ОС. Один выстрел кислотой стоит 10 €$ (Дёшево). Теоретически оружие можно зарядить ядом или биотоксином. Для этого требуется 3 ампулы на выстрел.</p><p>Любая поражённая цель обязана пройти Проверку сопротивления пыток/наркотиками, как если бы по ней использовали ядовитые боеприпасы или с биотоксином (см. Основные правила, стр. 346 и 345).</p>"
+    },
+    "dvTable": "DV Shotgun (Slug)",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 2,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 1,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "quality": "standard",
+    "revealed": true,
+    "rof": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 145
+      }
+    ],
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Shoulder Arms",
+    "weaponType": "shotgun"
+  },
+  "type": "weapon"
+}

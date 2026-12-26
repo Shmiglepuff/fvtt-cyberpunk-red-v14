@@ -482,3 +482,10 @@
     flex-wrap: wrap;
   }
 }
+
+
+/* Full-length portraits in the dossier should fit the square NPC frame. */
+:is(.mook-sheet, .mook-sheet-limited) img.mook-image-block-img[src*="/images/danger-gal/"] {
+  object-fit: contain;
+  background: #fff;
+}

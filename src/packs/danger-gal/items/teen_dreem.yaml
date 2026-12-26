@@ -1,0 +1,88 @@
+{
+  "_id": "658dec1bf01c8812",
+  "_key": "!items!658dec1bf01c8812",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Teen Dreem"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/dlc/weapons/teen-dreem.svg",
+  "name": "Мечта подростка",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [
+      "medPistol"
+    ],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "critFailEffect": "destroyedBeyondRepair",
+    "damage": "2d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 20 €$ (Повседневно) Мечта подростка — это экзотический ПП низкого качества с магазином на 10 патронов. В отличие от других оружий, он может использовать Автоогонь и Подавляющий огонь, пока в магазине остаётся хотя бы 2 пули — при этом они обе расходуются.</p><p>Однако каждый раз, когда используется Автоматический или Подавляющий огонь, передняя часть ствола ломается сразу после стрельбы, полностью уничтожая оружие без возможности ремонта.</p>"
+    },
+    "dvTable": "DV SMG",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 3,
+      "suppressiveFire": true
+    },
+    "handsReq": 1,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 10,
+      "value": 0
+    },
+    "price": {
+      "market": 20
+    },
+    "quality": "poor",
+    "revealed": true,
+    "rof": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 145
+      }
+    ],
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Handgun",
+    "weaponType": "smg"
+  },
+  "type": "weapon"
+}

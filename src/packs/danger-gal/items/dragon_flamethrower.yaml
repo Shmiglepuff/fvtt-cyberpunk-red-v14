@@ -1,0 +1,88 @@
+{
+  "_id": "68db1e68fbd18e03",
+  "_key": "!items!68db1e68fbd18e03",
+  "effects": [],
+  "flags": {
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50,
+        "previous": "44"
+      }
+    },
+    "babele": {
+      "originalName": "Dragon Flamethrower"
+    }
+  },
+  "folder": null,
+  "img": "systems/cyberpunk-red-core/icons/compendium/weapons/flamethrower.svg",
+  "name": "Огнемёт «Кэндачи Дракон»",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "system": {
+    "ammoVariety": [
+      "shotgunShell"
+    ],
+    "attackmod": 0,
+    "brand": "Kendachi",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "3d6",
+    "damageCrit": {
+      "bonus": 5,
+      "count": 2,
+      "threshold": 0
+    },
+    "description": {
+      "value": "<p>Цена: 1000 €$ (Очень Дорогое) Одноручное Экзотический Дробовик с боезапасом на 2 выстрела, стреляющий с использованием навыка Крупнокалиберное Оружие. С точки зрения механики, этот огнемёт — дробовик, который может стрелять только зажигательными патронами для дробовика (стоимость боеприпасов для этого оружия совпадает со стоимостью зажигательных патронов для дробовика).</p><p>Разница в том, что пока цель горит, до тех пор пока она не потратит действие, чтобы потушить себя, она получает 4 урона напрямую по ПЗ в конце каждого своего хода. Если цель уже горела, этот эффект заменяет предыдущий, наносящий меньше урона.</p><p>Несколько эффектов от огня не складываются. Урон от этого оружия не может вызвать Критическую Травму и его нельзя использовать для Прицельных выстрелов.</p>"
+    },
+    "dvTable": "DV Shotgun (Slug)",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 2,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "ignoredByBrowser": false,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "ammo"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 2,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "quality": "standard",
+    "revealed": true,
+    "rof": 1,
+    "sources": [
+      {
+        "book": "Досье «Дэнджер Гэл»",
+        "page": 144
+      }
+    ],
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Heavy Weapons",
+    "weaponType": "shotgun"
+  },
+  "type": "weapon"
+}
