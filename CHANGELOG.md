@@ -2,6 +2,14 @@
 
 # Changelog
 
+## Version 0.105.0
+
+### Corgo’s 77 Collection V3
+
+- GMs can configure 26 optional rules for roles, weapons, gear, netrunning and drones in the Cyberpunk RED system settings. The changes apply to the entire world.
+- Use the search field and group filters to enable or disable the displayed rules. Only the Medtech immunosuppressant rule starts enabled in a new world.
+- Use the 77 button on the character sheet to review enabled rules and actions available to your character.
+
 ## Version 0.104.0
 
 ### Interface sounds and themes
