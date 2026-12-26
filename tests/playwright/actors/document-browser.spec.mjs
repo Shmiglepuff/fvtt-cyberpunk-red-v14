@@ -127,7 +127,7 @@ test.describe("Document browser — actor mode", () => {
     }
 
     const documentBrowser = await openActorBrowser(game);
-    await waitForBrowserResultsSettled(documentBrowser);
+    await waitForBrowserResultsSettled(documentBrowser, { loadAll: true });
 
     const groupOrder = await documentBrowser
       .locator(".cpr-browser-group-header")

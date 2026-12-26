@@ -1059,7 +1059,7 @@ test.describe("Document browser", () => {
     page: game,
   }) => {
     const documentBrowser = await openItemBrowser(game);
-    await waitForBrowserResultsSettled(documentBrowser);
+    await waitForBrowserResultsSettled(documentBrowser, { loadAll: true });
 
     const countText = await documentBrowser
       .locator(".cpr-browser-result-count")

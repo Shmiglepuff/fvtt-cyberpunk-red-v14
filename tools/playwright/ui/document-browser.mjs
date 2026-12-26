@@ -41,12 +41,30 @@ export async function openActorBrowser(page) {
   return documentBrowser;
 }
 
-export async function waitForBrowserResultsSettled(documentBrowser) {
+export async function waitForBrowserResultsSettled(
+  documentBrowser,
+  { loadAll = false } = {},
+) {
   const footer = documentBrowser.locator(".cpr-browser-results-footer");
   await expect(footer).toHaveCount(1, { timeout: 30000 });
   await expect(footer).not.toHaveClass(/cpr-browser-loading/, {
     timeout: 30000,
   });
+
+  // Large packs (including Danger Gal) load additional rows only on scroll.
+  // Only tests checking the entire index need to traverse every batch.
+  if (!loadAll) return;
+  const list = documentBrowser.locator(".cpr-browser-results-list");
+  await expect
+    .poll(
+      () =>
+        list.evaluate((element) => {
+          element.scrollTop = element.scrollHeight;
+          return !element.querySelector(".cpr-browser-scroll-sentinel");
+        }),
+      { intervals: [100, 150, 250], timeout: 30000 },
+    )
+    .toBe(true);
 }
 
 export async function cycleTo(locator, target) {
