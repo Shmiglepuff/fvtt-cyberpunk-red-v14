@@ -2,6 +2,14 @@
 
 # Changelog
 
+## Version 0.104.0
+
+### Interface sounds and themes
+
+- VOLT adds 11 stereo effects for clicks, tab navigation, confirmations, switches, opening and closing menus, and changing themes.
+- Use the Interface slider in the Cyberpunk RED system settings to adjust the volume for your client. Set it to 0 to mute the effects.
+- Open Change interface theme in the Settings sidebar. The shortcuts on the top bar and character sheet have been removed.
+
 ## Version 0.103.0
 
 ### Character sheet and creation wizard

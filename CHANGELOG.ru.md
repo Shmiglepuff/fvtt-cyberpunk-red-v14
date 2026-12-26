@@ -2,6 +2,14 @@
 
 # Журнал изменений
 
+## Версия 0.104.0
+
+### Звуки и оформление интерфейса
+
+- В наборе VOLT 11 стереозвуков для нажатий, наведения на вкладки, переключателей, подтверждения действий, открытия и закрытия окон и смены темы.
+- В настройках системы Cyberpunk RED ползунок «Интерфейс» регулирует громкость для каждого игрока отдельно. Установите 0, чтобы отключить эффекты.
+- Кнопка «Сменить тему интерфейса» осталась во вкладке «Настройки». Убрали её дубликаты с верхней панели и листа персонажа.
+
 ## Версия 0.103.0
 
 ### Лист персонажа и мастер создания
@@ -1485,7 +1493,7 @@ If you are using modified Critical Injuries please check out [this](https://gitl
 
 ### Migration to foundry 0.8.X
 
-- **BREAKING:** This version of our system will not work with Foundry version 0.7.X and below. Do not update this system until you are ready to update your Foundry to version 0.8.X. And as always, <strong x-id="1">make a backup of your user data</strong> before updating! And as always, **make a backup of your user data** before updating!
+- **BREAKING:** This version of our system will not work with Foundry version 0.7.X and below. Do not update this system until you are ready to update your Foundry to version 0.8.X. And as always, **make a backup of your user data** before updating!
 - Migrated the source code to work with foundry version 0.8.X
 - Rewrote the migration code support new features from foundry 0.8.X
 
