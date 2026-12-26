@@ -1,4 +1,4 @@
-/** Shared built-in schemes for registration, the sheet and Foundry sync. */
+/** Shared built-in schemes for the theme menu and Foundry sync. */
 export const SIGNATURE_THEMES = {
   silverhand: "guitar",
   blackwall: "tower-broadcast",
@@ -15,11 +15,4 @@ export const NIGHT_CITY_SCHEMES = [
   "militech",
   "kiroshi",
   "street",
-];
-
-export const SHEET_THEMES = [
-  "nightcity",
-  "dark",
-  "light",
-  ...NIGHT_CITY_SCHEMES.slice(1),
 ];

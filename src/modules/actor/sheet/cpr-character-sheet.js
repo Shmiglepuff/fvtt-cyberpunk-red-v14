@@ -31,7 +31,6 @@ import {
   applySkillQuickFilter,
   buildCharacterHudData,
   burnCharacterLuck,
-  cycleCprTheme,
   restoreCharacterLuck,
   rollCharacterInitiative,
   toggleAllCollapsibleSections,
@@ -284,7 +283,6 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
       },
       root,
     );
-    this._on(".cpr-hud-theme-cycle", "click", () => cycleCprTheme(), root);
     this._on(
       ".cpr-hud-fx-toggle",
       "click",

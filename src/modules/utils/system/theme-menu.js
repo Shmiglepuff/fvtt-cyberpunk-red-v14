@@ -112,11 +112,12 @@ function openThemeMenu(trigger) {
   list.querySelector('[aria-pressed="true"]')?.focus();
 }
 
-/** Install once per header, including after partial ApplicationV2 renders. */
-export function attachThemeButton(container, before) {
+/** Keep a single shortcut next to Configure Settings across sidebar renders. */
+export function attachThemeButton(configure) {
+  const container = configure?.parentElement;
   if (!container || container.querySelector(".cpr-theme-launch")) return;
   const trigger = append(container, "button", "cpr-theme-launch");
-  if (before?.parentElement === container) before.before(trigger);
+  configure.before(trigger);
   trigger.setAttribute(
     "aria-label",
     SystemUtils.Localize("CPR.characterSheet.hud.themeCycle"),
@@ -130,15 +131,7 @@ export function attachThemeButton(container, before) {
     "cpr-theme-label",
     SystemUtils.Localize("CPR.characterSheet.hud.themeCycle"),
   );
-  append(
-    trigger,
-    "span",
-    "cpr-theme-short",
-    SystemUtils.Localize("CPR.settings.theme.title"),
-  );
   icon(trigger, "chevron-down");
-  trigger.addEventListener("pointerdown", (event) => event.stopPropagation());
-  trigger.addEventListener("dblclick", (event) => event.stopPropagation());
   trigger.addEventListener("click", (event) => {
     event.stopPropagation();
     openThemeMenu(trigger);

@@ -1,4 +1,3 @@
-import { SHEET_THEMES } from "../../../../utils/system/theme-list.js";
 import * as CPRRolls from "../../../../rolls/cpr-rolls.js";
 import CPRMod from "../../../../rolls/cpr-modifiers.js";
 import CPRChat from "../../../../chat/cpr-chat.js";
@@ -249,20 +248,4 @@ export function toggleAllCollapsibleSections(sheet, prefix, expand) {
     sheet.collapsedSections = Array.from(merged);
   }
   sheet.render();
-}
-
-/**
- * Cycle the client's built-in themes on the legacy sheet.
- *
- * @returns {Promise<string>}
- */
-export async function cycleCprTheme() {
-  const current =
-    document.documentElement.getAttribute("data-cpr-theme") ||
-    game.settings.get(game.system.id, "theme") ||
-    "nightcity";
-  const index = SHEET_THEMES.indexOf(current);
-  const next = SHEET_THEMES[(index + 1) % SHEET_THEMES.length];
-  await game.settings.set(game.system.id, "theme", next);
-  return next;
 }
