@@ -115,6 +115,10 @@ export class CPRRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     );
     this.filteredMods = data.filteredMods;
     data.totalMods = this.rollData.totalMods();
+    if (this.rollData.weaponType && this.item?.system?.isRanged) {
+      const { weaponInfo } = await import("../ops/gear.js");
+      data.opsWeapon = weaponInfo(this.item, this.actor, this.rollData);
+    }
     return data;
   }
 

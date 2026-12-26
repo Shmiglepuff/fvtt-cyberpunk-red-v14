@@ -2452,7 +2452,7 @@ export const SystemAdapter = {
             return list[Math.floor(Math.random() * list.length)].key;
           },
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -2486,7 +2486,7 @@ export const SystemAdapter = {
           callback: (_ev, _btn, dlg) =>
             dlg.element.querySelector('[name="tbl"]')?.value ?? null,
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -2534,7 +2534,7 @@ export const SystemAdapter = {
             ),
           }),
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });

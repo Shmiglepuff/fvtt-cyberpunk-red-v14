@@ -1,3 +1,4 @@
+import { usePlan, checkDeadlines } from "../../ops/work.js";
 import { enabled } from "../../system/corgo/rules.js";
 import {
   CSS_ROOT,
@@ -389,6 +390,7 @@ export class DowntimeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       const history = a.flags?.[SYSTEM_ID]?.downtime ?? {};
       if (!this.planByActor.has(a.id) || this.reviewPeriod !== period()) {
         const initial = planFor(a);
+        usePlan(a, initial);
         const { year, month } = game.time.components;
         const previous = month
           ? year + "-" + month
@@ -549,7 +551,7 @@ export class DowntimeApp extends HandlebarsApplicationMixin(ApplicationV2) {
           {
             action: "cancel",
             label: game.i18n.localize("CPR.dialog.common.cancel"),
-            callback: () => null,
+            callback: () => false,
           },
         ],
         modal: true,
@@ -621,6 +623,7 @@ export class DowntimeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       if (!party.length) return refuse(dt("noParty"));
       const { days, snapshot } = this;
       if (snapshot !== this.#signature()) return refuse(dt("stale"));
+      if (!(await checkDeadlines(days))) return;
       const plans = structuredClone(this.planByActor);
       const errors = validate(party, plans, days, period(), isEra2077());
       if (errors.size) return refuse(dt(errors.values().next().value));
@@ -633,7 +636,8 @@ export class DowntimeApp extends HandlebarsApplicationMixin(ApplicationV2) {
             p.housing ||
             p.month ||
             p.event ||
-            p.note,
+            p.note ||
+            p.proposal,
         );
       if (!days && !entries.length) return refuse(dt("empty"));
       const summary = entries.map(([a, p]) => {
@@ -675,6 +679,13 @@ export class DowntimeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       for (const [a, p] of entries)
         results.push(await resolve(a, p, quote(a, p, days), party));
       if (snapshot !== this.#signature()) return refuse(dt("stale"));
+      for (const [a, p] of entries) {
+        if (!p.proposal) continue;
+        if (a.getFlag(SYSTEM_ID, "playerPlan")?.id !== p.proposal)
+          return refuse(dt("stale"));
+        const result = results.find((r) => r.update?._id === a.id);
+        if (result) result.update["flags." + SYSTEM_ID + ".playerPlan"] = null;
+      }
       const updates = results
         .map((r) => r.update)
         .filter((u) => Object.keys(u).length > 1);

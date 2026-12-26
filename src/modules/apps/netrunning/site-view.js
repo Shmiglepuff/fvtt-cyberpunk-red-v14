@@ -16,7 +16,9 @@ import {
   registerService,
   readyArchive,
 } from "./site-service.js";
-import { esc, t } from "./site-strings.js";
+import { esc, t as siteText } from "./site-strings.js";
+import { t as opsText } from "../../ops/core.js";
+const t = (k) => (k === "terminalHelp" ? opsText(k) : siteText(k));
 import { guns, magazine } from "./site-turret.js";
 import { mapView, initMap, tint, heat, radar, effect } from "./site-map.js";
 import { introduction } from "./site-layout.js";
@@ -49,7 +51,8 @@ const opts = (entries, val) =>
         `<option value="${esc(key)}" ${key === val ? "selected" : ""}>${esc(text)}</option>`,
     )
     .join("");
-const pairs = (keys) => keys.map((k) => [k, t(k)]);
+const pairs = (keys) =>
+  keys.map((k) => [k, k === "terminal" ? opsText(k) : t(k)]);
 const field = (key, label, value, choices = null, extra = "") =>
   `<label class="ns-field"><span>${esc(label)}</span>${choices ? '<select data-key="' + key + '">' + opts(choices, value) + "</select>" : extra === "area" ? '<textarea rows="4" data-key="' + key + '">' + esc(value) + "</textarea>" : `<input data-key="${key}" value="${esc(value)}" ${extra}>`}</label>`;
 const titled = (f) =>
@@ -97,20 +100,22 @@ function graph(nodes, pick, loc = "", members = []) {
       .filter((m) => m.loc === f.id)
       .map((m) => m.name)
       .join(", ");
-    const sub = here
-      ? t("here")
-      : who ||
-        (!known
-          ? t("fog")
-          : mark
-            ? t("done")
-            : hot
-              ? t("blackice")
-              : f.kind === "controlnode"
-                ? t(f.device)
-                : t(f.kind));
+    const sub = f.owned
+      ? "● " + (f.device === "terminal" ? opsText("terminal") : t(f.device))
+      : here
+        ? t("here")
+        : who ||
+          (!known
+            ? t("fog")
+            : mark
+              ? t("done")
+              : hot
+                ? t("blackice")
+                : f.kind === "controlnode"
+                  ? t(f.device)
+                  : t(f.kind));
     const title = titled(f);
-    cards += `<button type="button" style="width:190px;height:68px;left:${x - 95}px;top:${y - 34}px" data-site="pick" data-id="${esc(f.id)}" class="ns-node ${hot ? "ns-hot" : ""} ${!known ? "ns-fog" : ""} ${here ? "ns-here" : ""} ${pick === f.id ? "ns-selected" : ""}" title="${esc(title + " · " + sub)}">
+    cards += `<button type="button" style="width:190px;height:68px;left:${x - 95}px;top:${y - 34}px" data-site="pick" data-id="${esc(f.id)}" class="ns-node ${f.owned ? "ops-owned" : ""} ${hot ? "ns-hot" : ""} ${!known ? "ns-fog" : ""} ${here ? "ns-here" : ""} ${pick === f.id ? "ns-selected" : ""}" title="${esc(title + " · " + sub)}">
  ${icon(mark ? "check" : glyph[f.kind === "controlnode" ? f.device : f.kind] || "circle")}<span><small>${String(f.level || levels[f.id] + 1).padStart(2, "0")} / ${esc(sub)}</small><b>${esc(title)}</b></span></button>`;
   }
   return `<div class="ns-canvas"><div class="ns-grid" style="width:${wide}px;height:${tall}px"><svg width="${wide}" height="${tall}" fill="none" stroke="currentColor" stroke-width="2">${lines}</svg>${cards}</div></div>`;

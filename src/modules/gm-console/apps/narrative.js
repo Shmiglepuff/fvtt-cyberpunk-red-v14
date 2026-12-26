@@ -96,7 +96,7 @@ export async function openNarrative(party) {
       {
         action: "cancel",
         label: game.i18n.localize("CPR.dialog.common.cancel"),
-        callback: () => null,
+        callback: () => false,
       },
     ],
   });

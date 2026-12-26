@@ -38,7 +38,14 @@ export const networks = [
   "street",
   "legacy",
 ];
-export const devices = ["manual", "door", "light", "camera", "turret"];
+export const devices = [
+  "manual",
+  "door",
+  "light",
+  "camera",
+  "turret",
+  "terminal",
+];
 const safeId = (x) =>
   typeof x === "string" &&
   /^[a-zA-Z0-9_-]{1,48}$/.test(x) &&
@@ -324,6 +331,7 @@ export async function play(plan, r, c, q) {
   const test = async (label, dv, extra = 0, event = null) => {
     const v = await check(stat() + extra, label);
     if (event) Object.assign(event, { attack: v, defense: dv, hit: v > dv });
+    if (v <= dv) c.failedChecks = (c.failedChecks ?? 0) + 1;
     log(v > dv ? "success" : "fail", plan.show ? dv : null);
     return v > dv ? v : null;
   };

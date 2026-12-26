@@ -149,7 +149,7 @@ export async function editPortrait(actor, token = null) {
         callback: () => ({ src: input.value.trim(), ...position() }),
       },
       { action: "reset", label: tr("reset"), callback: () => "reset" },
-      { action: "cancel", label: tr("cancel"), callback: () => null },
+      { action: "cancel", label: tr("cancel"), callback: () => false },
     ],
     rejectClose: false,
   });

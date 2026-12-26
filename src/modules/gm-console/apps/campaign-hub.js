@@ -317,7 +317,7 @@ export async function openEndSessionWizard() {
           };
         },
       },
-      { action: "cancel", label: "Отмена", callback: () => null },
+      { action: "cancel", label: "Отмена", callback: () => false },
     ],
     rejectClose: false,
   });
@@ -725,7 +725,7 @@ export class CampaignHubApp extends HandlebarsApplicationMixin(ApplicationV2) {
           callback: (_ev, _btn, dlg) => {
             const r = dlg.element;
             const title = r.querySelector('[name="title"]')?.value?.trim();
-            if (!title) return null;
+            if (!title) return false;
             return {
               id: b.id || foundry.utils.randomID(8),
               done: Boolean(b.done),
@@ -743,7 +743,7 @@ export class CampaignHubApp extends HandlebarsApplicationMixin(ApplicationV2) {
             };
           },
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -801,7 +801,7 @@ export class CampaignHubApp extends HandlebarsApplicationMixin(ApplicationV2) {
           callback: (_ev, _btn, dlg) =>
             dlg.element.querySelector('[name="text"]')?.value?.trim() || null,
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -935,7 +935,7 @@ export class CampaignHubApp extends HandlebarsApplicationMixin(ApplicationV2) {
             };
           },
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -1019,7 +1019,7 @@ export class CampaignHubApp extends HandlebarsApplicationMixin(ApplicationV2) {
           callback: (_ev, _btn, dlg) => {
             const r = dlg.element;
             const title = r.querySelector('[name="title"]')?.value?.trim();
-            if (!title) return null;
+            if (!title) return false;
             return {
               id: foundry.utils.randomID(8),
               title,
@@ -1030,7 +1030,7 @@ export class CampaignHubApp extends HandlebarsApplicationMixin(ApplicationV2) {
             };
           },
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -1064,7 +1064,7 @@ export class CampaignHubApp extends HandlebarsApplicationMixin(ApplicationV2) {
           callback: (_ev, _btn, dlg) =>
             dlg.element.querySelector('[name="text"]')?.value?.trim() || null,
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });

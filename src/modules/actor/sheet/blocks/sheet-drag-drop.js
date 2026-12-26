@@ -1,3 +1,5 @@
+import { t, prompt, line, once } from "../../../ops/core.js";
+import { offer } from "../../../ops/trade.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
 import { ContainerUtils } from "../../../item/mixins/cpr-container.js";
 
@@ -66,7 +68,9 @@ export async function handleSheetDrop(sheet, event, superDrop) {
     // Prefer sourceItem.parent so unlinked tokens on non-active scenes never fall
     // back to deleting from the base World Actor.
     sourceActor =
-      (sourceItem.parent?.documentName === "Actor" ? sourceItem.parent : null) ||
+      (sourceItem.parent?.documentName === "Actor"
+        ? sourceItem.parent
+        : null) ||
       (tokenId && game.actors.tokens?.[tokenId]) ||
       (actorId && game.actors.get(actorId)) ||
       null;
@@ -99,53 +103,80 @@ export async function handleSheetDrop(sheet, event, superDrop) {
     }
   }
 
-  const deleteList = transferItem ? [sourceItem._id] : [];
-  const containerTypes = SystemUtils.getDocTypesFromMixin("container");
-
-  let newItem;
-  if (!sheet.actor.isOwner || sheet.actor.uuid === sourceItem.parent?.uuid) {
-    newItem = await superDrop(event);
-  } else {
-    const itemData = sourceItem.toObject();
-    if (
-      containerTypes.includes(sourceItem.type) &&
-      sourceItem.system.hasInstalled &&
-      !ContainerUtils.getInstallTreeFlag(itemData)
-    ) {
-      const installTree = sourceItem.createInstalledObjectData();
-      if (installTree) {
-        ContainerUtils.setInstallTreeFlag(itemData, installTree);
-      }
-    }
-    const keepId = !sheet.actor.items.has(sourceItem.id);
-    const created = await sheet.actor.createEmbeddedDocuments(
-      "Item",
-      [itemData],
-      { keepId },
-    );
-    newItem = created?.[0] ?? null;
-  }
-
   if (
-    newItem &&
-    containerTypes.includes(sourceItem.type) &&
-    sourceItem.isOwned &&
-    sourceItem.system.hasInstalled
+    transferItem &&
+    sourceActor?.type === "character" &&
+    sheet.actor.type === "character"
   ) {
-    const deleteItemList = sourceItem.recursiveGetAllInstalledItems();
-    for (const item of deleteItemList) {
-      if (item.type !== "ammo") deleteList.push(item._id);
-      if (item.type === "ammo" && item.system.amount === 0) {
-        deleteList.push(item._id);
+    if (sourceActor.isOwner && !sheet.actor.isOwner && !sheet.actor.isToken) {
+      await offer(sourceActor, sourceItem, sheet.actor);
+      return null;
+    }
+    if (!sourceActor.isOwner || !sheet.actor.isOwner)
+      return SystemUtils.DisplayMessage(
+        "warn",
+        "CPR.messages.insufficientPermissions",
+      );
+    const ok = await prompt(
+      t("transfer"),
+      line(sourceItem.name, sourceActor.name + " → " + sheet.actor.name),
+    );
+    if (
+      !ok ||
+      !sourceActor.items.has(sourceItem.id) ||
+      sourceItem.system.isInstalled
+    )
+      return null;
+  }
+  return once(sourceItem.uuid + "#" + sheet.actor.uuid, async () => {
+    const deleteList = transferItem ? [sourceItem._id] : [];
+    const containerTypes = SystemUtils.getDocTypesFromMixin("container");
+
+    let newItem;
+    if (!sheet.actor.isOwner || sheet.actor.uuid === sourceItem.parent?.uuid) {
+      newItem = await superDrop(event);
+    } else {
+      const itemData = sourceItem.toObject();
+      if (
+        containerTypes.includes(sourceItem.type) &&
+        sourceItem.system.hasInstalled &&
+        !ContainerUtils.getInstallTreeFlag(itemData)
+      ) {
+        const installTree = sourceItem.createInstalledObjectData();
+        if (installTree) {
+          ContainerUtils.setInstallTreeFlag(itemData, installTree);
+        }
+      }
+      const keepId = !sheet.actor.items.has(sourceItem.id);
+      const created = await sheet.actor.createEmbeddedDocuments(
+        "Item",
+        [itemData],
+        { keepId },
+      );
+      newItem = created?.[0] ?? null;
+    }
+
+    if (
+      newItem &&
+      containerTypes.includes(sourceItem.type) &&
+      sourceItem.isOwned &&
+      sourceItem.system.hasInstalled
+    ) {
+      const deleteItemList = sourceItem.recursiveGetAllInstalledItems();
+      for (const item of deleteItemList) {
+        if (item.type !== "ammo") deleteList.push(item._id);
+        if (item.type === "ammo" && item.system.amount === 0) {
+          deleteList.push(item._id);
+        }
       }
     }
-  }
 
-  if (newItem && transferItem && sourceActor) {
-    await sourceActor.deleteEmbeddedDocuments("Item", deleteList, {
-      unloadAmmo: false,
-      deleteInstalled: true,
-    });
-  }
-  return newItem;
+    if (newItem && transferItem && sourceActor) {
+      await sourceActor.deleteEmbeddedDocuments("Item", deleteList, {
+        unloadAmmo: false,
+        deleteInstalled: true,
+      });
+    }
+    return newItem;
+  });
 }

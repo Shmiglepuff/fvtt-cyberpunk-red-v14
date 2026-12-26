@@ -709,9 +709,9 @@ export class EncounterBuilderApp extends HandlebarsApplicationMixin(
           label: "Сохранить",
           default: true,
           callback: (_ev, _btn, dlg) =>
-            dlg.element.querySelector('[name="name"]')?.value?.trim() || null,
+            dlg.element.querySelector('[name="name"]')?.value?.trim() || false,
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });

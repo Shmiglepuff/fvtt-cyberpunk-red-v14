@@ -112,6 +112,11 @@ export default [
     },
   },
   {
+    // Foundry v14 loads this catalog as a native JSON module.
+    files: ["src/modules/ops/core.js"],
+    languageOptions: { ecmaVersion: 2025 },
+  },
+  {
     files: ["tests/playwright/**/*.mjs", "tools/playwright/**/*.mjs"],
     ignores: [
       "tests/playwright/migrate/**/*.mjs",

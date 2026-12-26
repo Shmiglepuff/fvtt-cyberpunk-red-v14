@@ -1,3 +1,5 @@
+import { distribute } from "../../ops/reward.js";
+import { once } from "../../ops/core.js";
 import { mountMaster } from "../../combat/npc-panel.js";
 import { mount } from "../nexus/view.js";
 import {
@@ -376,7 +378,16 @@ export async function groupCheck(
 /*  Party Reward Distribution (CPR IP Ledger + Eurobucks Ledger + Rep + Luck) */
 /* -------------------------------------------------------------------------- */
 
-export async function grantPartyReward(
+export function grantPartyReward(heroes, options) {
+  const key = JSON.stringify([
+    Array.isArray(heroes) ? heroes.map((x) => x?.id) : null,
+    options,
+  ]);
+  return once("partyReward:" + key, () =>
+    grantPartyRewardImpl(heroes, options),
+  );
+}
+async function grantPartyRewardImpl(
   heroes,
   {
     ip = 0,
@@ -392,9 +403,13 @@ export async function grantPartyReward(
   if (!game.user?.isGM) {
     return refuse("Выдавать IP и награды может только ведущий.");
   }
-  const targets = (Array.isArray(heroes) ? heroes : partyActors()).filter(
-    (a) => a?.type === "character",
-  );
+  const targets = [
+    ...new Map(
+      (Array.isArray(heroes) ? heroes : partyActors())
+        .filter((a) => a?.type === "character")
+        .map((a) => [a.id, a]),
+    ).values(),
+  ];
   if (!targets.length) return null;
 
   const ipDefault = Math.max(0, Math.floor(Number(ip) || 0));
@@ -420,23 +435,8 @@ export async function grantPartyReward(
     const share = baseShare + (rem > 0 ? 1 : 0);
     if (rem > 0) rem -= 1;
     const heroIp = ipFor(actor);
-    if (heroIp > 0) {
-      await SystemAdapter.grantProgression(actor, heroIp, ledgerNote);
-    }
-    if (share > 0) {
-      await SystemAdapter.grantCurrency(actor, share, "eb", ledgerNote);
-    }
-    const patch = {};
-    if (repDelta !== 0) {
-      const curRep = Number(actor.system?.reputation?.value) || 0;
-      patch["system.reputation.value"] = Math.max(0, curRep + repDelta);
-    }
-    if (resetLuck) {
-      const maxLuck = Number(actor.system?.stats?.luck?.max) || 0;
-      if (maxLuck > 0) patch["system.stats.luck.value"] = maxLuck;
-    }
-    if (Object.keys(patch).length) await actor.update(patch);
     rows.push({
+      actorId: actor.id,
       name: actor.name,
       ip: heroIp,
       coins: share,
@@ -444,6 +444,7 @@ export async function grantPartyReward(
     });
   }
 
+  await distribute(rows, ledgerNote, resetLuck);
   if (toChat) {
     const uniqueIps = [...new Set(rows.map((r) => r.ip))];
     const uniformIp = uniqueIps.length === 1 ? uniqueIps[0] : null;
@@ -1598,7 +1599,7 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
             };
           },
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -1637,7 +1638,7 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
               Number(dlg.element.querySelector('[name="delta"]')?.value) || 0,
           }),
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -1670,7 +1671,7 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
             dlg.element.querySelector('[name="formula"]')?.value?.trim() ||
             "1d10",
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -1739,7 +1740,7 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
           callback: (_ev, _btn, dlg) =>
             dlg.element.querySelector('[name="statusId"]')?.value ?? null,
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });
@@ -1868,7 +1869,7 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
             callback: (_ev, _btn, dlg) =>
               dlg.element.querySelector('[name="uuid"]')?.value ?? null,
           },
-          { action: "cancel", label: "Отмена", callback: () => null },
+          { action: "cancel", label: "Отмена", callback: () => false },
         ],
         rejectClose: false,
       });
@@ -2149,7 +2150,7 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
             };
           },
         },
-        { action: "cancel", label: "Отмена", callback: () => null },
+        { action: "cancel", label: "Отмена", callback: () => false },
       ],
       rejectClose: false,
     });

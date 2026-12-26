@@ -1,3 +1,4 @@
+import { registerOperations, readyOperations } from "./modules/ops/index.js";
 import LOGGER from "./modules/utils/cpr-logger.js";
 import MigrationRunner from "./modules/system/migrate/migration.js";
 import MigrationApp from "./modules/system/migrate/migration-app.js";
@@ -27,6 +28,7 @@ Hooks.once("init", () => {
   registerHandlebarsHelpers();
   registerSystemSettings();
   registerGmConsoleInit();
+  registerOperations();
 
   // Register a default CPR Turn Marker based on the user's selection after system settings have been loaded.
   CONFIG.Combat.fallbackTurnMarker = `systems/${game.system.id}/icons/hud/turn-marker_${game.settings.get(game.system.id, "tokenMarker")}.svg`;
@@ -51,6 +53,7 @@ Hooks.once("ready", async () => {
   // Initialize GM Console sockets, body GM class, and pinned HUD for ALL users
   // before the activeGM-only migration guard below.
   initGmConsoleReady();
+  readyOperations();
 
   // Only the single active full GM should mutate world settings, run world migrations,
   // or seed first-run world documents.

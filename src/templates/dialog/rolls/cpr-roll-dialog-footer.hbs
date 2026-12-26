@@ -1,4 +1,5 @@
 <div class="dialog-footer flexrow" data-die="{{rollData.die}}">
+  {{#if opsWeapon}}<div class="ops-weapon {{#if opsWeapon.warning}}is-warning{{/if}}" title="{{opsWeapon.mods}}">{{opsWeapon.summary}}</div>{{/if}}
   <button type="button" class="cpr-dialog-button" data-action="confirm" autofocus>
     <i class="fa-solid fa-dice"></i> {{localize "CPR.rolls.roll"}}
   </button>

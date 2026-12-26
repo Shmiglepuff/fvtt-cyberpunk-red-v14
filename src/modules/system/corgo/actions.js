@@ -1,3 +1,5 @@
+import { pickUnit, saveUnit, deploy } from "../../ops/gear.js";
+import { t, line, active, on, prompt } from "../../ops/core.js";
 import {
   materials,
   companion,
@@ -57,7 +59,7 @@ async function ask(title, content, submit = "roll") {
     rejectClose: false,
     content: '<div class="c77-fields">' + content + "</div>",
     buttons: [
-      { action: "cancel", label: text("cancel"), callback: () => null },
+      { action: "cancel", label: text("cancel"), callback: () => false },
       {
         action: "confirm",
         label: text(submit),
@@ -168,7 +170,7 @@ async function project(actor, key) {
   if (!f || !can(actor, key)) return;
   const dv = med ? 15 : repairQuote(Number(f.price)).dv;
   const title = med ? text("synth") : text(f.job) + " · " + text(key);
-  await roll(
+  const score = await roll(
     actor,
     "1d10red + " + (base + Number(f.modifier)),
     (n) =>
@@ -180,6 +182,25 @@ async function project(actor, key) {
       " · " +
       text(n > dv ? "success" : "failure"),
   );
+  if (
+    score > dv &&
+    on("Work") &&
+    (await prompt(t("work"), line(title, "DV " + dv + " · " + score)))
+  ) {
+    const { requestJob } = await import("../../ops/work.js");
+    await requestJob(actor, {
+      kind:
+        med || key === "chemistry"
+          ? "medicine"
+          : key === "netTech"
+            ? "software"
+            : "make",
+      price: Number(f.price),
+      name: title,
+      dv,
+      note: "DV " + dv + " · " + score,
+    });
+  }
 }
 async function tuneGun(actor) {
   const choices = actor.itemTypes.weapon
@@ -356,11 +377,16 @@ async function machine(actor, key) {
   if (!choice || !can(actor, key)) return;
   const { model } = choice;
   const [move, sp, hp, cn] = models[model];
-  const flag = "corgoDrone" + model;
-  const current = actor.getFlag(game.system.id, flag) ?? { hp, sp };
+  const current = await pickUnit(actor, model);
+  if (!current) return;
   const f = await ask(
     model,
-    "<p>" +
+    line(current.name, current.mods) +
+      current.log
+        .slice(-3)
+        .map((x) => line(x.at, x.note))
+        .join("") +
+      "<p>" +
       text("move") +
       " " +
       move +
@@ -379,10 +405,10 @@ async function machine(actor, key) {
       "</p><p>" +
       text(model + "Kit") +
       "</p>" +
-      select(
-        "job",
-        ["test", "hit", "repair"].map((k) => [k, text(k)]),
-      ) +
+      select("job", [
+        ...["test", "hit", "repair"].map((k) => [k, text(k)]),
+        ...(active() ? [["deploy", t("deploy")]] : []),
+      ]) +
       input("hp", current.hp, 0, hp) +
       input("sp", current.sp, 0, sp) +
       input("damage", 0) +
@@ -392,6 +418,7 @@ async function machine(actor, key) {
     "apply",
   );
   if (!f || !can(actor, key)) return;
+  if (f.job === "deploy") return deploy(actor, current);
   if (f.job === "test") {
     if (current.hp < 1) return warn("disabled");
     await roll(
@@ -414,7 +441,17 @@ async function machine(actor, key) {
     crit,
     f.head,
   );
-  await actor.setFlag(game.system.id, flag, result);
+  await saveUnit(actor, { ...current, ...result }, current, {
+    at: game.time.worldTime,
+    note:
+      text(f.job) +
+      " · " +
+      result.hp +
+      " HP · " +
+      result.sp +
+      " SP" +
+      (crit ? " · " + text("crit") : ""),
+  });
   ui.notifications.info(
     text(model) +
       " · " +
@@ -434,8 +471,8 @@ async function run(actor, key) {
   if (key === "maker") return calculatePrice(actor);
   if (key === "recoil") return recoil(actor);
   if (key === "crew" || key === "android") return machine(actor, key);
-  if (key === "cache")
-    return roll(
+  if (key === "cache") {
+    const face = await roll(
       actor,
       "1d6",
       (n) =>
@@ -443,6 +480,18 @@ async function run(actor, key) {
         " · " +
         (caches[n - 1] === null ? text("decide") : caches[n - 1] + " €$"),
     );
+    if (on("Net")) {
+      const { capture } = await import("../../ops/net.js");
+      await capture(actor, {
+        key: foundry.utils.randomID(),
+        name: text("cache" + face),
+        text: text("cache" + face),
+        value: caches[face - 1],
+        source: "CORGO",
+      });
+    }
+    return;
+  }
   if (key === "droneCrit") {
     const f = await ask(
       key,
@@ -506,7 +555,7 @@ export function bindCorgo(actor, panel) {
           label: text(k === "therapy" ? "synth" : k),
           callback: () => k,
         })),
-        { action: "close", label: text("close"), callback: () => null },
+        { action: "close", label: text("close"), callback: () => false },
       ],
     });
     if (key) await run(actor, key);

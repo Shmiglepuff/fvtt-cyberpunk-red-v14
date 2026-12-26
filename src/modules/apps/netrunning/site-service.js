@@ -551,6 +551,12 @@ async function device(p, f, aim) {
     const on = l.hidden;
     await l.update({ hidden: !on });
     result = t(on ? "lit" : "dark");
+  } else if (f.device === "terminal") {
+    const tok = scene?.tokens.get(f.target);
+    guard(tok, "missing");
+    const on = !tok.getFlag(sys, "terminalOnline");
+    await tok.setFlag(sys, "terminalOnline", on);
+    result = (f.command || tok.name) + " · " + (on ? "ON" : "OFF");
   } else if (f.device === "camera") {
     const tok = scene?.tokens.get(f.target);
     guard(tok, "missing");
@@ -942,6 +948,22 @@ async function handle(q, user) {
   }
   await save(db);
   remember(a, u, ctx);
+  if (ctx.file && plan && game.settings.get(sys, "opsNet")) {
+    const { capture } = await import("../../ops/net.js");
+    await capture(a, {
+      ...ctx.file,
+      key: plan.id + "-" + ctx.file.id,
+      source: plan.name,
+    }).catch(console.warn);
+  }
+  if (
+    ctx.failedChecks &&
+    plan &&
+    !q.npcCombat &&
+    game.settings.get(sys, "opsAlert")
+  ) {
+    Hooks.callAll("cprNetCheckFailed", plan.scene, a.name, ctx.failedChecks);
+  }
   if (opponent) {
     remember(opponent, otherUser, ctx.opponent);
     await ChatMessage.create({

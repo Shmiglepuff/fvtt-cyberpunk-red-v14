@@ -1,3 +1,4 @@
+import { bindOperations } from "../../../../ops/panel.js";
 import { bindCorgo } from "../../../../system/corgo/actions.js";
 import { bindManualEditor } from "./character-manual.js";
 import { bindSheetRelations } from "../../../../gm-console/relations/sheet.js";
@@ -255,6 +256,7 @@ function drawKit(sheet, panel, state, gear, actions) {
   for (const gun of gear.weapons) {
     const row = node(rack, "div", "cp-gun");
     const b = node(row, "button", "cp-rack-slot");
+    if (gun.filled) b.dataset.opsItem = gun.id;
     if (!gun.filled) {
       b.classList.add("cp-open");
       icon(b, "fa-plus");
@@ -503,6 +505,7 @@ export function bindCharacterProfile(
   if (!sheet.isEditable || !panel || !gear || !ripper) return;
   bindManualEditor(sheet, panel);
   bindCorgo(sheet.actor, panel);
+  bindOperations(sheet, panel, root);
   if (!state) {
     state = selectProfileView({});
     profiles.set(sheet, state);

@@ -21,7 +21,7 @@ export async function handleWeaponAction(item, actor, actionAttributes) {
 
 export function dischargeWeapon(item, cprRoll) {
   const discharged = item.bulletConsumption(cprRoll);
-  return item.setWeaponAmmo(`${-discharged}`);
+  return item.setWeaponAmmo(`${-discharged}`, { fired: true });
 }
 
 export function getWeaponAttackMod(item) {

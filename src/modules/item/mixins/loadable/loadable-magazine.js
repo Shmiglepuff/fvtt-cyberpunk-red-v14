@@ -52,7 +52,7 @@ export function hasAmmo(cprRoll) {
   return this.system.magazine.value - this.bulletConsumption(cprRoll) >= 0;
 }
 
-export function setWeaponAmmo(value) {
+export function setWeaponAmmo(value, { fired = false } = {}) {
   if (!SystemUtils.hasMixin(this.type, "loadable")) {
     return Promise.resolve();
   }
@@ -65,7 +65,22 @@ export function setWeaponAmmo(value) {
     strValue.startsWith("+") || strValue.startsWith("-")
       ? Math.clamp(this.system.magazine.value + parsed, 0, maxAmmo)
       : Math.clamp(parsed, 0, maxAmmo);
-  return this.update({ "system.magazine.value": newValue });
+  const patch = { "system.magazine.value": newValue };
+  const consumed = this.system.magazine.value - newValue;
+  if (
+    fired &&
+    consumed > 0 &&
+    globalThis.game?.combat?.started &&
+    game.settings.get(game.system.id, "opsReports")
+  ) {
+    const last = this.getFlag(game.system.id, "opsRounds");
+    const count = last?.combat === game.combat.id ? last.count : 0;
+    patch["flags." + game.system.id + ".opsRounds"] = {
+      combat: game.combat.id,
+      count: count + consumed,
+    };
+  }
+  return this.update(patch);
 }
 
 export function getLoadedAmmoProp(prop) {

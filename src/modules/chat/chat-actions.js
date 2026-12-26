@@ -1,3 +1,5 @@
+import { undoImpact } from "../ops/battle.js";
+import { once } from "../ops/core.js";
 import LOGGER from "../utils/cpr-logger.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 import { resolveChatActor } from "./chat-actor-resolver.js";
@@ -41,7 +43,7 @@ export function bindChatListeners(html, damageHandler = applyChatDamage) {
       }
 
       case "rollDamage": {
-        await handleChatRollDamage(event, target);
+        await once(target, () => handleChatRollDamage(event, target));
         break;
       }
 
@@ -81,6 +83,14 @@ export function bindChatListeners(html, damageHandler = applyChatDamage) {
             "warn",
             SystemUtils.Localize("CPR.messages.insufficientPermissions"),
           );
+          break;
+        }
+        if (target.dataset.operation) {
+          try {
+            await undoImpact(actor, target.dataset.operation);
+          } catch (e) {
+            ui.notifications.warn(e.message);
+          }
           break;
         }
         const hpReduction =
