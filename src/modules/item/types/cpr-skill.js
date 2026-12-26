@@ -1,3 +1,4 @@
+import { everydaySkillMods } from "../../everyday/rules.js";
 import * as CPRRolls from "../../rolls/cpr-rolls.js";
 import CPR from "../../system/config.js";
 import CPRItem from "../cpr-item.js";
@@ -88,6 +89,8 @@ export default class CPRSkillItem extends CPRItem {
     cprRoll.addMod(roleSkillMods);
     cprRoll.addMod(skillMods); // active effects
     cprRoll.addMod(allActionsMods); // Mods that affect all actions.
+    const everyday = everydaySkillMods(actor, this);
+    if (everyday.length) cprRoll.addMod(everyday);
     return cprRoll;
   }
 }

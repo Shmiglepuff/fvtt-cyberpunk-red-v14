@@ -1,3 +1,4 @@
+import "./modules/everyday/index.js";
 import { registerOperations, readyOperations } from "./modules/ops/index.js";
 import LOGGER from "./modules/utils/cpr-logger.js";
 import MigrationRunner from "./modules/system/migrate/migration.js";
