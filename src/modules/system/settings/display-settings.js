@@ -35,6 +35,16 @@ export default function registerDisplaySettings() {
     },
   });
 
+  game.settings.register(game.system.id, "interfaceSoundVolume", {
+    name: "AUDIO.CHANNELS.INTERFACE.label",
+    hint: "AUDIO.CHANNELS.INTERFACE.tooltip",
+    scope: "client",
+    config: true,
+    type: Number,
+    range: { min: 0, max: 100, step: 5 },
+    default: 55,
+  });
+
   game.settings.register(game.system.id, "tokenMarker", {
     name: "CPR.settings.tokenMarker.title",
     hint: "CPR.settings.tokenMarker.hint",

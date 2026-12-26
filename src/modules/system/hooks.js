@@ -21,6 +21,7 @@ import directoryBrowserButtons from "../hooks/foundry/ui/directory-browser-butto
 import itemFolderUpgradedDisplay from "../hooks/foundry/ui/item-folder-upgraded-display.js";
 import pauseAnimation from "../hooks/foundry/ui/pause-animation.js";
 import scrollToEditNumbers from "../hooks/foundry/ui/scroll-to-edit-numbers.js";
+import registerInterfaceSounds from "../hooks/foundry/ui/interface-sounds.js";
 import uiTheme from "../hooks/foundry/ui/theme.js";
 import generateItemMacro from "../hooks/hotbar/generate-item-macro.js";
 import updateSubRoles from "../hooks/item/role/update-sub-roles.js";
@@ -60,6 +61,7 @@ const HOOK_REGISTRARS = [
   pauseAnimation,
   scrollToEditNumbers,
   uiTheme,
+  registerInterfaceSounds,
   generateItemMacro,
   updateSubRoles,
   sanitizeItemDamage,
