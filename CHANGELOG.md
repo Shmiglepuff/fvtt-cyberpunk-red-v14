@@ -2,6 +2,15 @@
 
 # Changelog
 
+## Version 0.107.0
+
+### Danger Gal Dossier and Everyday Items
+
+- GMs can use 116 characters, 40 items and 18 linked journals. The reporter appears as “24/7 · Новости без пауз” in the Russian index, token and dossier. The original alias “24/7” is retained for lookup.
+- The optional Everyday Items catalog includes 28 entries with Russian descriptions and individual icons. Use the GM screen or system settings to enable the catalog, then press Alt+E to open it.
+- Added purchases and GM grants, skill checks, credit chips, armor, firearm and cover repairs, timed effects and read-only netrun observation. Disabling the catalog preserves inventory.
+- PDF books are not bundled.
+
 ## Version 0.106.1
 
 ### Russian clothing names
