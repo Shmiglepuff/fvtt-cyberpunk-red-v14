@@ -2,6 +2,17 @@
 
 # Changelog
 
+## Version 0.106.0
+
+### Combat and downtime
+
+- The character sheet Actions menu includes an operation log, workshop, medical record, garage and NET archive.
+- Review multiple damage targets together and reverse new hits against the original armor and shield. GMs can resume interrupted party rewards.
+- Players can propose downtime activities. GMs review projects, costs, materials and results using world time.
+- GMs can link offers to Night City pins, choose an Agent Net restock channel and configure a scene alert threshold for failed NET checks.
+- Fixed cancellation in character, CORGO and GM dialogs. Each recipient must approve their own item transfer.
+- Open map cards reflect changed offers. Orders check stock and item eligibility before charging the buyer.
+
 ## Version 0.105.0
 
 ### Corgo’s 77 Collection V3
