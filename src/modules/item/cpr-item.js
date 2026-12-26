@@ -1,3 +1,7 @@
+import {
+  wardrobeInventoryName,
+  wardrobeLegacyDescription,
+} from "../actor/sheet/blocks/character/character-wardrobe-data.js";
 import { ContainerUtils } from "./mixins/cpr-container.js";
 import { bindItemMixins } from "./blocks/item-mixins.js";
 import {
@@ -57,6 +61,15 @@ export default class CPRItem extends Item {
   /** @override */
   prepareDerivedData() {
     super.prepareDerivedData();
+    if (this.type === "clothing") {
+      const id = this.flags?.["cyberpunk-red-core"]?.cp2077WardrobeId;
+      this.name = wardrobeInventoryName(this.name, id);
+      const desc = this.system?.description;
+      if (desc?.value && id) {
+        const value = wardrobeLegacyDescription(desc.value, id);
+        if (value !== desc.value) desc.value = value;
+      }
+    }
     this.loadMixins();
   }
 

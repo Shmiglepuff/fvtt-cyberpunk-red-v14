@@ -1,3 +1,4 @@
+import { titlesRu, effectsRu, setsRu, clothingRu } from "./wardrobe-ru.js";
 import {
   CP2077_ICONIC_SETS,
   CP2077_RAW_ITEMS,
@@ -526,6 +527,68 @@ export function resolveGarmentAssetPath(archetype, gender = "female") {
   return `${WARDROBE_ASSET_BASE}/${archetype}-${safeGender}.webp`;
 }
 
+export function wardrobeUsesRussian() {
+  return /^ru(?:$|[-_])/i.test(globalThis.game?.i18n?.lang ?? "");
+}
+
+// Localize the prepared label only. Preserve the document source, player
+// names and custom templates. The map uses the original title to assign stock.
+export function wardrobeInventoryName(name, id) {
+  if (!id)
+    return wardrobeUsesRussian() && Object.hasOwn(clothingRu, name)
+      ? clothingRu[name]
+      : name;
+  const entry = getWardrobeItemById(id);
+  if (!entry || (name !== entry.catalogTitle && name !== titlesRu[id]))
+    return name;
+  return entry.title;
+}
+
+// Older generated descriptions include an English header, effect and asset code.
+// Leave any user-edited descriptions alone.
+export function wardrobeLegacyDescription(description, id) {
+  if (
+    !wardrobeUsesRussian() ||
+    !id ||
+    typeof description !== "string" ||
+    !description.startsWith("<p><strong>Cyberpunk 2077 Wardrobe</strong>")
+  )
+    return description;
+  const entry = getWardrobeItemById(id);
+  if (!entry) return description;
+  const header =
+    /^<p><strong>Cyberpunk 2077 Wardrobe<\/strong> · [^<>]+<\/p>/.exec(
+      description,
+    )?.[0];
+  if (!header) return description;
+  const original =
+    header +
+    (entry.catalogEffect
+      ? "<p><em>CP2077 Intrinsic:</em> " + entry.catalogEffect + "</p>"
+      : "") +
+    (entry.baseId ? "<p><code>" + entry.baseId + "</code></p>" : "");
+  if (description !== original) return description;
+  const heading = header
+    .replace("Cyberpunk 2077 Wardrobe", "Гардероб 2077")
+    .replace(
+      / · (?:Head|Face|Outer Torso|Inner Torso|Inner|Legs|Feet|Special) \(/,
+      () =>
+        " · " +
+        game.i18n.localize(WARDROBE_SLOT_META[entry.slot].labelKey) +
+        " (",
+    )
+    .replace("VR-визор", "Визор виртуальной реальности")
+    .replace("Венец BD", "Венок для брейнданса")
+    .replace("HUD-визор", "Инфовизор")
+    .replace("Форма NCPD", "Полицейская форма");
+  return (
+    heading +
+    (entry.intrinsic
+      ? "<p><em>Свойство</em> · " + entry.intrinsic + "</p>"
+      : "")
+  );
+}
+let cachedRussian;
 let cachedItems = null;
 let cachedItemMap = null;
 let cachedBySlot = null;
@@ -560,7 +623,9 @@ function interleaveByKey(items, keyFn) {
 }
 
 function hydrateCatalog() {
-  if (cachedItems) return;
+  const russian = wardrobeUsesRussian();
+  if (cachedItems && cachedRussian === russian) return;
+  cachedRussian = russian;
   cachedItems = [];
   cachedItemMap = new Map();
   cachedBySlot = Object.fromEntries(WARDROBE_ALL_SLOTS.map((s) => [s, []]));
@@ -573,18 +638,24 @@ function hydrateCatalog() {
     const slot = CP2077_WARDROBE_SLOTS[r[2]];
     const archetype = CP2077_WARDROBE_ARCHETYPES[r[3]];
     const style = CP2077_WARDROBE_STYLES[r[7]] ?? "genericChic";
+    const title = russian ? (titlesRu[r[0]] ?? r[1]) : r[1];
+    const aliases = russian ? [title, title.replaceAll("ё", "е")] : [];
     const item = {
       id: r[0],
-      title: r[1],
+      title,
+      catalogTitle: r[1],
+      catalogEffect: r[8] || "",
       slot,
       archetype,
       color: r[4],
       glow: r[5] || "",
       bright: (Number(r[6]) || 100) / 100,
       style,
-      intrinsic: r[8] || "",
+      intrinsic: (russian ? effectsRu[r[8]] : "") || r[8] || "",
       baseId: r[9] || "",
-      searchText: `${r[1]} ${r[9]} ${r[8]} ${archetype}`.toLowerCase(),
+      searchText: [...new Set(aliases), r[1], r[9], r[8], archetype]
+        .join(" ")
+        .toLowerCase(),
     };
     cachedItems.push(item);
     cachedItemMap.set(item.id, item);
@@ -636,7 +707,10 @@ export function getWardrobeArchetypeCounts(slot) {
 }
 
 export function getWardrobeIconicSets() {
-  return CP2077_ICONIC_SETS;
+  if (!wardrobeUsesRussian()) return CP2077_ICONIC_SETS;
+  return CP2077_ICONIC_SETS.map((set) =>
+    setsRu[set.id] ? { ...set, ...setsRu[set.id] } : set,
+  );
 }
 
 const DEFAULT_SLOT_ARCHETYPE = {

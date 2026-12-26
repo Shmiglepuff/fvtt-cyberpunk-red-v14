@@ -1,5 +1,6 @@
 import SystemUtils from "../../../../utils/cpr-systemUtils.js";
 import {
+  wardrobeUsesRussian,
   WARDROBE_ALL_SLOTS,
   WARDROBE_BASE_MANNEQUINS,
   WARDROBE_SLOT_META,
@@ -89,15 +90,15 @@ const ARCHETYPE_LABELS_RU = {
   "head-scarf": "Бандана",
   "head-hijab": "Хиджаб / Шарф",
   "head-balaclava": "Балаклава",
-  "face-tech": "VR-визор",
-  "face-bdwreath": "Венец BD",
+  "face-tech": "Визор виртуальной реальности",
+  "face-bdwreath": "Венок для брейнданса",
   "face-ocuset": "Окусет",
   "face-mask": "Менпо",
   "face-gasmask": "Противогаз",
   "face-ballisticmask": "Баллист. маска",
   "face-glasses": "Авиаторы",
   "face-squareglasses": "Квадр. очки",
-  "face-visor": "HUD-визор",
+  "face-visor": "Инфовизор",
   "outer-jacket": "Бомбер",
   "outer-pozer": "Позер-куртка",
   "outer-hoodie": "Худи",
@@ -136,7 +137,7 @@ const ARCHETYPE_LABELS_RU = {
   "special-hazmat": "Скафандр / Химз.",
   "special-corpo": "Корпо / НСША",
   "special-diving": "Гидрокостюм",
-  "special-police": "Форма NCPD",
+  "special-police": "Полицейская форма",
   "special-prison": "Тюремная роба",
   "special-hospital": "Госпиталь / Бинты",
 };
@@ -643,15 +644,16 @@ export async function addWardrobeItemToInventory(
     footwear:
       "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
   };
+  const russian = wardrobeUsesRussian();
   const descParts = [
-    `<p><strong>Cyberpunk 2077 Wardrobe</strong> · ${escapeHtml(slotLabel(entry.slot))} (${escapeHtml(ARCHETYPE_LABELS_RU[entry.archetype] ?? entry.archetype)})</p>`,
+    `<p><strong>${russian ? "Гардероб 2077" : "Cyberpunk 2077 Wardrobe"}</strong> · ${escapeHtml(slotLabel(entry.slot))} (${escapeHtml(ARCHETYPE_LABELS_RU[entry.archetype] ?? entry.archetype)})</p>`,
   ];
   if (entry.intrinsic) {
     descParts.push(
-      `<p><em>CP2077 Intrinsic:</em> ${escapeHtml(entry.intrinsic)}</p>`,
+      `<p>${russian ? "<em>Свойство</em> ·" : "<em>CP2077 Intrinsic:</em>"} ${escapeHtml(entry.intrinsic)}</p>`,
     );
   }
-  if (entry.baseId) {
+  if (!russian && entry.baseId) {
     descParts.push(`<p><code>${escapeHtml(entry.baseId)}</code></p>`);
   }
 
