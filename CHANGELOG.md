@@ -2,6 +2,16 @@
 
 # Changelog
 
+## Version 0.108.0
+
+### Unified character sheet and Corgo 77 collection
+
+- Characters use the same sheet for play and read-only viewing. Health and inventory updates keep the active tab open. Removed the old Full Sheet setting.
+- Updated the NPC sheet. The character wizard now supports implant searches across sources, with cost and slot checks.
+- Enabling any Corgo 77 rule makes 909 items in 16 folders available. The catalog skips duplicate items from the Night City 2077 module.
+- Saving catalog settings updates the sidebar, search and open browsers for GMs and players. Hiding a pack preserves permissions and existing items.
+- Added range tables for Corgo weapons. Access points and turrets now check walls on the relevant scene level. Interface volume changes take effect immediately.
+
 ## Version 0.107.0
 
 ### Danger Gal Dossier and Everyday Items
