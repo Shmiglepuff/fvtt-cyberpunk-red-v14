@@ -1,0 +1,122 @@
+{
+  "_id": "ygxIfDSpM4pHVA54",
+  "name": "Голографический проектор места преступления",
+  "type": "gear",
+  "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Gear.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 500 €$ (Дорого) </p>\n<p><em> Ускоряет эффективность полиции на 150%, что означает, что они закончат обед на полчаса раньше. </em></p>\n<p> Большое устройство, которое должно быть подключено к достаточному источнику питания и установлено на триподе для работы. Когда он работает и активируется, он сканирует 10x10m/yds (5x5 Squares) площадь перед ним, синхронизирует с местной базой данных по анализу преступности и проецирует голограмму наиболее вероятных событий в отсканированном районе за последние 2 часа. Это обеспечивает бонус +2, или +4 для правоохранителей/правоохранителей, к вычету и криминалистическим проверкам, сделанным для понимания или изучения места преступления. </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Включите прибор, а затем нажмите бонус в диалоге \"Ролл\", когда он применим (добавьте дополнительный +2 для Lawmen вручную). </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Crime Scene Hologram Projector</summary><p><strong>Cost:</strong> 500eb (Expensive)</p>\n<p><em>Speeds up police efficiency by 150%, meaning they’ll finish lunch maybe half an hour early.</em></p>\n<p>A large device that must be plugged into an adequate power source and set up on a tripod to operate. When operational and activated, it scans a 10x10m/yds (5x5 Squares) area in front of it, syncs to the local Crime Analysis Database, and projects a hologram of the most likely events occurring in the scanned area from the last 2 hours. This provides a +2 bonus, or a +4 for Enforcers/Lawmen, to Deduction and Criminology Checks made to understand or study a crime scene.</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Toggle the gear on, then tick the bonus in the roll dialog when it applies (add the extra +2 for Lawmen by hand).</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Gear, Drugs, &amp; Frames &gt; General Gear).</em></p></details>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": false,
+    "price": {
+      "market": 500
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "usage": "toggled",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 60
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [
+    {
+      "_id": "4T6zewcBJCHnNLXY",
+      "name": "Голограмма места преступления",
+      "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Gear.svg",
+      "description": "",
+      "disabled": false,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "skill",
+              "1": "skill"
+            },
+            "situational": {
+              "0": {
+                "isSituational": true,
+                "onByDefault": false
+              },
+              "1": {
+                "isSituational": true,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "bonuses.deduction",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.criminology",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!ygxIfDSpM4pHVA54.4T6zewcBJCHnNLXY"
+    }
+  ],
+  "folder": "ccaed33661db60bb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Crime Scene Hologram Projector"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Crime Scene Hologram Projector"
+    }
+  },
+  "_key": "!items!ygxIfDSpM4pHVA54"
+}

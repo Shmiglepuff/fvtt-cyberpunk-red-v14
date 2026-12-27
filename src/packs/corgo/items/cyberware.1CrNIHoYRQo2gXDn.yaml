@@ -1,0 +1,92 @@
+{
+  "_id": "1CrNIHoYRQo2gXDn",
+  "name": "Боевое ПО · Карта пространства",
+  "type": "cyberware",
+  "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/skill_chip.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 4,000 €$ (Роскошь) <strong> ♦ </strong> <strong> Установка: </strong> Торговый центр </p>\n<p><strong> Потеря человечности: </strong> 14 (4d6) </p>\n<p><em> Во время войны по объединению, Милитех провел полевые испытания улучшенного кибернетического имплантационного боевого программного обеспечения. Несмотря на это, он все равно появляется на черном рынке. Если ты сможешь позволить себе это мягкое и использовать его правильно, ты будешь неудержимым. </em></p>\n<p> Чипвер. При установке пользователь может использовать один из следующих усовершенствований кибернетических имплантатов: анализ уязвимости, пространственная карта, удаление границ, переоценка мощности запуска или туннелирование данных. Усовершенствование включено на момент покупки и не может быть изменено позже. <strong> Можно установить только одно боевое программное обеспечение, но их можно обменять с помощью Action. </strong></p>\n<p><strong> Тип: </strong> Нейроимпланты <br>\n<strong> Установка: </strong> Торговый центр <br>\n<strong> Слоты модификаций: </strong> занято 1 </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Входит в микросхему: сначала устанавливаем сокет, а затем устанавливаем этот в него. </li>\n<li> Один пункт на выбор, поскольку выбор фиксируется при покупке. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Combat Software (Spatial Mapping)</summary><p><strong>Cost:</strong> 4,000eb (Luxury) <strong>♦</strong> <strong>I</strong>nstall: Mall</p>\n<p><strong>Humanity Loss:</strong> 14 (4d6)</p>\n<p><em>During the Unification War, Militech field-tested “enhanced cybernetic implant combat software.” While successful in small ops, they were deemed too costly for mass frontline use, so Militech confiscated the code. Despite that, it crops up on the black market anyway. If you can afford this soft’, and use it right, you’ll be unstoppable.</em></p>\n<p>Chipware. While installed, the user is capable of using one of the following Cyberware Enhancements: Vulnerability Analytics, Spatial Mapping, Limiter Removal, Launch Capacity Override, or Data Tunnelling. The enhancement enabled is chosen at purchase and cannot be changed later. <strong>Only one Combat Software Chipware can be installed at a time, but they can be swapped between with an Action.</strong></p>\n<p><strong>Type:</strong> Neuralware<br>\n<strong>Install:</strong> Mall<br>\n<strong>Option Slots:</strong> uses 1</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Goes in a Chipware Socket: install the socket first, then install this into it.</li>\n<li>One item per choice, since the choice is fixed at purchase.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Cyberware &gt; Neuralware).</em></p></details>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "static": 14,
+      "roll": "4d6"
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "installLocation": "mall",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 4000
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "type": "neuralWare",
+    "unarmedAutomaticCalculation": true,
+    "usage": "installed",
+    "usesType": "magazine",
+    "weaponSkill": "Archery",
+    "weaponType": "assaultRifle",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 67
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "1f5fd1f5608619b4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Combat Software (Spatial Mapping)"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Combat Software (Spatial Mapping)"
+    }
+  },
+  "_key": "!items!1CrNIHoYRQo2gXDn"
+}

@@ -1,3 +1,5 @@
+import { CORGO_PACK, packAvailable, isSelected } from "../pack-visibility.js";
+import { moduleId } from "../../../system/corgo/rules.js";
 import CPR from "../../../system/config.js";
 import LOGGER from "../../../utils/cpr-logger.js";
 import {
@@ -30,6 +32,7 @@ async function mapWithConcurrency(items, limit, worker) {
 }
 
 export function isPackEligible(pack) {
+  if (!packAvailable(pack.metadata.id)) return false;
   if (CPR.browserIgnoredPacks.includes(pack.metadata.id)) return false;
   if (pack.metadata.packageType === "world") return true;
   return pack.metadata.system === game.system.id;
@@ -48,7 +51,7 @@ function isPackActive(pack, activeCompendia) {
     activeCompendia ??
     game.settings.get(game.system.id, "browserActiveCompendia") ??
     {};
-  return active[pack.metadata.id] !== false;
+  return isSelected(pack.metadata.id, active);
 }
 
 function canViewDoc(doc) {
@@ -64,7 +67,17 @@ export function shouldIndexDoc(doc, activeCompendia) {
   if (isIgnoredByBrowser(doc)) return false;
   if (!doc.pack) return true;
   const pack = game.packs.get(doc.pack);
-  return !!pack && isPackEligible(pack) && isPackActive(pack, activeCompendia);
+  if (!pack || !isPackEligible(pack) || !isPackActive(pack, activeCompendia))
+    return false;
+  if (!doc.pack.startsWith(moduleId + ".")) return true;
+  const builtIn = game.packs.get(CORGO_PACK);
+  return !(
+    builtIn &&
+    builtIn.visible &&
+    isPackEligible(builtIn) &&
+    isPackActive(builtIn, activeCompendia) &&
+    builtIn.index.has(doc.id)
+  );
 }
 
 export async function buildBrowserIndexEntries(docClass) {
@@ -85,7 +98,7 @@ export async function buildBrowserIndexEntries(docClass) {
     (pack) =>
       pack.documentName === docClass &&
       isPackEligible(pack) &&
-      activeCompendia[pack.metadata.id] !== false &&
+      isPackActive(pack, activeCompendia) &&
       (game.user.isGM || pack.visible),
   );
 
@@ -105,11 +118,22 @@ export async function buildBrowserIndexEntries(docClass) {
     },
   );
 
+  // Only deduplicate exact V3 IDs, and only if the built-in source actually
+  // loaded. The module also contains independent equipment and programs.
+  const corgoIndex = results.find(
+    (result) => result?.pack.metadata.id === CORGO_PACK,
+  )?.index;
   for (const result of results) {
     if (!result) continue;
     for (const indexEntry of result.index) {
       if (isExcludedType(docClass, indexEntry.type)) continue;
       if (isIgnoredByBrowser(indexEntry)) continue;
+      if (
+        corgoIndex &&
+        result.pack.metadata.id.startsWith(moduleId + ".") &&
+        corgoIndex.has(indexEntry._id)
+      )
+        continue;
       entries.push(entryFromIndex(indexEntry, result.pack));
     }
   }

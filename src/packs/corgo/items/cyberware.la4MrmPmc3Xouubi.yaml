@@ -1,0 +1,92 @@
+{
+  "_id": "la4MrmPmc3Xouubi",
+  "name": "Усилитель памяти",
+  "type": "cyberware",
+  "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/memory_chip.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 750 €$ (Дорого) <strong> ♦ </strong> <strong> Установка: </strong> Больница </p>\n<p><strong> Потеря человечности: </strong> 7 (2d6) </p>\n<p><em> Оптимизирует синхронизацию мозга и сетевых кибернетических имплантатов, позволяя хранить дополнительные данные в несущественных системах. </em></p>\n<p><strong> нейронные имплантаты. Необходимо использовать нейропортный киберполот. </strong> Каждая установка содержит слот-опции только для программ кибер-дек, который может принимать только программы-бустер. Все программы, установленные в памяти пользователя Memory Boosts, считаются загруженными в любую кибер-полку, установленную в порта кибердекы пользователя Neuroport. </p>\n<p><strong> Тип: </strong> Нейроимпланты <br>\n<strong> Установка: </strong> Больница <br>\n<strong> Слоты модификаций: </strong> использует 1, обеспечивает 1 </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Один слот принимает программы; лист не будет требовать только усилителей. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Memory Boost</summary><p><strong>Cost:</strong> 750eb (Expensive) <strong>♦</strong> <strong>I</strong>nstall: Hospital</p>\n<p><strong>Humanity Loss:</strong> 7 (2d6)</p>\n<p><em>Optimizes the sync between brain and netlinked cyberware, allowing additional data to be stored in non-essential systems.</em></p>\n<p><strong>Neuralware. Requires Neuroport Cyberdeck Port.</strong> Each installation contains a Program-only Option Slot for Cyberdeck Programs which can only accept Booster Programs. All Programs installed in a user’s Memory Boosts are considered to be loaded into any Cyberdeck installed in the user’s Neuroport Cyberdeck Port.</p>\n<p><strong>Type:</strong> Neuralware<br>\n<strong>Install:</strong> Hospital<br>\n<strong>Option Slots:</strong> uses 1, provides 1</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>The one slot accepts Programs; the sheet won't enforce that it only takes Boosters.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Cyberware &gt; Neuralware).</em></p></details>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "static": 7,
+      "roll": "2d6"
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "installLocation": "hospital",
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "program"
+      ],
+      "list": [],
+      "slots": 1,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 750
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "type": "neuralWare",
+    "unarmedAutomaticCalculation": true,
+    "usage": "installed",
+    "usesType": "magazine",
+    "weaponSkill": "Archery",
+    "weaponType": "assaultRifle",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 68
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "1f5fd1f5608619b4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Memory Boost"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Memory Boost"
+    }
+  },
+  "_key": "!items!la4MrmPmc3Xouubi"
+}

@@ -1,0 +1,63 @@
+{
+  "_id": "eTjw9KfUkqLgGMLv",
+  "name": "Лазерная граната",
+  "type": "ammo",
+  "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Ammo.svg",
+  "system": {
+    "ablationValue": 1,
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 500eb (дорого) за 1 </p>\n<p><strong> Типы боеприпасов: </strong> Гранаты </p>\n<p><em> Чудес инженерии Арасаки, которая разделяет конечности от торсо с помощью рода высокомощных лазеров. </em></p>\n<p> Гренадная боеприпас. Не может быть загружено в гранатоносцы. Когда он бросается, он летит в воздухе над площадью 2х2 м/дс, на которую обычно приземлился бы. В течение следующих 9 секунд (3 раунда) он выпускает лазеры в зоне 6х6м/дс (3х3 квадрата), сосредоточенной на себе. Любой, кто начнет свой поворот в этой зоне или переместится через нее во время своего поворота, должен пройти проверку DV17 Evasion или Contortionist Check, чтобы не попасть под удар этой боеприпаса. </p>\n<p> Это боеприпасы причиняют урон 4D6, не разрушают брони и не могут повредить покрытие. Ущерб, причиненный этой гранатой, полностью игнорирует доспехи, если она ниже SP 12. Оружие с более высоким SP все еще взаимодействует как обычно. Всякий раз, когда этот боеприпас причиняет критическую травму, пользователь дважды прокручивает таблицу с критическими травмами и выбирает одну для жертвы. После истечения срока летучей силы гранаты она упадет на землю безвредно и считается разрушенной. </p>\n<p><strong> Склад: </strong> 1 </p>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Laser Grenade</summary><p><strong>Cost:</strong> 500eb (Expensive) for 1</p>\n<p><strong>Ammo Types Available:</strong> Grenades</p>\n<p><em>A marvel of Arasaka engineering that splits limbs from torsos with a swarm of high-wattage lasers.</em></p>\n<p>Grenade Ammunition. Cannot be loaded into Grenade Launchers. When thrown, it hovers in midair above the 2x2m/yds square it would’ve normally landed on. For the next 9 seconds (3 Rounds), it fires lasers in a 6x6m/yds (3x3 Squares) area centered on itself. Anyone that starts their Turn in this area or moves through it during their Turn must beat a DV17 Evasion or Contortionist Check to not be hit by this ammunition.</p>\n<p>This ammunition deals 4d6 damage, does not ablate armor, and cannot damage Cover. Damage dealt by this grenade ignores armor entirely if it is lower than SP 12. Armor with a higher SP is still interacted with as normal. Whenever this ammunition causes a Critical Injury, the user rolls twice on the Critical Injury table and chooses one for the victim to suffer. After the grenade’s hovering duration expires, it falls to the ground harmlessly and is considered Destroyed Beyond Repair.</p>\n<p><strong>Stack:</strong> 1</p>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Weapons &gt; Ammunition).</em></p></details>"
+    },
+    "favorite": false,
+    "overrides": {
+      "autofire": {
+        "minimum": 3,
+        "mode": "none",
+        "value": -1
+      },
+      "damage": {
+        "minimum": "1d6",
+        "mode": "none",
+        "value": "3d6"
+      }
+    },
+    "price": {
+      "market": 500
+    },
+    "type": "special",
+    "variety": "grenade",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 54
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "125a54616c0abd5a",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Laser Grenade"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Laser Grenade"
+    }
+  },
+  "_key": "!items!eTjw9KfUkqLgGMLv"
+}

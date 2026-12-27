@@ -1,3 +1,4 @@
+import { corgoLabels } from "../system/corgo/distances.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 
 // Stock roll table names are identifiers in token flags and weapon data.
@@ -20,7 +21,10 @@ const DV_LABELS = new Map([
 
 export function dvTableLabel(name) {
   const key = DV_LABELS.get(name);
-  if (!key) return name;
+  if (!key)
+    return game.i18n?.lang?.startsWith("ru") && Object.hasOwn(corgoLabels, name)
+      ? corgoLabels[name]
+      : name;
   const label = SystemUtils.Localize(key);
   return label && label !== key ? label : name;
 }

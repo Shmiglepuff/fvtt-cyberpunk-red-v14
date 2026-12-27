@@ -1,0 +1,230 @@
+{
+  "_id": "0ILzLF0YHFS0hSXc",
+  "name": "Гранулы памяти",
+  "type": "drug",
+  "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "consumed": "RAM Nugs Primary",
+    "description": {
+      "value": "<p><strong> Цена дозы: </strong> 150 €$ (Премиум) </p>\n<p><em> Этот коктейль для жителей Корпо-Датафорта просочился некоторое время назад, а теперь кулинарские собаки из него делают резинки. Они не вкусные, но они сделают вас непрекращающимся резервуаром в сети. Просто притворись, что ты ешь морковные яйца... Если только это не усугубит ситуацию. </em></p>\n<p><strong> ⋙ </strong> <strong> Основное действие </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Продолжается 4 часа. </li>\n<li> На протяжении первичного эффекта DEX и MOVE пользователей уменьшаются на 2 (минимум 1). </li>\n<li> В течение периода Первичного эффекта все повреждения мозга с использованием Интернета, которые пользователь получает, когда Джекэд Ин, уменьшены на 2. </li>\n<li> На протяжении первичного эффекта, один раз в повороте, пользователь может выбрать, чтобы взять 2 балла потери человечности, чтобы попытаться один дополнительный скрипт на цель они уже попытались быстрый хак на их поворота. Это все еще требует тратить Net Action для выполнения быстрой хакерской операции, и не может быть использовано для попытки одной и той же быстрой хакеры в два раза на одну и ту же цель за один поворот. </li>\n</ul>\n<p><strong> ⋙ </strong> <strong> Вторичный эффект (dv17) </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Если пользователь не был уже пристрастным к RAM Nugs, то теперь он пристрастен. При зависимости, если пользователь не испытывает первичного эффекта RAM Nugs, его TECH уменьшается на 2 (минимум 1). </li>\n</ul>\n<p><strong> Стоимость: </strong> 150 еб (премиум) на дозу <br>\n<strong> Тип: </strong> Уличные наркотики </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> В зависимости от этого, включите эффект \"В зависимости из РАМ-нагсов\". </li>\n<li> При приеме дозы зависимого персонажа вместо нормального первичного эффекта используйте \"RAM Nugs Addicted Primary\"; это отменяет штрафы за отказ в приеме. </li>\n<li> Изменения в статистике и навыках автоматизируются, а ограничения, минимумы, продолжительность и все остальное - нет. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · RAM Nugs</summary><p><strong>Cost Per Dose:</strong> 150eb (Premium)</p>\n<p><em>This cocktail for corpo datafort dwellers leaked a while back, and now Dogtown cooks make gummies out of it. They aren’t tasty, but they’ll make you an unrelenting tank in the net. Just pretend you're eating pickled eggs... Unless that makes it worse.</em></p>\n<p><strong>⋙</strong> <strong>PRIMARY EFFECT</strong> <strong>⋘</strong></p>\n<ul>\n<li>Lasts 4 hours.</li>\n<li>For the duration of the Primary Effect, the user’s DEX and MOVE are reduced by 2 (Minimum 1).</li>\n<li>For the duration of the Primary Effect, all Net-sourced brain damage the user takes while Jacked In is reduced by 2.</li>\n<li>For the duration of the Primary Effect, once per Turn, the user may choose to take 2 points of Humanity Loss to attempt one additional Quickhack on a target they already attempted a Quickhack on during their Turn. This still requires spending the Net Action to Perform a Quickhack, and cannot be used to attempt the same Quickhack twice on the same target in a Turn.</li>\n</ul>\n<p><strong>⋙</strong> <strong>SECONDARY EFFECT (DV17)</strong> <strong>⋘</strong></p>\n<ul>\n<li>If the user wasn’t already addicted to RAM Nugs, they are now. While addicted, unless the user is experiencing the Primary Effect of RAM Nugs, the user’s TECH is reduced by 2 (Minimum 1).</li>\n</ul>\n<p><strong>Cost:</strong> 150eb (Premium) per dose<br>\n<strong>Type:</strong> Street Drug</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>While addicted, switch on the \"RAM Nugs Addiction\" effect.</li>\n<li>When an addicted character doses, use \"RAM Nugs Addicted Primary\" instead of the normal primary effect; it cancels the withdrawal penalties for the duration.</li>\n<li>Stat and skill changes are automated; caps, minimums, durations, and everything else are not.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Gear, Drugs, &amp; Frames &gt; Consumables &gt; Street Drugs).</em></p></details>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "price": {
+      "market": 150
+    },
+    "revealed": true,
+    "usage": "snorted",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 64
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [
+    {
+      "_id": "nOTevMzOaMAvjekU",
+      "name": "РАМ-Нуги Первичная",
+      "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+      "description": "",
+      "disabled": true,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "stat",
+              "1": "stat"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "1": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.stats.dex.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.stats.move.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!0ILzLF0YHFS0hSXc.nOTevMzOaMAvjekU"
+    },
+    {
+      "_id": "b7wIcLpwPR5l2EKA",
+      "name": "Зависимость от РАМ",
+      "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+      "description": "",
+      "disabled": true,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "stat"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.stats.tech.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!0ILzLF0YHFS0hSXc.b7wIcLpwPR5l2EKA"
+    },
+    {
+      "_id": "LIGFbqVfNO4cMHOB",
+      "name": "РАМ-Нуги Зависимые Первичная",
+      "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+      "description": "",
+      "disabled": true,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "stat",
+              "1": "stat",
+              "2": "stat"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "1": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "2": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.stats.dex.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.stats.move.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.stats.tech.value",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!0ILzLF0YHFS0hSXc.LIGFbqVfNO4cMHOB"
+    }
+  ],
+  "folder": "ccaed33661db60bb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "RAM Nugs"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "RAM Nugs"
+    }
+  },
+  "_key": "!items!0ILzLF0YHFS0hSXc"
+}

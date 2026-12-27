@@ -1,0 +1,141 @@
+{
+  "_id": "O5oCs60oUB4ScWRo",
+  "name": "Лапы рыси",
+  "type": "cyberware",
+  "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/standard_foot.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 1,000 €$ (Очень дорого) <strong> • </strong> <strong> Установка: </strong> Клиника </p>\n<p><strong> Потеря человечности: </strong> 3 (1d6) </p>\n<p><em> Добавляет биомеханические звукопоглощающие подошвы к дну ног. </em></p>\n<p> Кибернетическая нога опция. Требуется две кибернетические ноги, требуется 2 опционных слота и должны быть сочетаны. Пользователь получает бонус +2 для Stealth Checks, включая как можно меньше шума при движении. Если пользователь использовал только половину своего MOVE (Round Up) и не сделал Run Action на повороте, он делает Stealth Check-in, вместо этого он получает бонус +4. </p>\n<p><strong> Тип: </strong> Кибернога <br>\n<strong> Установка: </strong> Клиника <br>\n<strong> Слоты модификаций: </strong> занято 2 </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Эффект дает +2 и является ситуационным; добавьте другой +2 в диалог роли, когда условие движения выполнено. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Lynx Paws</summary><p><strong>Cost:</strong> 1,000eb (Very Expensive) <strong>•</strong> <strong>I</strong>nstall: Clinic</p>\n<p><strong>Humanity Loss:</strong> 3 (1d6)</p>\n<p><em>Adds biomechanical sound-absorbing soles to the bottom of the feet.</em></p>\n<p>Cyberleg Option. Requires two Cyberlegs, takes 2 Option Slots, and must be paired. The user gains a +2 bonus to Stealth Checks involving making as little noise as possible when moving. If the user has only used half of their MOVE (Round Up) and hasn’t taken the Run Action on a Turn they make a Stealth Check in, they instead gain a +4 bonus.</p>\n<p><strong>Type:</strong> Cyberleg<br>\n<strong>Install:</strong> Clinic<br>\n<strong>Option Slots:</strong> uses 2</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>The effect gives +2 and is situational; add the other +2 in the roll dialog when the movement condition is met.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Cyberware &gt; Cyberlegs).</em></p></details>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "static": 3,
+      "roll": "1d6"
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "installLocation": "clinic",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 2,
+    "type": "cyberLeg",
+    "unarmedAutomaticCalculation": true,
+    "usage": "installed",
+    "usesType": "magazine",
+    "weaponSkill": "Archery",
+    "weaponType": "assaultRifle",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 76
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [
+    {
+      "_id": "cfGHfCNRZR8A2IFB",
+      "name": "Лапы рыси",
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/standard_foot.svg",
+      "description": "",
+      "disabled": false,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "skill"
+            },
+            "situational": {
+              "0": {
+                "isSituational": true,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "bonuses.stealth",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!O5oCs60oUB4ScWRo.cfGHfCNRZR8A2IFB"
+    }
+  ],
+  "folder": "1f5fd1f5608619b4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Lynx Paws"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Lynx Paws"
+    }
+  },
+  "_key": "!items!O5oCs60oUB4ScWRo"
+}

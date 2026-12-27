@@ -1,0 +1,92 @@
+{
+  "_id": "6YYrSgoIOwaKxcHN",
+  "name": "Микророторы",
+  "type": "cyberware",
+  "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Cyberware.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 1,000 €$ (Очень дорого) <strong> ♦ </strong> <strong> Установка: </strong> Клиника </p><p>Занимают два слота. За действие на два раунда повысьте темп атаки двуручного или встроенного в киберконечность или боевую перчатку оружия ближнего боя с 1 до 2. При исходном темпе 2 можно совершать по две прицельные атаки. Перезарядка занимает 10 раундов.</p><p>Для активации откройте «2077» в шапке листа.</p><hr><details><summary>Оригинал · Microrotors</summary><p><strong>Cost:</strong> 1,000eb (Very Expensive) <strong>♦</strong> <strong>I</strong>nstall: Clinic</p>\n<p><strong>Humanity Loss:</strong> 7 (2d6)</p>\n<p><em>Improves speed in melee combat via installing microscopic rotors at specific joint locations. Users with arthritis or weak bodies are advised to not install this cyberware without consulting a licensed ripperdoc.</em></p>\n<p>Internal Body Cyberware. Requires 2 Option Slots. The user can activate this cyberare with an Action, after which it remains active for the next 6 seconds (2 Rounds). While active, ROF 1 Melee Weapons wielded in two hands or installed in a Cyberlimb/Battleglove function at ROF 2, and ROF 2 Melee Weapons (Before ROF increase) wielded in two hands or installed in a Cyberlimb/Battleglove can now make Aimed Shots at ROF 2. This cyberware has a 30 second (10 Rounds) cooldown before it can be activated again.</p>\n<p><strong>Type:</strong> Internal Body Cyberware<br>\n<strong>Install:</strong> Clinic<br>\n<strong>Option Slots:</strong> uses 2</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>The ROF change isn't automated; edit the weapon's ROF while this is active.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Cyberware &gt; Internal Body Cyberware).</em></p></details>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "static": 7,
+      "roll": "2d6"
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "installLocation": "clinic",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 2,
+    "type": "cyberwareInternal",
+    "unarmedAutomaticCalculation": true,
+    "usage": "toggled",
+    "usesType": "magazine",
+    "weaponSkill": "Archery",
+    "weaponType": "assaultRifle",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 71
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "1f5fd1f5608619b4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Microrotors"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Microrotors"
+    }
+  },
+  "_key": "!items!6YYrSgoIOwaKxcHN"
+}

@@ -1,0 +1,141 @@
+{
+  "_id": "oaA5ze37ZQ26TO1b",
+  "name": "Обмотка рукояти",
+  "type": "cyberware",
+  "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/subdermal_grip.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 100 €$ (Премиум) <strong> ♦ </strong> <strong> Установка: </strong> Клиника </p>\n<p><strong> Потеря человечности: </strong> 3 (1d6) </p>\n<p><em> Добавляет набор нейронно-контролируемых нанотехнологических зацеплений в ладоши. </em></p>\n<p> Сайбер-рука опция. При выбросе оружия или предмета Melee пользователь получает дополнительный бонус +1 в свой Athletics Check за это. Может быть установлена как единственный кусок кибернетических имплантатов в мясной руке. </p>\n<p><strong> Тип: </strong> Киберрука <br>\n<strong> Установка: </strong> Клиника <br>\n<strong> Слоты модификаций: </strong> занято 1 </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> +1 является ситуационным, потому что он охватывает только бросание: укажите его в диалоге с ролем. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Handle Wrap</summary><p><strong>Cost:</strong> 100eb (Premium) <strong>♦</strong> <strong>I</strong>nstall: Clinic</p>\n<p><strong>Humanity Loss:</strong> 3 (1d6)</p>\n<p><em>Adds a set of neural-controlled nanotech grips to the palms.</em></p>\n<p>Cyberhand Option. When throwing a Melee Weapon or object, the user gains an additional +1 bonus to their Athletics Check for doing so. Can be installed as the only piece of Cyberware in a meat arm.</p>\n<p><strong>Type:</strong> Cyberarm<br>\n<strong>Install:</strong> Clinic<br>\n<strong>Option Slots:</strong> uses 1</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>The +1 is situational because it only covers throwing: tick it in the roll dialog.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Cyberware &gt; Cyberarms).</em></p></details>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "static": 3,
+      "roll": "1d6"
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "installLocation": "clinic",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 100
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "type": "cyberArm",
+    "unarmedAutomaticCalculation": true,
+    "usage": "installed",
+    "usesType": "magazine",
+    "weaponSkill": "Archery",
+    "weaponType": "assaultRifle",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 75
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [
+    {
+      "_id": "iU6w0gogt1qpanfm",
+      "name": "Обмотка рукояти",
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/subdermal_grip.svg",
+      "description": "",
+      "disabled": false,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "skill"
+            },
+            "situational": {
+              "0": {
+                "isSituational": true,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "bonuses.athletics",
+            "value": 1,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!oaA5ze37ZQ26TO1b.iU6w0gogt1qpanfm"
+    }
+  ],
+  "folder": "1f5fd1f5608619b4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Handle Wrap"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Handle Wrap"
+    }
+  },
+  "_key": "!items!oaA5ze37ZQ26TO1b"
+}

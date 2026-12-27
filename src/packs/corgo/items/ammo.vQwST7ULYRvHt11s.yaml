@@ -1,0 +1,63 @@
+{
+  "_id": "vQwST7ULYRvHt11s",
+  "name": "Усиленные ЭМИ-боеприпасы (ракета)",
+  "type": "ammo",
+  "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Ammo.svg",
+  "system": {
+    "ablationValue": 1,
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 100eb (премиум) для 10 стрел или пулеметных снарядов </p>\n<p><strong> Стоимость: </strong> 500 еб (дорого) за 1 гранату или ракет </p>\n<p><em> С новейшими новшествами в области нанобатерий и рассеянности электрических полей существует множество новых методов для введения нескольких тысяч вольт в хромированное тело. Отключение скоростного оборудования киберпсихоза, в то время как вырывание конечности никогда не было проще! </em></p>\n<p> Функции, как EMP-патроны (CRB, стр. 346), которые все еще причиняют урон, но не уничтожают ПП или не вызывают критических травм. Любой урон, причиненный этим боеприпасом, уменьшается на 1d6 (минимум 2d6) против любой цели с 1 или более SP, за исключением случаев, когда целью является беспилотный летательный аппарат или FBC, в этом случае урон не уменьшится. </p>\n<p><strong> Склад: </strong> 1 </p>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Improved EMP Ammunition (Rocket)</summary><p><strong>Cost:</strong> 100eb (Premium) for 10 Arrows or Shotgun Shells</p>\n<p><strong>Cost:</strong> 500eb (Expensive) for 1 Grenade or Rocket</p>\n<p><em>With the newest innovations in nano-batteries and electric field dispersions there’s a multitude of new methods for injecting a few thousand volts into chromed-out body. Disabling a cyberpsycho’s speedware while blasting off a limb has never been easier!</em></p>\n<p>Functions as EMP Ammunition (CRB, pg. 346) which still deals damage, but does not ablate SP or cause Critical Injuries. Any damage dealt by this ammunition is reduced by 1d6 (minimum 2d6) against any target with 1 or more SP, unless the target is a drone or FBC, in which case the damage is not reduced.</p>\n<p><strong>Stack:</strong> 1</p>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Weapons &gt; Ammunition).</em></p></details>"
+    },
+    "favorite": false,
+    "overrides": {
+      "autofire": {
+        "minimum": 3,
+        "mode": "none",
+        "value": -1
+      },
+      "damage": {
+        "minimum": "1d6",
+        "mode": "none",
+        "value": "3d6"
+      }
+    },
+    "price": {
+      "market": 500
+    },
+    "type": "emp",
+    "variety": "rocket",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 17
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "125a54616c0abd5a",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Improved EMP Ammunition (Rocket)"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Improved EMP Ammunition (Rocket)"
+    }
+  },
+  "_key": "!items!vQwST7ULYRvHt11s"
+}

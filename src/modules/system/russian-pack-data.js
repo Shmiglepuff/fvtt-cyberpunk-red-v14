@@ -7,6 +7,7 @@ export const folders = {
   "Cyberpunk RED: Other": "Киберпанк РЕД — Прочее"
 };
 export const labels = {
+  "corgo_items": "Корго 77 · Предметы",
   "danger-gal_actors": "Персонажи",
   "danger-gal_items": "Снаряжение и транспорт",
   "danger-gal_journal": "Фракции и руководство ГМа",
@@ -71,6 +72,3644 @@ export const labels = {
   "other_scenes": "Сцены"
 };
 export const packs = {
+  "corgo_items": {
+    "0Qc0Tuo04qutd93N": {
+      "original": "Budget Arms Carnage",
+      "name": "Budget Arms Carnage (Силовой дробовик)"
+    },
+    "131IcwILmP89CJQn": {
+      "original": "Militech \"Triple Threat\" .555 Magnum Revolver",
+      "name": "Сверхтяжёлый пистолет · Militech \"Triple Threat\" .555 Magnum Revolver"
+    },
+    "1hA7MECsZaRAouDI": {
+      "original": "Techtronika Razor",
+      "name": "Сверхтяжёлое холодное оружие · Techtronika Razor"
+    },
+    "1irrot8eguWu3dcH": {
+      "original": "Constant-Shootin Guns Tyranny",
+      "name": "Тяжёлый пистолет · Constant-Shootin Guns Tyranny"
+    },
+    "2rAoFS9cpjb0dfv0": {
+      "original": "Punknife",
+      "name": "Панк-нож"
+    },
+    "2x0OwVK1Y7xJSzHF": {
+      "original": "Budget Arms Slaught-O-Matic",
+      "name": "ПП · Budget Arms Slaught-O-Matic"
+    },
+    "31HzAuUA5dEpy4mq": {
+      "original": "Militech M-280 Teucer",
+      "name": "Автомат · Militech M-280 Teucer"
+    },
+    "3688rUdykE2T0o87": {
+      "original": "Kang Tao A-22B Chao",
+      "name": "Тяжёлый пистолет · Kang Tao A-22B Chao"
+    },
+    "3XIi7hwGp9GA1oQr": {
+      "original": "Tsunami Arms Kokuko",
+      "name": "Автомат · Tsunami Arms Kokuko"
+    },
+    "3t1djqzPvtODEz4d": {
+      "original": "Nomad Laser-Bow",
+      "name": "Лук · Nomad Laser-Bow"
+    },
+    "4nnjNn6ZyRQQNDoa": {
+      "original": "Arasaka TKK-50 Hideyoshi",
+      "name": "Тяжёлый ПП · Arasaka TKK-50 Hideyoshi"
+    },
+    "5ODAsVnidk2ACsvz": {
+      "original": "Hansen Armory Chupacabra",
+      "name": "Автомат · Hansen Armory Chupacabra"
+    },
+    "6GBGKotMaUHTt6p7": {
+      "original": "Metacorp Modular 6-Shot",
+      "name": "Пистолет · Metacorp Modular 6-Shot"
+    },
+    "6W7hU02AVf3ipkDY": {
+      "original": "Kang Tao B-70Z Yan",
+      "name": "Автомат · Kang Tao B-70Z Yan"
+    },
+    "6fXwyvFzd3GAQLGL": {
+      "original": "Kang Tao A-12A Kaishi",
+      "name": "Сверхтяжёлый пистолет · Kang Tao A-12A Kaishi"
+    },
+    "6nWKQAV1JEAsrBui": {
+      "original": "Malorian Arms RE-45 Autopistol",
+      "name": "Пистолет · Malorian Arms RE-45 Autopistol"
+    },
+    "78QiTajXo1DyWlwi": {
+      "original": "Nokota D5 Sidewinder",
+      "name": "Автомат · Nokota D5 Sidewinder"
+    },
+    "7YOwQFdlu146c74b": {
+      "original": "Techtronika / Aldecaldo T45 Aero-Killer",
+      "name": "Ракетница · Techtronika / Aldecaldo T45 Aero-Killer"
+    },
+    "84fJHG2pJBUZjROf": {
+      "original": "Electric Baton",
+      "name": "Электродубинка"
+    },
+    "9BNWP9dSsSqnFbLT": {
+      "original": "Bang Bao GG-69 Leon",
+      "name": "Тяжёлый ПП · Bang Bao GG-69 Leon"
+    },
+    "9M5K2OclBQpfrp5V": {
+      "original": "Militech M-120 Hydra",
+      "name": "Дробовик · Militech M-120 Hydra"
+    },
+    "9UNieGbjrIR7qLIk": {
+      "original": "Lastimosa Arms Kraber-AP",
+      "name": "Снайперская винтовка · Lastimosa Arms Kraber-AP"
+    },
+    "AGiBbEokBMOaw6rv": {
+      "original": "Techtronika CT-21 Veter",
+      "name": "Лук · Techtronika CT-21 Veter"
+    },
+    "ANGEgJtdl4LyexLe": {
+      "original": "Hansen Armory M227 Freeman",
+      "name": "ПП · Hansen Armory M227 Freeman"
+    },
+    "ANlHjotYBNS5iSv4": {
+      "original": "Militech M-10AF Lexington",
+      "name": "Militech M-10AF Lexington (Силовой тяж. пистолет)"
+    },
+    "AUEWbiTGSXdX31lS": {
+      "original": "Kang Tao J-60 Zhan",
+      "name": "Автомат · Kang Tao J-60 Zhan"
+    },
+    "BJiivz2xFjizYqCF": {
+      "original": "Arasaka HJKE-11 Yukimura",
+      "name": "Arasaka HJKE-11 Yukimura (Умный пистолет-пулемёт)"
+    },
+    "BlbqCOa9ZBmGcJvm": {
+      "original": "Militech M16 Adonis",
+      "name": "Автомат · Militech M16 Adonis"
+    },
+    "CCph2lh7ap57FK2v": {
+      "original": "Techtronika SVT-64 Kondensator",
+      "name": "Снайперская винтовка · Techtronika SVT-64 Kondensator"
+    },
+    "DOgjNt18JE97Lhui": {
+      "original": "Stern-Metal Kew-L Eurorifle",
+      "name": "Автомат · Stern-Metal Kew-L Eurorifle"
+    },
+    "EhMryB1qiODqwqhA": {
+      "original": "Hansen Armory M-77 Private",
+      "name": "Тяжёлый пистолет · Hansen Armory M-77 Private"
+    },
+    "EyA3j3MgC4toq015": {
+      "original": "Arasaka JKE-X2 Kenshin",
+      "name": "Тяжёлый пистолет · Arasaka JKE-X2 Kenshin"
+    },
+    "G8rRdNmlArDSImmU": {
+      "original": "Rust-On-It TB-2 Cleaver",
+      "name": "Дробовик · Rust-On-It TB-2 Cleaver"
+    },
+    "GPTTWxq70CW5HLxh": {
+      "original": "Midnight Arms MA70 HB",
+      "name": "Автомат · Midnight Arms MA70 HB"
+    },
+    "GabqxC8x6sCdxaer": {
+      "original": "Techtronika VST-37 Pozhar",
+      "name": "Дробовик · Techtronika VST-37 Pozhar"
+    },
+    "Gd4h5krMEtHadZ5T": {
+      "original": "Tsunami Arms Bakeneko",
+      "name": "Пистолет · Tsunami Arms Bakeneko"
+    },
+    "GwR5pWOhKjCLc4BX": {
+      "original": "Tsunami Arms Ashura",
+      "name": "Снайперская винтовка · Tsunami Arms Ashura"
+    },
+    "H2XfqPBW1LtNqW5s": {
+      "original": "Authority Double-Boom",
+      "name": "Гранатомёт · Authority Double-Boom"
+    },
+    "Hqiy7vpDk4Z8npxg": {
+      "original": "Malorian Arms Overture",
+      "name": "Сверхтяжёлый пистолет · Malorian Arms Overture"
+    },
+    "IVVM1dDhIrwkEr6F": {
+      "original": "Arasaka OSSC-56 Tametomo",
+      "name": "Лук · Arasaka OSSC-56 Tametomo"
+    },
+    "IWS0a5OP6yE3i0hl": {
+      "original": "Rostović DB-2 Satara",
+      "name": "Дробовик · Rostović DB-2 Satara"
+    },
+    "IYtjPvsmEL9nnBF6": {
+      "original": "Tsunami Arms Kappa",
+      "name": "Тяжёлый пистолет · Tsunami Arms Kappa"
+    },
+    "IqNWsAlEem4HR0wH": {
+      "original": "Budget Arms Guillotine",
+      "name": "Тяжёлый ПП · Budget Arms Guillotine"
+    },
+    "IquBLSzdEi7cnEUa": {
+      "original": "Rostović DB-10 Sekira",
+      "name": "Автомат · Rostović DB-10 Sekira"
+    },
+    "J9CppPrJLG018LZA": {
+      "original": "Constitutional Arms M2052 Liberator",
+      "name": "Снайперская винтовка · Constitutional Arms M2052 Liberator"
+    },
+    "KFT3bnuRWHeX2jqT": {
+      "original": "Arasaka KSJR-23 Aka-Ashi",
+      "name": "Снайперская винтовка · Arasaka KSJR-23 Aka-Ashi"
+    },
+    "KQoVLXKVtAx8Tltp": {
+      "original": "Militiatech N32 Huge-Man-Gun",
+      "name": "Автомат · Militiatech N32 Huge-Man-Gun"
+    },
+    "KwHl2KfeHrKSpcdL": {
+      "original": "Militech Ticon",
+      "name": "Пистолет · Militech Ticon"
+    },
+    "L9Yndkupw1uFKvV3": {
+      "original": "Militech M-76E Omaha",
+      "name": "Тяжёлый пистолет · Militech M-76E Omaha"
+    },
+    "Lo7snYxdFNA0pV9J": {
+      "original": "Tyger Claw M25 Masakado",
+      "name": "Снайперская винтовка · Tyger Claw M25 Masakado"
+    },
+    "LsOYHaqfVlWxGfKd": {
+      "original": "Rostović DB-4 Palica",
+      "name": "Дробовик · Rostović DB-4 Palica"
+    },
+    "M1behkkCkJpjoyEq": {
+      "original": "Claw",
+      "name": "Коготь"
+    },
+    "MK5Gcx8yUB3xxM9h": {
+      "original": "Magnum Opus Howitzer",
+      "name": "Снайперская винтовка · Magnum Opus Howitzer"
+    },
+    "MU3Q116L3oRMffoU": {
+      "original": "Midnight Arms HSS-19",
+      "name": "Сверхтяжёлый пистолет · Midnight Arms HSS-19"
+    },
+    "N8o5beR3ZqmW7nuI": {
+      "original": "Arasaka JKE-8 Musashi",
+      "name": "Дробовик · Arasaka JKE-8 Musashi"
+    },
+    "NBM09XFdLfytgYEc": {
+      "original": "Budget Arms Crisp-ER",
+      "name": "Дробовик · Budget Arms Crisp-ER"
+    },
+    "NSBeOs3cRGALszJ0": {
+      "original": "Nokota D6 Hawk",
+      "name": "Автомат · Nokota D6 Hawk"
+    },
+    "Nm3a0HrleE3pkfrs": {
+      "original": "Techtronika SPT-32 Grad",
+      "name": "Снайперская винтовка · Techtronika SPT-32 Grad"
+    },
+    "OI9EJc2Z9fzUY5yF": {
+      "original": "Kanabo",
+      "name": "Канабо"
+    },
+    "ObCSf8WHH7owW23a": {
+      "original": "Darra Polytechnic DR5 Nova",
+      "name": "Тяжёлый пистолет · Darra Polytechnic DR5 Nova"
+    },
+    "OiCTjC0xnzZDG65g": {
+      "original": "Nokota Condor",
+      "name": "Ракетница · Nokota Condor"
+    },
+    "OkobxpNxiMesgEl1": {
+      "original": "Nokota D5 Lancehead",
+      "name": "Автомат · Nokota D5 Lancehead"
+    },
+    "PCygpbqNrAmXjn33": {
+      "original": "Hansen Armory Python",
+      "name": "Автомат · Hansen Armory Python"
+    },
+    "Po6OESnSZrLaKno2": {
+      "original": "Tsunami Arms Nekomata",
+      "name": "Tsunami Arms Nekomata (Электромагн. сн. винтовка)"
+    },
+    "PqeHBxEdcstCTk8v": {
+      "original": "Rostović DB-4 Igla",
+      "name": "Дробовик · Rostović DB-4 Igla"
+    },
+    "Q0mD8uQRqahSpXHc": {
+      "original": "Arasaka Hoichi Airgun",
+      "name": "Сверхтяжёлый пистолет · Arasaka Hoichi Airgun"
+    },
+    "Qt7rSY6ZOENI1zE5": {
+      "original": "Repurposed Sledgehammer",
+      "name": "Переделанная кувалда"
+    },
+    "QtSEVyCRQ3RyMDxF": {
+      "original": "Midnight Arms SOR-22",
+      "name": "Снайперская винтовка · Midnight Arms SOR-22"
+    },
+    "RJZ1TX7aFEeyNW7X": {
+      "original": "Neurotoxin Knife",
+      "name": "Нож с нейротоксином"
+    },
+    "SH5YlNLp9DLb4lQC": {
+      "original": "Techtronika Metel",
+      "name": "Сверхтяжёлый пистолет · Techtronika Metel"
+    },
+    "ScHiOGAlwGysAXrT": {
+      "original": "Budget Arms Impaler",
+      "name": "Лук · Budget Arms Impaler"
+    },
+    "T9tDR74oFzYHJ6kB": {
+      "original": "Darra Polytechnic DA8 Umbra",
+      "name": "Автомат · Darra Polytechnic DA8 Umbra"
+    },
+    "TbEsErPuw4fPnowx": {
+      "original": "Kang Tao L-69 Zhuo",
+      "name": "Kang Tao L-69 Zhuo (Умный дробовик)"
+    },
+    "TwmTj8l2JPVBugYw": {
+      "original": "Tsunami Arms Nue",
+      "name": "Тяжёлый пистолет · Tsunami Arms Nue"
+    },
+    "VEjFdpNEQRpfSlJp": {
+      "original": "Militech Crusher (Circa 207X)",
+      "name": "Дробовик · Militech Crusher (Circa 207X)"
+    },
+    "VWuPNCBwfgX3xUla": {
+      "original": "Arasaka STKM-45 Hanzo",
+      "name": "ПП · Arasaka STKM-45 Hanzo"
+    },
+    "VqdxEX8dFr6jGxjF": {
+      "original": "Techtronika K-47",
+      "name": "Автомат · Techtronika K-47"
+    },
+    "W4Hum2RPDW3H6D3v": {
+      "original": "Militech B3 Wingman",
+      "name": "Сверхтяжёлый пистолет · Militech B3 Wingman"
+    },
+    "WRTM1mv7iQPtJ5jo": {
+      "original": "Arasaka L-Star",
+      "name": "Автомат · Arasaka L-Star"
+    },
+    "WaUIDxQF6tZeW2FI": {
+      "original": "Urbantech Auto-Slugger",
+      "name": "Тяжёлый ПП · Urbantech Auto-Slugger"
+    },
+    "XxtFBSjzrXIZGtnn": {
+      "original": "Darra Polytechnic DAS-16 Blazar",
+      "name": "Дробовик · Darra Polytechnic DAS-16 Blazar"
+    },
+    "YFAa4jBKMiEF8ikH": {
+      "original": "Techtronika RT-46 Burya",
+      "name": "Techtronika RT-46 «Буря» (Электромагн. револьвер)"
+    },
+    "YcL4Fz0D0u18tgG2": {
+      "original": "Arasaka/jinguji Senkoh LX",
+      "name": "Тяжёлый ПП · Arasaka/jinguji Senkoh LX"
+    },
+    "YjaVCmqikcE5NAyk": {
+      "original": "Tsunami Arms Tenome",
+      "name": "Автомат · Tsunami Arms Tenome"
+    },
+    "ZU4p0XUB39V4GPqq": {
+      "original": "Arasaka HJSH-18 Masamune",
+      "name": "Arasaka HJSH-18 Masamune (Силовая шт. винтовка)"
+    },
+    "a9poZOkPXJXLy9IY": {
+      "original": "Constitutional Arms M2038 Tactician",
+      "name": "Дробовик · Constitutional Arms M2038 Tactician"
+    },
+    "aAEEFC0REbs2VO3J": {
+      "original": "Tsunami Arms Kyubi",
+      "name": "Автомат · Tsunami Arms Kyubi"
+    },
+    "acOcgP3l3Rkm7A4f": {
+      "original": "Budget Arms Draw-N-Quarter",
+      "name": "Сверхтяжёлый пистолет · Budget Arms Draw-N-Quarter"
+    },
+    "akI7g082WmpkrOVR": {
+      "original": "Militech M-179E Achilles",
+      "name": "Militech M-179E Achilles (Электромагн. винтовка)"
+    },
+    "bB246hPiyZNThIwh": {
+      "original": "Tsunami Arms Tamamo",
+      "name": "Автомат · Tsunami Arms Tamamo"
+    },
+    "bCMkhEuXtHop9Zl8": {
+      "original": "Centurian Essentials Rocket-Slinger",
+      "name": "Лук · Centurian Essentials Rocket-Slinger"
+    },
+    "bJ4e9CZ6HIHkGcbb": {
+      "original": "Militech Basilisk-Stinger Launcher",
+      "name": "Ракетница · Militech Basilisk-Stinger Launcher"
+    },
+    "bJkPVj0Bx1J07Yys": {
+      "original": "Everest Ventureware WIP Crossbow",
+      "name": "Лук · Everest Ventureware WIP Crossbow"
+    },
+    "cFIUlQujMXWMpf4b": {
+      "original": "Budget Arms Cut-O-Matic",
+      "name": "Тяжёлое холодное оружие · Budget Arms Cut-O-Matic"
+    },
+    "d5AYBksjTEZZCaaQ": {
+      "original": "Kang Tao B-68 Youmei",
+      "name": "Автомат · Kang Tao B-68 Youmei"
+    },
+    "d8KFxH5wfLjJJsQ9": {
+      "original": "Ara-Sake No-Walking",
+      "name": "Автомат · Ara-Sake No-Walking"
+    },
+    "dkGQ0ylaqYyh786a": {
+      "original": "Nokota D5 Copperhead",
+      "name": "Автомат · Nokota D5 Copperhead"
+    },
+    "e68WEIYps2uuIDmC": {
+      "original": "United Armaments Modern Assault Weapon (MAW)",
+      "name": "Гранатомёт · United Armaments Modern Assault Weapon (MAW)"
+    },
+    "eDT5rZSM9PQVMJbt": {
+      "original": "Hansen Armory Wendigo",
+      "name": "Снайперская винтовка · Hansen Armory Wendigo"
+    },
+    "f1QmmHtfGVfAIcy5": {
+      "original": "Techronika ST-53 Grom",
+      "name": "Дробовик · Techronika ST-53 Grom"
+    },
+    "fNWaMgy4GvOumeho": {
+      "original": "Budget Arms Hangman",
+      "name": "ПП · Budget Arms Hangman"
+    },
+    "fZn6SGW5FC9mcbBX": {
+      "original": "Tomahawk",
+      "name": "Томагавк"
+    },
+    "g1CYfrffwM2jt7q2": {
+      "original": "Militech M-390 Hercules (Production Model)",
+      "name": "Автомат · Militech M-390 Hercules (Production Model)"
+    },
+    "gYTeL0Ry06hnTk1b": {
+      "original": "Hammond Industries P-2020",
+      "name": "Пистолет · Hammond Industries P-2020"
+    },
+    "gZF5huVPTBsNE2Hs": {
+      "original": "Hansen Armory HA-4 Grit",
+      "name": "Тяжёлый пистолет · Hansen Armory HA-4 Grit"
+    },
+    "hZqVJH3InJy0Fnic": {
+      "original": "Hansen Armory Mauler",
+      "name": "Дробовик · Hansen Armory Mauler"
+    },
+    "ikwU4EfNLgDOCx5o": {
+      "original": "Midnight Arms CBT-36",
+      "name": "Лук · Midnight Arms CBT-36"
+    },
+    "jYuwbuXR5BwqFnaz": {
+      "original": "Militech M221 Saratoga (Military)",
+      "name": "ПП · Militech M221 Saratoga (Military)"
+    },
+    "jZmdzAzRFSHNeNud": {
+      "original": "Hansen Armory M-11AF Concord",
+      "name": "Тяжёлый пистолет · Hansen Armory M-11AF Concord"
+    },
+    "js3ipERz8zAJzB72": {
+      "original": "Sternmeyer SBR-40 Covert",
+      "name": "Автомат · Sternmeyer SBR-40 Covert"
+    },
+    "jtWFrk7cBneR0ZJr": {
+      "original": "Darra Polytechnic DR-12 Quasar",
+      "name": "Пистолет · Darra Polytechnic DR-12 Quasar"
+    },
+    "k32KruWuqL4mHqvf": {
+      "original": "Constitutional Arms Liberty",
+      "name": "Constitutional Arms Liberty (Силовой оч. тяж. пистолет)"
+    },
+    "kE8lH93rnngtQd3B": {
+      "original": "Techtronika TAP-30 Raduga",
+      "name": "Тяжёлый ПП · Techtronika TAP-30 Raduga"
+    },
+    "kUgrStFH1cjrlzMc": {
+      "original": "Midnight Arms EPL-13 (Production Erebus)",
+      "name": "Тяжёлый ПП · Midnight Arms EPL-13 (Production Erebus)"
+    },
+    "kl2p0LCQ43STQo0k": {
+      "original": "Eagletech Neo-Hunter Wheelbow",
+      "name": "Лук · Eagletech Neo-Hunter Wheelbow"
+    },
+    "mi2ou9bejgI2pRyA": {
+      "original": "Hansen Armory M2070 Soldier",
+      "name": "Дробовик · Hansen Armory M2070 Soldier"
+    },
+    "nccj3q97OQt8SZQd": {
+      "original": "Nokota D5-H Longnose",
+      "name": "Автомат · Nokota D5-H Longnose"
+    },
+    "noOpVqQCSlUbM4Wq": {
+      "original": "Arasaka Nowaki",
+      "name": "Автомат · Arasaka Nowaki"
+    },
+    "oknHPfmQPHYFxdf2": {
+      "original": "Budget Arms / Mox Heartbreaker",
+      "name": "Пистолет · Budget Arms / Mox Heartbreaker"
+    },
+    "pHDb6RaRbUoZyozj": {
+      "original": "Darra Polytechnic DA11 Equinox",
+      "name": "Автомат · Darra Polytechnic DA11 Equinox"
+    },
+    "pqyTDWIRl0nuS5Hi": {
+      "original": "Midnight Arms SAR-55",
+      "name": "Автомат · Midnight Arms SAR-55"
+    },
+    "pt8fTEAdVo3YYPag": {
+      "original": "Ara-Sake Mama-Yuri",
+      "name": "Сверхтяжёлый пистолет · Ara-Sake Mama-Yuri"
+    },
+    "pvC3myJci2sN8bCE": {
+      "original": "Kang Tao G-58 Dian",
+      "name": "Kang Tao G-58 Dian (Умный ПП)"
+    },
+    "qB6ZK1ktx73QvhFw": {
+      "original": "Kendachi M-55 Powersword",
+      "name": "Сверхтяжёлое холодное оружие · Kendachi M-55 Powersword"
+    },
+    "qHzAhQ9EofwuAAld": {
+      "original": "Budget Arms Fatality",
+      "name": "Пистолет · Budget Arms Fatality"
+    },
+    "qhE1PqGwMF3CmmEF": {
+      "original": "Militech M-30 Artemis",
+      "name": "Лук · Militech M-30 Artemis"
+    },
+    "qmlbpNF0S5J86smE": {
+      "original": "Constitutional Arms Heavy Auto Rifle (HAR)",
+      "name": "Автомат · Constitutional Arms Heavy Auto Rifle (HAR)"
+    },
+    "qu6JrzZgspNI2SAy": {
+      "original": "Rostović Kolac",
+      "name": "Автомат · Rostović Kolac"
+    },
+    "rRxYuh7ekhpSjba7": {
+      "original": "Arasaka TKI-20 Shingen",
+      "name": "Arasaka TKI-20 Shingen (Умный тяж. ПП)"
+    },
+    "rukxVGqEMJgQuqQI": {
+      "original": "Techtronika T40 Uragan",
+      "name": "Ракетница · Techtronika T40 Uragan"
+    },
+    "rwKtg30lQ59SFYn5": {
+      "original": "Sanroo Hello Cutie Matchmaker",
+      "name": "Снайперская винтовка · Sanroo Hello Cutie Matchmaker"
+    },
+    "s0mJudQbVx7zSS4r": {
+      "original": "Constant-Shootin Guns Mutiny",
+      "name": "Тяжёлый пистолет · Constant-Shootin Guns Mutiny"
+    },
+    "sYlQK8XgQ9YF6YkE": {
+      "original": "Malorian Arms 3577 Reaver",
+      "name": "Сверхтяжёлый пистолет · Malorian Arms 3577 Reaver"
+    },
+    "tDsIx8Ix6ZyM30j1": {
+      "original": "Constitutional Arms M2067 Defender",
+      "name": "Автомат · Constitutional Arms M2067 Defender"
+    },
+    "tSQ9SooeU2Pj2cJX": {
+      "original": "Darra Polytechnic DS1 Pulsar",
+      "name": "Тяжёлый ПП · Darra Polytechnic DS1 Pulsar"
+    },
+    "tVyY9UmhLvVJxwWp": {
+      "original": "Militech Mk. 31 HMG",
+      "name": "Автомат · Militech Mk. 31 HMG"
+    },
+    "tWgRUQkmUtV9oirT": {
+      "original": "Arasaka JSH-X12 Nobunaga",
+      "name": "Снайперская винтовка · Arasaka JSH-X12 Nobunaga"
+    },
+    "tmyHJycRoPtM7XE1": {
+      "original": "Militech M221 Saratoga (Civilian)",
+      "name": "ПП · Militech M221 Saratoga (Civilian)"
+    },
+    "uN5vA9cPIgKPBLX3": {
+      "original": "Constitutional Arms M2076 Eagle",
+      "name": "Тяжёлый ПП · Constitutional Arms M2076 Eagle"
+    },
+    "uRYNrWASPFa9WFj6": {
+      "original": "Hansen Armory HA-7 Warden",
+      "name": "ПП · Hansen Armory HA-7 Warden"
+    },
+    "us0PgPOmJrofkmOS": {
+      "original": "Militech M251S Ajax",
+      "name": "Автомат · Militech M251S Ajax"
+    },
+    "uwLQ8yH0PYesf3xA": {
+      "original": "Militech M-73e Trenton",
+      "name": "ПП · Militech M-73e Trenton"
+    },
+    "vLTC9WfbNvn7bXZr": {
+      "original": "Arasaka Shigure",
+      "name": "Тяжёлый ПП · Arasaka Shigure"
+    },
+    "vVbbOrTRcPxh1Psx": {
+      "original": "Rostović DB-2 Testera",
+      "name": "Дробовик · Rostović DB-2 Testera"
+    },
+    "wLmv1j2pe3EsGlOn": {
+      "original": "Tsunami Arms Rasetsu",
+      "name": "Снайперская винтовка · Tsunami Arms Rasetsu"
+    },
+    "wfjnygkMbX7Ksdqf": {
+      "original": "Mechromatica Hurricane",
+      "name": "Ракетница · Mechromatica Hurricane"
+    },
+    "wt4AW0CN7ipJO9Ve": {
+      "original": "Militiatech Tycoon",
+      "name": "Пистолет · Militiatech Tycoon"
+    },
+    "x9yJiQtS1uvv5sbv": {
+      "original": "Nokota Osprey",
+      "name": "Снайперская винтовка · Nokota Osprey"
+    },
+    "xzUMzBspxDPOYuY5": {
+      "original": "Hansen Armory M262s Trojan",
+      "name": "Автомат · Hansen Armory M262s Trojan"
+    },
+    "y73Fd1NM07R6d34i": {
+      "original": "Arasaka Tamayura",
+      "name": "Сверхтяжёлый пистолет · Arasaka Tamayura"
+    },
+    "z9mpHZ0v3QyFz0tf": {
+      "original": "Constitutional Arms Unity",
+      "name": "Constitutional Arms Unity (Силовой тяж. пистолет)"
+    },
+    "0GoMwP4HousUyDLC": {
+      "original": "Backpack Magazine (Assault Rifle)",
+      "name": "Ранцевый магазин (штурмовая винтовка)"
+    },
+    "0bqiWC5jDHABcoHA": {
+      "original": "Cheek Rest",
+      "name": "Упор для щеки"
+    },
+    "1DRIG7CI7Y7IgS3T": {
+      "original": "Backpack Magazine (Sniper Rifle)",
+      "name": "Ранцевый магазин (снайперская винтовка)"
+    },
+    "1NUYJPht1gLB753k": {
+      "original": "Flamethrower Underbarrel",
+      "name": "Подствольный огнемёт"
+    },
+    "1qKewTbbZdc27PMl": {
+      "original": "Match Trigger",
+      "name": "Спортивный спуск"
+    },
+    "2KVZCWlDaHXsJ5on": {
+      "original": "Backpack Magazine (SMG)",
+      "name": "Ранцевый магазин (пп)"
+    },
+    "2U9VG7nZ10YCIQh2": {
+      "original": "Backpack Magazine (Shotgun)",
+      "name": "Ранцевый магазин (дробовик)"
+    },
+    "3l7seQC6Y5fQoi8K": {
+      "original": "Drum Magazine (Grenade Launcher)",
+      "name": "Барабанный магазин (гранатомёт)"
+    },
+    "3nTc7imx6oq6EyGc": {
+      "original": "Variable Scope Mount",
+      "name": "Регулируемое крепление прицела"
+    },
+    "4zDcoen2pYgwYIKN": {
+      "original": "Efficient Autosear",
+      "name": "Эффективный автоспуск"
+    },
+    "565tTYfQ979XWPZf": {
+      "original": "Multi-Purpose Muzzle Device",
+      "name": "Многофункциональная дульная насадка"
+    },
+    "5Whhxlo1g4CVIXSx": {
+      "original": "Microwaver Underbarrel",
+      "name": "Подствольный СВЧ-излучатель"
+    },
+    "5isaWJi29HInNC5F": {
+      "original": "Supercharger",
+      "name": "Нагнетатель"
+    },
+    "5iyUgL1pZjp0MeD7": {
+      "original": "Backpack Magazine (Crossbow)",
+      "name": "Ранцевый магазин (арбалет)"
+    },
+    "6TXUYu8shgZFVPEM": {
+      "original": "Drum Magazine (Crossbow)",
+      "name": "Барабанный магазин (арбалет)"
+    },
+    "7QHfP8lDDgjzHeh8": {
+      "original": "Extended Magazine (Sniper Rifle)",
+      "name": "Увеличенный магазин (снайперская винтовка)"
+    },
+    "8cBiohXqwSPYBsAT": {
+      "original": "Improved Silencer",
+      "name": "Улучшенный глушитель"
+    },
+    "9uUwx3TS3YlXK0bK": {
+      "original": "Short Scope",
+      "name": "Прицел ближнего боя"
+    },
+    "AYTYlMQSUEUNtDCm": {
+      "original": "Extended Magazine (Machine Gun)",
+      "name": "Увеличенный магазин (пулемёт)"
+    },
+    "AwkZ5BJFOwVl6tS0": {
+      "original": "Sling",
+      "name": "Оружейный ремень"
+    },
+    "BAHU8MuZrBO5MBp3": {
+      "original": "Backpack Magazine (Grenade Launcher)",
+      "name": "Ранцевый магазин (гранатомёт)"
+    },
+    "CNmp3mjFkfJqtfIv": {
+      "original": "Ricochet Compensator",
+      "name": "Компенсатор рикошета"
+    },
+    "ChVtZm8Oh1VFIFvQ": {
+      "original": "Monoblade Rebuild (Perfected)",
+      "name": "Монолезвие · совершенное"
+    },
+    "CnYLdkfUphBpVXF5": {
+      "original": "Constant Recoil System",
+      "name": "Система постоянной отдачи"
+    },
+    "DbkvJsFL700UKfPM": {
+      "original": "Backpack Magazine (Machine Gun)",
+      "name": "Ранцевый магазин (пулемёт)"
+    },
+    "Dclc0JmOqVhrsYk7": {
+      "original": "Monoblade Rebuild (Basic)",
+      "name": "Монолезвие · базовое"
+    },
+    "EWFD5MuMQOXRTI7c": {
+      "original": "Drum Magazine (Machine Gun)",
+      "name": "Барабанный магазин (пулемёт)"
+    },
+    "FGQPsRFxudX8QJPB": {
+      "original": "Extended Magazine (Pistol)",
+      "name": "Увеличенный магазин (пистолет)"
+    },
+    "FN2ejbhYOrsH55r2": {
+      "original": "Precision Stock",
+      "name": "Прецизионный приклад"
+    },
+    "FVJDejJeKB5ytYSa": {
+      "original": "Extended Magazine (Grenade Launcher)",
+      "name": "Увеличенный магазин (гранатомёт)"
+    },
+    "GHF7MZMCUfsrjaZa": {
+      "original": "Telescopic Barrel / Handle",
+      "name": "Телескопический ствол или рукоять"
+    },
+    "Gj2kjtzqG5dIAGdR": {
+      "original": "Angled Foregrip",
+      "name": "Угловая передняя рукоять"
+    },
+    "HwNRf2ktADm61WEH": {
+      "original": "Belt Box (Grenade Launcher)",
+      "name": "Короб для ленты (гранатомёт)"
+    },
+    "IF82OcGDLMuPzzbf": {
+      "original": "Melee Range Modification",
+      "name": "Удлинитель оружия ближнего боя"
+    },
+    "Jne93bddpBEhZ97G": {
+      "original": "Saika Long Scope",
+      "name": "Дальний прицел Saika"
+    },
+    "Kh4RLAMGecWSDFRH": {
+      "original": "Belt Box (Pistol)",
+      "name": "Короб для ленты (пистолет)"
+    },
+    "LYvvbFPzBz4vkMpl": {
+      "original": "Tactical Light",
+      "name": "Тактический фонарь"
+    },
+    "MbURjEtUzxJucc28": {
+      "original": "Drum Magazine (Sniper Rifle)",
+      "name": "Барабанный магазин (снайперская винтовка)"
+    },
+    "MoxpnY0MQL8y5AGj": {
+      "original": "Breaching Muzzle",
+      "name": "Штурмовой надульник"
+    },
+    "NmxEKZ5tQFJ0ZDqh": {
+      "original": "Airburst Link",
+      "name": "Модуль воздушного подрыва"
+    },
+    "O9GQhpYguNQCgyhl": {
+      "original": "Micromissile Underbarrel",
+      "name": "Подствольные микроракеты"
+    },
+    "OFTiQzK5C9qrCTmU": {
+      "original": "Belt Box (SMG)",
+      "name": "Короб для ленты (пп)"
+    },
+    "OPf703VILuaLkP9K": {
+      "original": "Reflex Sight",
+      "name": "Коллиматор"
+    },
+    "OWq7pROVCPOxVIP3": {
+      "original": "Belt Box (Rocket Launcher)",
+      "name": "Короб для ленты (ракетница)"
+    },
+    "OamsiQ7N0iitCAWT": {
+      "original": "Drum Magazine (Pistol)",
+      "name": "Барабанный магазин (пистолет)"
+    },
+    "QjcsE44JDN9Ysmys": {
+      "original": "Autoloader",
+      "name": "Автозарядка · оружие"
+    },
+    "Ra6RgSEnrEfyjJl6": {
+      "original": "Zenith",
+      "name": "Зенит"
+    },
+    "RsyhmOaIjqSB2pnU": {
+      "original": "Belt Box (Sniper Rifle)",
+      "name": "Короб для ленты (снайперская винтовка)"
+    },
+    "RzxmyrQr0fdaOXUq": {
+      "original": "Sonar Sensor",
+      "name": "Сонар"
+    },
+    "SYjIyjHtW2Hm3Uwo": {
+      "original": "Binary Trigger",
+      "name": "Двойной спуск"
+    },
+    "TUdeIb90q7WIMcnZ": {
+      "original": "IR/UV Laser Sight",
+      "name": "ИК/УФ-целеуказатель"
+    },
+    "Trj1ulz0QFNZPEMB": {
+      "original": "Flexible Grip",
+      "name": "Гибкая рукоять"
+    },
+    "Tzda68WoDYbasMXp": {
+      "original": "Buffer Stock",
+      "name": "Амортизирующий приклад"
+    },
+    "UVUnkKQJi72ilUms": {
+      "original": "Stun Gun Underbarrel",
+      "name": "Подствольный электрошокер"
+    },
+    "VOzLuN5rbxnjFG2X": {
+      "original": "Quick Release",
+      "name": "Быстросъёмный механизм"
+    },
+    "VaS7DYtQH6BMpFQw": {
+      "original": "Collapsible Frame",
+      "name": "Складная рама"
+    },
+    "Vac6jQkfSgjKWfcG": {
+      "original": "Backpack Magazine (Rocket Launcher)",
+      "name": "Ранцевый магазин (ракетница)"
+    },
+    "VkZSs419KCz0TjQr": {
+      "original": "Headhopper",
+      "name": "Головолом"
+    },
+    "VwtekmH8tT50oPRM": {
+      "original": "Extended Magazine (Crossbow)",
+      "name": "Увеличенный магазин (арбалет)"
+    },
+    "WWQZGJ3nQFKNnycY": {
+      "original": "Extended Magazine (SMG)",
+      "name": "Увеличенный магазин (пп)"
+    },
+    "X5FjihnsUN0w5R4t": {
+      "original": "Bipod",
+      "name": "Сошки"
+    },
+    "Xjj4DKIVuBylasU7": {
+      "original": "Chainknife Bayonet",
+      "name": "Штык-цепной нож"
+    },
+    "Yq93pgBPav0bdXMQ": {
+      "original": "Vivisector",
+      "name": "Вивисектор"
+    },
+    "ZhAIIalQjw86bC9G": {
+      "original": "Folding Structure",
+      "name": "Складная конструкция"
+    },
+    "aWxtREp8EqRVpeD9": {
+      "original": "Shrieker Underbarrel",
+      "name": "Подствольный «Крикун»"
+    },
+    "cNegzBacJYEhlIAQ": {
+      "original": "Auto-Compensator",
+      "name": "Автокомпенсатор"
+    },
+    "czIvDXDBOmodwZal": {
+      "original": "Drum Magazine (Assault Rifle)",
+      "name": "Барабанный магазин (штурмовая винтовка)"
+    },
+    "dkk9yxYI2eRKLqPg": {
+      "original": "Burst Mod Internals (Selective)",
+      "name": "Механизм очередей · выбор режима"
+    },
+    "dy32bZYrJhq2h6It": {
+      "original": "Expanded Battery",
+      "name": "Усиленная батарея"
+    },
+    "e8uUnqUjyJTP4YgH": {
+      "original": "Burst Mod Internals (Bimodal)",
+      "name": "Механизм очередей · два режима"
+    },
+    "eFSI16wJjvocrCjX": {
+      "original": "Rubber Grip",
+      "name": "Резиновая рукоять"
+    },
+    "ePsb8l9FftV2OYen": {
+      "original": "Shotgun Rechamber",
+      "name": "Замена патронника дробовика"
+    },
+    "eXba3uRMNg7ujIp1": {
+      "original": "Flared Magwell",
+      "name": "Расширенная горловина магазина"
+    },
+    "fZuhygD43UulmDmG": {
+      "original": "Extended Magazine (Rocket Launcher)",
+      "name": "Увеличенный магазин (ракетница)"
+    },
+    "fmt9RXS0dZhWj51k": {
+      "original": "Electrothermal Enhancement (ETE)",
+      "name": "Электротермическое усиление"
+    },
+    "fyuf30tcDQTK7HUq": {
+      "original": "Extended Magazine (Shotgun)",
+      "name": "Увеличенный магазин (дробовик)"
+    },
+    "go8LyZx27SuH8zt7": {
+      "original": "Smart Scope",
+      "name": "Умный прицел"
+    },
+    "hHzLI430Z5Rc2qIK": {
+      "original": "Kanetsugu Short Scope",
+      "name": "Короткий прицел Kanetsugu"
+    },
+    "ix39PEIbL73xbYs5": {
+      "original": "Monoblade Rebuild (Tuned)",
+      "name": "Монолезвие · настроенное"
+    },
+    "j6F5zrjS8aip8ias": {
+      "original": "Foregrip",
+      "name": "Передняя рукоять"
+    },
+    "jN1XQ6bljwJvnXYK": {
+      "original": "Gun Shield Mount",
+      "name": "Крепление щита"
+    },
+    "jh21j7UNdKIOu20l": {
+      "original": "Extended Magazine (Assault Rifle)",
+      "name": "Увеличенный магазин (штурмовая винтовка)"
+    },
+    "koIcKv0zpqkr67Ey": {
+      "original": "Burst Mod Internals (Fixed)",
+      "name": "Механизм очередей · фиксированный"
+    },
+    "kojhZ8N6gH1B1dtB": {
+      "original": "Jue Long Scope",
+      "name": "Дальний прицел Jue"
+    },
+    "l6ePDJ8GM44kpxkI": {
+      "original": "Chainsaw Grip",
+      "name": "Рукоять бензопилы"
+    },
+    "n4EiNJju3xMXfEBG": {
+      "original": "Heavy Barrel",
+      "name": "Тяжёлый ствол"
+    },
+    "nLA4hbqNqOdVkm3a": {
+      "original": "Gaki Sniping Scope",
+      "name": "Снайперский прицел Gaki"
+    },
+    "nne7p6RlpWktw8PM": {
+      "original": "Backpack Magazine (Pistol)",
+      "name": "Ранцевый магазин (пистолет)"
+    },
+    "nsR3QAMzXIRm2qP1": {
+      "original": "Laser Sight",
+      "name": "Лазерный целеуказатель"
+    },
+    "nxwPWoibMZCr0c0Y": {
+      "original": "Belt Box (Assault Rifle)",
+      "name": "Короб для ленты (штурмовая винтовка)"
+    },
+    "oBPk7KanACnBBwmB": {
+      "original": "NET Launcher Underbarrel",
+      "name": "Подствольный сетемёт"
+    },
+    "oJRLWMbY6qqz9FF9": {
+      "original": "Belt Box (Crossbow)",
+      "name": "Короб для ленты (арбалет)"
+    },
+    "oVO3aUdN7SmzEuGO": {
+      "original": "Cocking Lever",
+      "name": "Рычаг взведения"
+    },
+    "ps7xFRwhLDjWYESE": {
+      "original": "Stock Pocket",
+      "name": "Карман приклада"
+    },
+    "qD8xLpENDQYtw2oP": {
+      "original": "Headtoll",
+      "name": "Сборщик голов"
+    },
+    "qalvrd0Mu58bPrU6": {
+      "original": "Belt Box (Shotgun)",
+      "name": "Короб для ленты (дробовик)"
+    },
+    "rEncwFFRgD8CCJla": {
+      "original": "Biometric Lock",
+      "name": "Биометрический замок"
+    },
+    "rHA35ndogzlJkBUU": {
+      "original": "Parallax",
+      "name": "Параллакс"
+    },
+    "u5fnXdMnmZXrNv8L": {
+      "original": "Drum Magazine (Rocket Launcher)",
+      "name": "Барабанный магазин (ракетница)"
+    },
+    "uWqzbrYmyflRlep6": {
+      "original": "Gatling Barrel",
+      "name": "Блок вращающихся стволов"
+    },
+    "uirzk4cej3AufFKL": {
+      "original": "Magrail Kit",
+      "name": "Магнитные направляющие"
+    },
+    "vKFTd3OhcE3daoTO": {
+      "original": "Drum Magazine (SMG)",
+      "name": "Барабанный магазин (пп)"
+    },
+    "xKzAaRk0vlQqUPbp": {
+      "original": "Mag Coupler",
+      "name": "Спарка магазинов"
+    },
+    "xO5WvHv1NRNC1M4x": {
+      "original": "Drum Magazine (Shotgun)",
+      "name": "Барабанный магазин (дробовик)"
+    },
+    "xaeXk5AaHjrGA5vy": {
+      "original": "Belt Box (Machine Gun)",
+      "name": "Короб для ленты (пулемёт)"
+    },
+    "xvFoBFF1PESCxHFc": {
+      "original": "Rangefinder Scope",
+      "name": "Прицел-дальномер"
+    },
+    "ybr8ADex6wKNdFlk": {
+      "original": "Crossbow Underbarrel",
+      "name": "Подствольный арбалет"
+    },
+    "ygIhP2dhgbFKu7MY": {
+      "original": "Bladed Limbs",
+      "name": "Плечи с лезвиями"
+    },
+    "zqFJuzXPrQMQyTYj": {
+      "original": "Long Scope",
+      "name": "Дальний прицел"
+    },
+    "07S8VzYCmelPzTZu": {
+      "original": "Bladesmith (Guided)",
+      "name": "Оружейник · направляющая"
+    },
+    "0PX5IfXrWosyTNU2": {
+      "original": "Spinetickler",
+      "name": "Щекотка нервов"
+    },
+    "0XnUtYJqdXipTNDF": {
+      "original": "Superior Autosear",
+      "name": "Усиленный автоспуск"
+    },
+    "0jVcXRck3z3k43eD": {
+      "original": "Critochet",
+      "name": "Критический рикошет"
+    },
+    "0lVo0LoxpVIbzIke": {
+      "original": "Rebuild Reduction",
+      "name": "Облегчённая переделка"
+    },
+    "0wCNLWiPD212Nxme": {
+      "original": "Weapon Tuning",
+      "name": "Настройка оружия"
+    },
+    "3DG6Ry5DT0wgzPmT": {
+      "original": "Slice 'Em Up",
+      "name": "Нарезка"
+    },
+    "3ZuWNY5Z5jnM6mlh": {
+      "original": "Bladesmith (Sharpened)",
+      "name": "Оружейник · заточка"
+    },
+    "4DRhaKeUtUlsPtQB": {
+      "original": "Haemocide",
+      "name": "Гемоцид"
+    },
+    "4kZvxzsSRqKfqP1i": {
+      "original": "Cyclone",
+      "name": "Циклон"
+    },
+    "5lCi7w3KL0ipkJjP": {
+      "original": "Kinetic Absorption",
+      "name": "Поглощение импульса"
+    },
+    "67EfOjMhf1SEFoFE": {
+      "original": "Panorama",
+      "name": "Панорама"
+    },
+    "6mnA0N4cQ6PW4ya1": {
+      "original": "Reweighted",
+      "name": "Перебалансировка"
+    },
+    "6pGQcGP9xvnNuTMU": {
+      "original": "Low Latency",
+      "name": "Низкая задержка"
+    },
+    "7C31U1p8WNQCdlpj": {
+      "original": "Conversion Kit: Rifle (Very Heavy Pistols, SMGs)",
+      "name": "Переделка в винтовку (сверхтяжёлые пистолеты и ПП)"
+    },
+    "7feSPDPsN5j8mc9I": {
+      "original": "Conversion Kit: DMR (Very Heavy Pistols, Assault Rifles)",
+      "name": "Переделка в марксманскую винтовку"
+    },
+    "Bt4EwsI43ad3Q901": {
+      "original": "Mini-Mag",
+      "name": "Мини-магазин"
+    },
+    "Bz6JFCvAYbkMOaRz": {
+      "original": "Boomerang",
+      "name": "Бумеранг"
+    },
+    "CAhONb93itGKztvZ": {
+      "original": "Rapid Fire",
+      "name": "Беглый огонь"
+    },
+    "Du7VPeWniR4qaYSA": {
+      "original": "Pax",
+      "name": "Миротворец"
+    },
+    "EIJi8MR7Bu4mEGxn": {
+      "original": "Modular Rails",
+      "name": "Модульные планки"
+    },
+    "GCqo34c5GaBFhGA2": {
+      "original": "Reliable",
+      "name": "Надёжность"
+    },
+    "GmSqgxYwNFkVoq3r": {
+      "original": "Sawn Off",
+      "name": "Обрез"
+    },
+    "ISSXygxwIgGJ1DEY": {
+      "original": "Integrated Smartlink",
+      "name": "Встроенный смартлинк"
+    },
+    "JAZkkqpqDCPaFqF5": {
+      "original": "Solvent",
+      "name": "Растворитель"
+    },
+    "JnnMK3LoG0KGUK7t": {
+      "original": "Bleedout",
+      "name": "Кровопотеря"
+    },
+    "LHf67cCuRm3Qa9GK": {
+      "original": "Conversion Kit: Carbine (Very Heavy Pistols, SMGs)",
+      "name": "Переделка в карабин"
+    },
+    "LmOrU7e77CR8GjEI": {
+      "original": "Chipware Link",
+      "name": "Интерфейс чипов"
+    },
+    "OdAh8b2tAPqWcTqd": {
+      "original": "Advanced Smartlink",
+      "name": "Улучшенный смартлинк"
+    },
+    "PHhSQ33xJPFN0e4N": {
+      "original": "Sterile Surface",
+      "name": "Стерильная поверхность"
+    },
+    "QRE2FVG979sGrhhk": {
+      "original": "Deflection",
+      "name": "Отражение"
+    },
+    "RJpJir3qr9WJFIGa": {
+      "original": "Conversion Kit: SBR (Assault/Sniper Rifles)",
+      "name": "Переделка в короткоствольную винтовку"
+    },
+    "SGr3OXbRJbd1sG2k": {
+      "original": "Fashionista",
+      "name": "Модник"
+    },
+    "SxlfJ3hHywqLvZJ0": {
+      "original": "Solenoid Mechanism",
+      "name": "Соленоид"
+    },
+    "Uybo1xVs9anHuqvI": {
+      "original": "Upsized Power",
+      "name": "Повышенная мощность"
+    },
+    "VeD2F2nzcnUSGNla": {
+      "original": "Oppressor",
+      "name": "Угнетатель"
+    },
+    "W7Ik3B1AwulTZL6M": {
+      "original": "Pyro",
+      "name": "Пироман"
+    },
+    "WmmtGHMc5jSHnce5": {
+      "original": "C-Thru",
+      "name": "Сквозное зрение"
+    },
+    "YkVVEihzaCw3n2rP": {
+      "original": "Airstrike",
+      "name": "Авиаудар"
+    },
+    "Z9eb9AXcIKC0mSpn": {
+      "original": "Equalizer",
+      "name": "Уравнитель"
+    },
+    "ZiwgQWAjvmlxm7bY": {
+      "original": "Multi-Ammo Selector",
+      "name": "Переключатель боеприпасов"
+    },
+    "ay8dORxyIi6Gookx": {
+      "original": "Mod Nexus",
+      "name": "Центр модификаций"
+    },
+    "bBdxDdHHZteQ9oX2": {
+      "original": "Kneel!",
+      "name": "На колени!"
+    },
+    "ctGLXEWpSHvImqGo": {
+      "original": "K.O.",
+      "name": "Нокаут"
+    },
+    "d9ry5w04mgXRK2lB": {
+      "original": "Twin-Linked",
+      "name": "Спаренная установка"
+    },
+    "dADlThMqMAjao99b": {
+      "original": "Elegant Speed",
+      "name": "Изящная скорость"
+    },
+    "dGkSNlGdDhKpSh4L": {
+      "original": "Steadied Scope",
+      "name": "Стабилизация прицела"
+    },
+    "e6vpYjHgG0KgljEt": {
+      "original": "Recoil Padding",
+      "name": "Смягчение отдачи"
+    },
+    "g439H302RTEZtb5U": {
+      "original": "Menacing",
+      "name": "Угроза"
+    },
+    "hwXTWhAnNq05FQqn": {
+      "original": "Bladesmith (Volatile)",
+      "name": "Оружейник · взрывное лезвие"
+    },
+    "kohr88MldOjs7br7": {
+      "original": "Race Build",
+      "name": "Гоночная сборка"
+    },
+    "ks6kEGYSFXAIi1TZ": {
+      "original": "Kinetic Recycler",
+      "name": "Кинетический рекуператор"
+    },
+    "l0T9ePnz1LoGLuto": {
+      "original": "Javelin",
+      "name": "Дротик"
+    },
+    "m3fLIoMSkuuE9BTa": {
+      "original": "Conversion Kit: Assault (Sniper Rifles)",
+      "name": "Штурмовая переделка снайперских винтовок"
+    },
+    "m44Wap51lMatlLk8": {
+      "original": "Covert Build",
+      "name": "Скрытая сборка"
+    },
+    "otsPU7gZdczRT0sW": {
+      "original": "Bladesmith (Barbed)",
+      "name": "Оружейник · шипы"
+    },
+    "ou2hZhbnAAoukfAy": {
+      "original": "Custom-Fitted Magrails",
+      "name": "Индивидуальные магнитные направляющие"
+    },
+    "qiXHtfD5WclOzpuP": {
+      "original": "Shuffler",
+      "name": "Тасовщик"
+    },
+    "tDdhgLJEb0NWMlJp": {
+      "original": "Zero-G",
+      "name": "Нулевая гравитация"
+    },
+    "ucOFNvxiFEiHWb3V": {
+      "original": "Bladesmith (Serrated)",
+      "name": "Оружейник · зазубрины"
+    },
+    "ujB23on1PMiwtdtS": {
+      "original": "Conversion Kit: Payload (Grenade/Rocket Launchers)",
+      "name": "Переделка пусковых установок"
+    },
+    "wHKPZWS5MuwyINBZ": {
+      "original": "Swiss Cheese",
+      "name": "Швейцарский сыр"
+    },
+    "xdePWOiWDW9dGhwp": {
+      "original": "Conversion Kit: Ramjet (Bows/Crossbows)",
+      "name": "Прямоточная переделка луков"
+    },
+    "yE4TyzDp481EDqye": {
+      "original": "Glow Sights",
+      "name": "Светящиеся прицельные приспособления"
+    },
+    "z9Qb8xc5uzCLd5ki": {
+      "original": "Conversion Kit: PDW (Pistols)",
+      "name": "Переделка в оружие самообороны"
+    },
+    "zryViZATXUUSLn3f": {
+      "original": "Gambiteer",
+      "name": "Гамбит"
+    },
+    "5rZKQZbKAsHGyjfE": {
+      "original": "Homing Adapter Kit",
+      "name": "Комплект самонаведения"
+    },
+    "5y60CWFYZBBJcvbq": {
+      "original": "Overpressure Ammunition / Warbow Arrow (Very Heavy Pistol)",
+      "name": "Усиленные боеприпасы (сверхтяжёлый пистолет)"
+    },
+    "63ysZ2Bv2C5zRb0R": {
+      "original": "Subsonic Ammunition (Slug)",
+      "name": "Дозвуковые патроны (пуля)"
+    },
+    "7ae0LIMgJBmNblcf": {
+      "original": "Subsonic Ammunition (Medium Pistol)",
+      "name": "Дозвуковые патроны (средний пистолет)"
+    },
+    "83VwfonnsSu8vvXG": {
+      "original": "Subsonic Ammunition (Very Heavy Pistol)",
+      "name": "Дозвуковые патроны (сверхтяжёлый пистолет)"
+    },
+    "853sqVGPEw1xiqTA": {
+      "original": "Overpressure Ammunition / Warbow Arrow (Slug)",
+      "name": "Усиленные боеприпасы (пуля)"
+    },
+    "85bXAxegqvvOZfzf": {
+      "original": "Recon Grenade",
+      "name": "Разведывательная граната"
+    },
+    "JBEN1pnU77qJjfIL": {
+      "original": "Overpressure Ammunition / Warbow Arrow (Heavy Pistol)",
+      "name": "Усиленные боеприпасы (тяжёлый пистолет)"
+    },
+    "JrNURVoX8ck4EPsW": {
+      "original": "Overpressure Ammunition / Warbow Arrow (Medium Pistol)",
+      "name": "Усиленные боеприпасы (средний пистолет)"
+    },
+    "Mu9QCFATeTS87DaD": {
+      "original": "Subsonic Ammunition (Rifle)",
+      "name": "Дозвуковые патроны (винтовка)"
+    },
+    "TLFZ06886P9UqdmA": {
+      "original": "Subsonic Ammunition (Heavy Pistol)",
+      "name": "Дозвуковые патроны (тяжёлый пистолет)"
+    },
+    "XSdp6YsLMlyjtjGE": {
+      "original": "Combo Casings (Dual)",
+      "name": "Двойные гильзы"
+    },
+    "YM92IdZ9dyL62vcw": {
+      "original": "Improved EMP Ammunition (Grenade)",
+      "name": "Усиленные ЭМИ-боеприпасы (граната)"
+    },
+    "amImUvb9QkQExMcJ": {
+      "original": "HVAP Ammunition (Heavy Pistol)",
+      "name": "Скоростные бронебойные патроны (тяжёлый пистолет)"
+    },
+    "dB96hHEcjeWGLFeJ": {
+      "original": "Overpressure Ammunition / Warbow Arrow (Shell)",
+      "name": "Усиленные боеприпасы (дробь)"
+    },
+    "eTjw9KfUkqLgGMLv": {
+      "original": "Laser Grenade",
+      "name": "Лазерная граната"
+    },
+    "eXmzvlmxlSk9TTwL": {
+      "original": "Combo Casings (Tri)",
+      "name": "Тройные гильзы"
+    },
+    "gVMi41NmU9NQP74Q": {
+      "original": "Sticky Adapter Kit",
+      "name": "Комплект крепления липучки"
+    },
+    "isOiynFkZY0TkyYs": {
+      "original": "Wall-Piercing Grenade",
+      "name": "Бетонобойная граната"
+    },
+    "kX8UR5fv6hWg5fOJ": {
+      "original": "Overpressure Ammunition / Warbow Arrow (Rifle)",
+      "name": "Усиленные боеприпасы (винтовка)"
+    },
+    "mcdYHbyVMesEgvcx": {
+      "original": "HVAP Ammunition (Medium Pistol)",
+      "name": "Скоростные бронебойные патроны (средний пистолет)"
+    },
+    "p4TaVaJeoTj5rJgM": {
+      "original": "Drone Lure",
+      "name": "Приманка для дронов"
+    },
+    "tA8rFuaHmcedHPGz": {
+      "original": "Overpressure Ammunition / Warbow Arrow (Arrow)",
+      "name": "Усиленные боеприпасы (стрела)"
+    },
+    "ucc5bdgfMb1grNIs": {
+      "original": "Sonic Grenade",
+      "name": "Звуковая граната"
+    },
+    "upv6fF8IunShEXDW": {
+      "original": "HVAP Ammunition (Rifle)",
+      "name": "Скоростные бронебойные патроны (винтовка)"
+    },
+    "vQwST7ULYRvHt11s": {
+      "original": "Improved EMP Ammunition (Rocket)",
+      "name": "Усиленные ЭМИ-боеприпасы (ракета)"
+    },
+    "y9FpCCFHGumhbhLq": {
+      "original": "HVAP Ammunition (Very Heavy Pistol)",
+      "name": "Скоростные бронебойные патроны (сверхтяжёлый пистолет)"
+    },
+    "2TLGkKyMkHCciL4D": {
+      "original": "Arasaka \"Kagami\" Neo-Kabuto",
+      "name": "Шлем Arasaka «Кагами»"
+    },
+    "652vqzPzbp3A4unq": {
+      "original": "Hybrid Flak Armor (Body)",
+      "name": "Гибридная противоосколочная броня (тело)"
+    },
+    "8Pu6G6BlkCNJmU8U": {
+      "original": "Kiroshi Tactical Optics Platform",
+      "name": "Тактическая оптика Kiroshi"
+    },
+    "CA19sot3WmOugl1G": {
+      "original": "Gun Shield (Medium)",
+      "name": "Оружейный щит (средний)"
+    },
+    "DhUOL2CFt0Bm9pWZ": {
+      "original": "Hydrosubsidium Diving Suit",
+      "name": "Водолазный костюм Hydrosubsidium"
+    },
+    "GUZZe670Yvqt7Vg4": {
+      "original": "Gun Shield (Light)",
+      "name": "Оружейный щит (лёгкий)"
+    },
+    "HMJzSGPIBV6tsqGL": {
+      "original": "Gibson Battlegear Max-Vest",
+      "name": "Бронежилет Gibson Max"
+    },
+    "IgGDqWeOkJ2BXTRX": {
+      "original": "Hybrid Flak Armor (Head)",
+      "name": "Гибридная противоосколочная броня (голова)"
+    },
+    "LVRZIupLwBjfI32X": {
+      "original": "Hybrid Armorjack (Head)",
+      "name": "Гибридная бронекуртка (голова)"
+    },
+    "Vup4xLxaEdKqKw0D": {
+      "original": "Heavy Flak Armor (Body)",
+      "name": "Тяжёлая противоосколочная броня (тело)"
+    },
+    "WERH47W3lTT4JeEq": {
+      "original": "Neo-Kabuto",
+      "name": "Неокабуто"
+    },
+    "ZH8UDOWbY1w4N5NY": {
+      "original": "M-98A3 Enhanced Combat Helmet",
+      "name": "Усиленный боевой шлем M-98A3"
+    },
+    "ck4jE5hHdNSaoolb": {
+      "original": "Gun Shield (Heavy)",
+      "name": "Оружейный щит (тяжёлый)"
+    },
+    "eBxO8NZ7dL56ow6B": {
+      "original": "M-71 Combat Helmet",
+      "name": "Боевой шлем М-71"
+    },
+    "eqjsooWSGdIJPu64": {
+      "original": "Heavy Flak Armor (Head)",
+      "name": "Тяжёлая противоосколочная броня (голова)"
+    },
+    "mady9mUs0rrFwnqx": {
+      "original": "Gibson Battlegear Max-Helm",
+      "name": "Шлем Gibson Max"
+    },
+    "nWHsq8EG5u6YVDaT": {
+      "original": "Ballistic Mask",
+      "name": "Баллистическая маска"
+    },
+    "sWl5tvB5lpFno2lj": {
+      "original": "Aviation Tactical Optics Platform",
+      "name": "Авиационная тактическая оптика"
+    },
+    "sfcVdJ0crttVljPY": {
+      "original": "'Nightstalker' Ballistic Mask",
+      "name": "Баллистическая маска «Ночной охотник»"
+    },
+    "uFybxp8EQoHsrOS4": {
+      "original": "Hybrid Armorjack (Body)",
+      "name": "Гибридная бронекуртка (тело)"
+    },
+    "2vCvnqluhIlr4R1b": {
+      "original": "Nanoweave Rebuild (Insulated)",
+      "name": "Нановолокно · изоляция"
+    },
+    "CKeaYn9BjoWnKWHs": {
+      "original": "Nanoweave Rebuild (Multilayered)",
+      "name": "Нановолокно · многослойное"
+    },
+    "CjtizIKXIYBrHnDj": {
+      "original": "Carbon Plated",
+      "name": "Карбоновые пластины"
+    },
+    "GFHmPzxleEt3WkRM": {
+      "original": "Ultralight Rebuild",
+      "name": "Сверхлёгкая сборка"
+    },
+    "GRHhraN8frFyeId3": {
+      "original": "Bodyweight Clothing Kit",
+      "name": "Комплект одежды Bodyweight"
+    },
+    "Icz0tXe8Z1tPm8CZ": {
+      "original": "Brawler Style",
+      "name": "Стиль драчуна"
+    },
+    "JLrbl9mOdKw2A6kP": {
+      "original": "Reactive Armor Panels",
+      "name": "Реактивные бронепанели"
+    },
+    "L3JtiqDqfazQtyEl": {
+      "original": "Tactical Style",
+      "name": "Тактический стиль"
+    },
+    "Lugj9UfmpiC8sZcC": {
+      "original": "Skate Style",
+      "name": "Стиль скейтера"
+    },
+    "NWsKSYVWgZOsqKeO": {
+      "original": "Combat Weave",
+      "name": "Боевое плетение"
+    },
+    "P9yh7l7PXHlg350m": {
+      "original": "Superheavy Plates",
+      "name": "Сверхтяжёлые пластины"
+    },
+    "Se6kKccA3db0XiH4": {
+      "original": "Dragon Skin",
+      "name": "Драконья кожа"
+    },
+    "WzHg6mTbXrJX7rBx": {
+      "original": "Kawan-Kote",
+      "name": "Каван-котэ"
+    },
+    "bqFZUkVldTSlrsko": {
+      "original": "Nanoweave Rebuild (Padded)",
+      "name": "Нановолокно · подкладка"
+    },
+    "d5yj6lZ3KFkMUY8I": {
+      "original": "Superdense Layer",
+      "name": "Сверхплотный слой"
+    },
+    "iOBzXrimOFUXM8TA": {
+      "original": "Blast Resistance Kit",
+      "name": "Противовзрывной комплект"
+    },
+    "jsvn1f1BzniM7wPc": {
+      "original": "Better Coverage",
+      "name": "Увеличенная площадь защиты"
+    },
+    "k5bmXXRIQqVNIFmn": {
+      "original": "Freedom Style",
+      "name": "Свободный стиль"
+    },
+    "kCNGIl7XeBaa3S67": {
+      "original": "Tower Style",
+      "name": "Башенный щит"
+    },
+    "kLp8b3McGcDV9c8l": {
+      "original": "Assault Style",
+      "name": "Штурмовой стиль"
+    },
+    "mWfeoAKI1bxzlxxd": {
+      "original": "Tac-Mounts",
+      "name": "Тактические крепления"
+    },
+    "uEXa94yrtFKyoDuj": {
+      "original": "Anti-Blast Layer",
+      "name": "Противовзрывной слой"
+    },
+    "zhtCrmZo1tnBNgiw": {
+      "original": "Armored Hide",
+      "name": "Бронированная шкура"
+    },
+    "0ILzLF0YHFS0hSXc": {
+      "original": "RAM Nugs",
+      "name": "Гранулы памяти"
+    },
+    "842piTO4COnRYMqm": {
+      "original": "Bounce-Back",
+      "name": "Отскок"
+    },
+    "9Qke78iIOqSg1z9C": {
+      "original": "AssKick",
+      "name": "Пинок"
+    },
+    "EFD1b0ErXwC6ACIq": {
+      "original": "Juice",
+      "name": "Сок"
+    },
+    "F8hB3Eg6aBZXtxNf": {
+      "original": "MaxDoc Inhaler",
+      "name": "Ингалятор «Максдок»"
+    },
+    "HNP7xxAc3uzQ1yha": {
+      "original": "Militech EX-76 EarthBreaker",
+      "name": "Militech EX-76 «Землетряс»"
+    },
+    "KhckNrzl6vYlao1n": {
+      "original": "Glitter",
+      "name": "Блеск"
+    },
+    "LzinSz3wJtTI62qV": {
+      "original": "S-KEEF",
+      "name": "Эс-киф"
+    },
+    "OPbEIyrgzDsAkVz2": {
+      "original": "Blue Butter",
+      "name": "Синее масло"
+    },
+    "X3G92imLyjYCiiMU": {
+      "original": "Phant",
+      "name": "Фант"
+    },
+    "cmQ14ZqFFClQKBOQ": {
+      "original": "Vial of Neurotoxin",
+      "name": "Ампула нейротоксина"
+    },
+    "ftFIX8ATUBQcFY1f": {
+      "original": "Immunosuppressant",
+      "name": "Иммуносупрессор"
+    },
+    "i1butQmFK0H887M0": {
+      "original": "RPM",
+      "name": "Обороты"
+    },
+    "lDkX0gZzEcGvVy7m": {
+      "original": "Deep Dive",
+      "name": "Глубокое погружение"
+    },
+    "pVKoufCDazCwOUhF": {
+      "original": "Wolfpack Linear Frame",
+      "name": "Линейная рама «Волчья стая»"
+    },
+    "q6yRSgUTZtzuh1Rl": {
+      "original": "Jellytricity",
+      "name": "Электрожеле"
+    },
+    "rg1B7ecy8c3lPNU4": {
+      "original": "Militech SPECTER",
+      "name": "Militech «Призрак»"
+    },
+    "te1LAKbZUMoEsW4r": {
+      "original": "Spiked",
+      "name": "Шип"
+    },
+    "ukRkh8kXdfjNivao": {
+      "original": "Ol' Donkey",
+      "name": "Старый осёл"
+    },
+    "vIdmbvsGwS6Ngd6G": {
+      "original": "Magnetic Back Holster",
+      "name": "Магнитная спинная кобура"
+    },
+    "xWRwkmY11uFxNWXj": {
+      "original": "Militech EX-75 IronWind",
+      "name": "Militech EX-75 «Стальной ветер»"
+    },
+    "ygxIfDSpM4pHVA54": {
+      "original": "Crime Scene Hologram Projector",
+      "name": "Голографический проектор места преступления"
+    },
+    "zQP5Umot40XhrJB6": {
+      "original": "Superjet",
+      "name": "Суперджет"
+    },
+    "06wNeobdqfjR2Vq4": {
+      "original": "Clutch Padding",
+      "name": "Амортизирующие накладки"
+    },
+    "1CrNIHoYRQo2gXDn": {
+      "original": "Combat Software (Spatial Mapping)",
+      "name": "Боевое ПО · Карта пространства"
+    },
+    "1dALbZsk8ZXf5W8p": {
+      "original": "Kairos 6-M",
+      "name": "Кайрос 6-М"
+    },
+    "1quQiAYm6aEdvZau": {
+      "original": "RAM Recoup",
+      "name": "Возврат памяти"
+    },
+    "2KmM44vCZRP7LMsh": {
+      "original": "Nano-Plating (Armor)",
+      "name": "Нанопластины · броня"
+    },
+    "2SK8zyR2GlpjjDn6": {
+      "original": "Quick Swap Socket",
+      "name": "Быстросменный разъём"
+    },
+    "4SBjiScaigH3mqaA": {
+      "original": "Visual Cortex Support",
+      "name": "Поддержка зрительной коры"
+    },
+    "5RX8dwtzFifFx3bw": {
+      "original": "Stabber",
+      "name": "Колотель"
+    },
+    "5YLfS14mW4pceBVI": {
+      "original": "Advanced Neural Link",
+      "name": "Улучшенная нейросвязь"
+    },
+    "6YYrSgoIOwaKxcHN": {
+      "original": "Microrotors",
+      "name": "Микророторы"
+    },
+    "7B3OZziYcI0iGpT1": {
+      "original": "Blood Pump",
+      "name": "Кровяной насос"
+    },
+    "7STahzqzt5jjwonR": {
+      "original": "Shock Absorber",
+      "name": "Амортизатор"
+    },
+    "7pYTKHIgN14ETHwO": {
+      "original": "Popup Melee Weapon (Cyberleg)",
+      "name": "Скрытое оружие ближнего боя (кибернога)"
+    },
+    "8M4I2WaKffvuAOeV": {
+      "original": "Ocuset",
+      "name": "Окусет"
+    },
+    "8j7ygDuATNGkmdkC": {
+      "original": "Oracle Cybereyes",
+      "name": "Киберглаза «Оракул»"
+    },
+    "8o6zReYpRdaWMFIC": {
+      "original": "Synced Reflexes",
+      "name": "Синхронизация рефлексов"
+    },
+    "9PR18BjKYFKJHh4D": {
+      "original": "MRAM Drive",
+      "name": "Накопитель MRAM"
+    },
+    "9db7wj2hQhyWFMLf": {
+      "original": "Stalker Optics",
+      "name": "Оптика «Следопыт»"
+    },
+    "9hk42eVFNmGn6Q2y": {
+      "original": "Berserk",
+      "name": "Берсерк"
+    },
+    "AMD0ilnuxQgkZNTQ": {
+      "original": "Dancer Optics",
+      "name": "Оптика «Танцор»"
+    },
+    "AR96ZoF8PHsd4msG": {
+      "original": "N-Tech Barrage Cyberarm",
+      "name": "Киберрука N-Tech «Шквал»"
+    },
+    "AnimcmnZrlTiNxSO": {
+      "original": "Advanced Cyber-Jaw",
+      "name": "Улучшенная киберчелюсть"
+    },
+    "Av2RzOZLt35YCtvv": {
+      "original": "Editor's Glove",
+      "name": "Перчатка монтажёра"
+    },
+    "BDAn1QcZmhYnHEAu": {
+      "original": "Integrated Netstation",
+      "name": "Встроенная сетевая станция"
+    },
+    "BcucGbx7o8y47ely": {
+      "original": "Nano-Plating",
+      "name": "Нанопластины"
+    },
+    "C2sjoM3YLiJQapnR": {
+      "original": "RAM Upgrade",
+      "name": "Расширение памяти"
+    },
+    "COFHye3O7LiJAuKp": {
+      "original": "Superchrome Skin",
+      "name": "Суперхромированная кожа"
+    },
+    "D5BRnSwC2Qr3KR17": {
+      "original": "Adrenaline Convertor",
+      "name": "Преобразователь адреналина"
+    },
+    "DHHoAyVHAI1CKMdy": {
+      "original": "ThreatEvac",
+      "name": "Эвакуация при угрозе"
+    },
+    "GH5ATRrOgqVAEiQr": {
+      "original": "Combat Software (Vulnerability Analytics)",
+      "name": "Боевое ПО · Анализ уязвимостей"
+    },
+    "Gsg6P1AukXzjFScx": {
+      "original": "Medtool Cyberfinger",
+      "name": "Медицинский киберпалец"
+    },
+    "Hioe9NrrZvKljGx6": {
+      "original": "Neo-Hwacha Battleglove",
+      "name": "Боевая перчатка «Нео-хвачха»"
+    },
+    "Ibhmsba0JQZS0O6J": {
+      "original": "Infovisor",
+      "name": "Инфовизор"
+    },
+    "J0NtC2rRHmx3sknW": {
+      "original": "Feen-X",
+      "name": "Феникс"
+    },
+    "J89iPopds0SBzmxi": {
+      "original": "Technosight",
+      "name": "Техноприцел"
+    },
+    "JssdptYPxsAixsyU": {
+      "original": "Kaleidoscopic Electric Reflection System (KERS)",
+      "name": "Система отражения электричества KERS"
+    },
+    "MRZbRgd3jFqrAnEN": {
+      "original": "Rear Optical Mount",
+      "name": "Заднее крепление оптики"
+    },
+    "N0x1RTe2nCYXZljK": {
+      "original": "Synaptic Accelerator",
+      "name": "Синаптический ускоритель"
+    },
+    "NJnkz7m2ZNnautvR": {
+      "original": "Optical Camo",
+      "name": "Оптическая маскировка"
+    },
+    "O5oCs60oUB4ScWRo": {
+      "original": "Lynx Paws",
+      "name": "Лапы рыси"
+    },
+    "OtoetIAb4uektNqU": {
+      "original": "SuperKidney",
+      "name": "Суперпочка"
+    },
+    "P0xF4Q62iiRkpMNm": {
+      "original": "Masking Ink",
+      "name": "Маскирующие чернила"
+    },
+    "PKsPlVomn3Zgdanj": {
+      "original": "Sandevistan",
+      "name": "Сандевистан"
+    },
+    "PkyboqQrFGc2jMIF": {
+      "original": "Porcupine Hands",
+      "name": "Кисти дикобраза"
+    },
+    "QfqWlKQicQZmAwgO": {
+      "original": "C-Link Socket",
+      "name": "Разъём C-Link"
+    },
+    "S1MREy2k6u31yXD4": {
+      "original": "Combat Software (Limiter Removal)",
+      "name": "Боевое ПО · Снятие ограничителя"
+    },
+    "TgMdZDGy0JwOMPjw": {
+      "original": "Gorilla Arm",
+      "name": "Рука гориллы"
+    },
+    "TtYAQ2FojrQVrXxC": {
+      "original": "Exoglove",
+      "name": "Экзоперчатка"
+    },
+    "TwMn3uwDQZ7VUM5P": {
+      "original": "Newton Module",
+      "name": "Модуль Ньютона"
+    },
+    "U98kXbZbmR6RZtq5": {
+      "original": "Opti-Zoom",
+      "name": "Оптическое увеличение"
+    },
+    "UQe9HMSe0KPf0LC1": {
+      "original": "Cyber-Mask",
+      "name": "Кибермаска"
+    },
+    "V2eASmpr9BhwsKCy": {
+      "original": "Reinforced Tendons",
+      "name": "Усиленные сухожилия"
+    },
+    "VZAy39x9MAUzls8B": {
+      "original": "Combat Software (Data Tunnelling)",
+      "name": "Боевое ПО · Туннелирование данных"
+    },
+    "WLEndQ6wgsojIcOD": {
+      "original": "Syn-Lungs",
+      "name": "Синтетические лёгкие"
+    },
+    "Y9J9xJwfq9aDmOvr": {
+      "original": "Atomic Sensors",
+      "name": "Атомные сенсоры"
+    },
+    "YadB6Db2EN4W62cm": {
+      "original": "XtremSight",
+      "name": "Экстремальное зрение"
+    },
+    "ZRkGmLXRqcMp5Zwy": {
+      "original": "Remote Sync",
+      "name": "Дистанционная синхронизация"
+    },
+    "aKStlKiuywkwWZkG": {
+      "original": "Reflex Tuner",
+      "name": "Настройщик рефлексов"
+    },
+    "bynUY5zi4wRJc3mb": {
+      "original": "Hausstock-W Arms",
+      "name": "Руки Hausstock-W"
+    },
+    "cJ30mroVO0FbVkWN": {
+      "original": "Bioconductor",
+      "name": "Биопроводник"
+    },
+    "codQ8C9267ANOg0S": {
+      "original": "Leeroy Ligament System",
+      "name": "Связки Лероя"
+    },
+    "eaPmKmxvMUWTwlNt": {
+      "original": "TechGogs",
+      "name": "Технические очки"
+    },
+    "gmB7nexffIAqC34m": {
+      "original": "Kerenzikov",
+      "name": "Керезников"
+    },
+    "iKaO48bxWUkaPE8c": {
+      "original": "Mantis Blade",
+      "name": "Клинок богомола"
+    },
+    "iMhpn8VmNPOgZ0fC": {
+      "original": "Realskinn Plating",
+      "name": "Покрытие «Реалскин»"
+    },
+    "ic8LYSxoYGNkxa2R": {
+      "original": "Scarab",
+      "name": "Скарабей"
+    },
+    "ihXrSqX2FEhNTJA9": {
+      "original": "Titanium Bones",
+      "name": "Титановые кости"
+    },
+    "jww3WgO0kgpeUux0": {
+      "original": "Combat Software (Launch Capacity Override)",
+      "name": "Боевое ПО · Перегрузка пусковой установки"
+    },
+    "kaP4YtheS6aT2HU8": {
+      "original": "ProxiShield",
+      "name": "Ближний щит"
+    },
+    "lEXmAkFPpt8Jlqb4": {
+      "original": "Scar Coalescer",
+      "name": "Заживитель рубцов"
+    },
+    "la4MrmPmc3Xouubi": {
+      "original": "Memory Boost",
+      "name": "Усилитель памяти"
+    },
+    "lzrOdc8Eio17v3U8": {
+      "original": "Mechatronic Core",
+      "name": "Мехатронное ядро"
+    },
+    "oTDd9qScfRAefnJk": {
+      "original": "Blazing Fury Cyberhands",
+      "name": "Киберкисти «Пламенная ярость»"
+    },
+    "oaA5ze37ZQ26TO1b": {
+      "original": "Handle Wrap",
+      "name": "Обмотка рукояти"
+    },
+    "p1s1qDsumGX9OPi7": {
+      "original": "Needle Leg",
+      "name": "Нога-игла"
+    },
+    "prZgNsj8jKky2iNM": {
+      "original": "Countershell",
+      "name": "Контроболочка"
+    },
+    "rvmJqmZmIPZd5Eej": {
+      "original": "Popup Ranged Weapon (Cyberleg)",
+      "name": "Скрытое стрелковое оружие (кибернога)"
+    },
+    "s3NaWeiuybiCjwqx": {
+      "original": "Scalar Hands",
+      "name": "Скалярные кисти"
+    },
+    "tR5gSo4xjhHIy2dF": {
+      "original": "RAM Manager",
+      "name": "Диспетчер памяти"
+    },
+    "vPZDxuXggZ8lvfhK": {
+      "original": "Universal Booster",
+      "name": "Универсальный усилитель"
+    },
+    "wc5u3DwugbxgIVqm": {
+      "original": "Ballistic Coprocessor",
+      "name": "Баллистический сопроцессор"
+    },
+    "wvoa2WeaD7l2lkhX": {
+      "original": "Dense Marrow",
+      "name": "Плотный костный мозг"
+    },
+    "xUJ9x4lcQQcA81J2": {
+      "original": "Fortified Ankles",
+      "name": "Укреплённые лодыжки"
+    },
+    "zZ8kgzEXmHmAXhJz": {
+      "original": "Second Heart",
+      "name": "Второе сердце"
+    },
+    "zqp6dnk1bzUwQUl1": {
+      "original": "Doom-Sentry Optics",
+      "name": "Оптика «Часовой»"
+    },
+    "0CJM1xTKDJ2xQY5v": {
+      "original": "Bionic Joints",
+      "name": "Бионические суставы"
+    },
+    "2HozBuJNx2HAuXXr": {
+      "original": "Lead's Glo-Up-Show-Off Hair",
+      "name": "Светящиеся волосы Лида"
+    },
+    "2XaPqd9tBoowHo47": {
+      "original": "Limiter Removal",
+      "name": "Снятие ограничителя"
+    },
+    "3EnLMhXNc51PMSnO": {
+      "original": "Para Bellum (SP 12 or lower)",
+      "name": "Парабеллум (SP до 12)"
+    },
+    "3eQoQ3D0A3J2gBBc": {
+      "original": "ThermaSkin",
+      "name": "Термокожа"
+    },
+    "6CiGnaMBl4iI3f39": {
+      "original": "Defenzikov",
+      "name": "Дефензиков"
+    },
+    "6rQIDrBcf8tlHix8": {
+      "original": "Spatial Mapping",
+      "name": "Карта пространства"
+    },
+    "75zEbJmQ0byu1CS8": {
+      "original": "Firewall Port",
+      "name": "Порт брандмауэра"
+    },
+    "8dkZ0W1xzTFKpPOp": {
+      "original": "Epimorphic Skeleton",
+      "name": "Эпиморфный скелет"
+    },
+    "92v8SyfcRReoblbV": {
+      "original": "Neofiber",
+      "name": "Неоволокно"
+    },
+    "AbD5MZ2ohHXnvukj": {
+      "original": "Power Scaling",
+      "name": "Масштабирование мощности"
+    },
+    "BDyrtk8URcQt7Ol6": {
+      "original": "RangeGuard",
+      "name": "Дальняя защита"
+    },
+    "CmKRTi56YusQiykL": {
+      "original": "Sandevistan Overdrive System (SOS)",
+      "name": "Форсаж сандевистана"
+    },
+    "D0gGQGuR8R8PPrPj": {
+      "original": "Modified Plating (Thermal)",
+      "name": "Покрытие · жар"
+    },
+    "Den7rGH9RGaAhW4y": {
+      "original": "Kinetic Frame",
+      "name": "Кинетическая рама"
+    },
+    "EQ2oehOAaxZCdAiF": {
+      "original": "High-Frequency Edge",
+      "name": "Высокочастотное лезвие"
+    },
+    "FiQ7BhnDgXxx9r3E": {
+      "original": "Chiplok",
+      "name": "Фиксатор чипа"
+    },
+    "H1vb0zFSnUguMRdP": {
+      "original": "Cogito Lattice",
+      "name": "Решётка «Когито»"
+    },
+    "HhIcruUaI8kARgOo": {
+      "original": "SkinProtect",
+      "name": "Защита кожи"
+    },
+    "Hs56rcDBCB8aqIHX": {
+      "original": "Vulnerability Analytics",
+      "name": "Анализ уязвимостей"
+    },
+    "J9MyAQlrjphEB8f8": {
+      "original": "Data Tunnelling",
+      "name": "Туннелирование данных"
+    },
+    "JEMWOUHW9J628nRT": {
+      "original": "Knee Mounting",
+      "name": "Коленное крепление"
+    },
+    "K3WFlBr5OoGsHovr": {
+      "original": "ICE-Silo",
+      "name": "Хранилище ЛЬДА"
+    },
+    "LIld6WiR6R8o5geE": {
+      "original": "Clairvoyant Optics",
+      "name": "Оптика «Ясновидец»"
+    },
+    "M9s2zUiEBE62HnJm": {
+      "original": "Spring Joints",
+      "name": "Пружинные суставы"
+    },
+    "NqZl5O0cNJzTUOle": {
+      "original": "Vocal Modulator",
+      "name": "Модулятор голоса"
+    },
+    "WZuKZXBAPdd8iwZQ": {
+      "original": "Neuyou Chemskin",
+      "name": "Химкожа Neuyou"
+    },
+    "Zmr5EF8n3OocZFx8": {
+      "original": "Jenkins' Tendons",
+      "name": "Сухожилия Дженкинса"
+    },
+    "caZuGOrD20vR2XBd": {
+      "original": "Modified Plating (Electric)",
+      "name": "Покрытие · электричество"
+    },
+    "dBbmYo1I5NKIXCJD": {
+      "original": "Kiroshi Premier Cybereye",
+      "name": "Киберглаз Kiroshi Premier"
+    },
+    "i697uD7OeIo3ZOgx": {
+      "original": "Para Bellum (SP 13 or higher)",
+      "name": "Парабеллум (SP от 13)"
+    },
+    "laUppxhjRiRoYLSl": {
+      "original": "Painducer",
+      "name": "Генератор боли"
+    },
+    "olIHAElCFkebih3K": {
+      "original": "Kerenzikov Boost System",
+      "name": "Усилитель керезникова"
+    },
+    "pOSao0y7QIDx0cai": {
+      "original": "Feedback Circuit",
+      "name": "Контур обратной связи"
+    },
+    "phEcUgDU6S65chH6": {
+      "original": "Launch Capacity Override",
+      "name": "Перегрузка пусковой установки"
+    },
+    "pxA68VWfQjNixYol": {
+      "original": "Endo-Lace Bracing",
+      "name": "Внутреннее армирование"
+    },
+    "qrQgYoaGbIRgwzGy": {
+      "original": "Spring Loaded",
+      "name": "Пружинный механизм"
+    },
+    "yK1zA6oU34SKZJYn": {
+      "original": "Animal Knuckles",
+      "name": "Костяшки «Животных»"
+    },
+    "zo0q3OtjcUWyBGOx": {
+      "original": "Modified Plating (Toxic)",
+      "name": "Покрытие · яд"
+    },
+    "0wmC8DGLiuFjOZEI": {
+      "original": "Arasaka Shadow Mk.5",
+      "name": "Дека Arasaka Shadow Mk.5"
+    },
+    "58M7csRfAMuG3uRx": {
+      "original": "Moore Tech 'Matterhorn' OS",
+      "name": "ОС Moore Tech «Маттерхорн»"
+    },
+    "6inMgiKVHaY0g7Sn": {
+      "original": "Militech 'Baldur' OS",
+      "name": "ОС Militech «Бальдр»"
+    },
+    "8UT5ztnHEXUDhn0e": {
+      "original": "Biotech Mk.4",
+      "name": "Дека Biotech Mk.4"
+    },
+    "AJlk7eBsdl8toaqm": {
+      "original": "Militech 'Falcon' OS",
+      "name": "ОС Militech «Сокол»"
+    },
+    "COdUwxXTNP39puwP": {
+      "original": "Dynalar 'Professional' OS",
+      "name": "ОС Dynalar «Профи»"
+    },
+    "F6P3x911wCUbgxKt": {
+      "original": "Biodyne 'Berserker' OS",
+      "name": "ОС Biodyne «Берсерк»"
+    },
+    "GV92bbRVahOIMeqa": {
+      "original": "Zetatech 'Reflex-Plus' OS",
+      "name": "ОС Zetatech «Рефлекс-плюс»"
+    },
+    "IFKL90PmaiVa5ciH": {
+      "original": "Raven Microcybernetics 'Viral' OS",
+      "name": "ОС Raven Microcybernetics «Вирус»"
+    },
+    "MEoy7DaFTL3AZXNv": {
+      "original": "Zetatech 'Brawler' OS",
+      "name": "ОС Zetatech «Драчун»"
+    },
+    "TJcHQezRHL7Cb9qp": {
+      "original": "Militech 'Paraline' OS",
+      "name": "ОС Militech «Паралайн»"
+    },
+    "VF9G8mAXp2KlosYc": {
+      "original": "Raven Microcybernetics Mk.3 Viral",
+      "name": "Дека Raven Microcybernetics Mk.3 Viral"
+    },
+    "ZxaMw4xoTuf6J7Zq": {
+      "original": "Biotech 'Primus' OS",
+      "name": "ОС Biotech «Примус»"
+    },
+    "aWMh08bUUy87mRWM": {
+      "original": "Tetratronic 'Rippler' OS",
+      "name": "ОС Tetratronic «Рипплер»"
+    },
+    "pkjHcyimE9RGz3XL": {
+      "original": "QianT 'Warp Dancer' OS",
+      "name": "ОС QianT «Танцующий в пространстве»"
+    },
+    "sIjtPvWRb6BajccI": {
+      "original": "Arasaka 'Shadow' OS",
+      "name": "ОС Arasaka «Тень»"
+    },
+    "vRj3Xu7VkuxUKTNd": {
+      "original": "Militech Paraline",
+      "name": "Дека Militech Paraline"
+    },
+    "zA6ViQ7kAkWudWJR": {
+      "original": "Tetratronic Rippler",
+      "name": "Дека Tetratronic Rippler"
+    },
+    "69jQD7imGzSwjJ1d": {
+      "original": "Higurashi 20-13 Mantis Blades",
+      "name": "Клинки богомола Higurashi 20-13"
+    },
+    "882O1IlUAmcz0UR8": {
+      "original": "Militech 'Apogee' OS",
+      "name": "ОС Militech «Апогей»"
+    },
+    "DAWq7xB18wg2B06p": {
+      "original": "COX-2 Cybersomatic Optimizer",
+      "name": "Киберсоматический оптимизатор COX-2"
+    },
+    "EId8XwAsHluOENbG": {
+      "original": "Relic Biochip (1.0)",
+      "name": "Биочип «Реликвия» 1.0"
+    },
+    "LevR9tlTJSBSrmKt": {
+      "original": "Behavioral Imprint-Synced Faceplate",
+      "name": "Лицевая панель с поведенческим отпечатком"
+    },
+    "OcuxoQwqAHc8NksM": {
+      "original": "Rara Avis",
+      "name": "Редкая птица"
+    },
+    "PZ8jsFcmtbxG0in4": {
+      "original": "Immovable Force",
+      "name": "Неподвижная сила"
+    },
+    "T4hXJ8aJzr6YawvJ": {
+      "original": "Peripheral Inverse",
+      "name": "Периферическая инверсия"
+    },
+    "UYaxIj3PhvG5w8Dl": {
+      "original": "Relic Biochip (2.0)",
+      "name": "Биочип «Реликвия» 2.0"
+    },
+    "YjSvRnAkL0sPPaDu": {
+      "original": "Quantum Tuner",
+      "name": "Квантовый настройщик"
+    },
+    "cWgw9tw381xE9aax": {
+      "original": "Revulsor",
+      "name": "Ревульсор"
+    },
+    "fIaBO3QczjGoDQPh": {
+      "original": "Electromag Recycler",
+      "name": "Электромагнитный рекуператор"
+    },
+    "grAqU2Rcnoy8CvcM": {
+      "original": "Chrome Compressor",
+      "name": "Хромовый компрессор"
+    },
+    "lSnrbVsjwwDlErNN": {
+      "original": "Chitin",
+      "name": "Хитин"
+    },
+    "laouceBakkDysZ81": {
+      "original": "RAM Reallocator",
+      "name": "Перераспределитель памяти"
+    },
+    "qNqrIoq6WI0AJTpZ": {
+      "original": "Axolotl",
+      "name": "Аксолотль"
+    },
+    "uVelUgrjKcNYnFFB": {
+      "original": "Isometric Stabilizer",
+      "name": "Изометрический стабилизатор"
+    },
+    "woNeNfxLkHWtFMLs": {
+      "original": "Cockatrice Optics",
+      "name": "Оптика «Василиск»"
+    },
+    "yvOrVnEQjuOASIhV": {
+      "original": "Deep-Field Visual Interface",
+      "name": "Интерфейс дальнего зрения"
+    },
+    "zGUcgjbB5arfpTfv": {
+      "original": "Adreno-Trigger",
+      "name": "Адреналиновый триггер"
+    },
+    "9Y0wCA50td7v761i": {
+      "original": "Prototype Pseudoembryonic Cell Builder",
+      "name": "Прототип генератора псевдоэмбриональных клеток"
+    },
+    "FjVaMLjTittjbzKj": {
+      "original": "Militech Canto Mk.6",
+      "name": "Кибердека Militech Canto Mk.6"
+    },
+    "HlTsRfZGlpUK66HD": {
+      "original": "Dendritic Protoplasma Supplier",
+      "name": "Поставщик дендритной протоплазмы"
+    },
+    "SvNIJCbOw4v9dxyG": {
+      "original": "Military-Grade Lactic Acid Recyclers",
+      "name": "Военные переработчики молочной кислоты"
+    },
+    "bSY8zx85tM5hofHa": {
+      "original": "NetWatch Netdriver Mk.1",
+      "name": "Кибердека NetWatch Netdriver Mk.1"
+    },
+    "0h89frkGuMmgR5sk": {
+      "original": "Kappa X-MOD2",
+      "name": "Тяжёлый пистолет · Kappa X-MOD2"
+    },
+    "10F8LpybyqfS5S12": {
+      "original": "Comrade’s Hammer",
+      "name": "Сверхтяжёлый пистолет · Comrade’s Hammer"
+    },
+    "1cUcgbVMAnIuKyVM": {
+      "original": "Crash (River’s Pistol)",
+      "name": "Сверхтяжёлый пистолет · Crash (River’s Pistol)"
+    },
+    "24L3GChT35Y2lxif": {
+      "original": "Catahoula",
+      "name": "Тяжёлый пистолет · Catahoula"
+    },
+    "2WYyzOkmWYr0nIVN": {
+      "original": "Archangel (Kerry’s Pistol)",
+      "name": "Сверхтяжёлый пистолет · Archangel (Kerry’s Pistol)"
+    },
+    "2iztrNbkw0FFflad": {
+      "original": "Carmen",
+      "name": "Автомат · Carmen"
+    },
+    "3IZ5qddE3zkTSpKT": {
+      "original": "Firecracker",
+      "name": "Фейерверк"
+    },
+    "3dfbIJNFol5awOcr": {
+      "original": "Cheetah",
+      "name": "Тяжёлый пистолет · Cheetah"
+    },
+    "3hZgegEopOrWlL3B": {
+      "original": "Black Unicorn",
+      "name": "Сверхтяжёлое холодное оружие · Black Unicorn"
+    },
+    "3hkOlSEqBe8Ze0dD": {
+      "original": "Bloody Maria",
+      "name": "Дробовик · Bloody Maria"
+    },
+    "3rormweiI9xd5aGI": {
+      "original": "Baby Boomer",
+      "name": "Тяжёлое холодное оружие · Baby Boomer"
+    },
+    "4R51TDD3IWPovut7": {
+      "original": "Murphy’s Law",
+      "name": "Тяжёлое холодное оружие · Murphy’s Law"
+    },
+    "4UyysW4TMJckLwaR": {
+      "original": "Prejudice (Rogue’s Rifle)",
+      "name": "Автомат · Prejudice (Rogue’s Rifle)"
+    },
+    "4X1xJfXASFLQP413": {
+      "original": "Agaou",
+      "name": "Тяжёлое холодное оружие · Agaou"
+    },
+    "4w47SQXzKS4xecGa": {
+      "original": "Scalpel",
+      "name": "Тяжёлое холодное оружие · Scalpel"
+    },
+    "4znkv4nK7q1GiQM9": {
+      "original": "Yasha",
+      "name": "Снайперская винтовка · Yasha"
+    },
+    "6MhbvXRQMsuVAHEz": {
+      "original": "Riskit",
+      "name": "Тяжёлый пистолет · Riskit"
+    },
+    "9SGxKsx2sidMTjGW": {
+      "original": "Byakko (Wakako’s Sword)",
+      "name": "Тяжёлое холодное оружие · Byakko (Wakako’s Sword)"
+    },
+    "9iF9OsfIBmTecsjT": {
+      "original": "Widow Maker",
+      "name": "Снайперская винтовка · Widow Maker"
+    },
+    "Aqml1jbdElACU3cj": {
+      "original": "Laika",
+      "name": "Сверхтяжёлый пистолет · Laika"
+    },
+    "BH1Umq5hRflj6hP1": {
+      "original": "Skippy",
+      "name": "Тяжёлый пистолет · Skippy"
+    },
+    "BvJ5tHDI7pQpuWfn": {
+      "original": "Rook",
+      "name": "Тяжёлый пистолет · Rook"
+    },
+    "C3j98ijuptJmaeM5": {
+      "original": "Cottonmouth",
+      "name": "Холодное оружие · Cottonmouth"
+    },
+    "CO3LrJaVq7BbNYYL": {
+      "original": "Buzzsaw",
+      "name": "Тяжёлый ПП · Buzzsaw"
+    },
+    "CcSuMZGeC2HVUmtx": {
+      "original": "Chinook",
+      "name": "Автомат · Chinook"
+    },
+    "DsuoKAaxiKjOuNJS": {
+      "original": "Seraph",
+      "name": "Тяжёлый пистолет · Seraph"
+    },
+    "FbRS4CnhkvqVhuVN": {
+      "original": "Alabai",
+      "name": "Дробовик · Alabai"
+    },
+    "FqyYcxqBByrM4Lg2": {
+      "original": "Moron Labe",
+      "name": "Автомат · Moron Labe"
+    },
+    "GJubFKbL4YMdgUsH": {
+      "original": "Order",
+      "name": "Дробовик · Order"
+    },
+    "GkU45BdvTOmaFcMx": {
+      "original": "Cut-O-Matic X-MOD2",
+      "name": "Тяжёлое холодное оружие · Cut-O-Matic X-MOD2"
+    },
+    "H6pzizN0cCr2V0iX": {
+      "original": "Taigan",
+      "name": "Сверхтяжёлый пистолет · Taigan"
+    },
+    "H8Lkvjtl4saKO2sQ": {
+      "original": "Foxhound",
+      "name": "Снайперская винтовка · Foxhound"
+    },
+    "HzbzHoXtxFjTbAkf": {
+      "original": "Butcher’s Cleaver",
+      "name": "Тяжёлое холодное оружие · Butcher’s Cleaver"
+    },
+    "IGgR2aT7qFQ3VYGt": {
+      "original": "Pride (Rogue’s Pistol)",
+      "name": "Тяжёлый пистолет · Pride (Rogue’s Pistol)"
+    },
+    "JxmR7UXN2FLGJuv8": {
+      "original": "Sasquatch’s Hammer",
+      "name": "Сверхтяжёлое холодное оружие · Sasquatch’s Hammer"
+    },
+    "JynapYayTLyzjeuY": {
+      "original": "Hawk (Myer’s Rifle)",
+      "name": "Автомат · Hawk (Myer’s Rifle)"
+    },
+    "K3M5DShNNTzZKy83": {
+      "original": "Johnny’s Malorian 3516",
+      "name": "Сверхтяжёлый пистолет · Johnny’s Malorian 3516"
+    },
+    "KUa6wGyOPektv9Qf": {
+      "original": "BFC-9000",
+      "name": "Тяжёлое холодное оружие · BFC-9000"
+    },
+    "KZcZMAohYgvsAycl": {
+      "original": "Manciella (Aguilar’s Pistol)",
+      "name": "Тяжёлый пистолет · Manciella (Aguilar’s Pistol)"
+    },
+    "KkO44uciM59eKVzl": {
+      "original": "Ambition",
+      "name": "Тяжёлый пистолет · Ambition"
+    },
+    "MYLck0S41eKO6GOD": {
+      "original": "Crimestopper",
+      "name": "Тяжёлый пистолет · Crimestopper"
+    },
+    "Maj2k1UCyydto4HK": {
+      "original": "Sparky",
+      "name": "Снайперская винтовка · Sparky"
+    },
+    "MqKOQeLrfP0xHF0I": {
+      "original": "Prototype Shingen Mark V",
+      "name": "Тяжёлый ПП · Prototype Shingen Mark V"
+    },
+    "MtzGwYLBKUPuOm2X": {
+      "original": "Gris Gris",
+      "name": "Пистолет · Gris Gris"
+    },
+    "OIFmceW0456HgiOZ": {
+      "original": "Errata",
+      "name": "Тяжёлое холодное оружие · Errata"
+    },
+    "OT4whBR1QvvXoVu8": {
+      "original": "Lexington X-MOD2",
+      "name": "Тяжёлый пистолет · Lexington X-MOD2"
+    },
+    "RAjIVSDHctdcezsH": {
+      "original": "Headhunter",
+      "name": "Холодное оружие · Headhunter"
+    },
+    "RRIki2CoDHgt24FI": {
+      "original": "Jinchu-Maru (Oda’s Sword)",
+      "name": "Тяжёлое холодное оружие · Jinchu-Maru (Oda’s Sword)"
+    },
+    "RoHTJR8R8X1LiZTF": {
+      "original": "Breakthrough",
+      "name": "Снайперская винтовка · Breakthrough"
+    },
+    "S3u7j4iD4CMUoFSi": {
+      "original": "Plan B (Dex’s Pistol)",
+      "name": "Тяжёлый пистолет · Plan B (Dex’s Pistol)"
+    },
+    "SDnE8mk17e2mpCK8": {
+      "original": "Caretaker’s Spade",
+      "name": "Сверхтяжёлое холодное оружие · Caretaker’s Spade"
+    },
+    "T7E4BEZ7q0gD81tJ": {
+      "original": "Severance",
+      "name": "Разрыв"
+    },
+    "TSeCw4SCwcXWiDa9": {
+      "original": "Chesapeake",
+      "name": "ПП · Chesapeake"
+    },
+    "TgZ0IO7wauHacX8n": {
+      "original": "Fang (Kurt Hansen’s Knife)",
+      "name": "Тяжёлое холодное оружие · Fang (Kurt Hansen’s Knife)"
+    },
+    "TpLmwKYpms9gmJ7l": {
+      "original": "Scorch",
+      "name": "Пистолет · Scorch"
+    },
+    "UnbTAdhkp9ZbVNms": {
+      "original": "Pizdets",
+      "name": "Тяжёлый ПП · Pizdets"
+    },
+    "VI2MMu076jnTl1fp": {
+      "original": "Apparition",
+      "name": "Тяжёлый пистолет · Apparition"
+    },
+    "VIhr0AgvfbnybS2z": {
+      "original": "Divided We Stand",
+      "name": "Автомат · Divided We Stand"
+    },
+    "VYuDjicKnkgqKtaa": {
+      "original": "Bald Eagle (Kurt’s Pistol)",
+      "name": "Сверхтяжёлый пистолет · Bald Eagle (Kurt’s Pistol)"
+    },
+    "WEpHiR2q9RkVdkvE": {
+      "original": "Sovereign",
+      "name": "Дробовик · Sovereign"
+    },
+    "XzFMhBlNBeLBMPhO": {
+      "original": "La Chingona Dorada (Jackie’s Pistol)",
+      "name": "Тяжёлый пистолет · La Chingona Dorada (Jackie’s Pistol)"
+    },
+    "Y8PIcNUWOwpgfy3U": {
+      "original": "Cocktail Stick",
+      "name": "Сверхтяжёлое холодное оружие · Cocktail Stick"
+    },
+    "ZGoH5Vq1kHFpcJKo": {
+      "original": "Stinger",
+      "name": "Холодное оружие · Stinger"
+    },
+    "Zv5Jqboo49v7pFRM": {
+      "original": "Problem Solver",
+      "name": "ПП · Problem Solver"
+    },
+    "Zxd6tWSOvjumnxoi": {
+      "original": "Hansen Armory Hercules 3AX",
+      "name": "Автомат · Hansen Armory Hercules 3AX"
+    },
+    "asnPfVgqzFuioQOT": {
+      "original": "Death And Taxes (Maiko’s Pistol)",
+      "name": "Тяжёлый пистолет · Death And Taxes (Maiko’s Pistol)"
+    },
+    "bqBdABvQ7XNLjtOp": {
+      "original": "MA70 HB X-MOD2",
+      "name": "Автомат · MA70 HB X-MOD2"
+    },
+    "c1hcBLKjQMCDfpTq": {
+      "original": "Yinglong",
+      "name": "Тяжёлый ПП · Yinglong"
+    },
+    "cUKA2TSmbhQdN99T": {
+      "original": "Borzaya",
+      "name": "Снайперская винтовка · Borzaya"
+    },
+    "d8mAVTZDe2WNtvBg": {
+      "original": "Cynosure Crowbar",
+      "name": "Тяжёлое холодное оружие · Cynosure Crowbar"
+    },
+    "dblC3MdTJzPvylVU": {
+      "original": "Achilles X-MOD2",
+      "name": "Снайперская винтовка · Achilles X-MOD2"
+    },
+    "eAB6D7UC4TLlLHLE": {
+      "original": "Pariah (Reed’s Pistol)",
+      "name": "Пистолет · Pariah (Reed’s Pistol)"
+    },
+    "eRnT54RAX8FB6XlG": {
+      "original": "Overwatch (Panam’s Rifle)",
+      "name": "Снайперская винтовка · Overwatch (Panam’s Rifle)"
+    },
+    "eYtOXww3GT0kXIUT": {
+      "original": "Satori (Saburo’s Sword)",
+      "name": "Тяжёлое холодное оружие · Satori (Saburo’s Sword)"
+    },
+    "egVt92OmrTqEO40Z": {
+      "original": "Ogou",
+      "name": "Тяжёлый пистолет · Ogou"
+    },
+    "eiGdWVYVxC94W4Yn": {
+      "original": "Mox",
+      "name": "Дробовик · Mox"
+    },
+    "f5C6nCxnNljOMjyG": {
+      "original": "Amstaff",
+      "name": "Дробовик · Amstaff"
+    },
+    "fcKNQzY06CqKmf6A": {
+      "original": "Pit Bull",
+      "name": "Автомат · Pit Bull"
+    },
+    "fytNVgsQFTv6ZcCa": {
+      "original": "Sir John Phallustiff",
+      "name": "Тяжёлое холодное оружие · Sir John Phallustiff"
+    },
+    "gMvNUxp7BuJQ84zn": {
+      "original": "Psalm 11:6",
+      "name": "Автомат · Psalm 11:6"
+    },
+    "gThlnXaiKGsoWYl4": {
+      "original": "Blue Fang",
+      "name": "Холодное оружие · Blue Fang"
+    },
+    "h0CatrPYWqJCKKsT": {
+      "original": "Fenrir",
+      "name": "ПП · Fenrir"
+    },
+    "jptkeigQN06MiVUE": {
+      "original": "Guillotine X-MOD2",
+      "name": "Тяжёлый ПП · Guillotine X-MOD2"
+    },
+    "k3dFHoqzQX7fGx0n": {
+      "original": "Rosco (Dodger’s Pistol)",
+      "name": "Сверхтяжёлый пистолет · Rosco (Dodger’s Pistol)"
+    },
+    "lIRANA1IO2fvN9cO": {
+      "original": "O’five",
+      "name": "Снайперская винтовка · O’five"
+    },
+    "lXbIcU6zdrgZC88V": {
+      "original": "Pozhar X-MOD2",
+      "name": "Дробовик · Pozhar X-MOD2"
+    },
+    "lkppgKMVvmVJfQjx": {
+      "original": "Chaos (Royce’s Pistol)",
+      "name": "Тяжёлый пистолет · Chaos (Royce’s Pistol)"
+    },
+    "nGMttBgeuRDgprih": {
+      "original": "Lizzie",
+      "name": "Тяжёлый пистолет · Lizzie"
+    },
+    "nZEQOU2jkLLVB7kR": {
+      "original": "Raiju",
+      "name": "Тяжёлый ПП · Raiju"
+    },
+    "o3I0XsnNF2YZ5ERO": {
+      "original": "Baseball Bat X-MOD2",
+      "name": "Сверхтяжёлое холодное оружие · Baseball Bat X-MOD2"
+    },
+    "o6p36ATCprfhklgY": {
+      "original": "Her Majesty (Alex’s Pistol)",
+      "name": "Тяжёлый пистолет · Her Majesty (Alex’s Pistol)"
+    },
+    "pAeuHwXfg4IsYEm9": {
+      "original": "Hackatomy",
+      "name": "Хакатомия"
+    },
+    "pPNm5ojRr1r246tP": {
+      "original": "Dying Night (V’s Pistol)",
+      "name": "Тяжёлый пистолет · Dying Night (V’s Pistol)"
+    },
+    "pTWRuDb0gy9CGufr": {
+      "original": "The Headsman",
+      "name": "Дробовик · The Headsman"
+    },
+    "qpEMOOZywnA7di3S": {
+      "original": "Gold Plated Bat",
+      "name": "Сверхтяжёлое холодное оружие · Gold Plated Bat"
+    },
+    "qpy8Du1UeVOonehy": {
+      "original": "Umbra X-MOD2",
+      "name": "Автомат · Umbra X-MOD2"
+    },
+    "rGRroTFy7lddBy82": {
+      "original": "Genjiroh",
+      "name": "Тяжёлый пистолет · Genjiroh"
+    },
+    "rex4p3ZxWTpVPt0E": {
+      "original": "Guts (Rebecca’s Shotgun)",
+      "name": "Дробовик · Guts (Rebecca’s Shotgun)"
+    },
+    "rivZfFJch19EQ71e": {
+      "original": "Tsumetogi",
+      "name": "Тяжёлое холодное оружие · Tsumetogi"
+    },
+    "s3DazTEqlR3rYlUf": {
+      "original": "Nehan (Saburo’s Kaiken)",
+      "name": "Тяжёлое холодное оружие · Nehan (Saburo’s Kaiken)"
+    },
+    "sVl6ljDgpYjD4hEV": {
+      "original": "Gwynbleidd",
+      "name": "Сверхтяжёлое холодное оружие · Gwynbleidd"
+    },
+    "vQipY8UgXH1oJps5": {
+      "original": "Volkodav",
+      "name": "Сверхтяжёлое холодное оружие · Volkodav"
+    },
+    "vuIKhIhCsfOP4aXf": {
+      "original": "Midnight Arms Erebus (Cynosure Version)",
+      "name": "Тяжёлый ПП · Midnight Arms Erebus (Cynosure Version)"
+    },
+    "wNJW19naHpZBQJsA": {
+      "original": "Wild Dog (Kurt’s Lmg)",
+      "name": "Автомат · Wild Dog (Kurt’s Lmg)"
+    },
+    "wavpJoNMemLeWkAW": {
+      "original": "Ol’ Reliable",
+      "name": "Сверхтяжёлый пистолет · Ol’ Reliable"
+    },
+    "whul4y6d35xzukBa": {
+      "original": "Wallpuncher",
+      "name": "Стены"
+    },
+    "xE9oZFGW9lD2Wn5J": {
+      "original": "Tinker Bell",
+      "name": "Холодное оружие · Tinker Bell"
+    },
+    "xGLy1jfe6QdDNPWG": {
+      "original": "Claw X-MOD2",
+      "name": "Тяжёлое холодное оружие · Claw X-MOD2"
+    },
+    "xrkMvoOD06264AqV": {
+      "original": "Kongou (Yorinobu’s Pistol)",
+      "name": "Тяжёлый пистолет · Kongou (Yorinobu’s Pistol)"
+    },
+    "y8tPrc2278vwOpXK": {
+      "original": "Kyubi X-MOD2",
+      "name": "Автомат · Kyubi X-MOD2"
+    },
+    "ymQa4JXPt6Y9y77T": {
+      "original": "Dezerter",
+      "name": "Дробовик · Dezerter"
+    },
+    "yyxxQQp9XSMlfqR7": {
+      "original": "Amnesty (Cassidy’s Pistol)",
+      "name": "Сверхтяжёлый пистолет · Amnesty (Cassidy’s Pistol)"
+    },
+    "zGx1pcWVgKeDwhTs": {
+      "original": "Ba Xing Chong (Smasher’s Shotgun)",
+      "name": "Дробовик · Ba Xing Chong (Smasher’s Shotgun)"
+    },
+    "zJRZrPV6EGEqaLc5": {
+      "original": "Doom Doom (Dum Dum’s Pistol)",
+      "name": "Тяжёлый пистолет · Doom Doom (Dum Dum’s Pistol)"
+    },
+    "zvOQHzAvkrl0ONys": {
+      "original": "Hypercritical (Tiny Mike’s Rifle)",
+      "name": "Автомат · Hypercritical (Tiny Mike’s Rifle)"
+    },
+    "00fa0918075f54d8": {
+      "original": "NCPD RIOT WALKER",
+      "name": "Транспорт · NCPD RIOT WALKER"
+    },
+    "06b48d5e5253598e": {
+      "original": "QUADRA TYPE-66 680 TS",
+      "name": "Транспорт · QUADRA TYPE-66 680 TS"
+    },
+    "0c3f2b4873af54b0": {
+      "original": "QUADRA SPORT R-7 “STERLING” (MR. HANDS’ CAR)",
+      "name": "Транспорт · QUADRA SPORT R-7 “STERLING” (MR. HANDS’ CAR)"
+    },
+    "0e46297d21ce58eb": {
+      "original": "ARCHER HELLA EC-D i360 (2023)",
+      "name": "Транспорт · ARCHER HELLA EC-D i360 (2023)"
+    },
+    "0edea26185965e09": {
+      "original": "RAYFIELD AERONDIGHT ‘2077 GUINEVERE’",
+      "name": "Транспорт · RAYFIELD AERONDIGHT ‘2077 GUINEVERE’"
+    },
+    "0f712161e5965efd": {
+      "original": "VILLEFORT ORELLANA V-700",
+      "name": "Транспорт · VILLEFORT ORELLANA V-700"
+    },
+    "0f8f8ddc5efb5b98": {
+      "original": "QUADRA TYPE-66 “MISTRAL” (ROGUE’S CAR)",
+      "name": "Транспорт · QUADRA TYPE-66 “MISTRAL” (ROGUE’S CAR)"
+    },
+    "0fb951247786558d": {
+      "original": "RAYFIELD WYGAR",
+      "name": "Транспорт · RAYFIELD WYGAR"
+    },
+    "1379e4fdfbf251ce": {
+      "original": "MILITECH BEHEMOTH",
+      "name": "Транспорт · MILITECH BEHEMOTH"
+    },
+    "1440564716e4529c": {
+      "original": "MILITECH BEHEMOTH UI-9120 MOBILE MEDICAL UNIT",
+      "name": "Транспорт · MILITECH BEHEMOTH UI-9120 MOBILE MEDICAL UNIT"
+    },
+    "1cdd8ae2a77c5900": {
+      "original": "QUADRA TYPE-66 640 TS",
+      "name": "Транспорт · QUADRA TYPE-66 640 TS"
+    },
+    "20c09aa384d359bb": {
+      "original": "THORTON MACKINAW MTL1",
+      "name": "Транспорт · THORTON MACKINAW MTL1"
+    },
+    "20e4371518be52d2": {
+      "original": "RAYFIELD AERONDIGHT S9",
+      "name": "Транспорт · RAYFIELD AERONDIGHT S9"
+    },
+    "226ba01ece4f5966": {
+      "original": "THORTON MACKINAW “BEAST”",
+      "name": "Транспорт · THORTON MACKINAW “BEAST”"
+    },
+    "23c7e4bd70135ede": {
+      "original": "ARCH NAZARÉ ‘ITSUMADE’",
+      "name": "Мотоциклы · ARCH NAZARÉ ‘ITSUMADE’"
+    },
+    "297331ef1b9b5cd7": {
+      "original": "KAUKAZ BRATSK U4020",
+      "name": "Транспорт · KAUKAZ BRATSK U4020"
+    },
+    "301fc5d202ec5283": {
+      "original": "ARASAKA KUJIRA SUPERCARRIER",
+      "name": "Транспорт · ARASAKA KUJIRA SUPERCARRIER"
+    },
+    "32c6aca32e695cec": {
+      "original": "MAHIR SUPRON ‘BARGHEST’",
+      "name": "Транспорт · MAHIR SUPRON ‘BARGHEST’"
+    },
+    "33ed140990575f5f": {
+      "original": "CHEVILLON EMPEROR 720 NCPD IRONCLAD",
+      "name": "Транспорт · CHEVILLON EMPEROR 720 NCPD IRONCLAD"
+    },
+    "345dad5c32da51c2": {
+      "original": "YAIBA ARV-Q340 SEMIMARU",
+      "name": "Транспорт · YAIBA ARV-Q340 SEMIMARU"
+    },
+    "36b69670fc60510b": {
+      "original": "HERRERA LONGTAIL",
+      "name": "Транспорт · HERRERA LONGTAIL"
+    },
+    "36d665ae149a5516": {
+      "original": "ARCHER HELLA EC-V i660 VOYAGE",
+      "name": "Транспорт · ARCHER HELLA EC-V i660 VOYAGE"
+    },
+    "3a56b00c183a59de": {
+      "original": "HERRERA OUTLAW WEILER",
+      "name": "Транспорт · HERRERA OUTLAW WEILER"
+    },
+    "3c4e9d2b973a5d6b": {
+      "original": "BARGHEST COMBAT-ZEP",
+      "name": "Авиация · BARGHEST COMBAT-ZEP"
+    },
+    "3c7f4132896b5bea": {
+      "original": "YAIBA KUSANAGI ‘AKASHITA’",
+      "name": "Мотоциклы · YAIBA KUSANAGI ‘AKASHITA’"
+    },
+    "3ee254892b815818": {
+      "original": "MIZUTANI SHION ‘TARGA’ MZT",
+      "name": "Транспорт · MIZUTANI SHION ‘TARGA’ MZT"
+    },
+    "4079088cb5cf560d": {
+      "original": "RAYFIELD COURTAIN",
+      "name": "Транспорт · RAYFIELD COURTAIN"
+    },
+    "4083a6cd78685bf7": {
+      "original": "HERRERA OUTLAW GTS",
+      "name": "Транспорт · HERRERA OUTLAW GTS"
+    },
+    "4890bbb814715366": {
+      "original": "MILITECH BASILISK (MILITECH-INTERNAL)",
+      "name": "Транспорт · MILITECH BASILISK (MILITECH-INTERNAL)"
+    },
+    "493453055b4451d5": {
+      "original": "MAHIR SUPRON FS3-T",
+      "name": "Транспорт · MAHIR SUPRON FS3-T"
+    },
+    "49f1392f666854a3": {
+      "original": "RAYFIELD PRYDWEN",
+      "name": "Авиация · RAYFIELD PRYDWEN"
+    },
+    "4c16e57f956d5815": {
+      "original": "DAYTON HC-48 THUNDERBIRD",
+      "name": "Авиация · DAYTON HC-48 THUNDERBIRD"
+    },
+    "527878f28f725d6c": {
+      "original": "MIZUTANI SHION MZ2",
+      "name": "Транспорт · MIZUTANI SHION MZ2"
+    },
+    "527ca0cf290a5576": {
+      "original": "ARCH NAZARÉ",
+      "name": "Мотоциклы · ARCH NAZARÉ"
+    },
+    "567e4b78e99b5f87": {
+      "original": "CHEVILLON CENTURION 1000 (SINGLE-AXLE)",
+      "name": "Транспорт · CHEVILLON CENTURION 1000 (SINGLE-AXLE)"
+    },
+    "575b61c26bea5ac9": {
+      "original": "RAYFIELD CALIBURN “MORDRED” (YORINOBU’S CAR)",
+      "name": "Транспорт · RAYFIELD CALIBURN “MORDRED” (YORINOBU’S CAR)"
+    },
+    "590ae229c5655986": {
+      "original": "VILLEFORT CORTES V6000 NCPD OVERLORD",
+      "name": "Транспорт · VILLEFORT CORTES V6000 NCPD OVERLORD"
+    },
+    "5b663120dfaf59cd": {
+      "original": "MIZUTANI HOZUKI MH2",
+      "name": "Транспорт · MIZUTANI HOZUKI MH2"
+    },
+    "5c11ca3acad55aa5": {
+      "original": "MAHIR MT28 COACH",
+      "name": "Транспорт · MAHIR MT28 COACH"
+    },
+    "5dea3df625b15faa": {
+      "original": "ARCHER QUARTZ EC-T2 R660",
+      "name": "Транспорт · ARCHER QUARTZ EC-T2 R660"
+    },
+    "5e8d175c073e50be": {
+      "original": "THORTON MACKINAW LARIMORE",
+      "name": "Транспорт · THORTON MACKINAW LARIMORE"
+    },
+    "5f49b22996e45cc1": {
+      "original": "MIZUTANI SHION MZ1",
+      "name": "Транспорт · MIZUTANI SHION MZ1"
+    },
+    "5fca2222927358e9": {
+      "original": "GARBAGE AEROZEP",
+      "name": "Авиация · GARBAGE AEROZEP"
+    },
+    "6030dccb4cd45181": {
+      "original": "MAKIGAI MAIMAI P126",
+      "name": "Транспорт · MAKIGAI MAIMAI P126"
+    },
+    "6114897c556a5f75": {
+      "original": "ARCHER QUARTZ EC-L R275",
+      "name": "Транспорт · ARCHER QUARTZ EC-L R275"
+    },
+    "64c26ae6b9fc5db1": {
+      "original": "YAIBA KUSANAGI CT-3X",
+      "name": "Мотоциклы · YAIBA KUSANAGI CT-3X"
+    },
+    "66a71a5ecbe35976": {
+      "original": "VILLEFORT ALVARADO V4F 570 DELEGATE",
+      "name": "Транспорт · VILLEFORT ALVARADO V4F 570 DELEGATE"
+    },
+    "6718e0eacadf5c89": {
+      "original": "QUADRA TURBO-R 740",
+      "name": "Транспорт · QUADRA TURBO-R 740"
+    },
+    "67dfa66532985fbb": {
+      "original": "VILLEFORT DELEON V400 COUPÉ",
+      "name": "Транспорт · VILLEFORT DELEON V400 COUPÉ"
+    },
+    "6a737fa7ba7b5100": {
+      "original": "MILITECH BASILISK (MILITARY)",
+      "name": "Транспорт · MILITECH BASILISK (MILITARY)"
+    },
+    "6bbebf98d9295f1b": {
+      "original": "ZETATECH ATLUS",
+      "name": "Авиация · ZETATECH ATLUS"
+    },
+    "6d14f647dd3b5b5a": {
+      "original": "THORTON COLBY ‘BARGHEST’",
+      "name": "Транспорт · THORTON COLBY ‘BARGHEST’"
+    },
+    "6d9d78fbe13056dc": {
+      "original": "RAYFIELD EXCALIBUR",
+      "name": "Авиация · RAYFIELD EXCALIBUR"
+    },
+    "701ff07c16d559ed": {
+      "original": "ZETATECH AERO-ENFORCER",
+      "name": "Авиация · ZETATECH AERO-ENFORCER"
+    },
+    "7201dc9677a65cbf": {
+      "original": "KAUKAZ ZEYA U420",
+      "name": "Транспорт · KAUKAZ ZEYA U420"
+    },
+    "7240f5ad8ebe5fcf": {
+      "original": "CHEVILLON CENTURION 1000 (DUAL-AXLE)",
+      "name": "Транспорт · CHEVILLON CENTURION 1000 (DUAL-AXLE)"
+    },
+    "78323d4344e152cc": {
+      "original": "CHEVILLON LEGATUS 450 AQUILA",
+      "name": "Транспорт · CHEVILLON LEGATUS 450 AQUILA"
+    },
+    "7a1a9a01efb85810": {
+      "original": "CHEVILLON THRAX 388 JEFFERSON",
+      "name": "Транспорт · CHEVILLON THRAX 388 JEFFERSON"
+    },
+    "7d1abbd7cdb55d33": {
+      "original": "ARCHER QUARTZ ‘SPECTER’",
+      "name": "Транспорт · ARCHER QUARTZ ‘SPECTER’"
+    },
+    "7dac31f98da75644": {
+      "original": "BRENNAN APOLLO BARGHEST",
+      "name": "Мотоциклы · BRENNAN APOLLO BARGHEST"
+    },
+    "7db3e27d43e4585b": {
+      "original": "THORTON GALENA ‘GECKO’",
+      "name": "Транспорт · THORTON GALENA ‘GECKO’"
+    },
+    "7df6c1953be75ec0": {
+      "original": "QUADRA SPORT R-7 ‘VIGILANTE’",
+      "name": "Транспорт · QUADRA SPORT R-7 ‘VIGILANTE’"
+    },
+    "81d595ea469a5962": {
+      "original": "ZETATECH SURVEYOR",
+      "name": "Авиация · ZETATECH SURVEYOR"
+    },
+    "820b06471c6854d5": {
+      "original": "VILLEFORT DELEON ‘VINDICATOR’",
+      "name": "Транспорт · VILLEFORT DELEON ‘VINDICATOR’"
+    },
+    "82bc640baef0548b": {
+      "original": "ARCHER QUARTZ ‘BANDIT’",
+      "name": "Транспорт · ARCHER QUARTZ ‘BANDIT’"
+    },
+    "83b957b8275d52a2": {
+      "original": "QUADRA TYPE-66 JAVELINA",
+      "name": "Транспорт · QUADRA TYPE-66 JAVELINA"
+    },
+    "846e9a769cb75bb3": {
+      "original": "BRENNAN APOLLO",
+      "name": "Мотоциклы · BRENNAN APOLLO"
+    },
+    "867c71004c05539b": {
+      "original": "THORTON COLBY ‘LITTLE MULE’",
+      "name": "Транспорт · THORTON COLBY ‘LITTLE MULE’"
+    },
+    "87e1b9ff81c75778": {
+      "original": "YAIBA ASM-R250 MURAMASA",
+      "name": "Мотоциклы · YAIBA ASM-R250 MURAMASA"
+    },
+    "892e22f94f3b5da0": {
+      "original": "THORTON MACKINAW “DEMIURGE”",
+      "name": "Транспорт · THORTON MACKINAW “DEMIURGE”"
+    },
+    "89e5a0515f6c52f2": {
+      "original": "MILITECH MISSILE CARRIER",
+      "name": "Транспорт · MILITECH MISSILE CARRIER"
+    },
+    "8b8b24deab475cab": {
+      "original": "QUADRA TURBO-R V-TECH",
+      "name": "Транспорт · QUADRA TURBO-R V-TECH"
+    },
+    "8c10c98510e55326": {
+      "original": "ZETATECH VALGUS",
+      "name": "Авиация · ZETATECH VALGUS"
+    },
+    "8c5126be067a5c27": {
+      "original": "QUADRA TYPE-66 WINGATE",
+      "name": "Транспорт · QUADRA TYPE-66 WINGATE"
+    },
+    "8ced3c3005e55bc4": {
+      "original": "BRENNAN APOLLO 650-S",
+      "name": "Мотоциклы · BRENNAN APOLLO 650-S"
+    },
+    "8d3bac125e405bd9": {
+      "original": "QUADRA TYPE-66 “BULITT” (DINO’S CAR)",
+      "name": "Транспорт · QUADRA TYPE-66 “BULITT” (DINO’S CAR)"
+    },
+    "8e2128d4cc3c52d1": {
+      "original": "HYDROSUBSIDIUM DUMBO",
+      "name": "Транспорт · HYDROSUBSIDIUM DUMBO"
+    },
+    "8e253f7b28025fc8": {
+      "original": "PORSCHE 911 TURBO (930)",
+      "name": "Транспорт · PORSCHE 911 TURBO (930)"
+    },
+    "8ebe70d40feb5863": {
+      "original": "HYDROSUBSIDIUM VULGARIS",
+      "name": "Транспорт · HYDROSUBSIDIUM VULGARIS"
+    },
+    "90b2385c35f35857": {
+      "original": "VILLEFORT ALVARADO V4FH 570 HERMAN",
+      "name": "Транспорт · VILLEFORT ALVARADO V4FH 570 HERMAN"
+    },
+    "93662a244e5255bc": {
+      "original": "HERRERA THUNDERBOLT",
+      "name": "Транспорт · HERRERA THUNDERBOLT"
+    },
+    "94603dc31cdb56ab": {
+      "original": "QUADRA TYPE-66 AVENGER",
+      "name": "Транспорт · QUADRA TYPE-66 AVENGER"
+    },
+    "95e2ca0ca5ab53a8": {
+      "original": "THORTON COLBY CX140 BUTTE",
+      "name": "Транспорт · THORTON COLBY CX140 BUTTE"
+    },
+    "96c3b6edbe545582": {
+      "original": "MINT’S YAIBA SEMIMARU",
+      "name": "Транспорт · MINT’S YAIBA SEMIMARU"
+    },
+    "9944c28ef6d053ff": {
+      "original": "CHEVALIER SBZ “MIDAS”",
+      "name": "Транспорт · CHEVALIER SBZ “MIDAS”"
+    },
+    "9e39181a75a05c9c": {
+      "original": "THORTON MERRIMAC MSL3",
+      "name": "Транспорт · THORTON MERRIMAC MSL3"
+    },
+    "a12e66a4f0eb521e": {
+      "original": "MILITECH BEHEMOTH MT-3",
+      "name": "Транспорт · MILITECH BEHEMOTH MT-3"
+    },
+    "a2832dffe5935323": {
+      "original": "MILITECH BASILISK (CIVILIAN)",
+      "name": "Транспорт · MILITECH BASILISK (CIVILIAN)"
+    },
+    "a399be02c2b45149": {
+      "original": "ZETATECH CATFISH",
+      "name": "Транспорт · ZETATECH CATFISH"
+    },
+    "a8526851a40358b5": {
+      "original": "QUADRA SPORT R-7 540",
+      "name": "Транспорт · QUADRA SPORT R-7 540"
+    },
+    "aa48d416837256d4": {
+      "original": "CHEVILLON EMPEROR 620 RAGNAR",
+      "name": "Транспорт · CHEVILLON EMPEROR 620 RAGNAR"
+    },
+    "ac7278641fd95d94": {
+      "original": "MAX-TAC SURVEYOR",
+      "name": "Авиация · MAX-TAC SURVEYOR"
+    },
+    "acaa8f52f0b554e0": {
+      "original": "THORTON COLBY C125",
+      "name": "Транспорт · THORTON COLBY C125"
+    },
+    "ad93d5587f2e5a83": {
+      "original": "MIZUTANI HOZUKI MH1",
+      "name": "Транспорт · MIZUTANI HOZUKI MH1"
+    },
+    "ae6165a9920f5cab": {
+      "original": "VILLEFORT CORTES V5000 VALOR",
+      "name": "Транспорт · VILLEFORT CORTES V5000 VALOR"
+    },
+    "b3f9411d83f35af4": {
+      "original": "VILLEFORT COLUMBUS V340-F FREIGHT",
+      "name": "Транспорт · VILLEFORT COLUMBUS V340-F FREIGHT"
+    },
+    "b41c2946870c5797": {
+      "original": "MILITECH MAYHEM",
+      "name": "Авиация · MILITECH MAYHEM"
+    },
+    "b50f7215e32459bb": {
+      "original": "CHEVILLON EMPEROR 620 RAGNAR (MILITECH)",
+      "name": "Транспорт · CHEVILLON EMPEROR 620 RAGNAR (MILITECH)"
+    },
+    "b8b86fe3e9c654ca": {
+      "original": "THORTON GALENA G240",
+      "name": "Транспорт · THORTON GALENA G240"
+    },
+    "badb258d4e5c583a": {
+      "original": "MAHIR SUPRON ‘TRAILBRUISER’",
+      "name": "Транспорт · MAHIR SUPRON ‘TRAILBRUISER’"
+    },
+    "bddb313da6015c85": {
+      "original": "KAUKAZ BRATSK ‘COMMAND CENTER’",
+      "name": "Транспорт · KAUKAZ BRATSK ‘COMMAND CENTER’"
+    },
+    "be08dc221f805647": {
+      "original": "THORTON GALENA GA32T",
+      "name": "Транспорт · THORTON GALENA GA32T"
+    },
+    "c19e70a31f285017": {
+      "original": "QUADRA SPORT R-7 580",
+      "name": "Транспорт · QUADRA SPORT R-7 580"
+    },
+    "c2fd7a941fc35e93": {
+      "original": "ARASAKA/HYDROSUBSIDIUM VIPER",
+      "name": "Транспорт · ARASAKA/HYDROSUBSIDIUM VIPER"
+    },
+    "c460ca913b0f5909": {
+      "original": "RAYFIELD GALATINE",
+      "name": "Транспорт · RAYFIELD GALATINE"
+    },
+    "cc3922e2b308525d": {
+      "original": "ARCHER HELLA EC-H I860 NCPD ENFORCER",
+      "name": "Транспорт · ARCHER HELLA EC-H I860 NCPD ENFORCER"
+    },
+    "cf15dac2765a5561": {
+      "original": "THORTON COLBY CST40",
+      "name": "Транспорт · THORTON COLBY CST40"
+    },
+    "d05e2fb4f0ef5deb": {
+      "original": "VILLEFORT CORTES ‘DELAMAIN CAB’",
+      "name": "Транспорт · VILLEFORT CORTES ‘DELAMAIN CAB’"
+    },
+    "d17a51180d605cec": {
+      "original": "MIZUTANI 20XUF",
+      "name": "Транспорт · MIZUTANI 20XUF"
+    },
+    "d1c936f415195fc5": {
+      "original": "MILITECH HELLHOUND",
+      "name": "Транспорт · MILITECH HELLHOUND"
+    },
+    "d3ef3b9e56fd5772": {
+      "original": "BRENNAN APOLLO 650-S SCOUT",
+      "name": "Мотоциклы · BRENNAN APOLLO 650-S SCOUT"
+    },
+    "d5c5cfb22e3d5a97": {
+      "original": "MAHIR SUPRON FS3",
+      "name": "Транспорт · MAHIR SUPRON FS3"
+    },
+    "d65cf3240c8a5319": {
+      "original": "ZETATECH ANGUILLA",
+      "name": "Транспорт · ZETATECH ANGUILLA"
+    },
+    "d826adb43d8c55e5": {
+      "original": "KAUKAZ BRATSK U4020 (LONGBED)",
+      "name": "Транспорт · KAUKAZ BRATSK U4020 (LONGBED)"
+    },
+    "d904569ac6375bdc": {
+      "original": "ARCHER QUARTZ ‘SIDEWINDER’",
+      "name": "Транспорт · ARCHER QUARTZ ‘SIDEWINDER’"
+    },
+    "dc08625c31cf5857": {
+      "original": "RAYFIELD HONOREE",
+      "name": "Авиация · RAYFIELD HONOREE"
+    },
+    "dd23cbeb837f5281": {
+      "original": "YAIBA KUSANAGI ‘MISFIT’",
+      "name": "Мотоциклы · YAIBA KUSANAGI ‘MISFIT’"
+    },
+    "de16be5b858c5304": {
+      "original": "HERRERA RIPTIDE ‘TERRIER’",
+      "name": "Транспорт · HERRERA RIPTIDE ‘TERRIER’"
+    },
+    "dfc3abc699b755ec": {
+      "original": "HERRERA RIPTIDE GT2",
+      "name": "Транспорт · HERRERA RIPTIDE GT2"
+    },
+    "e56658a921c954e8": {
+      "original": "TRAUMA TEAM ATLUS",
+      "name": "Авиация · TRAUMA TEAM ATLUS"
+    },
+    "e57774e0e18551ef": {
+      "original": "QUADRA TYPE-66 “CTHULHU” (SAMPSON’S CAR)",
+      "name": "Транспорт · QUADRA TYPE-66 “CTHULHU” (SAMPSON’S CAR)"
+    },
+    "e6ad2b734501503b": {
+      "original": "YAIBA KUSANAGI ‘MIZUCHI’",
+      "name": "Мотоциклы · YAIBA KUSANAGI ‘MIZUCHI’"
+    },
+    "ea6e655473ac5986": {
+      "original": "THORTON GALENA ‘LOCUST’",
+      "name": "Транспорт · THORTON GALENA ‘LOCUST’"
+    },
+    "eb92e64e156753c2": {
+      "original": "QUADRA TYPE-66 REAVER",
+      "name": "Транспорт · QUADRA TYPE-66 REAVER"
+    },
+    "ed84015f40205ce9": {
+      "original": "ARCH SUBSTANCE 171",
+      "name": "Мотоциклы · ARCH SUBSTANCE 171"
+    },
+    "f31dca5bff8758ed": {
+      "original": "MAKIGAI TANISHI T400",
+      "name": "Транспорт · MAKIGAI TANISHI T400"
+    },
+    "f479e337298c5767": {
+      "original": "THORTON MERRIMAC MSP3 DREADNOUGHT",
+      "name": "Транспорт · THORTON MERRIMAC MSP3 DREADNOUGHT"
+    },
+    "f56f10573b705398": {
+      "original": "ARCH NAZARÉ ‘RACER’",
+      "name": "Мотоциклы · ARCH NAZARÉ ‘RACER’"
+    },
+    "f7d7f105a43c5b62": {
+      "original": "THORTON MACKINAW “SAGUARO”",
+      "name": "Транспорт · THORTON MACKINAW “SAGUARO”"
+    },
+    "fa6ab80c57655436": {
+      "original": "MIZUTANI SHION ‘COYOTE’",
+      "name": "Транспорт · MIZUTANI SHION ‘COYOTE’"
+    },
+    "fd295bc1058254a1": {
+      "original": "MAKIGAI TANISHI KUMA",
+      "name": "Транспорт · MAKIGAI TANISHI KUMA"
+    },
+    "fe7b5bc50ac257a4": {
+      "original": "MILITECH MANTICORE",
+      "name": "Авиация · MILITECH MANTICORE"
+    },
+    "ff100f6f1e165d3d": {
+      "original": "RAYFIELD CALIBURN",
+      "name": "Транспорт · RAYFIELD CALIBURN"
+    },
+    "ff645c66413e5aba": {
+      "original": "YAIBA KUSANAGI ‘PEACEKEEPER’",
+      "name": "Мотоциклы · YAIBA KUSANAGI ‘PEACEKEEPER’"
+    },
+    "13f2d5bf32675fed": {
+      "original": "CRASH CONTROL SYSTEM",
+      "name": "Контроль столкновений"
+    },
+    "160563104c285cc4": {
+      "original": "REINFORCED BLADES/INTAKES",
+      "name": "Усиленные лопасти и воздухозаборники"
+    },
+    "16cefbd40f565805": {
+      "original": "STALWART SHELL",
+      "name": "Прочный корпус"
+    },
+    "1c59a86d42075fbf": {
+      "original": "COMBAT SIDECAR",
+      "name": "Боевая коляска"
+    },
+    "20a3a4cea0195d26": {
+      "original": "CONSOLE CYBERDECK PORT",
+      "name": "Порт кибердеки на консоли"
+    },
+    "235b608a628f593b": {
+      "original": "RAPID THRUSTERS",
+      "name": "Маневровые двигатели"
+    },
+    "25e5fa6e11ea5fa4": {
+      "original": "EXECUTIVE PROTECTION",
+      "name": "Охрана руководства"
+    },
+    "273f7edc36925edc": {
+      "original": "IMPROVED ENGINE",
+      "name": "Улучшенный двигатель"
+    },
+    "27e8acf0cdf85440": {
+      "original": "NETRUNNING SUITE",
+      "name": "Комплект нетраннера"
+    },
+    "2a37b528f6985b4a": {
+      "original": "IMPROVED TIRES/THRUSTERS",
+      "name": "Улучшенные шины и двигатели"
+    },
+    "2c567e66a1be5b2c": {
+      "original": "SURVEILLANCE SUITE",
+      "name": "Комплект наблюдения"
+    },
+    "2f8311eb7ab858e1": {
+      "original": "CLIMATE CONTROL",
+      "name": "Климат-контроль"
+    },
+    "31268aad08a95ebd": {
+      "original": "MILITECH VMAT MULTI-LAUNCHER",
+      "name": "Пусковая установка Militech VMAT"
+    },
+    "326af7fec5625a28": {
+      "original": "CAMPERVAN CONVERSION",
+      "name": "Переоборудование в кемпер"
+    },
+    "3621ee5743a15e13": {
+      "original": "REACTIVE ARMOR",
+      "name": "Реактивная броня"
+    },
+    "4095ff304e76514b": {
+      "original": "OPTICAL CAMO CHASSIS",
+      "name": "Шасси с оптической маскировкой"
+    },
+    "432540a8f3585671": {
+      "original": "CONCEALED HOUSING",
+      "name": "Скрытый жилой отсек"
+    },
+    "43a64d3a1db0556b": {
+      "original": "AUTOPILOT TERMINAL",
+      "name": "Терминал автопилота"
+    },
+    "4b6c0f83b6475374": {
+      "original": "ONBOARD HARPOON LAUNCHER",
+      "name": "Бортовая гарпунная пушка"
+    },
+    "5a242c29f650577b": {
+      "original": "BULWARK ARMOR",
+      "name": "Броня «Бастион»"
+    },
+    "5c540f49cc605a35": {
+      "original": "MINI-SWARM LAUNCHER",
+      "name": "Пусковая установка «Мини-рой»"
+    },
+    "6470b8620cb050be": {
+      "original": "MIL-40L 20MM RECOILLESS AUTOCANNON",
+      "name": "Безоткатная автоматическая пушка MIL-40L, 20 мм"
+    },
+    "666051597db7534b": {
+      "original": "CAMPER TRAILER",
+      "name": "Жилой прицеп"
+    },
+    "72d10aee843551ce": {
+      "original": "TURBOCHARGED",
+      "name": "Турбонаддув"
+    },
+    "733c6da4af3053fd": {
+      "original": "LIGHT ARMORED CHASSIS",
+      "name": "Лёгкое бронированное шасси"
+    },
+    "7f6307525a7a57f8": {
+      "original": "REMOTE WEAPON SYSTEM",
+      "name": "Дистанционное управление оружием"
+    },
+    "7fe5b9a339db5448": {
+      "original": "HARDWIRED LOCKS",
+      "name": "Проводные замки"
+    },
+    "8d32e4f3e31a53b0": {
+      "original": "RACING/OFFROAD TIRES",
+      "name": "Гоночные или внедорожные шины"
+    },
+    "8d665e6c524c59da": {
+      "original": "STEALTH PLATING",
+      "name": "Маскирующее покрытие"
+    },
+    "950916387b8253cf": {
+      "original": "CRYSTALDOME",
+      "name": "Кристальный купол"
+    },
+    "9bbb55fa37f35a6a": {
+      "original": "COPILOT SEAT",
+      "name": "Кресло второго пилота"
+    },
+    "9ccda1bf610b5a37": {
+      "original": "AUTOLOADER",
+      "name": "Автозарядка · транспорт"
+    },
+    "9fcc44780584508f": {
+      "original": "TWIN-LINKED AUTOCANNONS",
+      "name": "Спаренные автопушки"
+    },
+    "a29a5c725c9d5982": {
+      "original": "AMBULANCE CONVERSION",
+      "name": "Переоборудование в скорую помощь"
+    },
+    "aac30df3f1255914": {
+      "original": "BARBED WIRE TRIM",
+      "name": "Колючая проволока"
+    },
+    "ac302d0269405e55": {
+      "original": "DIAGNOSTIC MONITOR",
+      "name": "Диагностический монитор"
+    },
+    "ba055f6f5cbd5a5c": {
+      "original": "TRAILER HITCH",
+      "name": "Фаркоп"
+    },
+    "ba2c7329739e57b9": {
+      "original": "DRONE BAY",
+      "name": "Отсек для дронов"
+    },
+    "c60b29819016583e": {
+      "original": "UTILITY TRAILER",
+      "name": "Грузовой прицеп"
+    },
+    "ccfecf99dc9f5d9f": {
+      "original": "RADAR/SONAR SYSTEM",
+      "name": "Радар и сонар"
+    },
+    "ceb7d04558845e7d": {
+      "original": "CRYSTALCOAT",
+      "name": "Кристальное покрытие"
+    },
+    "d658bbc668245867": {
+      "original": "SECURITY UPGRADE (REVISED)",
+      "name": "Охранная система (новая версия)"
+    },
+    "f96b17bb6c315711": {
+      "original": "DUAL WEAPON MOUNT",
+      "name": "Двойное крепление оружия"
+    },
+    "ffbec2434faa50e3": {
+      "original": "NEON LIGHTS",
+      "name": "Неоновая подсветка"
+    },
+    "07fd92c2e53c5404": {
+      "original": "ARASAKA SHINSENGUMI",
+      "name": "Дрон Arasaka «Синсэнгуми»"
+    },
+    "19a46960d2fd5721": {
+      "original": "ARASAKA REPLICATOR",
+      "name": "Репликатор Arasaka"
+    },
+    "1c01dab8275457d3": {
+      "original": "ARASAKA PATROL ROBOT R MK. 2",
+      "name": "Патрульный робот Arasaka R Mk.2"
+    },
+    "2318744c094053ba": {
+      "original": "MILITECH THESEUS",
+      "name": "Дрон Militech «Тесей»"
+    },
+    "29f039cd27b255b4": {
+      "original": "SENTRY TURRET",
+      "name": "Часовая турель"
+    },
+    "31253d620eb953c4": {
+      "original": "MILITECH GRIFFIN",
+      "name": "Дрон Militech «Грифон»"
+    },
+    "3d641f8a330a508d": {
+      "original": "ZHIRAFA CONSTRUCTI-BOTS (SMALL)",
+      "name": "Строительные роботы Zhirafa (малые)"
+    },
+    "442128ea84b85b6d": {
+      "original": "MILITECH MTOD12 FLATHEAD",
+      "name": "Militech MTOD12 «Болт»"
+    },
+    "4984790b4a0057cc": {
+      "original": "ROBOT R MK. 2 (SECURITY)",
+      "name": "Робот R Mk.2 (охрана)"
+    },
+    "607f869c31d254e6": {
+      "original": "SECURITY TURRET",
+      "name": "Охранная турель"
+    },
+    "68d04c6b654b5a70": {
+      "original": "MILITECH MINOTAUR",
+      "name": "Дрон Militech «Минотавр»"
+    },
+    "6a949efe593d5744": {
+      "original": "KIROSHI PROXY",
+      "name": "Дрон Kiroshi «Прокси»"
+    },
+    "85972a65cd4e58a6": {
+      "original": "MILITECH AEGIS X2",
+      "name": "Дрон Militech «Эгида» X2"
+    },
+    "8aa56b4567915091": {
+      "original": "SUPERHEAVY DROID (MAX-TAC)",
+      "name": "Сверхтяжёлый дроид Макс-така"
+    },
+    "8f28780564395d87": {
+      "original": "NOMAD SCOUT DRONE",
+      "name": "Разведчик кочевников"
+    },
+    "92d432c6473d5393": {
+      "original": "ROBOT R MK. 2 (CIVILIAN)",
+      "name": "Робот R Mk.2 (гражданский)"
+    },
+    "96c32f8e07485994": {
+      "original": "MILITECH RHT-1 MOTH",
+      "name": "Дрон Militech RHT-1 «Мотылёк»"
+    },
+    "9a53f08593635dc9": {
+      "original": "KANG TAO TALON",
+      "name": "Турель Kang Tao «Коготь»"
+    },
+    "9df6416dc8665f0b": {
+      "original": "STREETBOT",
+      "name": "Уличный бот"
+    },
+    "a95b8a611dba5afb": {
+      "original": "UPGRADED SECURITY BOT",
+      "name": "Улучшенный охранный бот"
+    },
+    "b37cfc5cc18c5d9a": {
+      "original": "MILITECH/NETWATCH CERBERUS",
+      "name": "Militech / Сетевой дозор «Цербер»"
+    },
+    "b3f1fed72f2e5c4b": {
+      "original": "MILITECH WYVERN",
+      "name": "Дрон Militech «Виверна»"
+    },
+    "c02e752efa715f0c": {
+      "original": "NCPD PATROL RECON MECH (PRM)",
+      "name": "Полицейский разведывательный мех"
+    },
+    "c8c5d3be41685f1b": {
+      "original": "ZHIRAFA CONSTRUCTI-BOTS (LARGE)",
+      "name": "Строительные роботы Zhirafa (крупные)"
+    },
+    "d59c74df6368505f": {
+      "original": "ZETATECH OCTANT",
+      "name": "Дрон Zetatech «Октант»"
+    },
+    "e3d64b630bd75b78": {
+      "original": "ZETATECH BOMBUS",
+      "name": "Дрон Zetatech «Шмель»"
+    },
+    "e68982de04f55084": {
+      "original": "ZETATECH FLYLAMP",
+      "name": "Дрон Zetatech «Светлячок»"
+    },
+    "e919d2c47a365c9a": {
+      "original": "MILITECH CHIMERA",
+      "name": "Militech «Химера»"
+    },
+    "edec7708f6ab5fac": {
+      "original": "SUPERHEAVY DROID",
+      "name": "Сверхтяжёлый дроид"
+    },
+    "f2281231bfa85d5c": {
+      "original": "CAMLINK HEADSET",
+      "name": "Гарнитура связи с камерой"
+    }
+  },
   "danger-gal_actors": {
     "6c25d9ec88a31749": {
       "original": "Судья",

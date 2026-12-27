@@ -1,0 +1,88 @@
+{
+  "_id": "jptkeigQN06MiVUE",
+  "name": "Тяжёлый ПП · Guillotine X-MOD2",
+  "type": "weapon",
+  "img": "systems/cyberpunk-red-core/icons/compendium/weapons/heavySMG_poor.svg",
+  "system": {
+    "ammoVariety": [
+      "heavyPistol"
+    ],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "3d6",
+    "description": {
+      "value": "<p><em> Iconic EQ Heavy SMG (w/ Автокомпенсатор, складная структура, предварительная прицепка, восстановление мощности, СМГ Циклические интерналы [SMG 4]). У него 45 пуль. Если он используется для автоматического огня более двух раз подряд, он уничтожен без ремонта. Складка этого оружия делает оружие скрытым только во время разгрузки (так что требуется действие перегрузки, чтобы загрузить его до того, как он может быть выстрелен после разворачивания). Могут принять дополнительный Mod Weapon (2 Total). </em></p>\n<p><strong> Вариант: </strong> Гильотины <br>\n<strong> Категория: </strong> V. Дорого <br>\n<strong> Изготовление: </strong> DV24 - 1000eb - 2 недели <br>\n<strong> Класс: </strong> Низкое качество тяжёлый СМГ <br>\n<strong> Дистанция: </strong> ПП <br>\n<strong> Установлено изначально: </strong> Складная структура, восстановление мощности (эффекты, уже включенные в эти статистические данные) <br>\n<strong> Дополнительный огонь: </strong> автоматический огонь (SMG 3), подавляющий огонь </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Иконом: он не может быть куплен или приобретен на улице, не может быть изготовлен без его плана, не может приниматься во время генерации персонажей, и после приобретения не может быть уничтожен, если игрок не соглашается с ним заранее. </li>\n<li> Цена - В. Дорогой показатель для ремонта и технических обновлений. Иконки нельзя купить. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Guillotine X-MOD2</summary><p><em>Iconic EQ Heavy SMG (w/ Auto-Compensator, Folding Structure, Foregrip, Power Rebuild, SMG Cyclic Internals [SMG 4]). Holds 45 rounds. If used for Autofire more than twice in a row, it is Destroyed Beyond Repair. This weapon’s Folding Structure only renders the weapon Concealable while it is unloaded (Thus requiring a Reload Action to load it before it can be fired after unfolding). Can accept an additional Weapon Mod (2 Total).</em></p>\n<p><strong>Variant of:</strong> Guillotine<br>\n<strong>Category:</strong> V. Expensive<br>\n<strong>Fabrication:</strong> DV24 - 1,000eb - 2 Weeks<br>\n<strong>Class:</strong> Poor Quality Heavy SMG<br>\n<strong>Range:</strong> SMG<br>\n<strong>Pre-installed:</strong> Folding Structure, Power Rebuild (effects already included in these stats)<br>\n<strong>Alt. fire:</strong> Autofire (SMG 3), Suppressive Fire</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Iconic: it can't be bought or sourced on the street, can't be fabricated without its Blueprint, can't be taken during Character Generation, and once acquired can't be destroyed unless the player agrees to it beforehand.</li>\n<li>The price is the V. Expensive benchmark, for working out repairs and Tech Upgrades. Iconics can't be bought.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Becoming Iconic &gt; Iconic Weapons).</em></p></details>"
+    },
+    "dvTable": "DV SMG",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 3,
+      "suppressiveFire": true
+    },
+    "handsReq": 1,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade",
+        "ammo"
+      ],
+      "list": [],
+      "slots": 1,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 45,
+      "value": 0
+    },
+    "price": {
+      "market": 1000
+    },
+    "quality": "poor",
+    "revealed": true,
+    "rof": 1,
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Handgun",
+    "weaponType": "heavySmg",
+    "weaponTechType": "power",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 149
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "3376f7868c143fae",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Guillotine X-MOD2"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      },
+      "iconic": true
+    },
+    "cpr-night-city-2077": {
+      "original": "Guillotine X-MOD2"
+    }
+  },
+  "_key": "!items!jptkeigQN06MiVUE"
+}

@@ -1,0 +1,63 @@
+{
+  "_id": "isOiynFkZY0TkyYs",
+  "name": "Бетонобойная граната",
+  "type": "ammo",
+  "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Ammo.svg",
+  "system": {
+    "ablationValue": 1,
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 250 еб (дорого) за 1 </p>\n<p><strong> Типы боеприпасов: </strong> Гранаты </p>\n<p><em> Новейшее постановление, которое использует монобороны для прорыва стен бункеров и незаконных жилых домов. </em></p>\n<p> Гренадная боеприпас. Когда она будет выпущена, эта граната не будет взрываться, если она не нанесет непосредственный удар по кусочку покрытия. Когда эта боеприпас врезается на один слой тонкого покрытия, она пробивается в другую сторону и затем детонация, причиняя урон как взрывчатое устройство 6d6 в зоне 6x6m/yds (3x3 квадрата) из точки удара похожей на пушечную оболочку. </p>\n<p> Если она поражает толстую крышку, она пробивается достаточно далеко, чтобы вместо этого считаться тонкой крышкой того же материала (например, толстый бетон (25 HP) - тонкий бетон (10 HP)) и затем взрывается, нанося урон только пострадавшей крышке. Если этот урон превышает HP покрытия, он не передается на цели за уничтоженным покрытием. Несовместимый с комплектом адаптера для приспособления к дому и комплектом адаптатора для липкого. </p>\n<p><strong> Склад: </strong> 1 </p>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Wall-Piercing Grenade</summary><p><strong>Cost:</strong> 250eb (Expensive) for 1</p>\n<p><strong>Ammo Types Available:</strong> Grenades</p>\n<p><em>Cutting-edge ordinance that uses mono-drills to pierce the walls of bunkers and ‘illegally-owned’ housing.</em></p>\n<p>Grenade Ammunition. When fired, this grenade will not detonate unless it directly impacts a piece of Cover. When this ammunition impacts a single layer of Thin Cover, it drills through to the other side and then detonates, dealing damage as a 6d6 explosive in a 6x6m/yds (3x3 squares) area out from the point of impact akin to a Shotgun Shell.</p>\n<p>If it impacts Thick Cover, it drills in far enough for the Cover to instead be considered Thin Cover of the same material (e.g., Thick Concrete (25 HP) is Thin Concrete (10 HP)) and then detonates, only dealing damage to the impacted Cover. If this damage exceeds the Cover’s HP, it does not carry over to targets behind the destroyed Cover. Incompatible with Homing Adapter Kit and Sticky Adapter Kit.</p>\n<p><strong>Stack:</strong> 1</p>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Weapons &gt; Ammunition).</em></p></details>"
+    },
+    "favorite": false,
+    "overrides": {
+      "autofire": {
+        "minimum": 3,
+        "mode": "none",
+        "value": -1
+      },
+      "damage": {
+        "minimum": "1d6",
+        "mode": "none",
+        "value": "3d6"
+      }
+    },
+    "price": {
+      "market": 250
+    },
+    "type": "special",
+    "variety": "grenade",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 54
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "125a54616c0abd5a",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Wall-Piercing Grenade"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Wall-Piercing Grenade"
+    }
+  },
+  "_key": "!items!isOiynFkZY0TkyYs"
+}

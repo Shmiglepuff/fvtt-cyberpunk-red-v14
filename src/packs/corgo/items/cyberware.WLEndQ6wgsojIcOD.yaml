@@ -1,0 +1,141 @@
+{
+  "_id": "WLEndQ6wgsojIcOD",
+  "name": "Синтетические лёгкие",
+  "type": "cyberware",
+  "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/independent_air_supply.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 250 €$ (Дорого) <strong> ♦ </strong> <strong> Установка: </strong> Клиника </p>\n<p><strong> Потеря человечности: </strong> 3 (1d6) </p>\n<p><em> Заменяет лёгкие пользователя кибернетическим эквивалентом. </em></p>\n<p> Внутренние импланты. Предоставляет бонус +2 для проверки навыков выносливости, и позволяет пользователю держать дыхание вдвое дольше. Это не изменяет, сколько времени потребуется для того, чтобы они потеряли сознание через действие \"Удушение\". </p>\n<p><em> Примечание: Кредит Хакуану Читпаусу за вдохновение за этим предметом. </em></p>\n<p><strong> Тип: </strong> Внутренние импланты <br>\n<strong> Установка: </strong> Клиника <br>\n<strong> Слоты модификаций: </strong> занято 1 </p>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Syn-Lungs</summary><p><strong>Cost:</strong> 250eb (Expensive) <strong>♦</strong> <strong>I</strong>nstall: Clinic</p>\n<p><strong>Humanity Loss:</strong> 3 (1d6)</p>\n<p><em>Replaces the user’s lungs with a cybernetic equivalent.</em></p>\n<p>Internal Body Cyberware. Provides a +2 bonus to Endurance Skill Checks, and allows the user to hold their breath for twice as long. This does not modify how long it takes for them to be made unconscious via the Choke Action.</p>\n<p><em>NOTE: Credit to Hakuan Quietpaws for the inspiration behind this item.</em></p>\n<p><strong>Type:</strong> Internal Body Cyberware<br>\n<strong>Install:</strong> Clinic<br>\n<strong>Option Slots:</strong> uses 1</p>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Cyberware &gt; Internal Body Cyberware).</em></p></details>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "static": 3,
+      "roll": "1d6"
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "installLocation": "clinic",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 250
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "type": "cyberwareInternal",
+    "unarmedAutomaticCalculation": true,
+    "usage": "installed",
+    "usesType": "magazine",
+    "weaponSkill": "Archery",
+    "weaponType": "assaultRifle",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 72
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [
+    {
+      "_id": "50UjZJoZGpC8Zkzz",
+      "name": "Синтетические лёгкие",
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/independent_air_supply.svg",
+      "description": "",
+      "disabled": false,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "skill"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "bonuses.endurance",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!WLEndQ6wgsojIcOD.50UjZJoZGpC8Zkzz"
+    }
+  ],
+  "folder": "1f5fd1f5608619b4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Syn-Lungs"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Syn-Lungs"
+    }
+  },
+  "_key": "!items!WLEndQ6wgsojIcOD"
+}

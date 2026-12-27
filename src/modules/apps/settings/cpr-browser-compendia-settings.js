@@ -1,3 +1,4 @@
+import { activePacks, isSelected } from "../browser/pack-visibility.js";
 import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 import CPRBrowserIndex from "../browser/cpr-browser-index.js";
@@ -49,10 +50,22 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
     )}`;
   }
 
+  // A concurrent rules change can add or remove a row while the GM edits
+  // other groups. Do not lose the selections already made in this form.
+  refreshAvailablePacks() {
+    const draft = Object.fromEntries(
+      Array.from(
+        this.element.querySelectorAll("input[data-pack-id]"),
+        (box) => [box.dataset.packId, box.checked],
+      ),
+    );
+    return this.render({ parts: ["form"], draft });
+  }
+
   /** @inheritDoc */
   // eslint-disable-next-line class-methods-use-this
-  async _prepareContext() {
-    const active = game.settings.get(game.system.id, "browserActiveCompendia");
+  async _prepareContext(options = {}) {
+    const active = { ...activePacks(), ...options.draft };
     // Source ordering: the system first, then dependent modules, then the world.
     const sourceRank = { system: 0, module: 1, world: 2 };
 
@@ -76,7 +89,7 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
       groups.get(name).packs.push({
         id: pack.metadata.id,
         label: pack.metadata.label,
-        active: active[pack.metadata.id] !== false,
+        active: isSelected(pack.metadata.id, active),
       });
     }
 
@@ -162,7 +175,7 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
 
   static async #onSubmit(event, form) {
     event.preventDefault();
-    const active = {};
+    const active = { ...activePacks() };
     form.querySelectorAll("input[data-pack-id]").forEach((checkbox) => {
       active[checkbox.dataset.packId] = checkbox.checked;
     });

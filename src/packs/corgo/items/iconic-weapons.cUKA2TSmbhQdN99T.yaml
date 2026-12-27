@@ -1,0 +1,88 @@
+{
+  "_id": "cUKA2TSmbhQdN99T",
+  "name": "Снайперская винтовка · Borzaya",
+  "type": "weapon",
+  "img": "systems/cyberpunk-red-core/icons/compendium/weapons/SniperRifle_excellent.svg",
+  "system": {
+    "ammoVariety": [
+      "rifle"
+    ],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "6d6",
+    "description": {
+      "value": "<p><em> Знаменитый снайпер EQ Rifle (w/ Bipod, Power Rebuild, Sniper Long Barrel, &amp; Sniper Rifle Rechamber). У него 4 пули. После того, как это оружие будет выпущено, требуется действие, чтобы работать над своим болтом, прежде чем его можно снова выпустить. Поставляет поврежденные цели в Огне. Требует использования BODY 10+, или быть склонным и BODY 8+, если только он не установлен. </em></p>\n<p><strong> Вариант: </strong> Степень <br>\n<strong> Категория: </strong> Роскошь <br>\n<strong> Изготовление: </strong> DV29 - 5 000 еб - 1 месяц <br>\n<strong> Класс: </strong> Снайперская винтовка EQ <br>\n<strong> Дистанция: </strong> Антиматериальная пушка <br>\n<strong> Установлено изначально: </strong> Бипод, Power Rebuild, Снайперская пулевая камера (эффекты уже включены в эти статистические данные) </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Таблицы диапазона приводятся из сборника таблиц СЛ этого модуля; запустить макро \"Используйте таблицы 77 СЛ Corgo\" модуля один раз в мире (см. модуль README). </li>\n<li> Иконом: он не может быть куплен или приобретен на улице, не может быть изготовлен без его плана, не может приниматься во время генерации персонажей, и после приобретения не может быть уничтожен, если игрок не соглашается с ним заранее. </li>\n<li> Цена - эталон \"Люкс\" для ремонта и модернизации технологий. Иконки нельзя купить. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Borzaya</summary><p><em>Iconic EQ Sniper Rifle (w/ Bipod, Power Rebuild, Sniper Long Barrel, &amp; Sniper Rifle Rechamber). Holds 4 rounds. After this weapon is fired, an Action is required to work its bolt before it can be fired again. Sets damaged targets Seriously on Fire. Requires BODY 10+, or being Prone and BODY 8+, to wield unless Mounted.</em></p>\n<p><strong>Variant of:</strong> Grad<br>\n<strong>Category:</strong> Luxury<br>\n<strong>Fabrication:</strong> DV29 - 5,000eb - 1 Month<br>\n<strong>Class:</strong> EQ Sniper Rifle<br>\n<strong>Range:</strong> Anti-Material Rifle<br>\n<strong>Pre-installed:</strong> Bipod, Power Rebuild, Sniper Rifle Rechamber (effects already included in these stats)</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Its range tables come from this module's DV Tables compendium; run the module's \"Use Corgo's 77 DV Tables\" macro once per world (see the module README).</li>\n<li>Iconic: it can't be bought or sourced on the street, can't be fabricated without its Blueprint, can't be taken during Character Generation, and once acquired can't be destroyed unless the player agrees to it beforehand.</li>\n<li>The price is the Luxury benchmark, for working out repairs and Tech Upgrades. Iconics can't be bought.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Becoming Iconic &gt; Iconic Weapons).</em></p></details>"
+    },
+    "dvTable": "DV Anti-materiel Rifle",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 2,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade",
+        "ammo"
+      ],
+      "list": [],
+      "slots": 1,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 4,
+      "value": 0
+    },
+    "price": {
+      "market": 5000
+    },
+    "quality": "excellent",
+    "revealed": true,
+    "rof": 1,
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Heavy Weapons",
+    "weaponType": "sniperRifle",
+    "weaponTechType": "power",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 148
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "3376f7868c143fae",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Borzaya"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      },
+      "iconic": true
+    },
+    "cpr-night-city-2077": {
+      "original": "Borzaya"
+    }
+  },
+  "_key": "!items!cUKA2TSmbhQdN99T"
+}

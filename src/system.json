@@ -1,5 +1,5 @@
 {
-  "version": "0.107.0",
+  "version": "0.108.0",
   "flags": {
     "featureVideoURL": ""
   },
@@ -48,6 +48,14 @@
     }
   ],
   "packFolders": [
+    {
+      "name": "Корго 77 · Том 3",
+      "sorting": "m",
+      "color": "#008a90",
+      "packs": [
+        "corgo_items"
+      ]
+    },
     {
       "name": "Досье «Дэнджер Гэл»",
       "sorting": "m",
@@ -151,6 +159,14 @@
     }
   ],
   "packs": [
+    {
+      "label": "Корго 77 · Предметы",
+      "name": "corgo_items",
+      "type": "Item",
+      "path": "packs/corgo/items",
+      "system": "cyberpunk-red-core",
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
     {
       "label": "Персонажи",
       "type": "Actor",
@@ -774,6 +790,6 @@
   "url": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14",
   "bugs": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/issues",
   "manifest": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/releases/latest/download/system.json",
-  "download": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/releases/download/v0.107.0/cyberpunk-red-core.zip",
+  "download": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/releases/download/v0.108.0/cyberpunk-red-core.zip",
   "license": "GPL v3"
 }

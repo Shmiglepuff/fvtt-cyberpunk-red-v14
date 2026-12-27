@@ -1,0 +1,101 @@
+{
+  "_id": "zQP5Umot40XhrJB6",
+  "name": "Суперджет",
+  "type": "drug",
+  "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "consumed": "None",
+    "description": {
+      "value": "<p><strong> Цена дозы: </strong> 150 €$ (Премиум) </p>\n<p><em> Уличная альтернатива нескольким фармацевтическим препаратам одновременно, которая повышает адреналин и дофамин до абсурдных уровней. </em></p>\n<p><strong> ⋙ </strong> <strong> Основное действие </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Это длится 1 час. </li>\n<li> На протяжении первичного эффекта пользователи, которые были под воздействием другого препарата, яда или интоксиканта до приема дозы Superjet, не страдают от воздействия этих веществ. Однако любые недавно употребленные вещества по-прежнему применяют свой эффект (если таковой есть) как обычно. </li>\n<li> На протяжении первичного эффекта, пользователь игнорирует любые наказания от недостатка сна, дискомфорта, стресса или аналогичных. </li>\n<li> На протяжении первичного эффекта пользователь чувствует себя чрезвычайно подкрепленным, уверенным и готовым к борьбе. Они также не могут добровольно засыпать в это время, но все равно могут потерпеть бессознание как обычно. </li>\n</ul>\n<p><strong> ⋙ </strong> <strong> Вторичный эффект (dv17) </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Пользователь получает 2 балла потери человечности. </li>\n<li> Если раньше пользователь не был пристрастным к Superjet, то теперь он является. При зависимости INT пользователя постоянно сокращается на 2. </li>\n</ul>\n<p><em> Примечание: Этот препарат основан на </em> То, что Митч сказал дать Саулу во время поиска Riders on the Storm в Cyberpunk 2077. </p>\n<p><strong> Стоимость: </strong> 150 еб (премиум) на дозу <br>\n<strong> Тип: </strong> Уличные наркотики </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> В зависимости от этого, включите эффект \"Суперджетная зависимость\". </li>\n<li> Изменения в статистике и навыках автоматизируются, а ограничения, минимумы, продолжительность и все остальное - нет. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Superjet</summary><p><strong>Cost Per Dose:</strong> 150eb (Premium)</p>\n<p><em>A street-made alternative to multiple pharmaceuticals at once which boosts adrenaline and dopamine to absurd levels.</em></p>\n<p><strong>⋙</strong> <strong>PRIMARY EFFECT</strong> <strong>⋘</strong></p>\n<ul>\n<li>Lasts 1 hour.</li>\n<li>For the duration of the Primary Effect, users that were under the effect of a different drug, poison, or intoxicant prior to taking a dose of Superjet do not suffer the effects of those substances. Any newly-ingested substances, however, still apply their effects (if any) as normal.</li>\n<li>For the duration of the primary effect, the user ignores any penalties from a lack of sleep, discomfort, stress, or similar.</li>\n<li>For the duration of the primary effect, the user feels extremely amped up, confident, and ready to fight. They also cannot voluntarily fall asleep during this time, but can still be knocked Unconscious as normal.</li>\n</ul>\n<p><strong>⋙</strong> <strong>SECONDARY EFFECT (DV17)</strong> <strong>⋘</strong></p>\n<ul>\n<li>The user takes 2 points of Humanity Loss.</li>\n<li>If the user wasn’t addicted to Superjet before, they are now. While addicted, the user’s INT is permanently reduced by 2.</li>\n</ul>\n<p><em>NOTE: This drug is based on</em> what Mitch says you give to Saul during the Riders on the Storm side quest in Cyberpunk 2077.</p>\n<p><strong>Cost:</strong> 150eb (Premium) per dose<br>\n<strong>Type:</strong> Street Drug</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>While addicted, switch on the \"Superjet Addiction\" effect.</li>\n<li>Stat and skill changes are automated; caps, minimums, durations, and everything else are not.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Gear, Drugs, &amp; Frames &gt; Consumables &gt; Street Drugs).</em></p></details>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "price": {
+      "market": 150
+    },
+    "revealed": true,
+    "usage": "snorted",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 65
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [
+    {
+      "_id": "wGFK8ZstfCegTjFK",
+      "name": "Суперджетная зависимость",
+      "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+      "description": "",
+      "disabled": true,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "stat"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.stats.int.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!zQP5Umot40XhrJB6.wGFK8ZstfCegTjFK"
+    }
+  ],
+  "folder": "ccaed33661db60bb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Superjet"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Superjet"
+    }
+  },
+  "_key": "!items!zQP5Umot40XhrJB6"
+}

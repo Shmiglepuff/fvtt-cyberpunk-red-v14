@@ -1,0 +1,63 @@
+{
+  "_id": "5rZKQZbKAsHGyjfE",
+  "name": "Комплект самонаведения",
+  "type": "ammo",
+  "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Ammo.svg",
+  "system": {
+    "ablationValue": 1,
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 250 еб (дорого) за 1 </p>\n<p><em> Однажды у какого-то технолога появилась безумная идея: что, если гранаты могут летать и самоцелиться как крылатые ракеты? Техтроника немедленно украла. </em></p>\n<p> С помощью Action и 1 минуты, этот комплект может превратить одну неживущую, неумную гранату в Homing версию самого себя, которая потребляет этот комплект. Гренады не могут быть загружены в гранатные пусковые установки. </p>\n<p> Когда они бросаются, Гренады Хомминга лежат в воздухе над площадью 2х2 м/дс, на которую они обычно приземляются. На протяжении остальной части раунда он сканирует площадь 14х14м/yds (7х7 квадратов) сосредоточенную на себе, в то время как его бортовый логический процессор решает, какая цель в этой области, по его мнению, является наибольшей угрозой для его пользователя (союзника или иного). Этот сканирование проходит через прозрачные материалы и замалчивание (дым, стекло, тьма и т.д.), но не может сканироваться через потолки или запечатанные крыши транспортных средств. </p>\n<p> В начале следующего раунда Гренада \"Хомминг\" летит прямо на выбранную цель и взрывается как обычно, летая над любым покрытием на своем пути. Чтобы избежать Гренады (который обычно может избегать взрывчатки), нужно пройти проверку эвакуации DV17. В то время как Гренада-Хомминг летит в воздухе, она может быть нацелена на цели, и когда на нее ударит целенаправленный выстрел, она безвредно взрывается в воздухе. </p>\n<p><strong> Склад: </strong> 1 </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Не загружаемые боеприпасы: адаптер, который вы применяете к другим пулам или гранатам. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Homing Adapter Kit</summary><p><strong>Cost:</strong> 250eb (Expensive) for 1</p>\n<p><em>One day, some Techie had an insane idea: What if grenades could fly and self-target like cruise missiles? Techtronika stole it immediately.</em></p>\n<p>With an Action and 1 minute, this kit can turn a single non-hovering, non-Smart Grenade into a Homing version of itself, which consumes this kit. Homing Grenades cannot be loaded into Grenade Launchers.</p>\n<p>When thrown, Homing Grenades hover in midair above the 2x2m/yds square it would’ve normally landed on. For the rest of the Round, it scans a 14x14m/yds (7x7 squares) area centered on itself while its onboard logic processor decides what target within this area it believes is the current largest threat to its user (allied or otherwise). This scan goes through transparent materials and obscurement (smoke, glass, darkness, etc), but cannot scan through ceilings or sealed vehicle roofs.</p>\n<p>At the beginning of the next Round, the Homing Grenade flies directly at its chosen target and detonates as normal, flying above any Cover in its path. Dodging a Hover Grenade (by anyone able to dodge Explosives normally) requires beating a DV17 Evasion Check. While a Homing Grenade is hovering, it can be targeted as an Aimed Shot, and when hit by an Aimed Shot while hovering, detonates in midair harmlessly.</p>\n<p><strong>Stack:</strong> 1</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Not loadable ammo: an adapter you apply to other rounds or grenades.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Weapons &gt; Ammunition).</em></p></details>"
+    },
+    "favorite": false,
+    "overrides": {
+      "autofire": {
+        "minimum": 3,
+        "mode": "none",
+        "value": -1
+      },
+      "damage": {
+        "minimum": "1d6",
+        "mode": "none",
+        "value": "3d6"
+      }
+    },
+    "price": {
+      "market": 250
+    },
+    "type": "special",
+    "variety": "custom",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 53
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "125a54616c0abd5a",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Homing Adapter Kit"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Homing Adapter Kit"
+    }
+  },
+  "_key": "!items!5rZKQZbKAsHGyjfE"
+}

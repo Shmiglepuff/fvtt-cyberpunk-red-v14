@@ -1,3 +1,5 @@
+import { corgoAvailable } from "../../apps/browser/pack-visibility.js";
+import { corgoDistances } from "../../system/corgo/distances.js";
 import { GetCompendiumDocs } from "./compendium-cache.js";
 
 /**
@@ -8,6 +10,14 @@ import { GetCompendiumDocs } from "./compendium-cache.js";
 export async function GetDvTables() {
   const packId = game.settings.get(game.system.id, "dvRollTableCompendium");
   const tableList = await GetCompendiumDocs(packId);
+  // Respect custom world DV tables. The optional profiles are display data,
+  // so looking up a weapon never imports roll tables into the world.
+  if (packId === game.system.id + ".internal_dv-tables" && corgoAvailable()) {
+    const existing = new Set(tableList.map((t) => t.name));
+    for (const table of corgoDistances) {
+      if (!existing.has(table.name)) tableList.push(table);
+    }
+  }
   tableList.sort((a, b) => a.name.localeCompare(b.name, game.i18n?.lang));
   return tableList;
 }

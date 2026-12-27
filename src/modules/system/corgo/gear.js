@@ -23,7 +23,10 @@ export function original(item) {
     item?.flags?.babele?.originalName ??
     item?.name ??
     "";
-  if (ref.startsWith("Compendium." + moduleId + "."))
+  if (
+    ref.startsWith("Compendium." + moduleId + ".") ||
+    ref.startsWith("Compendium.cyberpunk-red-core.corgo_items.")
+  )
     return byId.get(ref.split(".").at(-1)) ?? name;
   return aliases.get(String(name).trim().toLowerCase()) ?? name;
 }

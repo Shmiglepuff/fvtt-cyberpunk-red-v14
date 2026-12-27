@@ -1,0 +1,92 @@
+{
+  "_id": "7pYTKHIgN14ETHwO",
+  "name": "Скрытое оружие ближнего боя (кибернога)",
+  "type": "cyberware",
+  "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/popup_melee_weapon.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 500 €$ (Дорого) <strong> ♦ </strong> <strong> Установка: </strong> Клиника </p>\n<p><strong> Потеря человечности: </strong> 7 (2d6) </p>\n<p><em> Прогресс в геостабилизации и миниатюризации позволил еще большему количеству членов человека принять различные насильственные инструменты. </em></p>\n<p> Идентично кибернетическому оружию, но установленному в кибернетичной ноге. Требуется 2 опционных слота. </p>\n<p><strong> Тип: </strong> Кибернога <br>\n<strong> Установка: </strong> Клиника <br>\n<strong> Слоты модификаций: </strong> занято 2 </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Corgo охватывает варианты дистанционного и мелевого сражения в одном входе; они появляются как два элемента, как и в основной системе. </li>\n<li> Установите статистику, чтобы она соответствовала оружию, которое вы устанавливаете в ней, так же, как это делает Popup Melee Weapon в основной системе; она поставляется с статистикой Light Melee. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Popup Melee Weapon (Cyberleg)</summary><p><strong>Cost:</strong> 500eb (Expensive) <strong>♦</strong> <strong>I</strong>nstall: Clinic</p>\n<p><strong>Humanity Loss:</strong> 7 (2d6)</p>\n<p><em>Advances in geo-stabilization and miniaturization have enabled even more of a person’s limbs to accept a variety of violent implements.</em></p>\n<p>Identical to the Cyberarm Option Popup Ranged Weapon and Popup Melee Weapon, but installed into a Cyberleg. Requires 2 Option Slots.</p>\n<p><strong>Type:</strong> Cyberleg<br>\n<strong>Install:</strong> Clinic<br>\n<strong>Option Slots:</strong> uses 2</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Corgo covers the ranged and melee versions in one entry; they come as two items, as in the core system.</li>\n<li>Set the stats to match the weapon you install in it, the way the core system's Popup Melee Weapon does; it ships with Light Melee stats.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Cyberware &gt; Cyberlegs).</em></p></details>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "static": 7,
+      "roll": "2d6"
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "installLocation": "clinic",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": true,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 500
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 2,
+    "size": 2,
+    "type": "cyberLeg",
+    "unarmedAutomaticCalculation": true,
+    "usage": "installed",
+    "usesType": "magazine",
+    "weaponSkill": "Melee Weapon",
+    "weaponType": "lightMelee",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 77
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "1f5fd1f5608619b4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Popup Melee Weapon (Cyberleg)"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Popup Melee Weapon (Cyberleg)"
+    }
+  },
+  "_key": "!items!7pYTKHIgN14ETHwO"
+}

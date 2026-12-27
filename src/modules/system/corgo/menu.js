@@ -1,3 +1,4 @@
+import { refreshCompendia } from "../../apps/browser/refresh-compendia.js";
 import { groups, keys, text, settings, companion } from "./rules.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -101,6 +102,7 @@ export function registerCorgo() {
     default: { therapy: true },
     onChange: () => {
       if (!game.ready) return;
+      refreshCompendia({ rulesChanged: true });
       for (const app of foundry.applications.instances.values()) {
         if (
           app.rendered &&

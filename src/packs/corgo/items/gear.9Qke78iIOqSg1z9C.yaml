@@ -1,0 +1,340 @@
+{
+  "_id": "9Qke78iIOqSg1z9C",
+  "name": "Пинок",
+  "type": "drug",
+  "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "consumed": "AssKick Primary",
+    "description": {
+      "value": "<p><strong> Цена дозы: </strong> 100 €$ (Премиум) </p>\n<p><em> Это освежение? Пищевая добавка? Наркотику? Это имеет значение? Откройте консерв Ассикика и попробуйте наш новый фруктовый вкус - фиолетовый! </em></p>\n<p><strong> ⋙ </strong> <strong> Основное действие </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Продолжается 4 часа. </li>\n<li> На протяжении первичного эффекта первый урон, который получает пользователь (после бронирования) в раунде, уменьшается на 1, или на 2, если пользователь также получил критическое повреждение в рамках получения урона. </li>\n<li> На протяжении первичного эффекта COOL и TECH пользователей уменьшаются на 2 (минимум 1). </li>\n<li> Пользователь чувствует себя \"усиленным\" и \"готовым к попыткам\" как если бы у него не было реакции на страх. Сделайте все возможное, чтобы играть в роли. </li>\n</ul>\n<p><strong> ⋙ </strong> <strong> Вторичный эффект (dv17) </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Если пользователь не был зависимым от Asskick, то теперь он. В то время как пользователь страдает от зависимости, он получает штраф -2 за проверки, сделанные с помощью следующих навыков, если только в настоящее время не испытывает первичного эффекта AssKick: атлетика, концентрация, выносливость, восприятие, скрытость и тактика. </li>\n</ul>\n<p><strong> Стоимость: </strong> 100 еб (премиум) на дозу <br>\n<strong> Тип: </strong> Уличные наркотики </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> В зависимости от этого, включите эффект \"Задница-зависимость\". </li>\n<li> При приеме дозы от зависимого персонажа используйте \"AssKick Addicted Primary\" вместо обычного первичного эффекта; это отменяет штрафы за отказ на протяжении срока. </li>\n<li> Изменения в статистике и навыках автоматизируются, а ограничения, минимумы, продолжительность и все остальное - нет. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · AssKick</summary><p><strong>Cost Per Dose:</strong> 100eb (Premium)</p>\n<p><em>Is it a refreshment? A dietary supplement? A drug? Does it matter? Open up a can of AssKick, and try our new fruit flavor - purple!</em></p>\n<p><strong>⋙</strong> <strong>PRIMARY EFFECT</strong> <strong>⋘</strong></p>\n<ul>\n<li>Lasts 4 Hours.</li>\n<li>For the duration of the primary effect, the first damage the user suffers (after armor) in a Round is reduced by 1, or by 2 if the user also suffered a Critical Injury as part of taking the damage.</li>\n<li>For the duration of the Primary Effect, the user’s COOL and TECH are reduced by 2 (Minimum 1).</li>\n<li>The user feels ‘amped up’ and ‘ready to kick ass’ as if they lack a fear response. Do your best to roleplay accordingly.</li>\n</ul>\n<p><strong>⋙</strong> <strong>SECONDARY EFFECT (DV17)</strong> <strong>⋘</strong></p>\n<ul>\n<li>If the user wasn’t addicted to Asskick, they are now. While addicted, the user suffers a -2 penalty to Checks made with the following Skills unless they are currently experiencing the Primary Effect of AssKick: Athletics, Concentration, Endurance, Perception, Stealth, and Tactics.</li>\n</ul>\n<p><strong>Cost:</strong> 100eb (Premium) per dose<br>\n<strong>Type:</strong> Street Drug</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>While addicted, switch on the \"AssKick Addiction\" effect.</li>\n<li>When an addicted character doses, use \"AssKick Addicted Primary\" instead of the normal primary effect; it cancels the withdrawal penalties for the duration.</li>\n<li>Stat and skill changes are automated; caps, minimums, durations, and everything else are not.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Gear, Drugs, &amp; Frames &gt; Consumables &gt; Street Drugs).</em></p></details>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "price": {
+      "market": 100
+    },
+    "revealed": true,
+    "usage": "snorted",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 62
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [
+    {
+      "_id": "w5nvxk3hrC6tdx3S",
+      "name": "Задница в начальной школе",
+      "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+      "description": "",
+      "disabled": true,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "stat",
+              "1": "stat"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "1": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.stats.cool.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.stats.tech.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!9Qke78iIOqSg1z9C.w5nvxk3hrC6tdx3S"
+    },
+    {
+      "_id": "5chFuJIT5si4cEZI",
+      "name": "Зависимость задницы",
+      "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+      "description": "",
+      "disabled": true,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "skill",
+              "1": "skill",
+              "2": "skill",
+              "3": "skill",
+              "4": "skill",
+              "5": "skill"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "1": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "2": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "3": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "4": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "5": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "bonuses.athletics",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.concentration",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.endurance",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.perception",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.stealth",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.tactics",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!9Qke78iIOqSg1z9C.5chFuJIT5si4cEZI"
+    },
+    {
+      "_id": "DRfD8JSB3ayaxdTv",
+      "name": "Задница зависимая начальная",
+      "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+      "description": "",
+      "disabled": true,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "stat",
+              "1": "stat",
+              "2": "skill",
+              "3": "skill",
+              "4": "skill",
+              "5": "skill",
+              "6": "skill",
+              "7": "skill"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "1": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "2": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "3": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "4": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "5": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "6": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "7": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.stats.cool.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.stats.tech.value",
+            "value": -2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.athletics",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.concentration",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.endurance",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.perception",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.stealth",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "bonuses.tactics",
+            "value": 2,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!9Qke78iIOqSg1z9C.DRfD8JSB3ayaxdTv"
+    }
+  ],
+  "folder": "ccaed33661db60bb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "AssKick"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "AssKick"
+    }
+  },
+  "_key": "!items!9Qke78iIOqSg1z9C"
+}

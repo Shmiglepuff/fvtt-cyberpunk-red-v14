@@ -1,0 +1,112 @@
+{
+  "_id": "lDkX0gZzEcGvVy7m",
+  "name": "Глубокое погружение",
+  "type": "drug",
+  "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+  "system": {
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "consumed": "None",
+    "description": {
+      "value": "<p><strong> Цена дозы: </strong> 100 €$ (Премиум) </p>\n<p><em> Очень мощный аэрозольный наркотик, который позволяет легко манипулировать мышлением пользователя внешними силами. Вместо пыток, это чаще всего используется для того, чтобы испытать квази-мозговые процессы. </em></p>\n<p><strong> ⋙ </strong> <strong> Основное действие </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Продолжается 10 минут. </li>\n<li> На протяжении первичного эффекта у пользователя есть яркие галлюцинации того, о чем им рассказывает кто-то рядом, похожее на то, что он испытывает мозговое расстройство. Влияние этого на пользователя определяется ГМ в зависимости от того, какие изображения оратор дает пользователю, например, переживание пересказанной памяти, фальшивой истории или выдуманного кошмара. </li>\n<li> На протяжении первичного эффекта пользователь практически находится в коме и не может принимать действие или движение. </li>\n</ul>\n<p><strong> ⋙ </strong> <strong> Вторичный эффект (dv15) </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Если пользователь не был уже пристрастным к Deep Dive, то теперь он пристрастен. В зависимости от них, их НТИ и СОЛ постоянно снижаются на 1. </li>\n<li> В то время как он зависит от Deep Dive, GM должен иногда сообщать пользователю, когда они жаждут более глубокого погружения. Сделайте все возможное, чтобы соответственно играть в роли (например, просите других рассказать вам забавную историю). </li>\n</ul>\n<p><strong> Стоимость: </strong> 100 еб (премиум) на дозу <br>\n<strong> Тип: </strong> Уличные наркотики </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> В то время, когда вы пристрастились, включите эффект \"Зависимость от глубокого погружения\". </li>\n<li> Изменения в статистике и навыках автоматизируются, а ограничения, минимумы, продолжительность и все остальное - нет. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Deep Dive</summary><p><strong>Cost Per Dose:</strong> 100eb (Premium)</p>\n<p><em>An extremely powerful aerosol narcotic that makes the user’s mindscape easily manipulated by outside forces. Rather than torture, this is most often used to experience quasi-braindances for cheap.</em></p>\n<p><strong>⋙</strong> <strong>PRIMARY EFFECT</strong> <strong>⋘</strong></p>\n<ul>\n<li>Lasts 10 minutes.</li>\n<li>For the duration of the Primary Effect, the user has vivid hallucinations of whatever anyone nearby tells them about, akin to experiencing a Braindance. The effect this has on the user is determined the GM depending on what kind of imagery the speaker gives to the user, such as reliving a retold memory, a fake story, or a fabricated nightmare.</li>\n<li>For the duration of the Primary Effect, the user is effectively near-comatose and cannot take an Action or Move Action.</li>\n</ul>\n<p><strong>⋙</strong> <strong>SECONDARY EFFECT (DV15)</strong> <strong>⋘</strong></p>\n<ul>\n<li>If the user wasn’t already addicted to Deep Dive, they are now. While addicted, their INT and COOL are permanently reduced by 1.</li>\n<li>While addicted to Deep Dive, the GM should occasionally inform the user when they crave more Deep Dive. Do your best to roleplay accordingly (e.g., begging others to tell you a fun story).</li>\n</ul>\n<p><strong>Cost:</strong> 100eb (Premium) per dose<br>\n<strong>Type:</strong> Street Drug</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>While addicted, switch on the \"Deep Dive Addiction\" effect.</li>\n<li>Stat and skill changes are automated; caps, minimums, durations, and everything else are not.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Gear, Drugs, &amp; Frames &gt; Consumables &gt; Street Drugs).</em></p></details>"
+    },
+    "equipped": "owned",
+    "favorite": false,
+    "price": {
+      "market": 100
+    },
+    "revealed": true,
+    "usage": "snorted",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 63
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [
+    {
+      "_id": "oYCEYKJh72YnnAlF",
+      "name": "Зависимость от глубокого погружения",
+      "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+      "description": "",
+      "disabled": true,
+      "flags": {
+        "cyberpunk-red-core": {
+          "changes": {
+            "cats": {
+              "0": "stat",
+              "1": "stat"
+            },
+            "situational": {
+              "0": {
+                "isSituational": false,
+                "onByDefault": false
+              },
+              "1": {
+                "isSituational": false,
+                "onByDefault": false
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.stats.int.value",
+            "value": -1,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.stats.cool.value",
+            "value": -1,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "transfer": true,
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!lDkX0gZzEcGvVy7m.oYCEYKJh72YnnAlF"
+    }
+  ],
+  "folder": "ccaed33661db60bb",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Deep Dive"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Deep Dive"
+    }
+  },
+  "_key": "!items!lDkX0gZzEcGvVy7m"
+}

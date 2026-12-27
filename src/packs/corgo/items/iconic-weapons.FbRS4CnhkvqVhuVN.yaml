@@ -1,0 +1,89 @@
+{
+  "_id": "FbRS4CnhkvqVhuVN",
+  "name": "Дробовик · Alabai",
+  "type": "weapon",
+  "img": "systems/cyberpunk-red-core/icons/compendium/weapons/Shotgun.svg",
+  "system": {
+    "ammoVariety": [
+      "shotgunShell",
+      "shotgunSlug"
+    ],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "5d6",
+    "description": {
+      "value": "<p><em> Знаменитый EQ Shotgun (w/ Power Rebuild &amp; Shotgun Short Barrel). У него 12 пуль. Стреляли с ружьем. Имеет автоматический огонь (машинный пистолет 4). Требуется тело 8+ или кибернетическая рука, чтобы стрелять, не страдая от критической травмы мышц. Требует BODY 10+ или кибернетической руки, чтобы стрелять в автоматическом огне, не подвергаясь критической травме. Поставляет поврежденные цели в Огне. </em></p>\n<p><strong> Вариант: </strong> Пожар <br>\n<strong> Категория: </strong> Роскошь <br>\n<strong> Изготовление: </strong> DV29 - 5 000 еб - 1 месяц <br>\n<strong> Класс: </strong> Дробовик <br>\n<strong> Дистанция: </strong> Краткий бочковый пушка <br>\n<strong> Установлено изначально: </strong> Power Rebuild (эффекты, уже включенные в эти статистические данные) <br>\n<strong> Дополнительный огонь: </strong> автоматический огонь (машинный пистолет 4), пулеметная оболочка </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> CPR 0.92.4 показывает предупреждение \"оружие не поддерживает этот режим\" при автоматическом огне пистолета; это только предупреждение, и рулон все еще работает. </li>\n<li> Таблицы диапазона приводятся из сборника таблиц СЛ этого модуля; запустить макро \"Используйте таблицы 77 СЛ Corgo\" модуля один раз в мире (см. модуль README). </li>\n<li> Иконом: он не может быть куплен или приобретен на улице, не может быть изготовлен без его плана, не может приниматься во время генерации персонажей, и после приобретения не может быть уничтожен, если игрок не соглашается с ним заранее. </li>\n<li> Цена - эталон \"Люкс\" для ремонта и модернизации технологий. Иконки нельзя купить. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Alabai</summary><p><em>Iconic EQ Shotgun (w/ Power Rebuild &amp; Shotgun Short Barrel). Holds 12 rounds. Fired with the Handgun Skill. Has Autofire (Machine Pistol 4). Requires BODY 8+ or a Cyberarm to fire without suffering the Torn Muscle Critical Injury. Requires BODY 10+ or a Cyberarm to fire in Autofire without suffering the Broken Arm Critical Injury. Sets damaged targets Seriously on Fire.</em></p>\n<p><strong>Variant of:</strong> Pozhar<br>\n<strong>Category:</strong> Luxury<br>\n<strong>Fabrication:</strong> DV29 - 5,000eb - 1 Month<br>\n<strong>Class:</strong> Shotgun<br>\n<strong>Range:</strong> Short Barrel Shotgun<br>\n<strong>Pre-installed:</strong> Power Rebuild (effects already included in these stats)<br>\n<strong>Alt. fire:</strong> Autofire (Machine Pistol 4), Shotgun Shell</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>CPR 0.92.4 shows a \"weapon doesn't support this mode\" warning when a pistol Autofires; it's only a warning and the roll still works.</li>\n<li>Its range tables come from this module's DV Tables compendium; run the module's \"Use Corgo's 77 DV Tables\" macro once per world (see the module README).</li>\n<li>Iconic: it can't be bought or sourced on the street, can't be fabricated without its Blueprint, can't be taken during Character Generation, and once acquired can't be destroyed unless the player agrees to it beforehand.</li>\n<li>The price is the Luxury benchmark, for working out repairs and Tech Upgrades. Iconics can't be bought.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Becoming Iconic &gt; Iconic Weapons).</em></p></details>"
+    },
+    "dvTable": "DV Short-Barrel Shotgun",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 4,
+      "suppressiveFire": false
+    },
+    "handsReq": 1,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade",
+        "ammo"
+      ],
+      "list": [],
+      "slots": 2,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 12,
+      "value": 0
+    },
+    "price": {
+      "market": 5000
+    },
+    "quality": "standard",
+    "revealed": true,
+    "rof": 1,
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Handgun",
+    "weaponType": "shotgun",
+    "weaponTechType": "power",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 148
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "3376f7868c143fae",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Alabai"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      },
+      "iconic": true
+    },
+    "cpr-night-city-2077": {
+      "original": "Alabai"
+    }
+  },
+  "_key": "!items!FbRS4CnhkvqVhuVN"
+}

@@ -1,0 +1,63 @@
+{
+  "_id": "p4TaVaJeoTj5rJgM",
+  "name": "Приманка для дронов",
+  "type": "ammo",
+  "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Ammo.svg",
+  "system": {
+    "ablationValue": 1,
+    "amount": 1,
+    "brand": "",
+    "concealable": {
+      "concealable": true,
+      "isConcealed": false
+    },
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 1 000eb (очень дорого) для 1 </p>\n<p><strong> Типы боеприпасов: </strong> Гранаты </p>\n<p><em> Это инновационное устройство обманывает автоматизированную оборону с помощью электронной технологии ведения войны, которая обычно встречается в реактивных истребителях. </em></p>\n<p> Гренадная боеприпас. Не может быть загружено в гранатоноситель. Когда он бросается, он летит в воздухе над площадью 2х2 м/дс, на которую обычно приземлился бы. В течение следующих 15 секунд (5 раундов) он излучает мощный сигнал в зоне 10х10м/дс (5х5 квадратов), сосредоточенной на себе. </p>\n<p> Беспилотные летательные аппараты, не контролируемые непосредственно сетевым бегущим (или любым другим пользователем), которые начинают свой поход в этой зоне или перемещаются через нее во время своего поворота, должны пройти проверку концентрации DV21 (с использованием своего боевого номера), чтобы не пострадали от выделяемого сигнала. </p>\n<p> Затронутые беспилотные летательные аппараты придают приоритет уничтожению/наблюдению за этим боеприпасом перед всеми другими целями, которые не атаковали или не участвовали в нападении затронутого беспилотного летательного аппарата с конца его последнего поворота. Это продолжается до истечения срока действия сигнала, после чего эта граната падает на землю безвредно и считается разрушенной. </p>\n<p><strong> Склад: </strong> 1 </p>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Drone Lure</summary><p><strong>Cost:</strong> 1,000eb (Very Expensive) for 1</p>\n<p><strong>Ammo Types Available:</strong> Grenades</p>\n<p><em>This innovative device fools automated defenses with electronic warfare tech typically seen in jet fighters.</em></p>\n<p>Grenade Ammunition. Cannot be loaded into a Grenade Launcher. When thrown, it hovers in midair above the 2x2m/yds square it would’ve normally landed on. For the next 15 seconds (5 Rounds), it emits a powerful signal in a 10x10m/yds (5x5 squares) area centered on itself.</p>\n<p>Drones not being directly controlled by a Netrunner (or any other user) that start their Turn within this area or move through it during their Turn must beat a DV21 Concentration Check (using their Combat Number) to not be affected by the emitted signal.</p>\n<p>Affected Drones prioritize eliminating/observing this ammunition over all other targets which have not attacked or engaged the affected Drone since the end of its last Turn. This lasts until the signal's duration expires, upon which this grenade falls to the ground harmlessly and is considered Destroyed Beyond Repair.</p>\n<p><strong>Stack:</strong> 1</p>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Weapons &gt; Ammunition).</em></p></details>"
+    },
+    "favorite": false,
+    "overrides": {
+      "autofire": {
+        "minimum": 3,
+        "mode": "none",
+        "value": -1
+      },
+      "damage": {
+        "minimum": "1d6",
+        "mode": "none",
+        "value": "3d6"
+      }
+    },
+    "price": {
+      "market": 1000
+    },
+    "type": "special",
+    "variety": "grenade",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 53
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "125a54616c0abd5a",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Drone Lure"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Drone Lure"
+    }
+  },
+  "_key": "!items!p4TaVaJeoTj5rJgM"
+}

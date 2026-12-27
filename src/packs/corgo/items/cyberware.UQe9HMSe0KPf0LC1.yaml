@@ -1,0 +1,92 @@
+{
+  "_id": "UQe9HMSe0KPf0LC1",
+  "name": "Кибермаска",
+  "type": "cyberware",
+  "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/nasal_filters.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": true,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "core": false,
+    "critFailEffect": "jammed",
+    "damage": "1d6",
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> 250 €$ (Дорого) <strong> ♦ </strong> <strong> Установка: </strong> Больница </p>\n<p><strong> Потеря человечности: </strong> 3 (1d6) </p>\n<p><em> Заменяет рот и нос горячей маской. Может, захочешь принести соломинку. </em></p>\n<p> Кибернетические имплантаты внешнего тела. Боргварь. Функции, как установка фильтров носа, и любой, кто пытается проверить человеческое восприятие против человека с помощью этих кибернетических имплантатов страдает штрафом -2 на их проверку. Несовместима с кибернетическими имплантатами Advanced Cyber-Jaw. Дополнительные фасеплаты существуют практически в любом стиле, от яркого розового, металлического серого, животного носа и т. д., и могут быть приобретены за 50 еб (дорого). </p>\n<p><em> Примечание: Подумайте о Киви из наемников. </em></p>\n<p><strong> Тип: </strong> Внешние импланты <br>\n<strong> Установка: </strong> Больница <br>\n<strong> Слоты модификаций: </strong> занято 1 </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Считывается как Боргвар для максимальной потери человечности; лист не отслеживает, так что применяйте его вручную. </li>\n<li> -2 относится к чекам других людей, поэтому его нельзя автоматизировать с этого пункта. </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Cyber-Mask</summary><p><strong>Cost:</strong> 250eb (Expensive) <strong>♦</strong> <strong>I</strong>nstall: Hospital</p>\n<p><strong>Humanity Loss:</strong> 3 (1d6)</p>\n<p><em>Replaces the mouth and nose with a hot-swappable plated facemask. Might want to bring a straw.</em></p>\n<p>External Body Cyberware. Borgware. Functions as an installation of Nasal Filters, and anyone attempting Human Perception Checks against an individual with this cyberware suffers a -2 penalty to their Check. Incompatible with Advanced Cyber-Jaw Cyberware. Additional Faceplates exist in nearly any style from bright pink, gunmetal gray, animal snout, etc, and may be purchased for 50eb (Costly).</p>\n<p><em>NOTE: Think Kiwi from Edgerunners.</em></p>\n<p><strong>Type:</strong> External Body Cyberware<br>\n<strong>Install:</strong> Hospital<br>\n<strong>Option Slots:</strong> uses 1</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Counts as Borgware for Maximum Humanity Loss; the sheet doesn't track that, so apply it by hand.</li>\n<li>The -2 applies to other people's checks, so it can't be automated from this item.</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Cyberware &gt; External Body Cyberware).</em></p></details>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "humanityLoss": {
+      "static": 3,
+      "roll": "1d6"
+    },
+    "ignoreArmorPercent": 50,
+    "ignoreBelowSP": 0,
+    "installLocation": "hospital",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": true,
+    "isFoundational": false,
+    "isRanged": false,
+    "isWeapon": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "price": {
+      "market": 250
+    },
+    "providesHardening": false,
+    "revealed": true,
+    "rof": 1,
+    "size": 1,
+    "type": "cyberwareExternal",
+    "unarmedAutomaticCalculation": true,
+    "usage": "installed",
+    "usesType": "magazine",
+    "weaponSkill": "Archery",
+    "weaponType": "assaultRifle",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 71
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "1f5fd1f5608619b4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Cyber-Mask"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Cyber-Mask"
+    }
+  },
+  "_key": "!items!UQe9HMSe0KPf0LC1"
+}

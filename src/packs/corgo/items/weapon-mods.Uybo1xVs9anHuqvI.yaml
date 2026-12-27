@@ -1,0 +1,159 @@
+{
+  "_id": "Uybo1xVs9anHuqvI",
+  "name": "Повышенная мощность",
+  "type": "itemUpgrade",
+  "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Gear.svg",
+  "system": {
+    "ammoVariety": [],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "damage": "0",
+    "description": {
+      "value": "<p><strong> Стоимость: </strong> x1 Базовая стоимость оружия [минимум 1 000eb] <strong> ♦ </strong> <strong> Доступность: </strong> +1 Ценная категория базового оружия [Минимальный V. [Сдорого] </p>\n<p><strong> Модификации: </strong> Все взрывчатое оружие, причиняющее урон </p>\n<p><em> Больше моего калибра, больше моего лезвия, больше кровяного спрея! </em></p>\n<p><strong> Оружие причиняет дополнительный урон 1d6, а его автоматический огневой рейтинг (если есть) увеличивается на 1. </strong> Это также относится к неавтоматическим режимам стрельбы специального типа, таким как пулеметы. Оружие больше не скрывается, и его нельзя заставить замолчать или подавить каким-либо образом. Этот модуль и оружие не могут быть модернизированы для устранения каких-либо из этих наказаний. </p>\n<p><strong> Если оружие уже имеет какую-либо потребность в теле </strong> (притягивание, задержка, не страдание критической травмы при стрельбе и т. Д.), он увеличивается вдвое (Round Up) количество повреждений, которые он теперь запускает для нецелевых атак с единым выстрелом, которые добавляют к тотальному урону нападения и не падают (например, оружие Upsized Power 6d6 [5d6+1d6], которое имело BODY 11 Минимал теперь имеет BODY 14 Минимал [11+3]). </p>\n<p><strong> Если оружие не имеет минимума, который должен быть использован, то оно получает один равен </strong> <strong> Увеличенный столик. </strong> Также установка удовлетворяет новым минимумам тела. Для оружия One Handed пользователь может выбрать сделать его Two Handed при установке этого модуля. </p>\n<p> Для оружия, которое может использовать только альтернативный режим стрельбы (например, автоматический огонь), новый/модифицированный минимум BODY основывается на повреждениях базового оружия типа ⁇ s (для машинных пушек используйте штурмовые винтовки), но фактически не позволяет атаку с помощью одного выстрела оружием. </p>\n<table>\n<tr>\n<th><strong> ◈ </strong> <strong> Вверх-повышенный отступ </strong></th>\n<th></th>\n</tr>\n<tr>\n<td><strong> Тип оружия </strong></td>\n<td><strong> Минимальный уровень тела </strong></td>\n</tr>\n<tr>\n<td><strong> Все виды оружия </strong></td>\n<td> (# из закрученных, которые добавляют к общему урону на нецелевой однократной атаке после Mod) * 2 </td>\n</tr>\n<tr>\n<td><strong> Модификаторы </strong></td>\n<td><strong> Бонус для мини. </strong></td>\n</tr>\n<tr>\n<td><strong> Однорука или лук </strong></td>\n<td> +2 минуты тела. </td>\n</tr>\n<tr>\n<td><strong> ROF 2 или более </strong></td>\n<td> +1 МИН. </td>\n</tr>\n<tr>\n<td><strong> Только в автоматическом огне или с автоматическим огней (5)+ Pre-mod </strong></td>\n<td> +2 минуты тела. </td>\n</tr>\n</table>\n<p><strong> EX: </strong> <em> Тяжелый пистолет (ROF 2, 3d6, One-Handed) увеличивает урон от одного выстрела до 4d6 и получает минимальный размер тела 11 для использования ([4 Damage Die * 2] + 2 [One-Handed] +1 [ROF 2] = 11). Если они решили сделать пистолет двумя руками, он вместо этого получает минимум 9 корпусов. </em></p>\n<p><strong> Ключевые отверстия: </strong> 0 (Мод оружия) </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Стоимость базового оружия (минимум 1000EB); перечисленная цена - минимальная. 〔В оригинале — 1,000eb〕 </li>\n<li> Для неэксплозивного оружия, причиняющего урон: урон +1d6 и автоматический огонь +1 рейтинг, включая альтернативные режимы, такие как снаряды пушки (редактировать урон оружия и автоматический обстрел вручную). </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Upsized Power</summary><p><strong>Cost:</strong> x1 Base Weapon Cost [Minimum 1,000eb] <strong>♦</strong> <strong>Availability:</strong> +1 Price Category of Base Weapon [Minimum V. Expensive]</p>\n<p><strong>Mods:</strong> All Non-Explosive Weapons which deal damage</p>\n<p><em>Biggerin’ my caliber, biggerin’ my blade, biggerin’ the blood spray!</em></p>\n<p><strong>The weapon deals 1d6 additional damage, and its Autofire Rating (if any) is increased by 1.</strong> This also applies to non-Autofire special firing modes, such as Shotgun Shells. The weapon is no longer Concealable, and it cannot be silenced or suppressed in any way. This mod and the weapon cannot be Tech Upgraded to remove any of these penalties.</p>\n<p><strong>If the weapon already has a BODY requirement of any kind</strong> (wielding, jams, not suffering a Critical Injury when fired, etc), it is increased by half (Round Up) the number of damage die it now rolls for non-Aimed Single Shot Attacks which add to the attack’s total damage and are not dropped (e.g., an Upsized Power 6d6 [5d6+1d6] weapon that had a BODY 11 Minimum now has a BODY 14 Minimum [11+3]).</p>\n<p><strong>If the weapon does not have a BODY stat minimum to be wielded, it gains one equal to the</strong> <strong>Upsized Recoil Table.</strong> Being mounted also satisfies the new BODY Minimum. For One Handed weapons, the user may choose to make it Two Handed when this mod is installed.</p>\n<p>For weapons that can only use an Alternate Firing Mode (e.g., Autofire), the new/modified BODY minimum is based on their base weapon type’s rolled damage (for Machine Guns, use Assault Rifles), but does not actually enable Single Shot attacks with the weapon.</p>\n<table>\n<tr>\n<th><strong>◈</strong> <strong>UPSIZED RECOIL</strong></th>\n<th></th>\n</tr>\n<tr>\n<td><strong>WEAPON TYPE</strong></td>\n<td><strong>BODY MINIMUM</strong></td>\n</tr>\n<tr>\n<td><strong>All Weapon Types</strong></td>\n<td>(# of die rolled that add to the total damage on a Non-Aimed Single Shot Attack Post-Mod) * 2</td>\n</tr>\n<tr>\n<td><strong>MODIFIERS</strong></td>\n<td><strong>BONUS TO BODY MIN.</strong></td>\n</tr>\n<tr>\n<td><strong>One-Handed, or a Bow</strong></td>\n<td>+2 BODY Min.</td>\n</tr>\n<tr>\n<td><strong>ROF 2 or higher</strong></td>\n<td>+1 BODY Min.</td>\n</tr>\n<tr>\n<td><strong>Only fires in Autofire or has Autofire (5)+ Pre-mod</strong></td>\n<td>+2 BODY Min.</td>\n</tr>\n</table>\n<p><strong>EX:</strong> <em>A Heavy Pistol (ROF 2, 3d6, One-Handed) has its Single Shot damage increased to 4d6, and gains a BODY 11 Minimum to wield ([4 Damage Die * 2] + 2 [One-Handed] +1 [ROF 2] = 11). If they choose to make the pistol Two-Handed, it instead gains a BODY 9 Minimum.</em></p>\n<p><strong>Attachment slots:</strong> 0 (Weapon Mod)</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Costs the base weapon's cost (minimum 1,000eb); the listed price is the minimum.</li>\n<li>For Non-Explosive weapons that deal damage: +1d6 damage and +1 Autofire rating, including alternate modes such as shotgun shells (edit the weapon's damage and Autofire by hand).</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Weapons &gt; Mod Catalog &gt; Weapon Mods).</em></p></details>"
+    },
+    "dvTable": "",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 0,
+    "ignoreArmorPercent": 0,
+    "installLocation": "mall",
+    "installedItems": {
+      "allowed": false,
+      "allowedTypes": [
+        "itemUpgrade"
+      ],
+      "list": [],
+      "slots": 0,
+      "usedSlots": 0
+    },
+    "isElectronic": false,
+    "isRanged": false,
+    "magazine": {
+      "max": 0,
+      "value": 0
+    },
+    "modifiers": {
+      "Wardrobe & Style": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "attackmod": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "bodySp": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "cool": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "damage": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "headSp": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "magazine": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "rof": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "sdp": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "seats": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "shieldHp": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "slots": {
+        "type": "modifier",
+        "value": null,
+        "isSituational": false,
+        "onByDefault": false
+      },
+      "secondaryWeapon": {
+        "configured": false
+      }
+    },
+    "price": {
+      "market": 1000
+    },
+    "providesHardening": false,
+    "rof": 1,
+    "size": 0,
+    "type": "weapon",
+    "unarmedAutomaticCalculation": true,
+    "usesType": "magazine",
+    "weaponSkill": "Handgun",
+    "weaponType": "heavyPistol",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 10
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "8b52a0ce391f87b4",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Upsized Power"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Upsized Power"
+    }
+  },
+  "_key": "!items!Uybo1xVs9anHuqvI"
+}

@@ -1,0 +1,86 @@
+{
+  "_id": "noOpVqQCSlUbM4Wq",
+  "name": "Автомат · Arasaka Nowaki",
+  "type": "weapon",
+  "img": "systems/cyberpunk-red-core/icons/compendium/weapons/AssaultRifle.svg",
+  "system": {
+    "ammoVariety": [
+      "rifle"
+    ],
+    "attackmod": 0,
+    "brand": "",
+    "canIgnoreArmor": false,
+    "concealable": {
+      "concealable": false,
+      "isConcealed": false
+    },
+    "critFailEffect": "jammed",
+    "damage": "5d6",
+    "description": {
+      "value": "<p><em> Эта классическая винтовка, изготовленная в начале века, обладает уникальной формой, дизайном и цветовой схемой, которая передает четкое послание вражеским целям и соперникам: я - воплощенная смерть. Даже сегодня, спустя более полувека после его создания, эта винтовка заслуживает уважения на поле боя и на улицах города. </em></p>\n<p><strong> Стоимость: </strong> 250 €$ (Дорого) </p>\n<p><strong> Класс: </strong> Штурмовая винтовка <strong> • </strong> <strong> Навык: </strong> Shoulder Arms • <strong> Дистанция: </strong> Боевая пушка </p>\n<p><strong> Урон: </strong> 5d6 <strong> • </strong> <strong> Вместимость: </strong> 21 • <strong> ROF: </strong> 1 • <strong> Руки: </strong> 2 </p>\n<p><strong> Режимы огня: </strong> Нет </p>\n<p><strong> Можно скрыть: </strong> Нет </p>\n<p><strong> Слоты: </strong> 2 • <strong> Обвесы: </strong> Battle Barrel • <strong> Модификации: </strong> Нет </p>\n<p><strong> Особенности: </strong> Имеет 1 меньше прикрепленного слота (2 в общей слоте). Стреляет по 3 раза в разрыв, когда стреляет. Всякий раз, когда это оружие уничтожает доспехи, оно уничтожает 1 дополнительный SP (2 SP Normal / 3 SP Armor Piercing). Это оружие не будет стрелять, если в журнале меньше 3-х пуль. </p>\n<p><strong> Дистанция: </strong> Боевая пушка <br>\n<strong> Установлено изначально: </strong> Battle Barrel (эффекты уже включены в эти статистические данные) </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> Таблицы диапазона приводятся из сборника таблиц СЛ этого модуля; запустить макро \"Используйте таблицы 77 СЛ Corgo\" модуля один раз в мире (см. модуль README). </li>\n</ul>\n<p><em> Источник <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\"> Коллекция Корго 2077 • Том 3 </a> автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Arasaka Nowaki</summary><p><em>This classic rifle manufactured at the dawn of the century possesses a unique shape, design and color-scheme that delivers a clear message to enemy targets and rivals alike: I am Death incarnate. Even today, more than a half-century after its conception, this rifle commands respect on the battlefield and on the city streets.</em></p>\n<p><strong>Cost:</strong> 250eb (Expensive)</p>\n<p><strong>Class:</strong> Assault Rifle <strong>•</strong> <strong>Skill:</strong> Shoulder Arms <strong>• Range:</strong> Battle Rifle</p>\n<p><strong>Damage:</strong> 5d6 <strong>•</strong> <strong>Capacity:</strong> 21 <strong>• ROF:</strong> 1 <strong>• Hands:</strong> 2</p>\n<p><strong>Alt. Firing Modes:</strong> None</p>\n<p><strong>Concealable:</strong> No</p>\n<p><strong>Slots:</strong> 2 <strong>• Attachments:</strong> Battle Barrel <strong>• Mods:</strong> None</p>\n<p><strong>Special Features:</strong> Has 1 less Attachment Slot (2 Total). Expends 3 rounds in a burst when fired. Whenever this weapon would ablate armor, it ablates 1 additional SP (2 SP Normal / 3 SP Armor Piercing). This weapon will not fire if there are less than 3 rounds in the magazine.</p>\n<p><strong>Range:</strong> Battle Rifle<br>\n<strong>Pre-installed:</strong> Battle Barrel (effects already included in these stats)</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Its range tables come from this module's DV Tables compendium; run the module's \"Use Corgo's 77 DV Tables\" macro once per world (see the module README).</li>\n</ul>\n<p><em>From <a href=\"https://docs.google.com/document/d/13EnSAoiLDsC7zmL-Jr1RqIh_EnuVuFnExqiipDVquMk/edit\">Corgo's 77 Collection V3</a> by Corgopolis (Weapons &gt; Weapon Catalog).</em></p></details>"
+    },
+    "dvTable": "DV Battle Rifle",
+    "equipped": "owned",
+    "favorite": false,
+    "fireModes": {
+      "autoFire": 0,
+      "suppressiveFire": false
+    },
+    "handsReq": 2,
+    "ignoreArmorPercent": 0,
+    "ignoreBelowSP": 0,
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "itemUpgrade",
+        "ammo"
+      ],
+      "list": [],
+      "slots": 2,
+      "usedSlots": 0
+    },
+    "isRanged": true,
+    "magazine": {
+      "max": 21,
+      "value": 0
+    },
+    "price": {
+      "market": 250
+    },
+    "quality": "standard",
+    "revealed": true,
+    "rof": 1,
+    "unarmedAutomaticCalculation": true,
+    "usage": "equipped",
+    "usesType": "magazine",
+    "weaponSkill": "Shoulder Arms",
+    "weaponType": "assaultRifle",
+    "sources": [
+      {
+        "book": "Коллекция Корго 2077 • Том 3",
+        "page": 37
+      }
+    ],
+    "ignoredByBrowser": false
+  },
+  "effects": [],
+  "folder": "4dcfd20dedbd02c2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "babele": {
+      "originalName": "Arasaka Nowaki"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    },
+    "cpr-night-city-2077": {
+      "original": "Arasaka Nowaki"
+    }
+  },
+  "_key": "!items!noOpVqQCSlUbM4Wq"
+}

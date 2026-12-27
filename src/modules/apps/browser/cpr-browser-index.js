@@ -38,7 +38,10 @@ export default class CPRBrowserIndex {
     if (!this.#building[key]) {
       const buildEpoch = this.#epoch[key];
       const promise = this.#build(key, buildEpoch).finally(() => {
-        if (this.#epoch[key] === buildEpoch && this.#building[key] === promise) {
+        if (
+          this.#epoch[key] === buildEpoch &&
+          this.#building[key] === promise
+        ) {
           this.#building[key] = null;
         }
       });
@@ -69,6 +72,9 @@ export default class CPRBrowserIndex {
         `Document browser indexed ${entries.length} ${docClass} entries`,
       );
     }
+    // A save can invalidate the scan while pack indexes are in flight.
+    // The pending render must consume the new scan as well.
+    if (this.#epoch[docClass] !== buildEpoch) return this.getEntries(docClass);
     return entries;
   }
 
