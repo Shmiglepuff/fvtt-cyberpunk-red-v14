@@ -93,15 +93,6 @@ export async function orchestrateWorldMigration(runner, minimumVersion) {
 
   runner.migrationSuccessful = await runner.runMigrations();
 
-  if (runner.migrationSuccessful) {
-    await game.settings.set(game.system.id, "justMigrated", true);
-    await game.settings.set(
-      game.system.id,
-      "dataModelVersion",
-      String(runner.newDataModelVersion),
-    );
-  }
-
   await migrationApp.setCurrentPhase("end");
   return runner.migrationSuccessful;
 }
@@ -120,6 +111,15 @@ export async function executeMigrationPhases(runner) {
     await runner.migrateScenes();
     await app.setCurrentPhase("migrateCompendia");
     await runner.migrateCompendia();
+
+    // Persist the stamp before reporting success or allowing a reload.
+    // Failed writes follow the same error path as document migrations.
+    await game.settings.set(game.system.id, "justMigrated", true);
+    await game.settings.set(
+      game.system.id,
+      "dataModelVersion",
+      String(runner.newDataModelVersion),
+    );
   } catch (error) {
     if (!runner.error) {
       runner.error = new MigrationError(
