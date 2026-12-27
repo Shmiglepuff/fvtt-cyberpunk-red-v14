@@ -1,13 +1,18 @@
 import { Soundscape } from "./net-sound.js";
+import { interfaceVolume } from "../../hooks/foundry/ui/interface-sounds.js";
 
-/**
- * Procedural WebAudio synthesizer for CYBERDECK OS // RED_DUEL 2D.
- * Zero external asset dependencies; gracefully degrades in muted or headless contexts.
- */
+// A deck owns its mix and voices, never Foundry's shared interface context.
 export default class NetrunningAudioSynth {
   constructor({ enabled = true } = {}) {
     this._enabled = enabled;
     this.ctx = null;
+    this.onVolume = (level) => {
+      if (this.space) {
+        this.space.output.gain.value = level;
+        if (!level) this.space.silence();
+      }
+      if (level && this.inside) this.network(true, this.danger);
+    };
     this.mix = { effects: 75, ambience: 55 };
     this.onVisibility = () => {
       if (document.hidden) this.space?.silence();
@@ -35,11 +40,23 @@ export default class NetrunningAudioSynth {
   sound() {
     if (!this.enabled || globalThis.document?.hidden) return null;
     try {
-      const ctx = this._ensureContext();
-      if (!ctx) return null;
+      const audio = globalThis.game?.audio;
+      const ctx = audio?.interface;
+      if (!ctx?.gainNode || audio.locked || ctx.state === "closed") return null;
+      const level = interfaceVolume();
+      if (!this.volumeHook)
+        this.volumeHook = Hooks.on("cprInterfaceVolume", this.onVolume);
+      if (!level) return null;
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      if (ctx !== this.ctx) {
+        this.space?.destroy();
+        this.space = null;
+        this.ctx = ctx;
+      }
       if (!this.space) {
         this.space = new Soundscape(ctx);
-        this.levels(this.mix);
+        this.space.output.gain.value = level;
+        this.space.mix(this.mix.effects, this.mix.ambience);
         globalThis.document?.addEventListener(
           "visibilitychange",
           this.onVisibility,
@@ -70,85 +87,17 @@ export default class NetrunningAudioSynth {
     return this.sound()?.action(key, program, off);
   }
 
-  _ensureContext() {
-    if (!this.enabled) return null;
-    const AudioCtx = globalThis.AudioContext || globalThis.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!this.ctx) {
-      this.ctx = new AudioCtx();
-    }
-    if (this.ctx.state === "suspended") {
-      this.ctx.resume().catch(() => {});
-    }
-    return this.ctx;
-  }
-
-  tone(freq, type, dur, vol = 0.06, slideTo = null) {
-    if (!this.enabled) return;
-    try {
-      const ctx = this._ensureContext();
-      if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      if (slideTo) {
-        osc.frequency.exponentialRampToValueAtTime(
-          Math.max(10, slideTo),
-          ctx.currentTime + dur,
-        );
-      }
-      gain.gain.setValueAtTime(vol, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + dur);
-    } catch {
-      // Ignore WebAudio policy restrictions before first gesture.
-    }
-  }
-
-  click() {
-    this.tone(920, "square", 0.03, 0.025, 580);
-  }
-
-  laser() {
-    this.tone(740, "sawtooth", 0.14, 0.06, 220);
-  }
-
-  shatter() {
-    this.tone(1200, "triangle", 0.07, 0.07, 420);
-    setTimeout(() => this.tone(1650, "sine", 0.12, 0.06, 600), 50);
-    setTimeout(() => this.tone(980, "square", 0.09, 0.04, 300), 95);
-  }
-
-  connect() {
-    this.tone(300, "sine", 0.08, 0.06, 620);
-    setTimeout(() => this.tone(620, "triangle", 0.12, 0.06, 980), 75);
-  }
-
-  quickhack() {
-    this.tone(140, "sawtooth", 0.28, 0.09, 45);
-    setTimeout(() => this.tone(520, "square", 0.12, 0.05, 1180), 50);
-  }
-
-  siren() {
-    this.tone(210, "sawtooth", 0.22, 0.09, 95);
-    setTimeout(() => this.tone(130, "square", 0.26, 0.09, 55), 115);
-  }
-
   destroy() {
-    this.leaveNetwork();
+    this.inside = false;
     this._enabled = false;
+    if (this.volumeHook) Hooks.off("cprInterfaceVolume", this.volumeHook);
+    this.volumeHook = null;
     globalThis.document?.removeEventListener(
       "visibilitychange",
       this.onVisibility,
     );
+    this.space?.destroy();
     this.space = null;
-    if (this.ctx && typeof this.ctx.close === "function") {
-      this.ctx.close().catch(() => {});
-    }
     this.ctx = null;
   }
 }

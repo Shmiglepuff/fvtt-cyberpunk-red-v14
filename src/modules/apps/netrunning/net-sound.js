@@ -1,4 +1,5 @@
-import { approach, impact, corridor, action } from "./net-score.js";
+import { approach, impact, corridor } from "./net-score.js";
+import { action, combat, passage, playClips } from "./net-volt.js";
 
 const connect = (a, b) => {
   a.connect(b);
@@ -11,17 +12,29 @@ const fade = (param, value, time, speed = 0.04) => {
 
 // Own every scheduled source, including ones whose attack is still in the
 // future. Cancelling a skipped animation releases the entire group together.
-function channel(ctx, output) {
+function channel(ctx, output, done) {
   const bus = connect(ctx.createGain(), output);
   const sources = new Set();
   let closed = false;
+  let released = false;
+  const releaseIfEmpty = () => {
+    if (sources.size || released) return;
+    released = true;
+    closed = true;
+    bus.disconnect();
+    done?.();
+  };
   return {
     bus,
+    get closed() {
+      return closed;
+    },
+    releaseIfEmpty,
     track(source) {
       sources.add(source);
       source.onended = () => {
         sources.delete(source);
-        if (!sources.size) bus.disconnect();
+        releaseIfEmpty();
       };
       return source;
     },
@@ -30,6 +43,7 @@ function channel(ctx, output) {
       closed = true;
       fade(bus.gain, 0, time, release / 4);
       for (const s of sources) s.stop(time + release);
+      releaseIfEmpty();
     },
   };
 }
@@ -86,9 +100,11 @@ export class Soundscape {
     this.ctx = ctx;
     this.clock = clock;
     this.noise = noiseBuffer(ctx);
-    this.master = connect(ctx.createDynamicsCompressor(), ctx.destination);
-    this.master.threshold.value = -14;
-    this.master.knee.value = 9;
+    this.output = connect(ctx.createGain(), ctx.gainNode ?? ctx.destination);
+    this.master = connect(ctx.createDynamicsCompressor(), this.output);
+    // Limit overlapping exchanges without boosting ordinary taps above the UI.
+    this.master.threshold.value = -6;
+    this.master.knee.value = 6;
     this.master.ratio.value = 5;
     this.master.attack.value = 0.003;
     this.master.release.value = 0.24;
@@ -97,28 +113,61 @@ export class Soundscape {
     this.danger = false;
     this.bed = null;
     this.active = new Set();
-    this.effects.gain.value = 0.75;
-    this.room.gain.value = 0.55;
+    this.variants = new Set();
+    this.lastClick = -Infinity;
+    this.mix(75, 55);
   }
   mix(effects, room) {
     const t = this.clock();
-    fade(this.effects.gain, effects / 100, t);
-    fade(this.room.gain, room / 100, t);
+    for (const [node, percent, playing] of [
+      [this.effects, effects, this.active.size],
+      [this.room, room, this.bed],
+    ]) {
+      if (playing) fade(node.gain, percent / 100, t, 0.008);
+      else {
+        // An idle Web Audio branch will not advance an automated gain.
+        node.gain.cancelScheduledValues(0);
+        node.gain.value = percent / 100;
+      }
+    }
+    this.muted = !effects;
+    if (this.muted) for (const g of this.active) g.stop(t);
   }
-  group() {
-    const g = channel(this.ctx, this.effects);
+  group(done) {
+    const g = channel(this.ctx, this.effects, () => {
+      this.active.delete(g);
+      if (this.click === g) this.click = null;
+      done?.();
+    });
     this.active.add(g);
     return g;
   }
   // A filtered stereo tail under the dry transients. Feed forward only, so
   // switching views can silence every tap without waiting for a feedback loop.
-  play(notes, at = this.clock(), done) {
+  play(notes, clips, at = this.clock(), done, gesture = false) {
+    if (this.muted) {
+      done?.();
+      return;
+    }
     const c = this.ctx,
-      group = this.group();
+      group = this.group(done);
+    if (gesture) {
+      this.click?.stop(at, 0.016);
+      this.click = group;
+    }
+    playClips(c, group, clips, at)
+      .catch(() => {
+        /* An audio failure must never block a NET action. */
+      })
+      .finally(group.releaseIfEmpty);
+    const stop = () => group.stop(this.clock());
+    if (!notes.length) return stop;
     const send = connect(c.createBiquadFilter(), group.bus);
     send.type = "lowpass";
     send.frequency.value = 2400;
     const mix = connect(c.createGain(), group.bus);
+    // Keep the characteristic weapon / ICE texture behind the VOLT attack.
+    mix.gain.value = 0.33;
     for (const [delay, pan, gain] of [
       [0.119, -0.66, 0.155],
       [0.257, 0.71, 0.092],
@@ -184,15 +233,9 @@ export class Soundscape {
     const sentinel = group.track(c.createConstantSource());
     sentinel.offset.value = 0;
     sentinel.connect(mix);
-    const finish = sentinel.onended;
-    sentinel.onended = () => {
-      finish();
-      this.active.delete(group);
-      done?.();
-    };
     sentinel.start(at);
     sentinel.stop(end + 0.46);
-    return () => group.stop(this.clock());
+    return stop;
   }
 
   ambient(active, danger = false) {
@@ -270,13 +313,34 @@ export class Soundscape {
     }
   }
   launch(event, done) {
-    return this.play(approach(event, 1.86), this.clock(), done);
+    return this.play(approach(event, 1.86), combat(event), this.clock(), done);
   }
   action(key, program, off) {
-    return this.play(action(key, program, off));
+    if (this.muted) return;
+    const now = this.clock();
+    let cue = key === "pick" ? "tap" : key;
+    const gesture = [
+      "tap",
+      "tab",
+      "enable",
+      "disable",
+      "theme",
+      "open",
+      "press",
+      "scan",
+    ].includes(cue);
+    if (gesture) {
+      if (now - this.lastClick < 0.045) return;
+      this.lastClick = now;
+      if (cue === "tap" || cue === "tab") {
+        if (this.variants.delete(cue)) cue += "-alt";
+        else this.variants.add(cue);
+      }
+    }
+    return this.play([], action(cue, program, off), now, null, gesture);
   }
   walk(path) {
-    return this.play(corridor(path));
+    return this.play(corridor(path), passage(path));
   }
   strike(event, seconds, delay = 0) {
     const start = this.clock() + delay;
@@ -285,11 +349,15 @@ export class Soundscape {
       ...approach(event, seconds),
       ...impact(event).map((n) => ({ ...n, at: n.at + hitAt })),
     ];
-    return this.play(voices, start);
+    return this.play(voices, combat(event, hitAt * 1000), start);
   }
   silence() {
     this.bed?.stop(this.clock());
     this.bed = null;
     for (const g of this.active) g.stop(this.clock());
+  }
+  destroy() {
+    this.silence();
+    this.output.disconnect();
   }
 }

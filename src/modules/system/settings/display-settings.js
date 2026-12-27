@@ -43,6 +43,7 @@ export default function registerDisplaySettings() {
     type: Number,
     range: { min: 0, max: 100, step: 5 },
     default: 55,
+    onChange: (value) => Hooks.callAll("cprInterfaceVolume", value / 100),
   });
 
   game.settings.register(game.system.id, "tokenMarker", {

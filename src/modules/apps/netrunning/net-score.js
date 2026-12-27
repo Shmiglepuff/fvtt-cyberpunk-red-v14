@@ -419,65 +419,6 @@ export function corridor(path) {
   chime(s, b + d * 0.84, 493.88, 0.059);
   return s.voices;
 }
-const motifs = {
-  connect: [110, 220, 329.63, 493.88],
-  exit: [330, 165, 82],
-  scan: [659, 988, 1318],
-  cloak: [293.66, 220, 110],
-  read: [330, 493.88],
-  copy: [440, 659, 440, 880],
-  control: [164.81, 329.63, 415.3],
-  breach: [123.47, 185, 493.88],
-  password: [247, 370, 494],
-  virus: [98, 155.56, 116.54, 207.65],
-  use: [185, 370],
-  pick: [739.99],
-  armor: [110, 165, 220],
-  shield: [293.66, 440, 587.33],
-  flak: [1244, 622, 311],
-  speed: [392, 494, 587, 784],
-  worm: [196, 233, 311, 392],
-  program: [247, 494],
-  miss: [220, 164.81],
-  move: [110, 220],
-  slide: [392, 784],
-  shot: [82, 41],
-};
-export function action(key, program, off = false) {
-  const s = score();
-  let notes = motifs[key] || [330];
-  if (program) {
-    notes = Object.hasOwn(motifs, program.rule)
-      ? motifs[program.rule]
-      : [196, 294, 391 + (hashName(program.name) % 302)];
-    if (program.rule === "scan") notes = [493.88, 739.99, 987.77, 1479.98];
-    if (program.rule === "cloak") notes = [329.63, 246.94, 164.81, 123.47];
-  }
-  if (off) notes = [...notes].reverse();
-  if (key === "shot") {
-    s.air(0, 0.39, 4200, 112, 0.49);
-    s.growl(0.01, 0.28, 173, 43, 0.16);
-  }
-  if (["scan", "cloak", "move", "exit", "slide", "connect"].includes(key))
-    s.air(
-      0,
-      0.73,
-      key === "scan" ? 303 : 2650,
-      key === "scan" ? 3310 : 120,
-      0.19,
-      0.16,
-    );
-  notes.forEach((f, i) =>
-    chime(
-      s,
-      0.073 * i,
-      off ? f * 0.75 : f,
-      key === "pick" ? 0.024 : 0.057,
-      i % 2 ? 0.24 : -0.24,
-    ),
-  );
-  return s.voices;
-}
 
 // A conventional character-sheet attack is a roll to attack, not a confirmed
 // hit. Use its launch cue only. Icon filenames survive translated item names.

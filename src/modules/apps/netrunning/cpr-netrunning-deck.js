@@ -504,7 +504,6 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
     const canvasWrap = root.querySelector("[data-nd-canvas-wrap]");
 
     if (vm.viewMode === "site") paintSite(this);
-    else this.audio.leaveNetwork();
     if (headerEl) headerEl.innerHTML = renderHeaderHtml(vm);
     if (ribbonEl) ribbonEl.innerHTML = renderRibbonHtml(vm);
     if (archEl) {
@@ -584,15 +583,15 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
           { phase: "strike", kind, hit: msg.payload.hit },
           1.95,
         );
-      else this.audio.siren();
+      else this.audio.cue("alert");
     } else if (msg.fxType === "breach") {
-      if (msg.payload?.success) this.audio.shatter();
-      else this.audio.laser();
+      if (msg.payload?.success) this.audio.cue("breach");
+      else this.audio.cue("miss");
     } else if (msg.fxType === "quickhack") {
-      if (msg.payload?.success) this.audio.quickhack();
-      else this.audio.laser();
+      if (msg.payload?.success) this.audio.cue("quickhack");
+      else this.audio.cue("miss");
     } else if (msg.fxType === "jackIn") {
-      this.audio.connect();
+      this.audio.cue("connect");
     }
     this.refreshUi();
   }
@@ -721,7 +720,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
         Math.min(nextMax, persisted.netActions + Math.max(0, delta)),
       );
       await this._savePersistedState(persisted);
-      this.audio.click();
+      this.audio.cue("tap");
       this.refreshUi();
     }
   }
@@ -748,6 +747,11 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
     const site = event.target?.closest?.("[data-site]");
     if (site && this.viewMode === "site") {
       this.audio.sound();
+      const op = site.dataset.site;
+      if (op === "page" && (this.sitePage || "map") !== site.dataset.id)
+        this.audio.cue("tab");
+      if (op === "refresh" || op === "radar") this.audio.cue("scan");
+      if (op === "mix" || op === "editor") this.audio.cue("open");
       try {
         await siteClick(this, site);
       } catch (e) {
@@ -768,10 +772,14 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
 
     switch (action) {
       case "setView": {
-        this.audio.click();
+        const previous = this.viewMode;
         this.viewMode = ["site", "arch"].includes(btn.dataset.view)
           ? btn.dataset.view
           : "duel";
+        if (this.viewMode !== previous) {
+          this.audio.leaveNetwork();
+          this.audio.cue("tab");
+        }
         if (this.viewMode !== "site") this.netView?.viewport?.dispose();
         this._saveClientPrefs();
         this.refreshUi();
@@ -779,14 +787,14 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
         break;
       }
       case "toggleTheme": {
-        this.audio.click();
+        this.audio.cue("theme");
         this.theme = this.theme === "red" ? "cyan" : "red";
         this._saveClientPrefs();
         this.refreshUi();
         break;
       }
       case "toggleDiceMode": {
-        this.audio.click();
+        this.audio.cue(this.manualDice ? "disable" : "enable");
         this.manualDice = !this.manualDice;
         this.refreshUi();
         break;
@@ -795,25 +803,25 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
         this.soundEnabled = !this.soundEnabled;
         this.audio.enabled = this.soundEnabled;
         this._saveClientPrefs();
-        if (this.soundEnabled) this.audio.click();
+        if (this.soundEnabled) this.audio.cue("enable");
         this.refreshUi();
         break;
       }
       case "luckMinus": {
-        this.audio.click();
+        this.audio.cue("tap");
         this.luckSpend = Math.max(0, this.luckSpend - 1);
         this.refreshUi();
         break;
       }
       case "luckPlus": {
-        this.audio.click();
+        this.audio.cue("tap");
         const cur = Number(this.actor?.system?.stats?.luck?.value) || 0;
         this.luckSpend = Math.min(cur, this.luckSpend + 1);
         this.refreshUi();
         break;
       }
       case "luckRestore": {
-        this.audio.click();
+        this.audio.cue("tap");
         const maxLuck = Number(this.actor?.system?.stats?.luck?.max) || 0;
         if (this.actor.isOwner) {
           await this.actor.update({ "system.stats.luck.value": maxLuck });
@@ -823,13 +831,13 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
         break;
       }
       case "selectTarget": {
-        this.audio.click();
+        this.audio.cue("tap");
         this.activeTargetId = btn.dataset.targetId || null;
         this.refreshUi();
         break;
       }
       case "rescanTargets": {
-        this.audio.click();
+        this.audio.cue("scan");
         this.refreshUi();
         break;
       }
@@ -880,7 +888,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
         break;
       }
       case "manualDiePick": {
-        this.audio.click();
+        this.audio.cue("tap");
         const val = Number.parseInt(btn.dataset.die ?? "5", 10);
         this._resolveManualDice(val);
         break;
@@ -891,7 +899,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
       }
       case "openGm": {
         if (!game?.user?.isGM) return;
-        this.audio.click();
+        this.audio.cue("open");
         this.gmModalOpen = true;
         this.refreshUi();
         break;
@@ -1061,7 +1069,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
         runnerActorId: this.actor.id,
         targetId: target.id,
       });
-      this.audio.laser();
+      this.audio.cue("miss");
       this.refreshUi();
       return;
     }
@@ -1476,7 +1484,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
       runnerActorId: this.actor.id,
       targetId: target.id,
     });
-    this.audio.click();
+    this.audio.cue("exit");
     this.refreshUi();
   }
 
@@ -1502,7 +1510,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
         runnerActorId: this.actor.id,
         targetId: target.id,
       });
-      this.audio.quickhack();
+      this.audio.cue("virus");
       this.refreshUi();
       return;
     }
@@ -1538,7 +1546,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
       runnerActorId: this.actor.id,
       targetId: target.id,
     });
-    this.audio.quickhack();
+    this.audio.cue(res.success ? "control" : "miss");
     this.refreshUi();
   }
 
@@ -1589,7 +1597,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
       status: "info",
       bodyHtml: `<div>СЕТевые Действия восстановлены (${maxActions}/${maxActions}). Лимиты Скриптов сброшены.</div>`,
     });
-    this.audio.click();
+    this.audio.cue("press");
     this.refreshUi();
   }
 
@@ -1786,7 +1794,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
     this.activeTargetId = newId;
     await this._savePersistedState(persisted);
     this.gmModalOpen = false;
-    this.audio.click();
+    this.audio.cue("tap");
     this.refreshUi();
   }
 
@@ -1822,7 +1830,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
     this.activeTargetId = newId;
     await this._savePersistedState(persisted);
     this.gmModalOpen = false;
-    this.audio.click();
+    this.audio.cue("tap");
     this.refreshUi();
   }
 
@@ -1859,7 +1867,7 @@ export default class CPRNetrunningDeckApp extends ApplicationV2 {
       quickhackUsedThisTurn: false,
     };
     await this._savePersistedState(persisted);
-    this.audio.click();
+    this.audio.cue("tap");
     this.refreshUi();
   }
 

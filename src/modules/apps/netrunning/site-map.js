@@ -406,16 +406,20 @@ export function initMap(app, root, repaint, edit = false) {
         e.stopPropagation();
         const cmd = b.dataset.map;
         if (["first", "orbit", "iso", "flat"].includes(cmd)) {
+          if (b.getAttribute("aria-pressed") !== "true")
+            state.audio?.cue("tab");
           state[state.modeKey] = cmd;
           repaint();
           return;
         }
         if (cmd === "motion") {
           state.still = !state.still;
+          state.audio?.cue(state.still ? "disable" : "enable");
           frame.classList.toggle("ni-still", state.still);
           repaint();
           return;
         }
+        state.audio?.cue("tap");
         if (state.spaceData) {
           state.viewport?.command(cmd);
           return;

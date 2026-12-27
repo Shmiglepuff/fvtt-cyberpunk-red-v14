@@ -87,6 +87,9 @@ export function shotLine(scene, node, tokenId) {
       target.actor.system.derivedStats.hp.value > 0,
     "badTarget",
   );
+  const level = source._source?.level;
+  if (level && target._source?.level && target._source.level !== level)
+    throw Error("blockedShot");
   const from = center(scene, source),
     to = center(scene, target);
   const feet = /^(ft|feet|фут)/i.test(scene.grid.units ?? "");
@@ -102,7 +105,13 @@ export function shotLine(scene, node, tokenId) {
   const profile = guns[turretSetup(node).gun];
   const dv = CPR_RANGE_DV_ROWS[profile.row].dvs[band];
   requireShot(Number.isFinite(dv), "beyond");
-  requireShot(!scene.walls.some((w) => intersects(from, to, w)), "blockedShot");
+  requireShot(
+    !scene.walls.some((w) => {
+      if (level && w.levels?.size && !w.levels.has(level)) return false;
+      return intersects(from, to, w);
+    }),
+    "blockedShot",
+  );
   return {
     target,
     profile,

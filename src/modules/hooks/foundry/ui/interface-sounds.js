@@ -121,7 +121,7 @@ export function interfaceCue(target) {
   return "tap";
 }
 
-function volume() {
+export function interfaceVolume() {
   return Math.min(
     1,
     Math.max(
@@ -131,6 +131,10 @@ function volume() {
   );
 }
 
+export function interfaceRate(theme) {
+  return 1 + ((RATES.get(theme) ?? 1) - 1) * 0.2;
+}
+
 let bank;
 let retryAfter = 0;
 let lastRequest = -Infinity;
@@ -138,7 +142,7 @@ let lastHover = -Infinity;
 let voice;
 const variants = new Set();
 
-function loadBank() {
+export function loadInterfaceBank() {
   // Loading is local only. AudioHelper.preload would ask every client to preload.
   if (performance.now() < retryAfter) return null;
   bank ??= Promise.all([
@@ -165,7 +169,8 @@ export async function playInterfaceCue(cue, theme) {
   try {
     const requested = performance.now();
     const hover = cue === "hover";
-    if (!volume() || !game.audio || requested - lastRequest < 45) return;
+    if (!interfaceVolume() || !game.audio || requested - lastRequest < 45)
+      return;
     // A hover may never interrupt another cue or consume the click cooldown.
     if (hover && (voice || requested - lastHover < 125)) return;
     // Some browsers leave a newly unlocked context suspended until the
@@ -179,7 +184,7 @@ export async function playInterfaceCue(cue, theme) {
       lastRequest = requested;
       if (ctx.state === "suspended") await ctx.resume();
     }
-    const buffer = await loadBank();
+    const buffer = await loadInterfaceBank();
     if (
       !buffer ||
       (hover
@@ -190,7 +195,7 @@ export async function playInterfaceCue(cue, theme) {
       !ctx.gainNode?.gain.value
     )
       return;
-    const level = volume();
+    const level = interfaceVolume();
     if (!level) return;
     const now = ctx.currentTime;
     if (voice) {
@@ -202,7 +207,7 @@ export async function playInterfaceCue(cue, theme) {
     const gain = ctx.createGain();
     source.buffer = buffer;
     // Keep the scanner and the low tab pulse in the same register across themes.
-    source.playbackRate.value = 1 + ((RATES.get(theme) ?? 1) - 1) * 0.2;
+    source.playbackRate.value = interfaceRate(theme);
     gain.gain.setValueAtTime(level, now);
     source.connect(gain);
     gain.connect(ctx.gainNode);
@@ -289,7 +294,7 @@ function bind(doc) {
 export default function registerInterfaceSounds() {
   Hooks.once("ready", () => {
     bind(document);
-    if (game.audio && volume()) loadBank();
+    if (game.audio && interfaceVolume()) loadInterfaceBank();
   });
   Hooks.on("openDetachedWindow", (_id, win) => bind(win.document));
   Hooks.on("PopOut:loaded", (_app, node) => bind(node?.ownerDocument));

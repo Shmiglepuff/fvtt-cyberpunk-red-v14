@@ -306,6 +306,9 @@ export function access(p, a, tokenId) {
   const point = p.token ? scene.tokens.get(p.token) : null;
   if (!origin || origin.actor?.uuid !== a.uuid || (p.token && !point))
     return { ok: false, why: "token" };
+  const level = origin._source?.level;
+  if (point && level && point._source?.level && point._source.level !== level)
+    return { ok: false, why: "wall" };
   const from = center(scene, origin),
     to = point ? center(scene, point) : { x: p.x, y: p.y };
   const units = String(scene.grid.units ?? "").toLowerCase();
@@ -316,6 +319,7 @@ export function access(p, a, tokenId) {
   const side = (a, b, c) =>
     (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
   const blocked = scene.walls.some((w) => {
+    if (level && w.levels?.size && !w.levels.has(level)) return false;
     if (!w.move || (w.door && w.ds === 1)) return false;
     const [x, y, u, v] = w.c,
       l = { x, y },
