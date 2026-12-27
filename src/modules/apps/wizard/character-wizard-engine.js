@@ -1,3 +1,4 @@
+import { chromeSlots } from "./wizard-cyberware.js";
 import { isEra2077 } from "../../system/era-2077.js";
 import { createDefaultFashionPresetState } from "./character-wizard-presets.js";
 import {
@@ -319,18 +320,25 @@ export function computeDerived(state) {
   let totalMaxHumLoss = 0;
   let bodyFromGrafts = 0;
   let hasSigma = false;
+  const frames = [];
   let graftCount = 0;
   let subdermalSp = 0;
   const hasNeuralBase = hasNeuroport || (allChrome.cn_link || 0) > 0;
   let neuralUsed = 0;
-  const armCount = allChrome.cl_arm || 0;
-  let armSlotsUsed = 0;
-  const legCount = allChrome.cl_leg || 0;
-  let legSlotsUsed = 0;
-  const eyeCount = allChrome.co_eye || 0;
-  let eyeSlotsUsed = 0;
-  const audioCount = allChrome.ca_suite || 0;
-  let audioSlotsUsed = 0;
+  const hosts = chromeSlots(allChrome, CATALOG.cyberware);
+  const { cyberarm: arms, cyberleg: legs, eye: eyes, audio } = hosts.byType;
+  const armCount = arms.count,
+    legCount = legs.count,
+    eyeCount = eyes.count,
+    audioCount = audio.count;
+  const armMax = arms.capacity,
+    legMax = legs.capacity,
+    eyeMax = eyes.capacity,
+    audioMax = audio.capacity;
+  let armSlotsUsed = 0,
+    legSlotsUsed = 0,
+    eyeSlotsUsed = 0,
+    audioSlotsUsed = 0;
   let fashionWareUsed = 0;
   let speedwareCount = 0;
   const selfIceCount = allChrome.c77_selfice || 0;
@@ -344,13 +352,25 @@ export function computeDerived(state) {
 
     totalHL += (item.hl || 0) * qty;
     totalMaxHumLoss += (item.maxHumLoss || 0) * qty;
-    if (!item.fashion) nonMedicalChromeCount += qty;
+    if (
+      !item.fashion &&
+      !item.wearable &&
+      !item.en?.startsWith("Medical Grade")
+    )
+      nonMedicalChromeCount += qty;
+    const limit =
+      id === "co_eye" ? hosts.eyes : id === "cl_arm" ? hosts.arms : item.maxQty;
+    if (limit && qty > limit)
+      missingPrereqs.push(item.name + " — максимум " + limit + ".");
     if (item.fashion) fashionWareUsed += qty;
     if (item.bodyBonus) {
       bodyFromGrafts += item.bodyBonus * qty;
       graftCount += qty;
     }
-    if (item.bodySet) hasSigma = true;
+    if (item.bodySet) {
+      frames.push(item);
+      if (id === "cb_sigma") hasSigma = true;
+    }
     if (item.armorSp && item.armorSp > subdermalSp) subdermalSp = item.armorSp;
     if (item.speedware) speedwareCount += qty;
 
@@ -374,10 +394,16 @@ export function computeDerived(state) {
       }
       audioSlotsUsed += (item.slots || 0) * qty;
     }
-    if (item.paired && qty === 1) {
+    if (item.req === "borg" && !hosts.byType.borg.capacity)
       missingPrereqs.push(
-        `${item.name}: парный имплант — купите 2 шт. (по 1 в каждый глаз/ногу)`,
+        item.name + " — нужен свободный слот боргового импланта.",
       );
+    if (
+      item.paired &&
+      !(item.req === "eye" && hosts.mono) &&
+      (qty % 2 === 1 || hosts.byType[item.req]?.count < 2)
+    ) {
+      missingPrereqs.push(`${item.name}: парный имплант, нужна пара`);
     }
   }
 
@@ -387,16 +413,39 @@ export function computeDerived(state) {
     );
   }
 
-  const baseBody = state.stats.BODY;
-  if (hasSigma && (baseBody < 6 || graftCount < 1)) {
+  if (hosts.usedFingers > hosts.fingers)
     missingPrereqs.push(
-      "Экзоскелет Сигма требует базовое ТЕЛ 6+ и 1 «Иск. мышцы и усиленные кости»",
+      "Нужна модульная киберкисть со свободными местами для пальцев.",
     );
-  }
-
+  if (
+    eyeCount + (hosts.mono ? 1 : 0) > hosts.eyes ||
+    (hosts.mono && hosts.eyes > 2)
+  )
+    missingPrereqs.push(
+      "Проверьте количество глаз и совместимость оптических модулей.",
+    );
+  if (armCount > hosts.arms)
+    missingPrereqs.push("Для дополнительных рук нужны искусственные плечи.");
+  if (legCount > 2)
+    missingPrereqs.push("Можно установить не более двух киберног.");
+  if (frames.length > 1)
+    missingPrereqs.push("Можно установить только один линейный каркас.");
+  const baseBody = state.stats.BODY;
   let effBody = Math.min(10, baseBody + bodyFromGrafts);
-  if (hasSigma && baseBody >= 6 && graftCount >= 1) {
-    effBody = Math.max(effBody, 12);
+  for (const frame of frames) {
+    if (
+      (frame.id === "cb_sigma" ? baseBody : effBody) < frame.reqBody ||
+      graftCount < frame.reqGraft
+    )
+      missingPrereqs.push(
+        frame.name +
+          " — требуется ТЕЛ " +
+          frame.reqBody +
+          " и усиление мышц и костей ×" +
+          frame.reqGraft +
+          ".",
+      );
+    else effBody = Math.max(effBody, frame.bodySet);
   }
 
   let bodySp = subdermalSp;
@@ -563,28 +612,22 @@ export function computeDerived(state) {
   if (neuralUsed > 5 && hasNeuralBase) {
     addV("error", `Превышены слоты Нейропорта: ${neuralUsed}/5.`);
   }
-  if (armSlotsUsed > armCount * 4) {
-    addV("error", `Слоты Киберрук: занято ${armSlotsUsed} из ${armCount * 4}.`);
+  if (armSlotsUsed > armMax) {
+    addV("error", `Слоты Киберрук: занято ${armSlotsUsed} из ${armMax}.`);
   }
-  if (legSlotsUsed > legCount * 3) {
-    addV("error", `Слоты Киберног: занято ${legSlotsUsed} из ${legCount * 3}.`);
+  if (legSlotsUsed > legMax) {
+    addV("error", `Слоты Киберног: занято ${legSlotsUsed} из ${legMax}.`);
   }
-  if (eyeSlotsUsed > eyeCount * 3) {
-    addV(
-      "error",
-      `Слоты Киберглаз: занято ${eyeSlotsUsed} из ${eyeCount * 3}.`,
-    );
+  if (eyeSlotsUsed > eyeMax) {
+    addV("error", `Слоты Киберглаз: занято ${eyeSlotsUsed} из ${eyeMax}.`);
   }
-  if (audioSlotsUsed > audioCount * 3) {
-    addV(
-      "error",
-      `Слоты Кибераудио: занято ${audioSlotsUsed} из ${audioCount * 3}.`,
-    );
+  if (audioSlotsUsed > audioMax) {
+    addV("error", `Слоты Кибераудио: занято ${audioSlotsUsed} из ${audioMax}.`);
   }
   if (speedwareCount > 1) {
     addV(
       "error",
-      "Можно установить только 1 Ускоритель (Керезников ИЛИ Сандевистан).",
+      "Можно установить только один нейроускоритель, включая модели 2077 года.",
     );
   }
   if (selfIceCount > 3) addV("error", "Максимум 3 установки Интра-ЛЁД.");
@@ -669,18 +712,20 @@ export function computeDerived(state) {
       neuralUsed,
       neuralMax: hasNeuralBase ? 5 : 0,
       armSlotsUsed,
-      armSlotsMax: armCount * 4,
+      armSlotsMax: armMax,
       armCount,
       legSlotsUsed,
-      legSlotsMax: legCount * 3,
+      legSlotsMax: legMax,
       legCount,
       eyeSlotsUsed,
-      eyeSlotsMax: eyeCount * 3,
+      eyeSlotsMax: eyeMax,
       eyeCount,
       audioSlotsUsed,
-      audioSlotsMax: audioCount * 3,
+      audioSlotsMax: audioMax,
       audioCount,
       fashionWareUsed,
+      armLimit: hosts.arms,
+      eyeLimit: hosts.eyes,
       selfIceCount,
       selfIceDv,
     },

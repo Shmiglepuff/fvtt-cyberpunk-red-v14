@@ -1,3 +1,4 @@
+import { resolveChromeDocument } from "./wizard-cyberware.js";
 import { enabled } from "../../system/corgo/rules.js";
 import { iconic } from "../../system/corgo/gear.js";
 import {
@@ -784,6 +785,21 @@ export async function applyWizardToActor(actor, state, previous = null) {
   const drv = computeDerived(state);
   const sysId = game?.system?.id || "cyberpunk-red-core";
   const compCache = new Map();
+  // Resolve all selected models before editing the actor. A missing expansion
+  // must not debit the player or silently turn into a generic implant.
+  const chromeDocs = new Map();
+  const chromePurchases = additionalPurchases(drv.allChrome, prior?.allChrome);
+  for (const [id, qty] of chromePurchases) {
+    if (!qty) continue;
+    const item = findCatalogItem("cyberware", id);
+    if (!item?.docId) continue;
+    const doc = await resolveChromeDocument(item, sysId);
+    if (doc && enabled("iconic") && iconic(doc))
+      throw Error(
+        "Этот имплант недоступен по правилам кампании — " + item.name,
+      );
+    if (doc) chromeDocs.set(id, doc);
+  }
   const hObj =
     HOUSING_LIST.find((h) => h.id === state.housing) || HOUSING_LIST[1];
   const lObj =
@@ -1180,27 +1196,32 @@ export async function applyWizardToActor(actor, state, previous = null) {
   const foundationalPayloads = [];
   const optionPayloads = [];
 
-  for (const [id, qty] of additionalPurchases(
-    drv.allChrome,
-    prior?.allChrome,
-  )) {
+  for (const [id, qty] of chromePurchases) {
     if (!qty) continue;
     if (id === "c77_neuroport" && existingNeuroport) continue;
     const item = findCatalogItem("cyberware", id);
     if (!item) continue;
     const lookup = FVTT_COMPENDIUM_LOOKUP[id];
-    const meta = mapWizardCyberwareMeta(item);
-
-    for (let i = 0; i < qty; i += 1) {
-      let doc = lookup
-        ? await resolveCompendiumItem(lookup.pack, lookup.name, compCache)
-        : null;
-      if (!doc) {
-        doc = buildFallbackCyberware(item);
+    const original = chromeDocs.get(id);
+    for (let i = 0; i < qty * (item.copies ?? 1); i += 1) {
+      let doc =
+        original?.toObject() ??
+        (lookup
+          ? await resolveCompendiumItem(lookup.pack, lookup.name, compCache)
+          : null);
+      if (!doc) doc = buildFallbackCyberware(item);
+      delete doc._id;
+      if (original) {
+        doc.name = original.name;
+        doc.flags ??= {};
+        doc.flags[sysId] = { ...doc.flags[sysId], wizardChromeId: id };
       }
-      const isFoundational =
-        Boolean(doc.system?.isFoundational) || meta.isFoundational;
-      if (isFoundational) foundationalPayloads.push(doc);
+      if (
+        doc.system?.isFoundational ||
+        item.direct ||
+        (item.type === "borgware" && !item.req)
+      )
+        foundationalPayloads.push(doc);
       else optionPayloads.push(doc);
     }
   }
@@ -1226,19 +1247,31 @@ export async function applyWizardToActor(actor, state, previous = null) {
       "Item",
       optionPayloads,
     );
-    for (const cw of createdOpts || []) {
+    const optionOrder = (cw) =>
+      findCatalogItem("cyberware", cw.flags?.[sysId]?.wizardChromeId);
+    const ordered = [...(createdOpts ?? [])].sort(
+      (a, b) =>
+        Number(!!optionOrder(a)?.finger) - Number(!!optionOrder(b)?.finger) ||
+        (b.system?.size ?? 0) - (a.system?.size ?? 0),
+    );
+    for (const cw of ordered) {
       try {
         const target = (actor.itemTypes?.cyberware ?? []).find(
           (host) =>
             host.id !== cw.id &&
             host.system?.isInstalled &&
-            host.system?.isFoundational &&
+            (optionOrder(cw)?.finger
+              ? optionOrder(host)?.fingerSlots
+              : host.system?.isFoundational) &&
+            host.system?.installedItems?.allowed !== false &&
             host.system?.type === cw.system?.type &&
             typeof host.availableInstallSlots === "function" &&
             host.availableInstallSlots() >= (cw.system?.size ?? 1),
         );
         if (target && typeof target.installItems === "function") {
-          await target.installItems([cw]);
+          const installed = await target.installItems([cw]);
+          if (installed === false)
+            ui.notifications.warn("Не удалось установить имплант — " + cw.name);
         } else if (
           cw.system?.type === "cyberArm" &&
           /wolvers|tool\s*hand|subdermal\s*grip/i.test(
@@ -1246,8 +1279,11 @@ export async function applyWizardToActor(actor, state, previous = null) {
           ) &&
           typeof actor.installItems === "function"
         ) {
-          // Official CPR rule: Wolvers, Tool Hand, and Subdermal Grip can install in a meat arm.
           await actor.installItems([cw]);
+        } else if (optionOrder(cw)) {
+          ui.notifications.warn(
+            "Нет подходящего слота. Имплант остался в инвентаре — " + cw.name,
+          );
         }
       } catch (err) {
         LOGGER.warn(`Wizard: failed installing option ${cw.name}`, err);

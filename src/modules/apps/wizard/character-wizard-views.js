@@ -1,3 +1,4 @@
+import { matchesChrome } from "./wizard-cyberware.js";
 import { WARDROBE_COLOR_PRESETS } from "../../actor/sheet/blocks/character/character-wardrobe-data.js";
 import {
   CATALOG,
@@ -1044,24 +1045,21 @@ function renderStepChrome(state, drv) {
 
   const tabs = [
     ...(state.era2077 ? [{ id: "2077", label: "Новинки 2077" }] : []),
-    { id: "fashion", label: "Стилевые (0 ПЧ)" },
-    { id: "neural", label: "Нейроимпланты" },
-    { id: "sense", label: "Оптика и Аудио" },
-    { id: "body", label: "Внутр. и Внешн." },
-    { id: "limbs", label: "Конечности и Борг" },
+    { id: "fashion", label: "Стиль" },
+    { id: "neural", label: "Нейро" },
+    { id: "sense", label: "Оптика и слух" },
+    { id: "body", label: "Тело" },
+    { id: "limbs", label: "Конечности и борг" },
+    { id: "selected", label: "Выбрано" },
   ];
 
   const list = CATALOG.cyberware.filter((it) => {
     if (it.free2077) return false;
     if (it.era === "2077" && !state.era2077) return false;
     if (it.era === "2045" && state.era2077) return false;
-    if (q) {
-      return (
-        it.name.toLowerCase().includes(q) ||
-        (it.note || "").toLowerCase().includes(q) ||
-        it.cat.toLowerCase().includes(q)
-      );
-    }
+    if (tab === "selected")
+      return drv.allChrome[it.id] > 0 && (!q || matchesChrome(it, q));
+    if (q) return matchesChrome(it, q);
     if (tab === "2077") return it.era === "2077";
     if (tab === "fashion") return it.fashion;
     if (tab === "neural") {
@@ -1082,7 +1080,7 @@ function renderStepChrome(state, drv) {
       <div class="cpr-cw-panel-hdr">
         <div>
           <h2 class="cpr-cw-title">Импланты и человечность</h2>
-          <p class="cpr-cw-sub">При генерации используется <strong>фиксированная ПЧ</strong>. Каждый имплант с ПЧ &gt; 0 снижает <strong>Макс. Человечность</strong> на 2 (Боргирование — на 4).</p>
+          <p class="cpr-cw-sub">При создании персонажа действует <strong>фиксированная ПЧ</strong>. Импланты с ПЧ выше нуля обычно снижают максимум человечности на 2, борговые — на 4.</p>
         </div>
       </div>
 
@@ -1168,21 +1166,28 @@ function renderStepChrome(state, drv) {
           .join("")}
       </div>
 
-      <input id="cw-chrome-search" type="search" aria-label="Поиск имплантов" class="cpr-cw-input" value="${esc(state.ui.chromeSearch)}" placeholder="Поиск хрома (Богомол, Горилла, Моноструна, Интра-ЛЁД, Сандевистан)..." />
+      <input id="cw-chrome-search" type="search" aria-label="Поиск имплантов" class="cpr-cw-input" value="${esc(state.ui.chromeSearch)}" placeholder="Поиск по всем имплантам — название, категория или сборник" />
 
       <div class="cpr-cw-list">
+        ${list.length ? "" : '<p class="cpr-cw-sub">' + (q ? "Ничего не найдено." : "Импланты пока не выбраны.") + "</p>"}
         ${list
           .map((it) => {
             const paidQty = state.cartChrome[it.id] || 0;
             const freeQty = drv.kit.chrome[it.id] || 0;
-            const atMax = it.maxQty && paidQty + freeQty >= it.maxQty;
+            const limit =
+              it.id === "co_eye"
+                ? s.eyeLimit
+                : it.id === "cl_arm"
+                  ? s.armLimit
+                  : it.maxQty;
+            const atMax = limit && paidQty + freeQty >= limit;
             return `
               <div class="cpr-cw-row">
                 <div class="cpr-cw-row-info">
                   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.3rem;">
                     <strong>${esc(it.name)}</strong>
-                    ${it.era === "2077" ? '<span class="cpr-cw-badge is-gold">2077</span>' : ""}
-                    ${it.borg ? '<span class="cpr-cw-badge is-danger">БОРГ (-4 МАКС)</span>' : ""}
+                    ${it.source ? `<span class="cpr-cw-badge ${it.era === "2077" ? "is-gold" : ""}">${esc(it.source)}</span>` : ""}
+                    ${it.borg ? '<span class="cpr-cw-badge is-danger">БОРГ (−' + it.maxHumLoss + " МАКС)</span>" : ""}
                     ${it.fashion ? '<span class="cpr-cw-badge is-ok">СТИЛЬ</span>' : ""}
                     <span class="cpr-cw-badge ${it.hl >= 14 ? "is-danger" : ""}">ПЧ ${it.hl}</span>
                     ${it.slots ? `<span class="cpr-cw-badge is-cyan">${it.slots} сл.</span>` : ""}

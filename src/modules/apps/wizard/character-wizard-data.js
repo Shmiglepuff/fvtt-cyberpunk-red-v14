@@ -1,3 +1,5 @@
+import { buildCyberwareCatalog } from "./wizard-cyberware.js";
+
 /**
  * Verified Cyberpunk RED (2045) + 2077 (CEMK) character creation datasets
  * and Foundry VTT v14 compendium/skill lookup tables.
@@ -3881,6 +3883,7 @@ export const FVTT_COMPENDIUM_LOOKUP = Object.freeze({
   cn_plugs: { pack: "core_cyberware", name: "Interface Plugs" },
   cn_kerenz: { pack: "core_cyberware", name: "Kerenzikov" },
   cn_sandy: { pack: "core_cyberware", name: "Sandevistan" },
+  cn_skillchip: { pack: "core_cyberware", name: "Skill Chip" },
   cn_pain: { pack: "core_cyberware", name: "Pain Editor" },
   cn_chip: { pack: "core_cyberware", name: "Chipware Socket" },
   cn_bdrec: { pack: "core_cyberware", name: "Braindance Recorder" },
@@ -3923,3 +3926,7 @@ export const FVTT_COMPENDIUM_LOOKUP = Object.freeze({
     name: "Implanted Linear Frame ∑ (Sigma)",
   },
 });
+CATALOG.cyberware = buildCyberwareCatalog(
+  CATALOG.cyberware,
+  FVTT_COMPENDIUM_LOOKUP,
+);
