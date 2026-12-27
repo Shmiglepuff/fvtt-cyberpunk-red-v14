@@ -40,6 +40,18 @@ function fixture(x = 600) {
   return { scene, node, target, line };
 }
 describe("Site NET turret", () => {
+  it("restricts targets and blocking walls to the turret level", () => {
+    const { scene, target, line } = fixture();
+    scene.tokens.get("source")._source = { level: "floor" };
+    target._source = { level: "upper" };
+    expect(line).toThrow("blockedShot");
+    target._source.level = "floor";
+    const levels = new Set(["upper"]);
+    scene.walls.push({ c: [300, 0, 300, 200], move: 20, levels });
+    expect(line().distance).toBe(6);
+    levels.add("floor");
+    expect(line).toThrow("blockedShot");
+  });
   it("supports saved turrets without settings, guards profiles and bounds", () => {
     expect(turretSetup({})).toMatchObject({
       gun: "ar",

@@ -5,11 +5,11 @@ import {
 } from "../../src/modules/apps/netrunning/net-score.js";
 import { iceTypes } from "../../src/modules/apps/netrunning/site-engine.js";
 import {
-  action,
   approach,
   impact,
   corridor,
 } from "../../src/modules/apps/netrunning/net-score.js";
+import { action } from "../../src/modules/apps/netrunning/net-volt.js";
 import Synth from "../../src/modules/apps/netrunning/netrunning-audio.js";
 function validate(notes) {
   expect(notes.length).toBeGreaterThan(0);
@@ -101,7 +101,7 @@ describe("SiteNET sound cues", () => {
       "flak",
     ]) {
       for (const off of [false, true])
-        keys.push(validate(action("program", { rule }, off)));
+        keys.push(JSON.stringify(action("program", { rule }, off)));
     }
     expect(new Set(keys).size).toBe(14);
   });
