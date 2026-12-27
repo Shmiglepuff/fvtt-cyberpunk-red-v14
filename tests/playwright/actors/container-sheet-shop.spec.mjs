@@ -638,6 +638,16 @@ test.describe("Shop", () => {
       );
     });
 
+    // The seller keeps their original ammunition. A different buyer
+    // starts with no matching stack for the failed and successful purchase.
+    const buyerName = uniqueName("ammo-buyer");
+    const buyerId = await createDocumentViaUI(game, {
+      documentTab: "actors",
+      type: "character",
+      name: buyerName,
+    });
+    await closeDocSheet(game, { collection: "actors", id: buyerId });
+
     const containerActorId = await createDocumentViaUI(game, {
       documentTab: "actors",
       type: "container",
@@ -692,13 +702,18 @@ test.describe("Shop", () => {
       expect(state.magazineValue).toBe(0);
       expect(state.ammoAmount).toBe(0);
       expect(state.ammoInstalledInWeapon).toBe(true);
+      const reserve = await game.evaluate(
+        ([id, ammo]) => game.actors.get(id).items.get(ammo)?.system.amount,
+        [characterActorId, embeddedAmmoId],
+      );
+      expect(reserve).toBe(50);
     });
 
     const getAmmoRow = () => {
       const containerSheet = sheet(game, sheetId);
       return containerSheet
         .locator(".collapsible")
-        .filter({ has: game.locator("#gearTab-ammo") })
+        .filter({ has: game.locator('[data-section-id="gearTab-ammo"]') })
         .locator(".item.flexrow")
         .filter({ hasText: ammoName });
     };
@@ -746,7 +761,7 @@ test.describe("Shop", () => {
 
     await test.step("a broke buyer cannot purchase the installed ammo", async () => {
       await setTradePartnerWithWealth(game, sheetId, {
-        partnerName: characterName,
+        partnerName: buyerName,
         wealth: 0,
       });
 
@@ -767,45 +782,43 @@ test.describe("Shop", () => {
       expect(state.ammoInstalledInWeapon).toBe(true);
 
       const buyerHasAmmo = await game.evaluate(
-        ({ characterActorId, ammoName }) =>
-          game.actors
-            .get(characterActorId)
-            .items.some((i) => i.name === ammoName),
-        { characterActorId, ammoName },
+        ({ buyerId, ammoName }) =>
+          game.actors.get(buyerId).items.some((i) => i.name === ammoName),
+        { buyerId, ammoName },
       );
       expect(buyerHasAmmo).toBe(false);
     });
 
     await test.step("a funded buyer completes the purchase", async () => {
       await setTradePartnerWithWealth(game, sheetId, {
-        partnerName: characterName,
+        partnerName: buyerName,
         wealth: 5000,
       });
 
       await clickPurchaseAllOnAmmoRow();
 
       await game.waitForFunction(
-        ({ containerActorId, characterActorId, ammoName }) => {
+        ({ containerActorId, buyerId, ammoName }) => {
           const shop = game.actors.get(containerActorId);
-          const buyer = game.actors.get(characterActorId);
+          const buyer = game.actors.get(buyerId);
           return (
             !shop.items.some((i) => i.name === ammoName) &&
             buyer.items.find((i) => i.name === ammoName)?.system.amount === 50
           );
         },
-        { containerActorId, characterActorId, ammoName },
+        { containerActorId, buyerId, ammoName },
         { timeout: 10000 },
       );
 
       const after = await game.evaluate(
-        ({ containerActorId, characterActorId, weaponName }) => {
+        ({ containerActorId, buyerId, weaponName }) => {
           const shop = game.actors.get(containerActorId);
           return {
             shopHasWeapon: shop.items.some((i) => i.name === weaponName),
-            buyerWealth: game.actors.get(characterActorId).system.wealth.value,
+            buyerWealth: game.actors.get(buyerId).system.wealth.value,
           };
         },
-        { containerActorId, characterActorId, weaponName },
+        { containerActorId, buyerId, weaponName },
       );
       expect(after.shopHasWeapon).toBe(true);
       // Ammo is priced per 10 rounds: 50 x (100 / 10) = 500.

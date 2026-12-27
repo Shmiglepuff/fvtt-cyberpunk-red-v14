@@ -2,6 +2,7 @@ import { test, expect } from "../../../tools/playwright/test.mjs";
 import {
   CTRL_CLICK_MODIFIERS,
   addModViaUI,
+  selectModifierKeyViaUI,
   chatMessageCount,
   closeActiveEffectConfigViaUI,
   closeAndReopenActorSheet,
@@ -582,7 +583,7 @@ test.describe("Character sheet — skills", () => {
         .locator(".key-key option", { hasText: skill.name })
         .getAttribute("value");
 
-      await row.locator(".key-key").selectOption(skillKey);
+      await selectModifierKeyViaUI(page, row, skillKey);
       await row.locator(".change-value input").fill("2");
       await row.locator(".change-value input").dispatchEvent("change");
       if (situational) {
@@ -593,7 +594,7 @@ test.describe("Character sheet — skills", () => {
       await page.waitForFunction(
         ({ aid, eid, key, isSituational }) => {
           const effect = game.actors.get(aid)?.effects?.get(eid);
-          const change = effect?.changes?.[0];
+          const change = effect?.system.changes?.[0];
           if (!effect || !change) return false;
           const hasSituationalFlag = Boolean(
             effect.getFlag(
@@ -693,7 +694,7 @@ test.describe("Character sheet — skills", () => {
     await closeDocSheet(page, { collection: "actors", id: actorId });
   });
 
-  test("a difficult skill shows the (x2) marker next to its name", async ({
+  test("a difficult skill shows the ×2 marker next to its name", async ({
     page,
   }) => {
     const { actorId, sheetId } = await createCharacterViaUI(page);
@@ -710,7 +711,7 @@ test.describe("Character sheet — skills", () => {
       const row = characterSkillRow(page, sheetId, skill.name);
       await expect(row).toHaveCount(1);
       await expect(row.locator(SKILL_FIELD.rollable(skill.name))).toHaveText(
-        `${skill.name} (x2)`,
+        `${skill.name} ×2`,
       );
     });
 
@@ -720,7 +721,7 @@ test.describe("Character sheet — skills", () => {
         characterSkillRow(page, freshSheet, skill.name).locator(
           SKILL_FIELD.rollable(skill.name),
         ),
-      ).toHaveText(`${skill.name} (x2)`);
+      ).toHaveText(`${skill.name} ×2`);
     });
 
     await closeDocSheet(page, { collection: "actors", id: actorId });

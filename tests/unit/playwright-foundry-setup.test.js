@@ -75,6 +75,14 @@ class FakePage {
     }
   }
 
+  async waitForURL(expected) {
+    if (this.currentUrl !== expected) {
+      const error = new Error("Expected navigation to " + expected);
+      error.name = "TimeoutError";
+      throw error;
+    }
+  }
+
   url() {
     return this.currentUrl;
   }

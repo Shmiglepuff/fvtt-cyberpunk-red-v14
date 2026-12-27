@@ -5,6 +5,7 @@ import {
   createItemViaUI,
   cycleTo,
   openItemBrowser,
+  waitForBrowserResultsSettled,
   uniqueName,
 } from "../../../tools/playwright/ui/index.mjs";
 
@@ -317,6 +318,7 @@ test.describe("Document browser - sources", () => {
       await expect(
         documentBrowser.locator(".cpr-browser-name-input"),
       ).toHaveValue("");
+      await waitForBrowserResultsSettled(documentBrowser, { loadAll: true });
       await expect(rowByName(game, documentBrowser, worldName)).toBeVisible();
       await expect(rowByName(game, documentBrowser, packName)).toBeVisible();
     });

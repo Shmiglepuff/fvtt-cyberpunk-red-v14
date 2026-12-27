@@ -30,7 +30,9 @@ export async function openSidebarTab(page, tab) {
 
 export async function createButtonForSidebarTab(page, tab) {
   await openSidebarTab(page, tab);
-  const createButton = page.locator(`#${tab} button.create-entry`);
+  const createButton = page.locator(
+    `#${tab} button.create-entry:not(.create-button)`,
+  );
   await expect(createButton).toBeVisible();
   return createButton;
 }
@@ -58,7 +60,7 @@ export async function openCompendiumPack(page, packId) {
   }
   await expect(entry).toBeVisible();
   await entry.click();
-  const popout = page.locator(`#compendium-${packId.replaceAll(".", "_")}`);
+  const popout = page.locator(`#Compendium-${packId.replaceAll(".", "_")}`);
   await expect(popout).toBeVisible();
   return popout;
 }

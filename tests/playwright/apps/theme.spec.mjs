@@ -647,7 +647,7 @@ test.describe("CPR theme integration", () => {
   }) => {
     const original = await captureSettings(game);
     const folderName = uniqueName("theme-folder");
-    const macroName = uniqueName("broken-macro");
+    const macroName = uniqueName("theme-macro");
     let created;
     try {
       created = await game.evaluate(
@@ -661,7 +661,7 @@ test.describe("CPR theme integration", () => {
             name: macroName,
             type: "script",
             command: "",
-            img: `systems/${game.system.id}/missing-theme-probe.png`,
+            img: "icons/svg/book.svg",
           });
           await game.user.assignHotbarMacro(macro, 1);
           await game.settings.set(game.system.id, "themeFoundry", true);
@@ -687,12 +687,24 @@ test.describe("CPR theme integration", () => {
       await expect(folderButtons).toHaveCount(2);
       await folderNameElement.click();
       await expect(folderButtons.first()).toBeVisible();
+      // With a pilot, the game deck replaces the macro bar. Check that
+      // state before exercising the native slot layout used without a pilot.
+      const hotbar = game.locator("#hotbar");
+      const deck = hotbar.locator(".cpr-deck");
+      if (await deck.count()) {
+        await expect(deck).toBeVisible();
+        await expect(macroImage).toBeHidden();
+        await hotbar.evaluate((element) => {
+          element.classList.remove("nc-folded");
+          element.querySelector(".cpr-deck").hidden = true;
+        });
+      }
       await expect(macroImage).toBeVisible();
       await game.waitForFunction(() => {
         const image = document.querySelector(
           '#hotbar .slot[data-slot="1"] img.slot-icon',
         );
-        return image?.complete && image.naturalWidth === 0;
+        return image?.complete && image.naturalWidth > 0;
       });
 
       for (const variant of ["light", "dark"]) {
@@ -711,10 +723,14 @@ test.describe("CPR theme integration", () => {
           probe.style.backgroundColor = "var(--cpr-background-border)";
           probe.style.borderColor = "var(--cpr-text-header)";
           probe.style.outlineColor = "var(--cpr-text-icon-highlight)";
-          document.body.append(probe);
+          document.querySelector("#sidebar-content").append(probe);
+          probe.style.textDecorationColor = "var(--ct-ink)";
+          probe.style.caretColor = "var(--ct-aqua)";
           const style = getComputedStyle(probe);
           const colors = {
             normal: style.color,
+            ink: style.textDecorationColor,
+            aqua: style.caretColor,
             border: style.backgroundColor,
             header: style.borderColor,
             highlight: style.outlineColor,
@@ -739,20 +755,21 @@ test.describe("CPR theme integration", () => {
             slot: Number.parseFloat(slotStyle.borderTopRightRadius),
           };
         });
-        expect(hotbarRadii.image + hotbarRadii.border).toBe(hotbarRadii.slot);
-        expect(hotbarRadii.key + hotbarRadii.border).toBe(hotbarRadii.slot);
+        const innerRadius = Math.max(0, hotbarRadii.slot - hotbarRadii.border);
+        expect(hotbarRadii.image).toBe(innerRadius);
+        expect(hotbarRadii.key).toBe(innerRadius);
 
         await game.mouse.move(0, 0);
-        await expect(folderNameElement).toHaveCSS("color", semantic.header);
-        await expect(folderGlyph).toHaveCSS("color", semantic.header);
+        await expect(folderNameElement).toHaveCSS("color", semantic.ink);
+        await expect(folderGlyph).toHaveCSS("color", semantic.aqua);
         for (let index = 0; index < 2; index += 1) {
           const button = folderButtons.nth(index);
           await expect(button).toHaveCSS(
             "background-color",
             "rgba(0, 0, 0, 0)",
           );
-          await expect(button).toHaveCSS("border-color", "rgba(0, 0, 0, 0)");
-          await expect(button).toHaveCSS("color", semantic.header);
+          await expect(button).toHaveCSS("border-width", "0px");
+          await expect(button).toHaveCSS("color", semantic.ink);
           const restingIndicator = await button.evaluate((element) => {
             const style = getComputedStyle(element, "::after");
             return {
@@ -762,7 +779,7 @@ test.describe("CPR theme integration", () => {
           });
           expect(restingIndicator).toEqual({
             background: "rgba(0, 0, 0, 0)",
-            color: semantic.header,
+            color: semantic.ink,
           });
 
           await folderHeader.hover();
@@ -772,8 +789,8 @@ test.describe("CPR theme integration", () => {
             "background-color",
             "rgba(0, 0, 0, 0)",
           );
-          await expect(button).toHaveCSS("border-color", "rgba(0, 0, 0, 0)");
-          await expect(button).toHaveCSS("color", semantic.highlight);
+          await expect(button).toHaveCSS("border-width", "0px");
+          await expect(button).toHaveCSS("color", semantic.aqua);
           const hoverIndicator = await button.evaluate((element) => {
             const style = getComputedStyle(element, "::after");
             return {
@@ -783,7 +800,7 @@ test.describe("CPR theme integration", () => {
           });
           expect(hoverIndicator).toEqual({
             background: "rgba(0, 0, 0, 0)",
-            color: semantic.highlight,
+            color: semantic.aqua,
           });
           await game.mouse.move(0, 0);
         }

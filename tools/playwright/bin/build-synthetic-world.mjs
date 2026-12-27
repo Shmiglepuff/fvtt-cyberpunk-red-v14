@@ -174,8 +174,7 @@ function statsBlock() {
 
 /**
  * The single full-GM user; `joinAsFullGM` orders the "Gamemaster" label first.
- * The password/salt placeholders are deterministic and are blanked by
- * resetWorldUserPasswords before the spec joins.
+ * The isolated synthetic world starts with a passwordless fixture user.
  *
  * @returns {Object} the user doc
  */
@@ -184,8 +183,8 @@ function buildGmUser() {
     name: "Gamemaster",
     role: 4,
     _id: GM_ID,
-    password: "0".repeat(128),
-    passwordSalt: "0".repeat(64),
+    password: null,
+    passwordSalt: null,
     character: null,
     color: "#ffffff",
     pronouns: "",
@@ -230,7 +229,7 @@ function writeWorldJson(worldDir) {
     playtime: 0,
     description:
       "Synthetic world covering every migration after data model 34.",
-    resetKeys: false,
+    resetKeys: true,
   };
   fs.writeFileSync(
     path.join(worldDir, "world.json"),

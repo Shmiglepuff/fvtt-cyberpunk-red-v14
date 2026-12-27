@@ -8,6 +8,7 @@ import {
   createItemClosed,
   createItemCompendium,
   deleteItemViaUI,
+  deleteActorViaUI,
   openItemBrowser,
   readBrowserDragPayload,
   searchItems,
@@ -114,7 +115,8 @@ test.describe("Document browser — player shop", () => {
     await expect(min).toBeVisible();
     await expect(buyableRows.first()).toBeVisible();
 
-    await min.fill("1000000");
+    // The catalog includes the 4,961,000 eb Dayton Sky Queen.
+    await min.fill("10000000");
     await min.blur();
     await expect(buyableRows).toHaveCount(0);
 
@@ -219,6 +221,11 @@ test.describe("Document browser — player shop", () => {
     page: game,
     playerPage: player,
   }) => {
+    const before = await player.evaluate(() =>
+      game.actors
+        .filter((actor) => actor.type === "character" && actor.isOwner)
+        .map((actor) => actor.id),
+    );
     const spareId = await createActorViaUI(game, {
       type: "character",
       name: uniqueName("spare"),
@@ -249,7 +256,16 @@ test.describe("Document browser — player shop", () => {
     const select = documentBrowser.locator(".cpr-browser-cart-actor-select");
     await expect(select).toBeVisible();
     const characterId = await player.evaluate(() => game.user.character.id);
-    await expect(select.locator("option")).toHaveCount(2);
+    expect(before).toContain(characterId);
+    await expect
+      .poll(() =>
+        select
+          .locator("option")
+          .evaluateAll((options) =>
+            options.map((option) => option.value).sort(),
+          ),
+      )
+      .toEqual([...before, spareId].sort());
     await expect(select).toHaveValue(characterId);
 
     await select.selectOption(spareId);
@@ -273,6 +289,7 @@ test.describe("Document browser — player shop", () => {
         items: spareBefore.items + 1,
       });
     expect(await characterState(player)).toEqual(assignedBefore);
+    await deleteActorViaUI(game, spareId);
   });
 
   test("declining the purchase dialog keeps the cart and leaves the character untouched", async ({

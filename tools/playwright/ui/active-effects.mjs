@@ -1,5 +1,19 @@
 import { expect } from "@playwright/test";
 
+import { waitForSheetReplacement } from "./sheets.mjs";
+
+export async function selectModifierKeyViaUI(page, row, key) {
+  const select = row.locator("select.key-key");
+  // A changed key submits the form and replaces its value input. Wait
+  // before editing it so the replacement cannot inherit a partial edit.
+  await expect(select.locator(`option[value="${key}"]`)).toHaveCount(1);
+  if ((await select.inputValue()) === key) return;
+  const previous = await select.elementHandle();
+  await select.selectOption(key);
+  await waitForSheetReplacement(page, previous);
+  await expect(select).toHaveValue(key);
+}
+
 async function effectIds(page, { ownerType, ownerId }) {
   return page.evaluate(
     ({ ownerType, ownerId }) => {

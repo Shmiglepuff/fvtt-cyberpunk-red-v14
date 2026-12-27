@@ -359,6 +359,15 @@ export async function dragOwnedItemToActorSheet(
   await row.dragTo(target, dragOptions).catch(() => {});
   await page.mouse.up().catch(() => {});
 
+  const requiresConfirmation = await page.evaluate(
+    ([from, to]) =>
+      [from, to].every((id) => game.actors.get(id)?.type === "character"),
+    [sourceActorId, targetActorId],
+  );
+  if (requiresConfirmation) {
+    await page.locator('.c77-prompt button[data-action="apply"]').click();
+  }
+
   if (
     await waitForOwnedItemTransfer(
       page,

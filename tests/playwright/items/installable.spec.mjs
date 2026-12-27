@@ -91,8 +91,7 @@ test.describe("Item installable mixin", () => {
       await expect(dialog).toBeVisible({ timeout: 5000 });
 
       const headerText = await page.evaluate(
-        ({ key, installable }) =>
-          game.i18n.format(game.i18n.localize(key), { installable }),
+        ({ key, installable }) => game.i18n.format(key, { installable }),
         {
           key: "CPR.dialog.selectInstallTarget.header",
           installable: upgradeName,
@@ -175,8 +174,7 @@ test.describe("Item installable mixin", () => {
         .click();
 
       const noOptionsText = await page.evaluate(
-        ({ key, target }) =>
-          game.i18n.format(game.i18n.localize(key), { target }),
+        ({ key, target }) => game.i18n.format(key, { target }),
         { key: "CPR.dialog.selectInstallTarget.noOptions", target: bigName },
       );
       const dialog = page.locator(".cpr-dialog").filter({
@@ -372,7 +370,7 @@ test.describe("Item installable mixin", () => {
       await expect(dialog).toBeVisible({ timeout: 5000 });
       const headerText = await page.evaluate(
         ({ key, installableItemName }) =>
-          game.i18n.format(game.i18n.localize(key), { installableItemName }),
+          game.i18n.format(key, { installableItemName }),
         {
           key: "CPR.dialog.uninstallConfirmation.message",
           installableItemName: ammoName,
@@ -382,14 +380,30 @@ test.describe("Item installable mixin", () => {
         headerText,
       );
 
-      const checkboxA = dialog.locator(
-        `input[name="selectedItems"][value="${weaponA.itemId}"]`,
+      // An action on a weapon is local to that weapon.
+      const checks = dialog.locator('input[name="selectedItems"]');
+      await expect(checks).toHaveCount(1);
+      await expect(checks).toHaveValue(weaponA.itemId);
+      await expect(checks).toBeChecked();
+      await dialog.locator('button[data-action="cancel"]').click();
+      await expect(dialog).toHaveCount(0);
+      await closeOwnedItemSheet(page, { actorId, itemId: weaponA.itemId });
+    });
+
+    await test.step("the shared ammo stack offers both loaded weapons", async () => {
+      const row = gearRow(page, freshSheet, ammo.itemId);
+      await row.locator('[data-action-type="uninstall-item"]').click();
+      const dialog = manageUpgradesDialog(page);
+      await expect(dialog.locator('input[name="selectedItems"]')).toHaveCount(
+        2,
       );
-      const checkboxB = dialog.locator(
-        `input[name="selectedItems"][value="${weaponB.itemId}"]`,
-      );
-      await expect(checkboxA).toBeChecked();
-      await expect(checkboxB).toBeChecked();
+      for (const weapon of [weaponA, weaponB]) {
+        await expect(
+          dialog.locator(
+            `input[name="selectedItems"][value="${weapon.itemId}"]`,
+          ),
+        ).toBeChecked();
+      }
     });
 
     await test.step("confirming with weapon A unchecked unloads only weapon B", async () => {
@@ -424,7 +438,6 @@ test.describe("Item installable mixin", () => {
         { timeout: 10000 },
       );
 
-      await closeOwnedItemSheet(page, { actorId, itemId: weaponA.itemId });
       freshSheet = await closeAndReopenActorSheet(page, actorId);
       await expect(
         gearRow(page, freshSheet, weaponA.itemId).locator(".gear-amount"),

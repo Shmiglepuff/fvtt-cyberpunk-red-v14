@@ -339,7 +339,7 @@ test("the character sheet presents category, difficulty and basic for an owned s
   const sectionRow = (category) =>
     page
       .locator(`#${actorSheetId} .collapsible`)
-      .filter({ has: page.locator(`#skillTab-${category}`) })
+      .filter({ has: page.locator(`[data-section-id="skillTab-${category}"]`) })
       .locator(`li[data-item-id="${embeddedId}"]`);
 
   await test.step("a new owned skill lists under its default category section", async () => {
@@ -360,7 +360,7 @@ test("the character sheet presents category, difficulty and basic for an owned s
     await expect(sectionRow("awarenessSkills")).toHaveCount(0);
   });
 
-  await test.step("only a difficult skill shows the (x2) marker next to its name", async () => {
+  await test.step("only a difficult skill shows the ×2 marker next to its name", async () => {
     // The owned sheet is still open from the previous step.
     await setItemSelected(page, {
       sheetId: ownedSheetId,
@@ -369,7 +369,9 @@ test("the character sheet presents category, difficulty and basic for an owned s
       name: "system.difficulty",
       value: "difficult",
     });
-    await expect(row.locator("a.rollable")).toContainText("(x2)");
+    await expect(row.locator("a.rollable:not(.skill-base)")).toContainText(
+      "×2",
+    );
     await setItemSelected(page, {
       sheetId: ownedSheetId,
       itemId: embeddedId,
@@ -377,7 +379,9 @@ test("the character sheet presents category, difficulty and basic for an owned s
       name: "system.difficulty",
       value: "typical",
     });
-    await expect(row.locator("a.rollable")).not.toContainText("(x2)");
+    await expect(row.locator("a.rollable:not(.skill-base)")).not.toContainText(
+      "×2",
+    );
   });
 
   await test.step("a basic skill's name renders semibold on the character sheet", async () => {
@@ -390,7 +394,9 @@ test("the character sheet presents category, difficulty and basic for an owned s
       target: "system.basic",
       expected: true,
     });
-    await expect(row.locator("a.rollable")).toHaveClass(/text-semi/);
+    await expect(row.locator("a.rollable:not(.skill-base)")).toHaveClass(
+      /text-semi/,
+    );
     await toggleItemCheckbox(page, {
       sheetId: ownedSheetId,
       itemId: embeddedId,
@@ -398,7 +404,9 @@ test("the character sheet presents category, difficulty and basic for an owned s
       target: "system.basic",
       expected: false,
     });
-    await expect(row.locator("a.rollable")).not.toHaveClass(/text-semi/);
+    await expect(row.locator("a.rollable:not(.skill-base)")).not.toHaveClass(
+      /text-semi/,
+    );
   });
 });
 

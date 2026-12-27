@@ -1,11 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import { saveWorldSessions } from "../setup.mjs";
 import { chromium } from "@playwright/test";
 import { test, expect } from "../../../tools/playwright/test.mjs";
 import {
   readSession,
   resolveHarnessConfig,
-  STORAGE_STATE,
 } from "../../../tools/playwright/config/harness-config.mjs";
 import { importWorldArchive } from "../../../tools/playwright/session/archive-import.mjs";
 import {
@@ -80,7 +80,9 @@ test.beforeAll(() => {
 async function withCleanPage(fn) {
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
   try {
-    const context = await browser.newContext();
+    const context = await browser.newContext({
+      storageState: { cookies: [], origins: [] },
+    });
     const page = await context.newPage();
     return await fn(page, context);
   } finally {
@@ -121,7 +123,7 @@ async function stopActiveWorld(page, config) {
 for (const fixture of FIXTURES) {
   const zipPath = path.join(FIXTURES_DIR, fixture.file);
   const fromLabel = fixture.from ?? "v12/0.92.4";
-  const title = `upgrades ${fixture.worldId} from ${fromLabel} to v13/0.93.0`;
+  const title = `upgrades ${fixture.worldId} from ${fromLabel} to v14`;
   test(title, async () => {
     test.skip(
       !fs.existsSync(zipPath),
@@ -156,8 +158,8 @@ for (const fixture of FIXTURES) {
       const releaseVersion = await page.evaluate(() => game.release.version);
       expect(
         releaseVersion,
-        "this spec requires Foundry v13 (the fixtures are v12 worlds)",
-      ).toMatch(/^13\./);
+        "this spec requires Foundry v14 (the fixtures are v12 worlds)",
+      ).toMatch(/^14\./);
 
       // The system migration dialog must appear once the world is ready, something
       // is wrong if it does not.
@@ -242,7 +244,6 @@ for (const fixture of FIXTURES) {
 }
 
 test.afterAll(async () => {
-
   const session = readSession();
   if (!session?.worldId) return;
   if (activeWorldId === session.worldId) return;
@@ -252,7 +253,7 @@ test.afterAll(async () => {
     dataPathMode: "isolated",
   });
   try {
-    await withCleanPage(async (page, context) => {
+    await withCleanPage(async (page) => {
       if (activeWorldId !== null && activeWorldId !== session.worldId) {
         await joinAsFullGM(page, config, { password: "" });
         await page.evaluate(() => game.shutDown());
@@ -260,12 +261,13 @@ test.afterAll(async () => {
       }
       await launchExistingWorld(page, { config, worldId: session.worldId });
       await joinAsGM(page, config);
-      await context.storageState({ path: STORAGE_STATE });
+      await saveWorldSessions(page, config);
     });
   } catch (error) {
-    console.error(
+    throw new Error(
       `[community-world-upgrade] could not restore the ephemeral world ` +
         `session: ${error.message}`,
+      { cause: error },
     );
   }
 });

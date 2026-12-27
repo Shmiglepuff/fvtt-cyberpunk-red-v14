@@ -29,7 +29,7 @@ export const FIELD = {
   gmSettings: ".settings-gm-section",
   createButton: ".item-create",
   createButtonByType: (type) => `.item-create[data-item-type="${type}"]`,
-  categoryHeader: ".items-header.collapsible",
+  categoryHeader: ".collapsible > .items-header",
   expandButton: ".expand-button",
   collapseIcon: ".collapse-icon",
   expandIcon: ".expand-icon",
@@ -377,18 +377,6 @@ export async function sellItemToContainerViaUI(
   );
   expect(playerId).toBeTruthy();
 
-  await game.evaluate(
-    async ({ containerActorId, characterActorId, playerId }) => {
-      for (const id of [containerActorId, characterActorId]) {
-        const actor = game.actors.get(id);
-        await actor.update({
-          [`ownership.${playerId}`]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER,
-        });
-      }
-    },
-    { containerActorId, characterActorId, playerId },
-  );
-
   // The "Sell items?" checkbox only renders on custom containers; switching to
   // custom has no other flag side effects and the vendor purchase flow does not
   // depend on the container type.
@@ -405,8 +393,30 @@ export async function sellItemToContainerViaUI(
     `expected owned item ${itemId} on actor ${characterActorId}`,
   ).toBeTruthy();
 
-  const { context, page: player } = await openPlayerPage(browser, baseURL);
+  // The seller and vendor need temporary OWNER rights for this transaction
+  // only. Other shop tests must not inherit these actors as cart recipients.
+  const ownership = await game.evaluate(
+    ({ ids, playerId }) =>
+      ids.map((id) => ({
+        id,
+        level: game.actors.get(id).ownership[playerId] ?? null,
+      })),
+    { ids: [containerActorId, characterActorId], playerId },
+  );
+  let playerContext;
   try {
+    await game.evaluate(
+      async ({ ownership, playerId }) => {
+        for (const { id } of ownership) {
+          await game.actors.get(id).update({
+            [`ownership.${playerId}`]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER,
+          });
+        }
+      },
+      { ownership, playerId },
+    );
+    const { context, page: player } = await openPlayerPage(browser, baseURL);
+    playerContext = context;
     const characterSheetId = await reopenActorSheetViaUI(
       player,
       characterActorId,
@@ -483,7 +493,23 @@ export async function sellItemToContainerViaUI(
       { timeout: 10000 },
     );
   } finally {
-    await context.close();
+    await playerContext?.close();
+    await game.evaluate(
+      async ({ ownership, playerId }) => {
+        for (const { id, level } of ownership) {
+          const actor = game.actors.get(id);
+          if (!actor) continue;
+          const restored = { ...actor.ownership };
+          if (level === null) delete restored[playerId];
+          else restored[playerId] = level;
+          await actor.update({ ownership: globalThis._replace(restored) });
+          if ((actor.ownership[playerId] ?? null) !== level) {
+            throw new Error("Could not restore pre-sale ownership");
+          }
+        }
+      },
+      { ownership, playerId },
+    );
   }
 }
 

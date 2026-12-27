@@ -130,7 +130,7 @@ export async function rollDiceSum(page, messageId) {
 // rest right). A fresh character owns 63 seeded skills from the internal pack.
 export const SKILL_FIELD = {
   rollable: (name) =>
-    `a.rollable[data-roll-type="skill"][data-roll-title="${name}"]`,
+    `a.rollable:not(.skill-base)[data-roll-type="skill"][data-roll-title="${name}"]`,
   statPill: ".item-name .text-pill",
   levelInput: 'input.number.skill-input[data-item-prop="system.level"]',
   base: ".skill-base",
@@ -152,18 +152,22 @@ export function skillCategorySection(page, sheetId, column, category) {
   const list =
     column === "left" ? "ol.left-pane-skills" : "ol.right-pane-skills";
   return page.locator(`#${sheetId} ${list} .collapsible`, {
-    has: page.locator(`#skillTab-${category}`),
+    has: page.locator(`[data-section-id="skillTab-${category}"]`),
   });
 }
 
 // The chevron header that collapses/expands a whole skill category.
 export function skillCategoryHeader(page, sheetId, category) {
-  return page.locator(`#${sheetId} .expand-button#skillTab-${category}`);
+  return page.locator(
+    `#${sheetId} .expand-button[data-section-id="skillTab-${category}"]`,
+  );
 }
 
 // The eye glyph that toggles a category between all skills and favorites only.
 export function skillCategoryEyeToggle(page, sheetId, category) {
-  return page.locator(`#${sheetId} #skillTab-${category}-showFavorites`);
+  return page.locator(
+    `#${sheetId} [data-section-id="skillTab-${category}-showFavorites"]`,
+  );
 }
 
 // Create a world skill item via its settings sheet (stat/category/level/
@@ -259,7 +263,9 @@ export function gearRow(page, sheetId, itemId) {
  * "weapon", "drug", "gear".
  */
 export function gearCategoryHeader(page, sheetId, type) {
-  return page.locator(`#${sheetId} .expand-button#gearTab-${type}`);
+  return page.locator(
+    `#${sheetId} .expand-button[data-section-id="gearTab-${type}"]`,
+  );
 }
 
 /**

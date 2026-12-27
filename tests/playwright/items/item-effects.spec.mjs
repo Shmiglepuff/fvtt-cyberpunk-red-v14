@@ -2,6 +2,7 @@ import { test, expect } from "../../../tools/playwright/test.mjs";
 import {
   activateGearTab,
   addModViaUI,
+  selectModifierKeyViaUI,
   clickEffectActionViaUI,
   closeActiveEffectConfigViaUI,
   closeAndReopenActorSheet,
@@ -110,7 +111,7 @@ test.describe("Item effects mixin", () => {
             .getFlag(game.system.id, "changes.cats.0") === "combat",
         { itemId, effectId },
       );
-      await row.locator("select.key-key").selectOption("bonuses.maxHp");
+      await selectModifierKeyViaUI(page, row, "bonuses.maxHp");
       await page.waitForFunction(
         ({ itemId: id, effectId: eid }) =>
           game.items.get(id).effects.get(eid).changes[0].key ===
@@ -154,10 +155,10 @@ test.describe("Item effects mixin", () => {
       const effects = await page.evaluate(
         (id) =>
           game.items.get(id).effects.contents.map((effect) => ({
-            changes: effect.changes.map(({ key, type, value }) => ({
+            changes: effect.system.changes.map(({ key, type, value }) => ({
               key,
               type,
-              value,
+              value: String(value),
             })),
             flags: effect.getFlag(game.system.id, "changes"),
             disabled: effect.disabled,

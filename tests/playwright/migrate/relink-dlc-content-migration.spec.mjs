@@ -3,14 +3,14 @@ import { test, expect } from "../../../tools/playwright/test.mjs";
 const OLD_WEAPON_UUID =
   "Compendium.cyberpunk-red-core.core_weapons-branded.Item.fUo0HrfEC83Wb7wj";
 const NEW_WEAPON_UUID =
-  "Compendium.cyberpunk-red-dlc.dlc_weapons.Item.fUo0HrfEC83Wb7wj";
+  "Compendium.cyberpunk-red-core.dlc_weapons.Item.fUo0HrfEC83Wb7wj";
 const OLD_STATUS_IMG =
   "systems/cyberpunk-red-core/icons/compendium/status/sixgun.svg";
-const NEW_STATUS_IMG = "modules/cyberpunk-red-dlc/icons/dlc/status/sixgun.svg";
+const NEW_STATUS_IMG = "systems/cyberpunk-red-core/icons/dlc/status/sixgun.svg";
 const OLD_READIED_ACTION_IMG =
   "systems/cyberpunk-red-core/icons/compendium/status/readied_action.svg";
 const NEW_TIMEWARP_IMG =
-  "modules/cyberpunk-red-dlc/icons/dlc/status/timewarp.svg";
+  "systems/cyberpunk-red-core/icons/dlc/status/timewarp.svg";
 const OLD_UPGRADE_IMG =
   "systems/cyberpunk-red-core/icons/compendium/spinning_your_wheels/bulletproof_glass.svg";
 const NEW_UPGRADE_IMG =

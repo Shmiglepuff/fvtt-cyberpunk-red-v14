@@ -29,7 +29,7 @@ test("actor portrait images open the FilePicker and persist", async ({
         id: actorId,
       });
       let portrait = game.locator(
-        `#${sheetId} img[data-action="editImage"][data-edit="img"]`,
+        `#${sheetId} img[data-action="editImage"][data-edit="img"]:visible`,
       );
       await expect(portrait).toBeVisible();
 
@@ -46,7 +46,7 @@ test("actor portrait images open the FilePicker and persist", async ({
       await closeDocSheet(game, { collection: "actors", id: actorId });
       sheetId = await reopenActorSheetViaUI(game, actorId);
       portrait = game.locator(
-        `#${sheetId} img[data-action="editImage"][data-edit="img"]`,
+        `#${sheetId} img[data-action="editImage"][data-edit="img"]:visible`,
       );
       await expect(portrait).toHaveAttribute("src", ACTOR_IMAGE);
 

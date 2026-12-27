@@ -117,29 +117,39 @@ test.beforeEach(async ({ page }) => {
 
 test.afterEach(async ({ page }) => {
   await page.evaluate(
-    async ({ folderId, packIds }) => {
-      const folder = game.folders.get(folderId);
-      if (folder) {
-        await folder.delete({ deleteSubfolders: true, deleteContents: true });
-      }
+    async ({ packIds }) => {
       for (const packId of [...packIds].reverse()) {
         const pack = game.packs.get(packId);
         if (pack) await pack.deleteCompendium();
       }
     },
-    { folderId: importedFolderId, packIds: createdPackIds },
+    { packIds: createdPackIds },
   );
-  const remainingItemIds = await page.evaluate(
+  // The folder hook refuses to delete installed items. Expand the folder
+  // and delete containers first, while their children are still attached.
+  const remaining = await page.evaluate(
     (originalIds) =>
       game.items
         .filter((item) => !originalIds.includes(item.id))
-        .map((item) => item.id),
+        .map((item) => ({
+          id: item.id,
+          folder: item.folder?.id,
+          hasInstalled: Boolean(item.system.hasInstalled),
+        }))
+        .sort((a, b) => Number(b.hasInstalled) - Number(a.hasInstalled)),
     originalWorldItemIds,
   );
-  for (const itemId of remainingItemIds) {
-    await page.reload();
-    await gotoReadyWorld(page);
-    await deleteItemViaUI(page, itemId);
+  for (const { id, folder, hasInstalled } of remaining) {
+    if (!(await page.evaluate((itemId) => game.items.has(itemId), id)))
+      continue;
+    if (folder) await expandItemFolder(page, folder);
+    await deleteItemViaUI(page, id, { deleteInstalled: hasInstalled });
+  }
+  if (importedFolderId) {
+    await page.evaluate(
+      (id) => game.folders.get(id)?.delete(),
+      importedFolderId,
+    );
   }
 });
 

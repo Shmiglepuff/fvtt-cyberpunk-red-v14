@@ -54,6 +54,7 @@ export async function startFoundry({
   config,
   mode = "test",
   silent = false,
+  worldId,
 } = {}) {
   const resolved = config ?? resolveHarnessConfig({ mode });
 
@@ -84,6 +85,7 @@ export async function startFoundry({
         `--dataPath=${resolved.dataPath}`,
         `--port=${resolved.port}`,
         "--noupnp",
+        ...(worldId ? [`--world=${worldId}`] : []),
       ],
       { stdio },
     );

@@ -1,10 +1,10 @@
 import path from "node:path";
+import { saveWorldSessions } from "../setup.mjs";
 import { chromium } from "@playwright/test";
 import { test, expect } from "../../../tools/playwright/test.mjs";
 import {
   readSession,
   resolveHarnessConfig,
-  STORAGE_STATE,
 } from "../../../tools/playwright/config/harness-config.mjs";
 import { buildSyntheticWorld } from "../../../tools/playwright/bin/build-synthetic-world.mjs";
 import { importWorldArchive } from "../../../tools/playwright/session/archive-import.mjs";
@@ -12,12 +12,11 @@ import {
   joinAsFullGM,
   joinAsGM,
   launchExistingWorld,
-  resetWorldUserPasswords,
 } from "../../../tools/playwright/setup/foundry-setup.mjs";
 
 /**
  * Synthetic upgrade-path coverage for every migration script a supported
- * 0.93.0 upgrade can run: Foundry v12 + CPR-C 0.92.x -> Foundry v13 +
+ * 0.93.0 upgrade can run: Foundry v12 + CPR-C 0.92.x -> Foundry v14 +
  * CPR-C 0.93.0. The world's shell claims CPR-C v0.92.4 (the recommended
  * source release), but its dataModelVersion stamp is "34" - the minimum
  * supported data model, shipped with 0.92.0 - deliberately older than the
@@ -99,7 +98,9 @@ test.beforeAll(async () => {
 async function withCleanPage(fn) {
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
   try {
-    const context = await browser.newContext();
+    const context = await browser.newContext({
+      storageState: { cookies: [], origins: [] },
+    });
     const page = await context.newPage();
     return await fn(page, context);
   } finally {
@@ -148,8 +149,6 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     await stopActiveWorld(page, config);
     activeWorldId = null;
 
-    await resetWorldUserPasswords(page, { config, worldId: WORLD_ID });
-
     await launchExistingWorld(page, { config, worldId: WORLD_ID });
     activeWorldId = WORLD_ID;
 
@@ -158,8 +157,8 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     const releaseVersion = await page.evaluate(() => game.release.version);
     expect(
       releaseVersion,
-      "this spec requires Foundry v13 (the fixture is a v12 world)",
-    ).toMatch(/^13\./);
+      "this spec requires Foundry v14 (the fixture is a v12 world)",
+    ).toMatch(/^14\./);
 
     const preStamp = await page.evaluate(() =>
       game.settings.get(game.system.id, "dataModelVersion"),
@@ -268,9 +267,12 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     );
     expect(blackIce.length, "system-created Black ICE template actor").toBe(1);
 
-    // Every top-level document carries the numeric migration record written by
-    // updateMigrationRecord (previous = the world's pre-migration stamp).
-    for (const doc of [...docs.items, ...docs.actors]) {
+    // The Black ICE template is created by the current system on ready.
+    // It isn't a legacy document. Check every original actor and item.
+    expect(blackIce[0].prototypeToken.actorLink).toBe(false);
+    expect(FIXTURE_ACTOR_IDS).not.toContain(blackIce[0]._id);
+    const originalActors = FIXTURE_ACTOR_IDS.map((id) => actorById.get(id));
+    for (const doc of [...docs.items, ...originalActors]) {
       expect(
         doc.flags?.[SYSTEM_ID]?._migration,
         `expected ${doc.name} (${doc._id}) to be stamped after migration`,
@@ -335,7 +337,7 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     // 039: compendium UUIDs for split packs are repointed to the dlc module.
     const vNotes = v.system.information.notes;
     expect(vNotes, "039").toContain(
-      "@UUID[Compendium.cyberpunk-red-dlc.dlc_upgrades.itemUpgrade.ajAbsPsSmQxsBbKn]",
+      "@UUID[Compendium.cyberpunk-red-core.dlc_upgrades.itemUpgrade.ajAbsPsSmQxsBbKn]",
     );
     expect(vNotes, "039").not.toContain("cyberpunk-red-core.upgrades");
 
@@ -405,7 +407,7 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
       "systems/cyberpunk-red-core/icons/compendium/upgrades/bulletproof_glass.svg",
     );
     expect(vNotes, "046").toContain(
-      "@UUID[Compendium.cyberpunk-red-dlc.dlc_weapons.weapon.BrandedWeapon0]",
+      "@UUID[Compendium.cyberpunk-red-core.dlc_weapons.weapon.BrandedWeapon0]",
     );
     expect(vNotes, "046").not.toContain("core_weapons-branded");
 
@@ -456,9 +458,19 @@ test("upgrades synthetic-migration-coverage from dm34/0.92.0 to dm50/0.93.0", as
     ).toBe(1);
     const [effect] = upgradeEffects;
     expect(effect, "049").toMatchObject({ transfer: true, disabled: false });
-    expect(effect.changes, "049").toEqual([
-      { key: "system.stats.cool.value", mode: 2, value: "1" },
-      { key: "bonuses.wardrobeAndStyle", mode: 2, value: "2" },
+    expect(effect.system.changes, "049").toEqual([
+      {
+        key: "system.stats.cool.value",
+        type: "add",
+        phase: "initial",
+        value: 1,
+      },
+      {
+        key: "bonuses.wardrobeAndStyle",
+        type: "add",
+        phase: "initial",
+        value: 2,
+      },
     ]);
     expect(effect.flags[SYSTEM_ID].changes, "049").toEqual({
       cats: { 0: "stat", 1: "skill" },
@@ -527,7 +539,7 @@ test.afterAll(async () => {
     dataPathMode: "isolated",
   });
   try {
-    await withCleanPage(async (page, context) => {
+    await withCleanPage(async (page) => {
       if (activeWorldId !== null && activeWorldId !== session.worldId) {
         await joinAsFullGM(page, config, { password: "" });
         await page.evaluate(() => game.shutDown());
@@ -535,12 +547,13 @@ test.afterAll(async () => {
       }
       await launchExistingWorld(page, { config, worldId: session.worldId });
       await joinAsGM(page, config);
-      await context.storageState({ path: STORAGE_STATE });
+      await saveWorldSessions(page, config);
     });
   } catch (error) {
-    console.error(
+    throw new Error(
       `[synthetic-migration-coverage] could not restore the ephemeral world ` +
         `session: ${error.message}`,
+      { cause: error },
     );
   }
 });

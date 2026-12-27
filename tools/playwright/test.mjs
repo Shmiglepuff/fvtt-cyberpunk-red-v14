@@ -27,7 +27,9 @@ export const test = base.extend({
       else if (msg.type() === "log") page.consoleLogs.push(msg.text());
     });
     page.on("pageerror", (err) => {
-      page.consoleErrors.push(`uncaught exception: ${err.message}`);
+      page.consoleErrors.push(
+        `uncaught exception: ${err.stack ?? err.message}`,
+      );
     });
     await gotoReadyWorld(page);
     await use(page);

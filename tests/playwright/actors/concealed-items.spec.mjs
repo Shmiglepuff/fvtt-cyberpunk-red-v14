@@ -120,24 +120,24 @@ for (const type of ["clothing", "ammo", "gear"]) {
       await setConcealment("concealable", true);
       await expect(thumb()).toHaveCSS("opacity", "1");
       await setConcealment("isConcealed", true);
-      await expect(thumb()).toHaveCSS("opacity", "0.5");
+      await expect(thumb()).toHaveCSS("opacity", "0.48");
       await expect(row()).toHaveCSS("opacity", "1");
       await expect(row().locator(".item-edit")).toHaveCSS("opacity", "1");
       await thumb().hover();
       await expect(thumb()).toHaveCSS("opacity", "1");
       await page.mouse.move(0, 0);
-      await expect(thumb()).toHaveCSS("opacity", "0.5");
+      await expect(thumb()).toHaveCSS("opacity", "0.48");
 
       await closeDocSheet(page, { collection: "actors", id: actorId });
       actorSheetId = await reopenActorSheetViaUI(page, actorId);
       await activateGearTab(page, actorSheetId);
       await page.mouse.move(0, 0);
-      await expect(thumb()).toHaveCSS("opacity", "0.5");
+      await expect(thumb()).toHaveCSS("opacity", "0.48");
 
       await setConcealment("isConcealed", false);
       await expect(thumb()).toHaveCSS("opacity", "1");
       await setConcealment("isConcealed", true);
-      await expect(thumb()).toHaveCSS("opacity", "0.5");
+      await expect(thumb()).toHaveCSS("opacity", "0.48");
       await setConcealment("concealable", false);
       await expect(thumb()).toHaveCSS("opacity", "1");
       await setConcealment("concealable", true);

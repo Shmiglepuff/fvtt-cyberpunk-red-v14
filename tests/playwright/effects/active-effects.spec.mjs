@@ -1,6 +1,7 @@
 import { test, expect } from "../../../tools/playwright/test.mjs";
 import {
   addModViaUI,
+  selectModifierKeyViaUI,
   activateGearTab,
   chatMessageCount,
   clickEffectActionViaUI,
@@ -581,15 +582,15 @@ test.describe("Active Effect sheet (ApplicationV2)", () => {
       const skillKey = options.find((o) => o.label === skillName)?.value;
       expect(skillKey).toMatch(/^bonuses\./);
 
-      await row.locator(".key-key").selectOption(skillKey);
+      await selectModifierKeyViaUI(game, row, skillKey);
       await row.locator(".change-value input").fill("2");
       await row.locator(".toggle-situational").check();
       await row.locator(".toggle-on-by-default").check();
       await game.waitForFunction((aid) => {
         const effect = game.actors.get(aid).effects.contents[0];
         return (
-          effect.changes[0].key.startsWith("bonuses.") &&
-          effect.changes[0].value === "2" &&
+          effect.system.changes[0].key.startsWith("bonuses.") &&
+          effect.system.changes[0].value === "2" &&
           effect.getFlag(
             game.system.id,
             "changes.situational.0.isSituational",
@@ -605,7 +606,7 @@ test.describe("Active Effect sheet (ApplicationV2)", () => {
     const skillRow = () =>
       game.locator(`#${actorSheetId}`).locator("li.item", {
         has: game.locator(
-          `a.rollable[data-roll-type="skill"][data-roll-title="${skillName}"]`,
+          `a.rollable:not(.skill-base)[data-roll-type="skill"][data-roll-title="${skillName}"]`,
         ),
       });
 
@@ -626,7 +627,7 @@ test.describe("Active Effect sheet (ApplicationV2)", () => {
 
     await test.step("the roll dialog lists the skill name in both mod sections", async () => {
       const messagesBefore = await chatMessageCount(game);
-      await (await skillRow()).locator("a.rollable").click();
+      await (await skillRow()).locator("a.rollable:not(.skill-base)").click();
 
       const dialog = game
         .locator(".application")
@@ -737,7 +738,7 @@ test("item-owned effects on gear", async ({ page }) => {
           .getFlag(game.system.id, "changes.cats.0") === "combat",
       { itemId, effectId },
     );
-    await row.locator("select.key-key").selectOption("bonuses.maxHp");
+    await selectModifierKeyViaUI(page, row, "bonuses.maxHp");
     await page.waitForFunction(
       ({ itemId: id, effectId: eid }) =>
         game.items.get(id).effects.get(eid).changes[0].key === "bonuses.maxHp",
@@ -940,10 +941,10 @@ test("item-owned effects on gear", async ({ page }) => {
     const [original, copy] = await page.evaluate(
       ({ itemId: id }) =>
         game.items.get(id).effects.contents.map((effect) => ({
-          changes: effect.changes.map(({ key, type, value }) => ({
+          changes: effect.system.changes.map(({ key, type, value }) => ({
             key,
             type,
-            value,
+            value: String(value),
           })),
           flags: effect.getFlag(game.system.id, "changes"),
           disabled: effect.disabled,
@@ -1263,7 +1264,7 @@ test("actor-owned effects on a character", async ({ page }) => {
           .getFlag(game.system.id, "changes.cats.3") === "combat",
       { actorId, effectId },
     );
-    await row.locator("select.key-key").selectOption("bonuses.maxHp");
+    await selectModifierKeyViaUI(page, row, "bonuses.maxHp");
     await page.waitForFunction(
       ({ actorId: aid, effectId: eid }) =>
         game.actors.get(aid).effects.get(eid).changes[3].key ===
@@ -1385,10 +1386,10 @@ test("actor-owned effects on a character", async ({ page }) => {
     const effects = await page.evaluate(
       ({ actorId: aid }) =>
         game.actors.get(aid).effects.contents.map((effect) => ({
-          changes: effect.changes.map(({ key, type, value }) => ({
+          changes: effect.system.changes.map(({ key, type, value }) => ({
             key,
             type,
-            value,
+            value: String(value),
           })),
           flags: effect.getFlag(game.system.id, "changes"),
           disabled: effect.disabled,
@@ -1477,7 +1478,7 @@ test("usage-sensitive effects on gear and a drug", async ({ page }) => {
           .getFlag(game.system.id, "changes.cats.0") === "combat",
       { itemId: gearId, effectId },
     );
-    await row.locator("select.key-key").selectOption("bonuses.maxHp");
+    await selectModifierKeyViaUI(page, row, "bonuses.maxHp");
     const valueInput = row.locator('input[name="system.changes.0.value"]');
     await valueInput.fill("2");
     await valueInput.press("Tab");
@@ -1771,7 +1772,7 @@ test("item-sourced effects render on the character sheet", async ({ page }) => {
       "combat",
     gearId,
   );
-  await row.locator("select.key-key").selectOption("bonuses.maxHp");
+  await selectModifierKeyViaUI(page, row, "bonuses.maxHp");
   const valueInput = row.locator('input[name="system.changes.0.value"]');
   await valueInput.fill("2");
   await valueInput.press("Tab");
@@ -1836,7 +1837,7 @@ test("item-sourced effects render on the character sheet", async ({ page }) => {
     );
     const source = effectRow.locator(".effect-source");
     await expect(source).toContainText(gearName);
-    await expect(source).toContainText(`(${usageLabel})`);
+    await expect(source).toContainText(usageLabel);
   });
 
   await test.step("item-sourced rows offer edit only", async () => {
@@ -1886,7 +1887,7 @@ test("deleting an actor effect can be canceled", async ({ page }) => {
       "combat",
     actorId,
   );
-  await row.locator("select.key-key").selectOption("bonuses.maxHp");
+  await selectModifierKeyViaUI(page, row, "bonuses.maxHp");
   const valueInput = row.locator('input[name="system.changes.0.value"]');
   await valueInput.fill("2");
   await valueInput.press("Tab");
@@ -1953,7 +1954,7 @@ test("effect category headers collapse and expand their sections", async ({
         "combat",
       actorId,
     );
-    await row.locator("select.key-key").selectOption("bonuses.maxHp");
+    await selectModifierKeyViaUI(page, row, "bonuses.maxHp");
     const valueInput = row.locator('input[name="system.changes.0.value"]');
     await valueInput.fill("2");
     await valueInput.press("Tab");

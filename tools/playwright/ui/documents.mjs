@@ -28,64 +28,28 @@ export async function createDocumentViaUI(page, { documentTab, type, name }) {
   await dialog.locator('input[name="name"]').fill(name);
 
   const confirm = dialog.locator('button[data-action="ok"]').first();
-  await expect(async () => {
-    const exists = await page.evaluate(
-      ({ documentTab, name }) => {
-        const collection = documentTab === "actors" ? game.actors : game.items;
-        return !!collection.getName(name);
-      },
-      { documentTab, name },
-    );
-    if (!exists && (await confirm.isEnabled())) {
-      await clickThroughOverlays(page, confirm);
-    }
-    await page.waitForFunction(
-      ({ documentTab, name }) => {
-        const collection = documentTab === "actors" ? game.actors : game.items;
-        return !!collection.getName(name);
-      },
-      { documentTab, name },
-      { timeout: 2000 },
-    );
-  }).toPass({ timeout: 20000 });
-
-  const wedged = (await dialog.count()) > 0 && !(await confirm.isEnabled());
-  if (wedged) {
-    await clickThroughOverlays(
-      page,
-      dialog.locator('header.window-header button[data-action="close"]'),
-    );
-  }
-  await expect(dialog).toHaveCount(0, { timeout: 5000 });
-
-  const id = await page.evaluate(
+  // Foundry closes the dialog asynchronously after the document is persisted.
+  // Submitting again or trying to close a departing dialog races its removal.
+  await clearNotifications(page);
+  await confirm.click();
+  const handle = await page.waitForFunction(
     ({ documentTab, name }) => {
       const collection = documentTab === "actors" ? game.actors : game.items;
-      return collection.getName(name).id;
+      return collection.getName(name)?.id;
     },
     { documentTab, name },
+    { timeout: 20000 },
   );
-
-  if (wedged) {
-    await openSidebarTab(page, documentTab);
-    const entry = page.locator(`#${documentTab} [data-entry-id="${id}"]`);
-    await expect(entry).toBeVisible();
-    if (documentTab === "items") await entry.dblclick();
-    else await entry.click();
-    await page.waitForFunction(
-      ({ documentTab, id }) => {
-        const collection = documentTab === "actors" ? game.actors : game.items;
-        return collection.get(id)?.sheet?.rendered === true;
-      },
-      { documentTab, id },
-      { timeout: 15000 },
-    );
-  }
+  const id = await handle.jsonValue();
+  await expect(dialog).toHaveCount(0, { timeout: 10000 });
 
   return id;
 }
 
-async function deleteDirectoryEntryViaUI(page, { documentTab, id }) {
+async function deleteDirectoryEntryViaUI(
+  page,
+  { documentTab, id, deleteInstalled = false },
+) {
   await openSidebarTab(page, documentTab);
   const entry = page.locator(`#${documentTab} [data-entry-id="${id}"]`);
   await expect(entry).toBeVisible();
@@ -115,6 +79,13 @@ async function deleteDirectoryEntryViaUI(page, { documentTab, id }) {
       .locator('button[data-action="yes"], button[data-action="ok"]')
       .first(),
   );
+  if (deleteInstalled) {
+    const prompt = page.locator(".cpr-dialog", {
+      has: page.locator('input[name="deleteInstalled"]'),
+    });
+    await prompt.locator('input[name="deleteInstalled"]').check();
+    await prompt.locator('button[data-action="confirm"]').click();
+  }
   await expect(entry).toHaveCount(0);
   await expect(dialog).toHaveCount(0);
 }
@@ -123,6 +94,14 @@ export async function deleteActorViaUI(page, actorId) {
   await deleteDirectoryEntryViaUI(page, { documentTab: "actors", id: actorId });
 }
 
-export async function deleteItemViaUI(page, itemId) {
-  await deleteDirectoryEntryViaUI(page, { documentTab: "items", id: itemId });
+export async function deleteItemViaUI(
+  page,
+  itemId,
+  { deleteInstalled = false } = {},
+) {
+  await deleteDirectoryEntryViaUI(page, {
+    documentTab: "items",
+    id: itemId,
+    deleteInstalled,
+  });
 }

@@ -353,7 +353,7 @@ test("migrated clothing effects follow installation and the equipped host", asyn
   await test.step("the actual skill roll receives the STAT and situational bonus", async () => {
     const before = await chatMessageCount(page);
     await characterSkillRow(page, actorSheetId, "Wardrobe & Style")
-      .locator("a.rollable")
+      .locator("a.rollable:not(.skill-base)")
       .click();
     const dialog = skillRollDialog(page);
     await expect(dialog.locator('input[name="statValue"]')).toHaveValue(

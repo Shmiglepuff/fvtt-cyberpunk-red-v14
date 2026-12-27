@@ -107,32 +107,25 @@ async function reopenHud(page, actorId) {
 async function palette(page) {
   return page.evaluate(() => {
     const probe = document.createElement("span");
-    document.body.append(probe);
+    document.querySelector("#token-hud").append(probe);
     const color = (variable) => {
       probe.style.color = `var(${variable})`;
       return getComputedStyle(probe).color;
     };
+    const surface = (variable) => {
+      probe.style.background = `var(${variable})`;
+      return getComputedStyle(probe).backgroundColor;
+    };
+    const key = surface("--bt-key");
+    const lit = surface("--bt-lit");
+    const aqua = color("--ct-aqua");
+    const yellow = color("--bt-yellow");
+    const ink = color("--ct-ink");
     const colors = {
-      rest: [
-        "--cpr-background-window",
-        "--cpr-text-normal",
-        "--cpr-background-chat-border",
-      ].map(color),
-      hover: [
-        "--cpr-background-foundry-hover",
-        "--cpr-text-header",
-        "--cpr-background-border",
-      ].map(color),
-      active: [
-        "--cpr-background-header",
-        "--cpr-text-header",
-        "--cpr-background-border",
-      ].map(color),
-      activeHover: [
-        "--cpr-background-foundry-hover",
-        "--cpr-text-foundry-input",
-        "--cpr-background-border",
-      ].map(color),
+      rest: [key, ink, color("--bt-line")],
+      hover: [lit, aqua, aqua],
+      active: [lit, yellow, yellow],
+      menuRest: [key, ink, ink],
     };
     probe.remove();
     return colors;
@@ -202,27 +195,31 @@ for (const theme of ["light", "dark"]) {
         await game.settings.set(game.system.id, "theme", variant);
         await game.settings.set(game.system.id, "themeFoundry", true);
       }, theme);
-      const colors = await palette(page);
       await reopenHud(page, actorId);
+      const colors = await palette(page);
       for (const [selector, glyph] of [
         ['[data-action="config"]', true],
-        ['[data-action="sort"][data-direction="up"]', false],
+        ['[data-action="sort"]', true],
         [".dv-table-selector", false],
         ['[data-action="target"]', true],
-        ['[data-action="combat"]', false],
+        ['[data-action="combat"]', true],
       ]) {
         await test.step(`${theme}: ${selector} has matching resting and hover colors`, async () => {
           const control = page.locator(`#token-hud ${selector}`);
           await page.mouse.move(100, 500);
-          await expectControlStyle(control, colors.rest, {
-            glyph,
-            opacity: "0.7",
-            filter: glyph ? null : theme === "light" ? "invert(1)" : "none",
-          });
+          await expectControlStyle(
+            control,
+            selector === ".dv-table-selector" ? colors.hover : colors.rest,
+            {
+              glyph,
+              opacity: glyph ? "0.94" : "1",
+              filter: glyph ? null : "invert(1)",
+            },
+          );
           await control.hover();
           await expectControlStyle(control, colors.hover, {
             glyph,
-            filter: glyph ? null : "none",
+            filter: glyph ? null : "invert(1)",
           });
         });
       }
@@ -241,16 +238,10 @@ for (const theme of ["light", "dark"]) {
           }
           await reopenHud(page, actorId);
           await page.mouse.move(100, 500);
-          const glyph = action === "target";
-          await expectControlStyle(control, colors.active, {
-            glyph,
-            filter: glyph ? null : "none",
-          });
+
+          await expectControlStyle(control, colors.active, { glyph: true });
           await control.hover();
-          await expectControlStyle(control, colors.activeHover, {
-            glyph,
-            filter: glyph ? null : theme === "light" ? "invert(1)" : "none",
-          });
+          await expectControlStyle(control, colors.active, { glyph: true });
           await control.click();
           await reopenHud(page, actorId);
           await soft(control).not.toHaveClass(/active/);
@@ -265,29 +256,24 @@ for (const theme of ["light", "dark"]) {
         );
         const defaultAction = menu.locator('[data-movement-action=""]');
         const walk = menu.locator('[data-movement-action="walk"]');
-        const resting = [
-          "rgba(0, 0, 0, 0)",
-          colors.rest[1],
-          "rgba(0, 0, 0, 0)",
-        ];
+        const resting = colors.menuRest;
         await button.click();
         await expect(menu).toBeVisible();
         await expect(defaultAction).toContainText("Default (Walk)");
         await expect(walk).toHaveText("Walk");
         await page.mouse.move(100, 500);
-        await expectControlStyle(defaultAction, colors.active, {
+        await expectControlStyle(defaultAction, colors.hover, {
           glyph: true,
         });
         await expectControlStyle(walk, resting, {
-          opacity: "0.7",
-          filter: theme === "light" ? "invert(1)" : "none",
+          filter: "invert(1)",
         });
         await defaultAction.hover();
         await expectControlStyle(defaultAction, colors.hover, {
           glyph: true,
         });
         await walk.hover();
-        await expectControlStyle(walk, colors.hover, { filter: "none" });
+        await expectControlStyle(walk, colors.hover, { filter: "invert(1)" });
         await walk.click();
         await page.waitForFunction(
           (id) =>
@@ -299,10 +285,10 @@ for (const theme of ["light", "dark"]) {
         if (!(await menu.isVisible())) await button.click();
         await page.mouse.move(100, 500);
         await soft(walk).toHaveClass(/active/);
-        await expectControlStyle(walk, colors.active, { filter: "none" });
+        await expectControlStyle(walk, colors.hover, { filter: "invert(1)" });
         await expectControlStyle(defaultAction, resting, { glyph: true });
         await walk.hover();
-        await expectControlStyle(walk, colors.hover, { filter: "none" });
+        await expectControlStyle(walk, colors.hover, { filter: "invert(1)" });
         await button.click();
         await expect(menu).not.toBeVisible();
       });

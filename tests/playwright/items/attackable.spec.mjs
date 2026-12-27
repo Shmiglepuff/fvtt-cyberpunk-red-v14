@@ -165,6 +165,7 @@ test.describe("Item attackable mixin", () => {
     });
 
     await test.step("bumping REF to 8 changes the next roll's total", async () => {
+      await sheet.locator('.navtabs-right a[data-tab="skills"]').click();
       const refInput = page.locator(
         `#${weapon.sheetId} ${statValueInput("ref")}`,
       );
@@ -250,6 +251,7 @@ test.describe("Item attackable mixin", () => {
       [11, "4d6"],
     ]) {
       if (body !== 6) {
+        await sheet.locator('.navtabs-right a[data-tab="skills"]').click();
         const bodyInput = page.locator(
           `#${weapon.sheetId} ${statValueInput("body")}`,
         );

@@ -1673,7 +1673,7 @@ test.describe("Character sheet Gear tab", () => {
     const programSectionRows = (sid) =>
       page
         .locator(`#${sid} .collapsible`)
-        .filter({ has: page.locator("#gearTab-program") })
+        .filter({ has: page.locator('[data-section-id="gearTab-program"]') })
         .locator('li.item[data-item-category="program"]');
 
     await test.step("the netarch row shows its floor count", async () => {

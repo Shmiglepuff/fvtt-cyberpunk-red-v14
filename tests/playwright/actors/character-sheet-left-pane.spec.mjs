@@ -12,6 +12,7 @@ import {
   setSheetField,
   waitForActorFields,
   waitForNewChatMessage,
+  waitForSheetReplacement,
 } from "../../../tools/playwright/ui/index.mjs";
 import {
   CHARACTER_FIELD,
@@ -281,8 +282,19 @@ test.describe("Character sheet — left pane", () => {
           [statValueInput("emp"), "system.stats.emp.value", 6],
           [statMaxInput("emp"), "system.stats.emp.max", empMax],
         ]) {
-          await setSheetField(page, sheetId, selector, value);
+          const input = page.locator(`#${sheetId} ${selector}`);
+          const changed = (await input.inputValue()) !== String(value);
+          // A document update resolves before the new form is attached.
+          // Wait for that render or the next edit may hit the departing form.
+          if (changed) {
+            const previous = await input.elementHandle();
+            await setSheetField(page, sheetId, selector, value);
+            await waitForSheetReplacement(page, previous);
+          }
           await waitForActorFields(page, actorId, { [path]: value });
+          await expect(
+            page.locator(`#${sheetId} .filter-contents`),
+          ).toHaveValue("");
         }
         await page
           .locator(`#${sheetId} ${CHARACTER_FIELD.calculateHumanity}`)

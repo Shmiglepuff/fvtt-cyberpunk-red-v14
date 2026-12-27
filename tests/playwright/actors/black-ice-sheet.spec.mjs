@@ -162,6 +162,9 @@ test.describe("Black ICE world actor sheet", () => {
 
     await test.step("configure from program warns that only tokens can be linked", async () => {
       const actorSheet = sheet(game, sheetId);
+      game.expectedConsoleErrors.push(
+        /^(?:CPR ERR \| )?Only tokens can be linked to a Black ICE Program\. Place this Actor into your scene and configure the Token to use the Black ICE program of your choice\.\s*$/,
+      );
       await actorSheet.locator(FIELD.configureFromProgram).click();
 
       await expect(game.locator(".notification.error")).toContainText(

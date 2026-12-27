@@ -48,9 +48,18 @@ test.describe("Character sheet Cyberware tab", () => {
   test("with no installed cyberware the tab shows one header per type and no rows", async ({
     page,
   }) => {
-    const { actorId, sheetId } = await createCharacterViaUI(page);
+    // Only the RED era starts without a preinstalled Gen-3 Neuroport.
+    const era = await page.evaluate(() =>
+      game.settings.get(game.system.id, "eraMode"),
+    );
+    await page.evaluate(() =>
+      game.settings.set(game.system.id, "eraMode", "2045"),
+    );
+    let actorId;
     try {
-      const content = await openCyberwareTab(page, sheetId);
+      const character = await createCharacterViaUI(page);
+      actorId = character.actorId;
+      const content = await openCyberwareTab(page, character.sheetId);
 
       const labels = await page.evaluate(
         (keys) => keys.map((k) => game.i18n.localize(k)),
@@ -65,8 +74,14 @@ test.describe("Character sheet Cyberware tab", () => {
 
       await expect(content.locator("li.item")).toHaveCount(0);
     } finally {
-      await closeDocSheet(page, { collection: "actors", id: actorId });
-      await deleteActorViaUI(page, actorId);
+      await page.evaluate(
+        (value) => game.settings.set(game.system.id, "eraMode", value),
+        era,
+      );
+      if (actorId) {
+        await closeDocSheet(page, { collection: "actors", id: actorId });
+        await deleteActorViaUI(page, actorId);
+      }
     }
   });
 

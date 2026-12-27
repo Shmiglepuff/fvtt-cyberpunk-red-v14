@@ -7,12 +7,16 @@ import { uniqueName } from "../../../tools/playwright/ui/index.mjs";
  * cards so the full chat surface is exercised.
  */
 
-async function getExpectedTheme(page) {
-  return page.evaluate(() => {
+async function getExpectedTheme(page, roll = false) {
+  return page.evaluate((isRoll) => {
     const probe = document.createElement("div");
-    probe.style.background = "var(--cpr-background-chat-card)";
+    probe.style.background = isRoll
+      ? "var(--cpr-hud-surface-0)"
+      : "var(--cpr-background-chat-card)";
     probe.style.color = "var(--cpr-text-chat-normal)";
-    probe.style.fontFamily = "var(--cpr-font-primary)";
+    probe.style.fontFamily = isRoll
+      ? "var(--cpr-font-hero), sans-serif"
+      : "var(--cpr-font-primary)";
     probe.style.border = "1px solid var(--cpr-background-chat-border)";
     document.body.append(probe);
     const style = getComputedStyle(probe);
@@ -24,7 +28,7 @@ async function getExpectedTheme(page) {
     };
     probe.remove();
     return theme;
-  });
+  }, roll);
 }
 
 async function postPlainMessage(page, text) {
@@ -128,7 +132,7 @@ test.describe("chat theme", () => {
   });
 
   test("a native bare roll uses the CPR chat theme", async ({ page: game }) => {
-    const theme = await getExpectedTheme(game);
+    const theme = await getExpectedTheme(game, true);
     const messageId = await postNativeRollMessage(game, "1d10");
     await waitForRenderedMessage(game, messageId);
 
@@ -156,7 +160,7 @@ test.describe("chat theme", () => {
   test("a native RollTable draw uses the CPR chat theme", async ({
     page: game,
   }) => {
-    const theme = await getExpectedTheme(game);
+    const theme = await getExpectedTheme(game, true);
     const draw = await drawNativeRollTableMessage(game, uniqueName("table"));
     expect(draw.hasRollTableFlag).toBe(true);
     expect(draw.messageCountIncreased).toBe(true);
@@ -191,7 +195,7 @@ test.describe("chat theme", () => {
   test("a bespoke CPR roll card still uses the CPR chat theme", async ({
     page: game,
   }) => {
-    const theme = await getExpectedTheme(game);
+    const theme = await getExpectedTheme(game, true);
     const messageId = await game.evaluate(async () => {
       const content =
         '<div class="rollcard"><div class="cpr-block">Custom CPR card</div></div>';

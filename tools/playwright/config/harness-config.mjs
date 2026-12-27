@@ -189,12 +189,14 @@ export function resolveHarnessConfig({
   const version = foundryVersion();
   const appPath = expandVersion(rawAppPath, { version, versionPrefix });
   const dataPath = expandVersion(rawDataPath, { version, versionPrefix });
-  const appDir = rawAppPath.includes("{VERSION}")
-    ? appPath
-    : path.join(
-        appPath,
-        `${versionPrefix ?? DEFAULT_VERSION_PREFIX}${version}`,
-      );
+  const appDir =
+    rawAppPath.includes("{VERSION}") ||
+    fs.existsSync(path.join(appPath, "main.js"))
+      ? appPath
+      : path.join(
+          appPath,
+          `${versionPrefix ?? DEFAULT_VERSION_PREFIX}${version}`,
+        );
 
   return {
     appPath,

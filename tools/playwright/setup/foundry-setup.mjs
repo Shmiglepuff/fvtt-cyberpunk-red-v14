@@ -352,16 +352,30 @@ async function createAndLaunchWorld(page, worldId, config) {
  * license -> EULA -> decline data-sharing -> setup.
  */
 export async function reachInteractableSetup(page, config) {
-  await page
-    .waitForLoadState("domcontentloaded", { timeout: SHORT })
-    .catch(() => {});
-  try {
-    await page.goto(`${config.url}/setup`, { waitUntil: "domcontentloaded" });
-  } catch {
-    await page
-      .waitForLoadState("domcontentloaded", { timeout: SHORT })
-      .catch(() => {});
-    await page.goto(`${config.url}/setup`, { waitUntil: "domcontentloaded" });
+  // game.shutDown() can stop the server-side world before the browser
+  // follows its redirect. A competing goto can interrupt both navigations.
+  const setupUrl = `${config.url}/setup`;
+  const waitForSetup = () =>
+    page.waitForURL(setupUrl, {
+      waitUntil: "domcontentloaded",
+      timeout: SHORT,
+    });
+  if (/\/game$/.test(new URL(page.url()).pathname)) {
+    await waitForSetup().catch((error) => {
+      if (error.name !== "TimeoutError") throw error;
+    });
+  }
+  if (page.url() === setupUrl) {
+    await waitForSetup();
+  } else {
+    try {
+      await page.goto(setupUrl, { waitUntil: "domcontentloaded" });
+    } catch (error) {
+      // Only accept a competing navigation if it reached the same setup URL.
+      await waitForSetup().catch(() => {
+        throw error;
+      });
+    }
   }
   await recoverNoActiveGameSession(page);
   await satisfySetupGates(page, config);
@@ -477,9 +491,22 @@ async function expectWorldConfigClosed(page, worldId) {
 }
 
 async function finishJoinedWorld(page, { requireGamemaster = false } = {}) {
-  await page.waitForFunction(() => globalThis.game?.ready === true, null, {
-    timeout: 60000,
-  });
+  // On a cold v14 start /join may be available before the server can
+  // produce invitation links. Retry only the authenticated game page,
+  // never the login, a test action, or a failed assertion.
+  const ready = () => globalThis.game?.ready === true;
+  try {
+    await page.waitForFunction(ready, null, { timeout: 15000 });
+  } catch (error) {
+    if (
+      error.name !== "TimeoutError" ||
+      !new URL(page.url()).pathname.endsWith("/game")
+    ) {
+      throw error;
+    }
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(ready, null, { timeout: 45000 });
+  }
 
   // A freshly launched world auto-starts in-world tours (the sidebar/canvas
   // "Welcome" tours) whose `.tour-overlay` renders above the game UI and
@@ -522,12 +549,8 @@ export async function joinAsUser(page, config, label, { password = "" } = {}) {
     await page.goto(`${config.url}/join`, { waitUntil: "domcontentloaded" });
   }
 
-  const userSelect = page.locator(USER_SELECT).first();
-  if (await present(userSelect)) {
-    await userSelect.selectOption({ label }).catch(async () => {
-      await userSelect.selectOption({ index: 1 });
-    });
-  }
+  const userSelect = await waitForJoinableUsers(page);
+  await userSelect.selectOption({ label });
   await page.locator('input[name="password"]').first().fill(password);
   await page
     .locator('button[name="join"], button[type="submit"]')
@@ -568,17 +591,15 @@ async function loginWithUserValue(page, config, value, password) {
 
 export async function joinAsFullGM(page, config, { password }) {
   await page.goto(`${config.url}/join`, { waitUntil: "domcontentloaded" });
-  await waitForJoinableUsers(page);
-  const candidates = await page
-    .locator(`${USER_SELECT} option`)
-    .evaluateAll((options) =>
-      options
-        .map((option) => ({
-          label: option.label || option.textContent?.trim() || "",
-          value: option.value,
-        }))
-        .filter((option) => option.value),
-    );
+  const select = await waitForJoinableUsers(page);
+  const candidates = await select.locator("option").evaluateAll((options) =>
+    options
+      .map((option) => ({
+        label: option.label || option.textContent?.trim() || "",
+        value: option.value,
+      }))
+      .filter((option) => option.value),
+  );
   const ordered = [
     ...candidates.filter((user) => user.label === "Gamemaster"),
     ...candidates.filter((user) => user.label !== "Gamemaster"),

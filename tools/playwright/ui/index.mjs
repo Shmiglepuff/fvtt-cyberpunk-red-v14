@@ -76,6 +76,7 @@ export {
   closeActiveEffectConfigViaUI,
   submitActiveEffectConfigViaUI,
   addModViaUI,
+  selectModifierKeyViaUI,
   deleteModViaUI,
   getEffectRowViaUI,
   clickEffectActionViaUI,
