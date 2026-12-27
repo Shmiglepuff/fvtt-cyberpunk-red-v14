@@ -1,3 +1,4 @@
+import { feature } from "../../night-city/registry.js";
 import {
   geometry,
   networks,
@@ -1174,7 +1175,7 @@ function player(app, vm) {
                 tip(f.source) +
                 msg(f.text) +
                 btn("clipboard", t("clipboard"), f.uid) +
-                (game.modules.get("cpr-agent-net")?.active
+                (feature("cpr-agent-net")?.active
                   ? btn("agent", t("send"), f.uid)
                   : "") +
                 "</article>",
@@ -1600,7 +1601,7 @@ export async function siteClick(app, b) {
       ui.notifications.info(t("clipboardDone"));
       return;
     }
-    const api = game.modules.get("cpr-agent-net")?.api,
+    const api = feature("cpr-agent-net")?.api,
       me = api?.getActivePersona?.();
     const chats =
       api

@@ -4,7 +4,7 @@ import { t, agents, record, writeRecord, route } from "./store.js";
 import { arrange, environment, fractionOfDay } from "./routing.js";
 
 const track = "district77";
-const guard = "cpr-night-city-2077.npcs";
+const guard = "cyberpunk-red-core.nightcity_npcs";
 const jobs = new Set();
 export function themes() {
   return [

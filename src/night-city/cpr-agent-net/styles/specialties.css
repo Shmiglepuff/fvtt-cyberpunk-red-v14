@@ -1,0 +1,187 @@
+/* Category-specific offers on the GM console and the phone */
+.dn-broker .dn-work form:has(.dn-rate-grid) {
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.dn-broker .dn-profile-head {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  background: linear-gradient(112deg, #15283b, #0d1826);
+  border: 1px solid #29465b;
+}
+.dn-broker [data-rate-count] {
+  color: var(--ice);
+  font-size: 13px;
+  font-weight: 650;
+}
+.dn-broker .dn-rate-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dn-broker .dn-rate-tools b {
+  margin-right: auto;
+  font-size: 14px;
+}
+.dn-broker .dn-rate-tools button {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.dn-rate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+.dn-broker .dn-rate-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px 17px;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  color: #76eada;
+  background: #10292e;
+  border: 1px solid #295652;
+  border-radius: 6px;
+}
+.dn-broker .dn-rate-row button {
+  justify-content: start;
+  gap: 9px;
+  min-height: 30px;
+  font-size: 13px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  color: #e3f9f8;
+  padding: 5px 6px;
+}
+.dn-rate-row button span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  background: #66efd0;
+  color: #061a25;
+  font-size: 11px;
+}
+.dn-broker .dn-rate-row input {
+  min-height: 28px;
+  padding: 3px 4px;
+  appearance: textfield;
+  color: #89ffdf;
+  text-align: center;
+  border-radius: 4px;
+  border-color: #265352;
+  font: 700 15px var(--digit);
+}
+.dn-rate-row input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.dn-rate-row:has(:disabled) {
+  background: #0e1723;
+  border-color: #293542;
+  color: #617381;
+}
+.dn-rate-row button[aria-pressed="false"] {
+  color: #b0c1cf;
+}
+.dn-rate-row button[aria-pressed="false"] span {
+  color: transparent;
+  border: 1px solid #556676;
+  background: transparent;
+}
+.dn-broker .dn-rate-row input:disabled {
+  background: none;
+  border-color: transparent;
+  color: transparent;
+}
+.dn-broker .dn-rate-row input:disabled + span {
+  visibility: hidden;
+}
+.dn-broker .dn-rate-row input:invalid:not(:disabled) {
+  border-color: #ff6571;
+  color: #ff8792;
+}
+.dn-broker .dn-work form:has(.dn-rate-grid) .dn-acts {
+  position: sticky;
+  bottom: -1px;
+  background: var(--ink);
+  padding-block: 3px;
+}
+.dn-broker .dn-record .dn-quote,
+.cpr-agent-phone .dn-deal .deal-rate-base {
+  color: #75f5d6;
+}
+.cpr-phone-display .cpr-dn .dn-buyers > div {
+  max-height: 300px;
+}
+.cpr-phone-display .cpr-dn .dn-buyers button {
+  min-height: 72px;
+}
+.cpr-phone-display .cpr-dn .dn-buyers button > span {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.cpr-phone-display .cpr-dn .dn-buyers button > span small:first-of-type {
+  color: #7df6e3;
+}
+.cpr-phone-display .cpr-dn .dn-buyers button > span small:last-of-type {
+  font-size: 11px;
+  color: #ffda8b;
+}
+.cpr-phone-display .cpr-dn .dn-buyers button img {
+  width: 39px;
+  height: 39px;
+  flex: none;
+}
+.cpr-agent-phone .dn-deal .deal-rates {
+  border: 1px solid #335866;
+  border-radius: 7px;
+  background: #102733;
+}
+.cpr-agent-phone .dn-deal .deal-rates summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: #88f5e1;
+  font: 650 13px/1.3 var(--os-type);
+  padding: 8px 11px;
+}
+.deal-rates[open] summary i {
+  transform: rotate(180deg);
+}
+.deal-rates > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+  padding: 4px 10px 10px;
+}
+.deal-rates span {
+  display: flex;
+  justify-content: space-between;
+  color: #c3d6e0;
+  font-size: 12px;
+}
+.deal-rates span b {
+  color: #7df6e3;
+}
+.cpr-agent-phone .dn-deal [data-sell-base] {
+  display: block;
+  border: 1px solid #335866;
+  background: #102733;
+  padding: 7px;
+  color: #8efbe5;
+  text-align: center;
+  border-radius: 7px;
+}
+.cpr-agent-phone .dn-deal .deal-rate-base {
+  text-align: center;
+  margin: 5px auto 0;
+}

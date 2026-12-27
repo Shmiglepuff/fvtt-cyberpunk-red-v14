@@ -1,3 +1,4 @@
+import { feature } from "../night-city/registry.js";
 import {
   t,
   esc,
@@ -439,7 +440,7 @@ export function workshop(a) {
   }
   return menu(a.name + " · " + t("work"), html, actions);
 }
-const agent = () => game.modules.get("cpr-agent-net")?.api;
+const agent = () => feature("cpr-agent-net")?.api;
 function directRooms(a) {
   const api = agent();
   const owner = "actor-" + a.id;

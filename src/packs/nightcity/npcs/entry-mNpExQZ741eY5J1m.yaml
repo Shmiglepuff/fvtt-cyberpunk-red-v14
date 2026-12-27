@@ -1,0 +1,5441 @@
+{
+  "_id": "mNpExQZ741eY5J1m",
+  "name": "Мальстрём · Фанатик",
+  "type": "mook",
+  "img": "systems/cyberpunk-red-core/night-city/cpr-night-city-2077/art/maelstrom-zealot.webp",
+  "system": {
+    "stats": {
+      "int": {
+        "value": 0
+      },
+      "ref": {
+        "value": 5
+      },
+      "dex": {
+        "value": 0
+      },
+      "tech": {
+        "value": 0
+      },
+      "cool": {
+        "value": 4
+      },
+      "will": {
+        "value": 0
+      },
+      "luck": {
+        "value": 0,
+        "max": 0
+      },
+      "move": {
+        "value": 6
+      },
+      "body": {
+        "value": 8
+      },
+      "emp": {
+        "value": 0,
+        "max": 0
+      }
+    },
+    "derivedStats": {
+      "hp": {
+        "value": 40,
+        "max": 40,
+        "transactions": []
+      },
+      "humanity": {
+        "value": 60,
+        "max": 60,
+        "transactions": []
+      },
+      "walk": {
+        "value": 12
+      },
+      "run": {
+        "value": 24
+      },
+      "seriouslyWounded": 20,
+      "deathSave": {
+        "basePenalty": 0,
+        "penalty": 0,
+        "value": 0
+      },
+      "currentWoundState": "notWounded"
+    },
+    "externalData": {
+      "currentArmorBody": {
+        "id": "",
+        "value": 0,
+        "max": 0
+      },
+      "currentArmorHead": {
+        "id": "",
+        "value": 0,
+        "max": 0
+      },
+      "currentArmorShield": {
+        "id": "",
+        "value": 0,
+        "max": 0
+      },
+      "currentWeapon": {
+        "id": "",
+        "value": 0,
+        "max": 0
+      }
+    },
+    "information": {
+      "alias": "",
+      "description": "<p> Зелоты купили в манту веры Маелстрома полную продажу, и не только проповедуют это своим сверстникам, но также действуют как внутренняя безопасность банды. Они часто играют с партнером и не сосредоточены на суперборьбе, но их куча дополнительных кибернетических имплантатов и опыта все еще может сделать их очень опасным противником в правильной ситуации. </p>\n<p><em> Источник  Коллекция 77 Корго: Моки  автор — Corgopolis. </em></p><details><summary>Оригинал</summary><p>Zealots have bought into the manta of Maelstrom’s beliefs full-sale, and not only preach this to their peers, but also act as the gang’s internal security. They often roll with a partner and aren’t super combat focused themselves, but their heap of extra cyberware and experience can still make them a very dangerous opponent in the right situation.</p>\n<p><em>From Corgo's 77 Collection: Mooks by Corgopolis (Maelstrom).</em></p></details>",
+      "history": "",
+      "notes": "<p><strong> Уровень угрозы: </strong> Элитный уплотненный лейтенант <br>\n<strong> Запугивание: </strong> 6 <br>\n<strong> Ком #: </strong> 12 </p>\n<p><strong> Оружие: </strong></p>\n<ul>\n<li> Оружие Heavy Melee: ROF 2, 3d6 (строено на ядре Heavy MeleE) </li>\n<li> Единость конституционных вооружений: ROF 2, 3d6 (нормальный) 4d6 (целевой) </li>\n</ul>\n<p><strong> Броня: </strong></p>\n<ul>\n<li> Заголовок: FleshWeave, SP 7 (не орудие бронирования в Foundry; следить за его SP вручную) </li>\n<li> Корпус: FleshWeave, SP 7 (не орудие бронирования в Foundry; следить за его SP вручную) </li>\n<li> Меле SP (глава/тело): 4/4 </li>\n</ul>\n<p><strong> Способность к роли: </strong></p>\n<ul>\n<li> Исполнитель: Офицер 4 (Власть 3 ⦁ Подкрепление 1). Никаких пунктов Foundry; см. \"Законник / исполняющий обязанности\" в документе Корго. </li>\n<li> Исполнитель: имеет x1 Член команды телохранителей (CP:R, стр. 154) из Backup Veteran Ability. При взаимодействии с другими членами Maelstrom, у которых есть определенный уровень старшего возраста, Зелоты получают бонус +3 для проверки навыков исполнения, взяточничества, разговора, допроса и убеждения против них благодаря способности ветеранов. </li>\n</ul>\n<p><strong> Значения навыков в ситуации: </strong></p>\n<ul>\n<li> Вопрос 8 (11) </li>\n<li> Ощущение 8 (10) </li>\n<li> Убеждение 8 (11) </li>\n</ul><details><summary>Оригинал</summary><p><strong>Threat level:</strong> Elite Hardened Lieutenant<br>\n<strong>Facedown #:</strong> 6<br>\n<strong>COM#:</strong> 12</p>\n<p><strong>Weapons:</strong></p>\n<ul>\n<li>Heavy Melee Weapon: ROF 2, 3d6 (built on the core Heavy Melee)</li>\n<li>Constitutional Arms Unity: ROF 2, 3d6 (Normal) 4d6 (Aimed)</li>\n</ul>\n<p><strong>Armor:</strong></p>\n<ul>\n<li>Head: FleshWeave, SP 7 (not an armor item in Foundry; track its SP by hand)</li>\n<li>Body: FleshWeave, SP 7 (not an armor item in Foundry; track its SP by hand)</li>\n<li>Melee SP (head/body): 4/4</li>\n</ul>\n<p><strong>Role abilities:</strong></p>\n<ul>\n<li>Enforcer: Officer 4 (Authority 3 ⦁ Backup 1). No Foundry item; see the Lawman / Enforcer Role Tweak in Corgo's document.</li>\n<li>Enforcer: Has x1 Bodyguard Team Member (CP:R, pg. 154) from the Backup Veteran Ability. When interacting with other Maelstrom members that they have some level of seniority over, Zealots gain a +3 bonus to Acting, Bribery, Conversation, Interrogation, and Persuasion Skill Checks against them thanks to the Authority Veteran Ability.</li>\n</ul>\n<p><strong>Situational skill values:</strong></p>\n<ul>\n<li>Interrogation 8 (11)</li>\n<li>Perception 8 (10)</li>\n<li>Persuasion 8 (11)</li>\n</ul></details>"
+    },
+    "reputation": {
+      "value": 2,
+      "transactions": []
+    },
+    "roleInfo": {
+      "activeRole": "",
+      "activeNetRole": ""
+    },
+    "installedItems": {
+      "allowed": true,
+      "allowedTypes": [
+        "cyberware"
+      ],
+      "list": [
+        "ZB1T2DlzvpkssHEg",
+        "WWoGrfRFUW5VVITD",
+        "0HcX0ry5ImsZT2Mg",
+        "D9b4ywRegVkkykpe",
+        "lMJyruXCniof7VgH",
+        "IdHCkIP9k5MPvOxA",
+        "t6YT7b6GmZ9qxfKv",
+        "3KOQOibk535hgYKp"
+      ]
+    }
+  },
+  "items": [
+    {
+      "_id": "qZHcR7hpwiWuMLQ8",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Accounting"
+        },
+        "babele": {
+          "originalName": "Accounting"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Accounting",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 133
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.qZHcR7hpwiWuMLQ8"
+    },
+    {
+      "_id": "BTDL1ADq8owee0LB",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Acting"
+        },
+        "babele": {
+          "originalName": "Acting"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Acting",
+      "system": {
+        "basic": false,
+        "category": "performanceSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "cool",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 137
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.BTDL1ADq8owee0LB"
+    },
+    {
+      "_id": "qtN9GBer0Xgb51U1",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Air Vehicle Tech"
+        },
+        "babele": {
+          "originalName": "Air Vehicle Tech"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Air Vehicle Tech",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 140
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.qtN9GBer0Xgb51U1"
+    },
+    {
+      "_id": "gykFoKiIoxqgfLXT",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Animal Handling"
+        },
+        "babele": {
+          "originalName": "Animal Handling"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Animal Handling",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 133
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.gykFoKiIoxqgfLXT"
+    },
+    {
+      "_id": "8IW6Q7dQVPK0XmMc",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Archery"
+        },
+        "babele": {
+          "originalName": "Archery"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Archery",
+      "system": {
+        "basic": false,
+        "category": "rangedweaponSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 7,
+        "skillType": "generic",
+        "stat": "ref",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 137
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.8IW6Q7dQVPK0XmMc"
+    },
+    {
+      "_id": "KDiCmIGggOE2erJm",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Athletics"
+        },
+        "babele": {
+          "originalName": "Athletics"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Athletics",
+      "system": {
+        "basic": true,
+        "category": "bodySkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 10,
+        "skillType": "generic",
+        "stat": "dex",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 131
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.KDiCmIGggOE2erJm"
+    },
+    {
+      "_id": "xty1dOdQkMull6si",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Autofire"
+        },
+        "babele": {
+          "originalName": "Autofire"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Autofire",
+      "system": {
+        "basic": false,
+        "category": "rangedweaponSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "difficult",
+        "favorite": false,
+        "level": 7,
+        "skillType": "generic",
+        "stat": "ref",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 138
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.xty1dOdQkMull6si"
+    },
+    {
+      "_id": "lb0uovvdpgGXO4dg",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Basic Tech"
+        },
+        "babele": {
+          "originalName": "Basic Tech"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Basic Tech",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 6,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 140
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.lb0uovvdpgGXO4dg"
+    },
+    {
+      "_id": "htiiHJwuAzduLbaO",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Brawling"
+        },
+        "babele": {
+          "originalName": "Brawling"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Brawling",
+      "system": {
+        "basic": true,
+        "category": "fightingSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 10,
+        "skillType": "generic",
+        "stat": "dex",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 136
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.htiiHJwuAzduLbaO"
+    },
+    {
+      "_id": "Na39BwL0qsi8MTDF",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Bribery"
+        },
+        "babele": {
+          "originalName": "Bribery"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Bribery",
+      "system": {
+        "basic": false,
+        "category": "socialSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "cool",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 138
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.Na39BwL0qsi8MTDF"
+    },
+    {
+      "_id": "IYHB5igdZVAKaTu8",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Bureaucracy"
+        },
+        "babele": {
+          "originalName": "Bureaucracy"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Bureaucracy",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 133
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.IYHB5igdZVAKaTu8"
+    },
+    {
+      "_id": "NmVjTq4lF0jPiJos",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Business"
+        },
+        "babele": {
+          "originalName": "Business"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Business",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 134
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.NmVjTq4lF0jPiJos"
+    },
+    {
+      "_id": "4n3GAOTsnLRwUOoP",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Composition"
+        },
+        "babele": {
+          "originalName": "Composition"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Composition",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 134
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.4n3GAOTsnLRwUOoP"
+    },
+    {
+      "_id": "KFnmjnBtoA3XbuV4",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Conceal/Reveal Object"
+        },
+        "babele": {
+          "originalName": "Conceal/Reveal Object"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Conceal/Reveal Object",
+      "system": {
+        "basic": false,
+        "category": "awarenessSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 131
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.KFnmjnBtoA3XbuV4"
+    },
+    {
+      "_id": "ITZrgzkXMdqjj0BR",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Concentration"
+        },
+        "babele": {
+          "originalName": "Concentration"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Concentration",
+      "system": {
+        "basic": true,
+        "category": "awarenessSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 8,
+        "skillType": "generic",
+        "stat": "will",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 131
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.ITZrgzkXMdqjj0BR"
+    },
+    {
+      "_id": "JlfSQ7WH5ThzW7b4",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Contortionist"
+        },
+        "babele": {
+          "originalName": "Contortionist"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Contortionist",
+      "system": {
+        "basic": false,
+        "category": "bodySkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "dex",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 131
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.JlfSQ7WH5ThzW7b4"
+    },
+    {
+      "_id": "NFCZ1hN3wOHYD9p5",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Conversation"
+        },
+        "babele": {
+          "originalName": "Conversation"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Conversation",
+      "system": {
+        "basic": true,
+        "category": "socialSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "emp",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 138
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.NFCZ1hN3wOHYD9p5"
+    },
+    {
+      "_id": "boW1DTtFJBp28VBb",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Criminology"
+        },
+        "babele": {
+          "originalName": "Criminology"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Criminology",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 134
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.boW1DTtFJBp28VBb"
+    },
+    {
+      "_id": "Yr4HNInsMjNJARYH",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Cryptography"
+        },
+        "babele": {
+          "originalName": "Cryptography"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Cryptography",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 134
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.Yr4HNInsMjNJARYH"
+    },
+    {
+      "_id": "Zk4ttTcbNs8VKjbh",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Cybertech"
+        },
+        "babele": {
+          "originalName": "Cybertech"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Cybertech",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 8,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 140
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.Zk4ttTcbNs8VKjbh"
+    },
+    {
+      "_id": "24sGANdIVnLaGR81",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Dance"
+        },
+        "babele": {
+          "originalName": "Dance"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Dance",
+      "system": {
+        "basic": false,
+        "category": "bodySkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "dex",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 132
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.24sGANdIVnLaGR81"
+    },
+    {
+      "_id": "2iU1dV35Z4g3ZkIw",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Deduction"
+        },
+        "babele": {
+          "originalName": "Deduction"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Deduction",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 134
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.2iU1dV35Z4g3ZkIw"
+    },
+    {
+      "_id": "90DQ2AyXPfTTrtpW",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Demolitions"
+        },
+        "babele": {
+          "originalName": "Demolitions"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Demolitions",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "difficult",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 140
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.90DQ2AyXPfTTrtpW"
+    },
+    {
+      "_id": "4q8gr8k3IwB407y1",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Drive Land Vehicle"
+        },
+        "babele": {
+          "originalName": "Drive Land Vehicle"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Drive Land Vehicle",
+      "system": {
+        "basic": false,
+        "category": "controlSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "ref",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 132
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.4q8gr8k3IwB407y1"
+    },
+    {
+      "_id": "K3FgsvqFsD5oU5xg",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Education"
+        },
+        "babele": {
+          "originalName": "Education"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Education",
+      "system": {
+        "basic": true,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 6,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 135
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.K3FgsvqFsD5oU5xg"
+    },
+    {
+      "_id": "Tz3BUgdo1BSZJdDk",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Electronics/Security Tech"
+        },
+        "babele": {
+          "originalName": "Electronics/Security Tech"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Electronics/Security Tech",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "difficult",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 141
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.Tz3BUgdo1BSZJdDk"
+    },
+    {
+      "_id": "UXoi2rZk0cm7IglE",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Endurance"
+        },
+        "babele": {
+          "originalName": "Endurance"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Endurance",
+      "system": {
+        "basic": false,
+        "category": "bodySkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "will",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 132
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.UXoi2rZk0cm7IglE"
+    },
+    {
+      "_id": "0BxtWK7PPfcxvj8s",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Evasion"
+        },
+        "babele": {
+          "originalName": "Evasion"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Evasion",
+      "system": {
+        "basic": true,
+        "category": "fightingSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 10,
+        "skillType": "generic",
+        "stat": "dex",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 137
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.0BxtWK7PPfcxvj8s"
+    },
+    {
+      "_id": "EmI7ikPQeRqWp7rx",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "First Aid"
+        },
+        "babele": {
+          "originalName": "First Aid"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "First Aid",
+      "system": {
+        "basic": true,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 6,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 141
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.EmI7ikPQeRqWp7rx"
+    },
+    {
+      "_id": "1N3Nu9xYm0htQT1Z",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Forgery"
+        },
+        "babele": {
+          "originalName": "Forgery"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Forgery",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 141
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.1N3Nu9xYm0htQT1Z"
+    },
+    {
+      "_id": "KQSXPmLFqDInEmFJ",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Gamble"
+        },
+        "babele": {
+          "originalName": "Gamble"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Gamble",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 135
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.KQSXPmLFqDInEmFJ"
+    },
+    {
+      "_id": "PIcTQ6igrN4J41QA",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Handgun"
+        },
+        "babele": {
+          "originalName": "Handgun"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Handgun",
+      "system": {
+        "basic": false,
+        "category": "rangedweaponSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 7,
+        "skillType": "generic",
+        "stat": "ref",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 137
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.PIcTQ6igrN4J41QA"
+    },
+    {
+      "_id": "wutwZDl0emObXYnI",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Heavy Weapons"
+        },
+        "babele": {
+          "originalName": "Heavy Weapons"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Heavy Weapons",
+      "system": {
+        "basic": false,
+        "category": "rangedweaponSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "difficult",
+        "favorite": false,
+        "level": 7,
+        "skillType": "generic",
+        "stat": "ref",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 137
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.wutwZDl0emObXYnI"
+    },
+    {
+      "_id": "MPZCezg93nvFj2wY",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Human Perception"
+        },
+        "babele": {
+          "originalName": "Human Perception"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Human Perception",
+      "system": {
+        "basic": true,
+        "category": "socialSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "emp",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 139
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.MPZCezg93nvFj2wY"
+    },
+    {
+      "_id": "FeseF4HamHRJ0trD",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Interrogation"
+        },
+        "babele": {
+          "originalName": "Interrogation"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Interrogation",
+      "system": {
+        "basic": false,
+        "category": "socialSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 4,
+        "skillType": "generic",
+        "stat": "cool",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 139
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.FeseF4HamHRJ0trD"
+    },
+    {
+      "_id": "n6Bmxls0wTsFgfrZ",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Land Vehicle Tech"
+        },
+        "babele": {
+          "originalName": "Land Vehicle Tech"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Land Vehicle Tech",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 141
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.n6Bmxls0wTsFgfrZ"
+    },
+    {
+      "_id": "qALhw5KJ2ibFx6dD",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Language (Streetslang)"
+        },
+        "babele": {
+          "originalName": "Language (Streetslang)"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Language (Streetslang)",
+      "system": {
+        "basic": true,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "language",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 135
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.qALhw5KJ2ibFx6dD"
+    },
+    {
+      "_id": "15pXxtBkbRels4uv",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Library Search"
+        },
+        "babele": {
+          "originalName": "Library Search"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Library Search",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 135
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.15pXxtBkbRels4uv"
+    },
+    {
+      "_id": "dhSf9SFraPxgYk8N",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Lip Reading"
+        },
+        "babele": {
+          "originalName": "Lip Reading"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Lip Reading",
+      "system": {
+        "basic": false,
+        "category": "awarenessSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 131
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.dhSf9SFraPxgYk8N"
+    },
+    {
+      "_id": "lIbWusNWKOunckXv",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Melee Weapon"
+        },
+        "babele": {
+          "originalName": "Melee Weapon"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Melee Weapon",
+      "system": {
+        "basic": false,
+        "category": "fightingSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 12,
+        "skillType": "generic",
+        "stat": "dex",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 137
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.lIbWusNWKOunckXv"
+    },
+    {
+      "_id": "HfzHnVDTgJY2E2D5",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Paint/Draw/Sculpt"
+        },
+        "babele": {
+          "originalName": "Paint/Draw/Sculpt"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Paint/Draw/Sculpt",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 141
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.HfzHnVDTgJY2E2D5"
+    },
+    {
+      "_id": "Z6kBsnr25TmE9QHX",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Paramedic"
+        },
+        "babele": {
+          "originalName": "Paramedic"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Paramedic",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "difficult",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 141
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.Z6kBsnr25TmE9QHX"
+    },
+    {
+      "_id": "OHCJ9w4P8CZ0nPsQ",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Perception"
+        },
+        "babele": {
+          "originalName": "Perception"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Perception",
+      "system": {
+        "basic": true,
+        "category": "awarenessSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 8,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 131
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.OHCJ9w4P8CZ0nPsQ"
+    },
+    {
+      "_id": "nA380R1cSsopcbML",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Personal Grooming"
+        },
+        "babele": {
+          "originalName": "Personal Grooming"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Personal Grooming",
+      "system": {
+        "basic": false,
+        "category": "socialSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "cool",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 139
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.nA380R1cSsopcbML"
+    },
+    {
+      "_id": "fj6m84x3DmGk8OCf",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Persuasion"
+        },
+        "babele": {
+          "originalName": "Persuasion"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Persuasion",
+      "system": {
+        "basic": true,
+        "category": "socialSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 4,
+        "skillType": "generic",
+        "stat": "cool",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 139
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.fj6m84x3DmGk8OCf"
+    },
+    {
+      "_id": "IqXZ3GZf5lmSZZMi",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Photography/Film"
+        },
+        "babele": {
+          "originalName": "Photography/Film"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Photography/Film",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 141
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.IqXZ3GZf5lmSZZMi"
+    },
+    {
+      "_id": "F2I2tpLancbs7Eg1",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Pick Lock"
+        },
+        "babele": {
+          "originalName": "Pick Lock"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Pick Lock",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 142
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.F2I2tpLancbs7Eg1"
+    },
+    {
+      "_id": "xOIyFZ2Zw1mF0AFV",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Pick Pocket"
+        },
+        "babele": {
+          "originalName": "Pick Pocket"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Pick Pocket",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 142
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.xOIyFZ2Zw1mF0AFV"
+    },
+    {
+      "_id": "82Iq3GMLA2lzVOzA",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Pilot Air Vehicle"
+        },
+        "babele": {
+          "originalName": "Pilot Air Vehicle"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Pilot Air Vehicle",
+      "system": {
+        "basic": false,
+        "category": "controlSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "difficult",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "ref",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 132
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.82Iq3GMLA2lzVOzA"
+    },
+    {
+      "_id": "j1Je1HtUT65rLYpo",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Pilot Sea Vehicle"
+        },
+        "babele": {
+          "originalName": "Pilot Sea Vehicle"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Pilot Sea Vehicle",
+      "system": {
+        "basic": false,
+        "category": "controlSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "ref",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 132
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.j1Je1HtUT65rLYpo"
+    },
+    {
+      "_id": "PyBoaGvWmTODVvRO",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Resist Torture/Drugs"
+        },
+        "babele": {
+          "originalName": "Resist Torture/Drugs"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Resist Torture/Drugs",
+      "system": {
+        "basic": false,
+        "category": "bodySkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 10,
+        "skillType": "generic",
+        "stat": "will",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 132
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.PyBoaGvWmTODVvRO"
+    },
+    {
+      "_id": "pMAsmdsmAlvhSJdu",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Riding"
+        },
+        "babele": {
+          "originalName": "Riding"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Riding",
+      "system": {
+        "basic": false,
+        "category": "controlSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "ref",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 133
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.pMAsmdsmAlvhSJdu"
+    },
+    {
+      "_id": "nosPod5xi7mewgqv",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Sea Vehicle Tech"
+        },
+        "babele": {
+          "originalName": "Sea Vehicle Tech"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Sea Vehicle Tech",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 142
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.nosPod5xi7mewgqv"
+    },
+    {
+      "_id": "ynNqtTSFDXGnZaey",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Shoulder Arms"
+        },
+        "babele": {
+          "originalName": "Shoulder Arms"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Shoulder Arms",
+      "system": {
+        "basic": false,
+        "category": "rangedweaponSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 7,
+        "skillType": "generic",
+        "stat": "ref",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 138
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.ynNqtTSFDXGnZaey"
+    },
+    {
+      "_id": "pICp0Nc2JFKWCMED",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Stealth"
+        },
+        "babele": {
+          "originalName": "Stealth"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Stealth",
+      "system": {
+        "basic": true,
+        "category": "bodySkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 6,
+        "skillType": "generic",
+        "stat": "dex",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 132
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.pICp0Nc2JFKWCMED"
+    },
+    {
+      "_id": "sZSO3O7FzdiGZhdt",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Streetwise"
+        },
+        "babele": {
+          "originalName": "Streetwise"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Streetwise",
+      "system": {
+        "basic": false,
+        "category": "socialSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 6,
+        "skillType": "generic",
+        "stat": "cool",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 139
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.sZSO3O7FzdiGZhdt"
+    },
+    {
+      "_id": "b7XV5syNZFYysWVr",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Tactics"
+        },
+        "babele": {
+          "originalName": "Tactics"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Tactics",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 8,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 136
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.b7XV5syNZFYysWVr"
+    },
+    {
+      "_id": "c6rLlzxiMbYrbDWA",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Tracking"
+        },
+        "babele": {
+          "originalName": "Tracking"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Tracking",
+      "system": {
+        "basic": false,
+        "category": "awarenessSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 131
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.c6rLlzxiMbYrbDWA"
+    },
+    {
+      "_id": "efbqtSVLeWXgqQ8d",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Trading"
+        },
+        "babele": {
+          "originalName": "Trading"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Trading",
+      "system": {
+        "basic": false,
+        "category": "socialSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "cool",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 139
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.efbqtSVLeWXgqQ8d"
+    },
+    {
+      "_id": "NkGLscCIsZ6H10xM",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Wardrobe & Style"
+        },
+        "babele": {
+          "originalName": "Wardrobe & Style"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Wardrobe & Style",
+      "system": {
+        "basic": false,
+        "category": "socialSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "cool",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 139
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.NkGLscCIsZ6H10xM"
+    },
+    {
+      "_id": "hLXISj5CjAcRGxRs",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Weaponstech"
+        },
+        "babele": {
+          "originalName": "Weaponstech"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Weaponstech",
+      "system": {
+        "basic": false,
+        "category": "techniqueSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "tech",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 142
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.hLXISj5CjAcRGxRs"
+    },
+    {
+      "_id": "L4BAsPKtNfwTDSdt",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Wilderness Survival"
+        },
+        "babele": {
+          "originalName": "Wilderness Survival"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Wilderness Survival",
+      "system": {
+        "basic": false,
+        "category": "educationSkills",
+        "core": true,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 136
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.L4BAsPKtNfwTDSdt"
+    },
+    {
+      "_id": "zRnw6Qh3LoENljQ4",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Local Expert (Your Home)"
+        },
+        "babele": {
+          "originalName": "Local Expert (Your Home)"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Local Expert (Your Home)",
+      "system": {
+        "basic": true,
+        "category": "educationSkills",
+        "core": false,
+        "description": {
+          "value": ""
+        },
+        "difficulty": "typical",
+        "favorite": false,
+        "level": 0,
+        "skillType": "generic",
+        "stat": "int",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 135
+          }
+        ]
+      },
+      "type": "skill",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.zRnw6Qh3LoENljQ4"
+    },
+    {
+      "_id": "ZB1T2DlzvpkssHEg",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "External (7 Option Slots)"
+        },
+        "babele": {
+          "originalName": "External (7 Option Slots)"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Внешние (7 слотов расширений)",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": true,
+        "damage": "1d6",
+        "description": {
+          "value": ""
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "0",
+          "static": 0
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "hospital",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade",
+            "cyberware"
+          ],
+          "list": [
+            "0J035GpRI5JIHZSQ"
+          ],
+          "slots": 7,
+          "usedSlots": 0
+        },
+        "isElectronic": false,
+        "isFoundational": true,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 0
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "cyberwareExternal",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "",
+        "weaponType": "",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 364
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.ZB1T2DlzvpkssHEg"
+    },
+    {
+      "_id": "WWoGrfRFUW5VVITD",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Fashionware (7 Option Slots)"
+        },
+        "babele": {
+          "originalName": "Fashionware (7 Option Slots)"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Стилевые (7 слотов расширений)",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": true,
+        "damage": "1d6",
+        "description": {
+          "value": ""
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "0",
+          "static": 0
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "mall",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade",
+            "cyberware"
+          ],
+          "list": [],
+          "slots": 7,
+          "usedSlots": 0
+        },
+        "isElectronic": false,
+        "isFoundational": true,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 0
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "fashionware",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "",
+        "weaponType": "",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 358
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.WWoGrfRFUW5VVITD"
+    },
+    {
+      "_id": "0HcX0ry5ImsZT2Mg",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Internal (7 Option Slots)"
+        },
+        "babele": {
+          "originalName": "Internal (7 Option Slots)"
+        }
+      },
+      "img": "icons/svg/item-bag.svg",
+      "name": "Внутренние (7 слотов расширений)",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": true,
+        "damage": "1d6",
+        "description": {
+          "value": ""
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "0",
+          "static": 0
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "hospital",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade",
+            "cyberware"
+          ],
+          "list": [
+            "fk9kW1saeii5pfMt"
+          ],
+          "slots": 7,
+          "usedSlots": 0
+        },
+        "isElectronic": false,
+        "isFoundational": true,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 0
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "cyberwareInternal",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "",
+        "weaponType": "",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 362
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.0HcX0ry5ImsZT2Mg"
+    },
+    {
+      "_id": "GzxvQbnMSUhYfmAp",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Heavy Melee Weapon"
+        },
+        "babele": {
+          "originalName": "Heavy Melee Weapon"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/weapons/BaseballBat.svg",
+      "name": "Тяжёлое оружие ближнего боя",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "critFailEffect": "jammed",
+        "damage": "3d6",
+        "description": {
+          "value": "<p> Обычное тяжелое оружие. </p>\n<hr><details><summary>Оригинал · Heavy Melee Weapon</summary><p>Generic Heavy Melee Weapon.</p>\n</details>"
+        },
+        "dvTable": "",
+        "equipped": "equipped",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "handsReq": 1,
+        "ignoreArmorPercent": 50,
+        "ignoreBelowSP": 0,
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 0,
+          "usedSlots": 0
+        },
+        "isRanged": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 100
+        },
+        "quality": "standard",
+        "revealed": true,
+        "rof": 2,
+        "unarmedAutomaticCalculation": true,
+        "usage": "equipped",
+        "usesType": "magazine",
+        "weaponSkill": "Melee Weapon",
+        "weaponType": "heavyMelee",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 92
+          }
+        ]
+      },
+      "type": "weapon",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.GzxvQbnMSUhYfmAp"
+    },
+    {
+      "_id": "QeOeSSS0xDb2r4p6",
+      "name": "Constitutional Arms Unity (Силовой тяж. пистолет)",
+      "type": "weapon",
+      "img": "systems/cyberpunk-red-core/icons/compendium/weapons/heavyPistol.svg",
+      "system": {
+        "ammoVariety": [
+          "heavyPistol"
+        ],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": false,
+        "concealable": {
+          "concealable": true,
+          "isConcealed": false
+        },
+        "critFailEffect": "jammed",
+        "damage": "3d6",
+        "description": {
+          "value": "<p><em> Часто стремятся к единству, но их трудно достичь. В конце концов, Ночный город - это город индивидуалистов, анархистов и воюющих бандов. Чтобы объединиться под общим знаменем, вам понадобится убедительный аргумент, предпочтительно из свинца. Разработчики, отвечающие за \"Единство\", прекрасно понимали это. Этот универсальный, недорогой пистолет разрешил бесчисленные конфликты и прекратил споры. Недовольные клиенты, измененные супруги, нетерпеливые водители, застрявшие в трафике - вероятность того, что они выведут \"Единство\". </em></p>\n<p><strong> Стоимость: </strong> 250 €$ (Премиум) </p>\n<p><strong> Класс: </strong> Тяжёлый пистолет <strong> • </strong> <strong> Навык: </strong> Handgun • <strong> Дистанция: </strong> Пистолет </p>\n<p><strong> Урон: </strong> 3d6 <strong> • </strong> <strong> Вместимость: </strong> 12 • <strong> ROF: </strong> 2 • <strong> Руки: </strong> 1 </p>\n<p><strong> Режимы огня: </strong> Нет </p>\n<p><strong> Можно скрыть: </strong> Да </p>\n<p><strong> Слоты: </strong> 3 • <strong> Обвесы: </strong> None • <strong> Модификации: </strong> Нет </p>\n<p><strong> Особенности: </strong> При использовании этого оружия для выполнения целенаправленного выстрела он причиняет 1d6 дополнительного урона (4d6). </p>\n<p><strong> Дистанция: </strong> Пистолет </p>\n<p><em> Источник  Коллекция Корго 2077 • Том 3  автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Constitutional Arms Unity</summary><p><em>Unity is often sought after, but difficult to achieve. After all, Night City is a city of individualists, anarchists and warring gangs. To unite under a shared banner, you'll need a persuasive argument – preferably cast from lead. The designers responsible for the Unity understood this well. This universal, inexpensive pistol has resolved countless conflicts and put a stop to disputes. Dissatisfied customers, betrayed spouses, impatient drivers stuck in traffic – chances are they'll pull out a Unity.</em></p>\n<p><strong>Cost:</strong> 250eb (Premium)</p>\n<p><strong>Class:</strong> Heavy Pistol <strong>•</strong> <strong>Skill:</strong> Handgun <strong>• Range:</strong> Pistol</p>\n<p><strong>Damage:</strong> 3d6 <strong>•</strong> <strong>Capacity:</strong> 12 <strong>• ROF:</strong> 2 <strong>• Hands:</strong> 1</p>\n<p><strong>Alt. Firing Modes:</strong> None</p>\n<p><strong>Concealable:</strong> Yes</p>\n<p><strong>Slots:</strong> 3 <strong>• Attachments:</strong> None <strong>• Mods:</strong> None</p>\n<p><strong>Special Features:</strong> When using this weapon to make an Aimed Shot, it deals 1d6 additional damage (4d6).</p>\n<p><strong>Range:</strong> Pistol</p>\n<p><em>From Corgo's 77 Collection V3 by Corgopolis (Weapons &gt; Weapon Catalog).</em></p></details>"
+        },
+        "dvTable": "DV Pistol",
+        "equipped": "equipped",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "handsReq": 1,
+        "ignoreArmorPercent": 0,
+        "ignoreBelowSP": 0,
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade",
+            "ammo"
+          ],
+          "list": [
+            "WZVjWx5iNI3OgW9u"
+          ],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isRanged": true,
+        "magazine": {
+          "ammoData": null,
+          "max": 12,
+          "value": 12
+        },
+        "price": {
+          "market": 250
+        },
+        "quality": "standard",
+        "revealed": true,
+        "rof": 2,
+        "unarmedAutomaticCalculation": true,
+        "usage": "equipped",
+        "usesType": "magazine",
+        "weaponSkill": "Handgun",
+        "weaponType": "heavyPistol",
+        "sources": [
+          {
+            "book": "Коллекция Корго 2077 • Том 3",
+            "page": 0
+          }
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {
+        "cpr-night-city-2077": {
+          "original": "Constitutional Arms Unity"
+        },
+        "babele": {
+          "originalName": "Constitutional Arms Unity"
+        },
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        }
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.QeOeSSS0xDb2r4p6"
+    },
+    {
+      "_id": "RGb8AXZL4wdIZZt0",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "FleshWeave"
+        },
+        "babele": {
+          "originalName": "FleshWeave"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Cyberware.svg",
+      "name": "Плетёная кожа",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "Sycust",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Внешние имплантаты кибернетического тела*. 7 SP для головы и тела. <br /> Плетенная броня с продвинутой функцией самоисцеления. Миллиарды нанороботов восстанавливают повреждения вооружения FleshWeave после 10 минут отдыха. Броня не складывается. </p>\n<p>\n  <em\n    > * импланты Броня не функционирует как броня в системе, пожалуйста, добавьте элемент \"Sycust FleshWeave (Armor) \" к символу / маку для отслеживания </em\n  >\n</p>\n<hr><details><summary>Оригинал · FleshWeave</summary><p>\n  External Body Cyberware*. 7 SP for head and body.<br />Skinweave armor with\n  advanced self-healing functionality. Billions of nanobots repair all damage to\n  FleshWeave(body and head) armor after 10 minutes of rest. Armor does not\n  stack.\n</p>\n<p>\n  <em\n    >* Cyberware Armor does not function as armor in the system, please add the\n    \"Sycust FleshWeave (Armor)\" item to the character/mook to track</em\n  >\n</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "2d6",
+          "static": 7
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "hospital",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 0,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 1000
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "cyberwareExternal",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "",
+        "weaponType": "",
+        "equipped": "equipped",
+        "sources": [
+          {
+            "book": "12DoC",
+            "page": 5
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.RGb8AXZL4wdIZZt0"
+    },
+    {
+      "_id": "CXrP16Nk6uEAFMom",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "FleshWeave"
+        },
+        "babele": {
+          "originalName": "FleshWeave"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Cyberware.svg",
+      "name": "Плетёная кожа",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "Sycust",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Внешние имплантаты кибернетического тела*. 7 SP для головы и тела. <br /> Плетенная броня с продвинутой функцией самоисцеления. Миллиарды нанороботов восстанавливают повреждения вооружения FleshWeave после 10 минут отдыха. Броня не складывается. </p>\n<p>\n  <em\n    > * импланты Броня не функционирует как броня в системе, пожалуйста, добавьте элемент \"Sycust FleshWeave (Armor) \" к символу / маку для отслеживания </em\n  >\n</p>\n<hr><details><summary>Оригинал · FleshWeave</summary><p>\n  External Body Cyberware*. 7 SP for head and body.<br />Skinweave armor with\n  advanced self-healing functionality. Billions of nanobots repair all damage to\n  FleshWeave(body and head) armor after 10 minutes of rest. Armor does not\n  stack.\n</p>\n<p>\n  <em\n    >* Cyberware Armor does not function as armor in the system, please add the\n    \"Sycust FleshWeave (Armor)\" item to the character/mook to track</em\n  >\n</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "2d6",
+          "static": 7
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "hospital",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 0,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 1000
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "cyberwareExternal",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "",
+        "weaponType": "",
+        "equipped": "equipped",
+        "sources": [
+          {
+            "book": "12DoC",
+            "page": 5
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.CXrP16Nk6uEAFMom"
+    },
+    {
+      "_id": "D9b4ywRegVkkykpe",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Cybereye"
+        },
+        "babele": {
+          "originalName": "Cybereye"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/cybereye.svg",
+      "name": "Киберглаз",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Искусственное око. Выберите Кироши-оптику! </p>\n<hr><details><summary>Оригинал · Cybereye</summary><p>An artificial eye. Choose Kiroshi Optics!</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "2d6",
+          "static": 7
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "clinic",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade",
+            "cyberware"
+          ],
+          "list": [
+            "Vom4Fy1ysueAyMdp",
+            "EPQ7tOXsJf6SS1D6"
+          ],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": true,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 100
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 0,
+        "type": "cyberEye",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 360
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.D9b4ywRegVkkykpe"
+    },
+    {
+      "_id": "Vom4Fy1ysueAyMdp",
+      "effects": [
+        {
+          "_id": "vvCk9M86xGomIErp",
+          "description": "",
+          "disabled": false,
+          "flags": {
+            "cyberpunk-red-core": {
+              "changes": {
+                "cats": {
+                  "0": "skill",
+                  "1": "skill",
+                  "2": "skill"
+                },
+                "situational": {
+                  "0": {
+                    "isSituational": true,
+                    "onByDefault": false
+                  },
+                  "1": {
+                    "isSituational": true,
+                    "onByDefault": false
+                  },
+                  "2": {
+                    "isSituational": true,
+                    "onByDefault": false
+                  }
+                }
+              }
+            }
+          },
+          "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/image_enhance.svg",
+          "name": "Улучшение изображения",
+          "statuses": [],
+          "system": {
+            "changes": [
+              {
+                "key": "bonuses.чтениепогубам",
+                "value": 2,
+                "type": "add",
+                "phase": "initial"
+              },
+              {
+                "key": "bonuses.скрытьAndобнаружитьобъект",
+                "value": 2,
+                "type": "add",
+                "phase": "initial"
+              },
+              {
+                "key": "bonuses.perceptionSight",
+                "value": 2,
+                "type": "add",
+                "phase": "initial"
+              }
+            ]
+          },
+          "transfer": true,
+          "type": "base",
+          "origin": null,
+          "start": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_key": "!actors.items.effects!mNpExQZ741eY5J1m.Vom4Fy1ysueAyMdp.vvCk9M86xGomIErp"
+        }
+      ],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Image Enhance"
+        },
+        "babele": {
+          "originalName": "Image Enhance"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/image_enhance.svg",
+      "name": "Улучшение изображения",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> При использовании зрения должен быть сопоставлен. +2 Понимание и чтение губ и укрытие/открытие объекта. </p>\n<hr><details><summary>Оригинал · Image Enhance</summary><p>\n  Must be paired. +2 Perception and Lip Reading and Conceal/Reveal Object when\n  using sight.\n</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "1d6",
+          "static": 3
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "mall",
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 500
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "cyberEye",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 360
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.Vom4Fy1ysueAyMdp"
+    },
+    {
+      "_id": "EPQ7tOXsJf6SS1D6",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Low Light/IR/UV"
+        },
+        "babele": {
+          "originalName": "Low Light/IR/UV"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/lowlight_ir_uv.svg",
+      "name": "Слабое освещение/ИК/УФ",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Должно быть в паре. Игнорируйте любые штрафы на зрение из-за освещения или тумана/дымка. </p>\n<hr><details><summary>Оригинал · Low Light/IR/UV</summary><p>Must be paired. Ignore any vision penalties due to lighting or fog/smoke.</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "1d6",
+          "static": 3
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "mall",
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 500
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 2,
+        "type": "cyberEye",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 360
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.EPQ7tOXsJf6SS1D6"
+    },
+    {
+      "_id": "lMJyruXCniof7VgH",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Cybereye"
+        },
+        "babele": {
+          "originalName": "Cybereye"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/cybereye.svg",
+      "name": "Киберглаз",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Искусственное око. Выберите Кироши-оптику! </p>\n<hr><details><summary>Оригинал · Cybereye</summary><p>An artificial eye. Choose Kiroshi Optics!</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "2d6",
+          "static": 7
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "clinic",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade",
+            "cyberware"
+          ],
+          "list": [
+            "31VhpPiT3gdf9cJu",
+            "gtvI6TGBgmQNrnjs"
+          ],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": true,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 100
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 0,
+        "type": "cyberEye",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 360
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.lMJyruXCniof7VgH"
+    },
+    {
+      "_id": "31VhpPiT3gdf9cJu",
+      "effects": [
+        {
+          "_id": "dcCIZViX5vWXGxtv",
+          "description": "",
+          "disabled": false,
+          "flags": {
+            "cyberpunk-red-core": {
+              "changes": {
+                "cats": {
+                  "0": "skill",
+                  "1": "skill",
+                  "2": "skill"
+                },
+                "situational": {
+                  "0": {
+                    "isSituational": true,
+                    "onByDefault": false
+                  },
+                  "1": {
+                    "isSituational": true,
+                    "onByDefault": false
+                  },
+                  "2": {
+                    "isSituational": true,
+                    "onByDefault": false
+                  }
+                }
+              }
+            }
+          },
+          "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/image_enhance.svg",
+          "name": "Улучшение изображения",
+          "statuses": [],
+          "system": {
+            "changes": [
+              {
+                "key": "bonuses.чтениепогубам",
+                "value": 2,
+                "type": "add",
+                "phase": "initial"
+              },
+              {
+                "key": "bonuses.скрытьAndобнаружитьобъект",
+                "value": 2,
+                "type": "add",
+                "phase": "initial"
+              },
+              {
+                "key": "bonuses.perceptionSight",
+                "value": 2,
+                "type": "add",
+                "phase": "initial"
+              }
+            ]
+          },
+          "transfer": true,
+          "type": "base",
+          "origin": null,
+          "start": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_key": "!actors.items.effects!mNpExQZ741eY5J1m.31VhpPiT3gdf9cJu.dcCIZViX5vWXGxtv"
+        }
+      ],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Image Enhance"
+        },
+        "babele": {
+          "originalName": "Image Enhance"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/image_enhance.svg",
+      "name": "Улучшение изображения",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> При использовании зрения должен быть сопоставлен. +2 Понимание и чтение губ и укрытие/открытие объекта. </p>\n<hr><details><summary>Оригинал · Image Enhance</summary><p>\n  Must be paired. +2 Perception and Lip Reading and Conceal/Reveal Object when\n  using sight.\n</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "1d6",
+          "static": 3
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "mall",
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 500
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "cyberEye",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 360
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.31VhpPiT3gdf9cJu"
+    },
+    {
+      "_id": "gtvI6TGBgmQNrnjs",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Low Light/IR/UV"
+        },
+        "babele": {
+          "originalName": "Low Light/IR/UV"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/lowlight_ir_uv.svg",
+      "name": "Слабое освещение/ИК/УФ",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Должно быть в паре. Игнорируйте любые штрафы на зрение из-за освещения или тумана/дымка. </p>\n<hr><details><summary>Оригинал · Low Light/IR/UV</summary><p>Must be paired. Ignore any vision penalties due to lighting or fog/smoke.</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "1d6",
+          "static": 3
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "mall",
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 500
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 2,
+        "type": "cyberEye",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 360
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.gtvI6TGBgmQNrnjs"
+    },
+    {
+      "_id": "IdHCkIP9k5MPvOxA",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Cyberleg"
+        },
+        "babele": {
+          "originalName": "Cyberleg"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/cyberleg.svg",
+      "name": "Кибернога",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Кибернетическая замена ноги. Приходит с свободной ногой. </p>\n<hr><details><summary>Оригинал · Cyberleg</summary><p>A cybernetical replacement leg. Comes with a free foot.</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "1d6",
+          "static": 3
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "hospital",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade",
+            "cyberware"
+          ],
+          "list": [
+            "JXV7djF6KvpoWbMO"
+          ],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": true,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 100
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 0,
+        "type": "cyberLeg",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 366
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.IdHCkIP9k5MPvOxA"
+    },
+    {
+      "_id": "JXV7djF6KvpoWbMO",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Jump Booster"
+        },
+        "babele": {
+          "originalName": "Jump Booster"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/jump_booster.svg",
+      "name": "Прыжковый усилитель",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Встроенная гидравлика отменяет наказание за прыжки. Должно быть в паре. </p>\n<hr><details><summary>Оригинал · Jump Booster</summary><p>Built-in hydraulics negates penalty for jumping. Must be paired.</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "1d6",
+          "static": 3
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "clinic",
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 500
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 2,
+        "type": "cyberLeg",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 366
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.JXV7djF6KvpoWbMO"
+    },
+    {
+      "_id": "t6YT7b6GmZ9qxfKv",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Cyberleg"
+        },
+        "babele": {
+          "originalName": "Cyberleg"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/cyberleg.svg",
+      "name": "Кибернога",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Кибернетическая замена ноги. Приходит с свободной ногой. </p>\n<hr><details><summary>Оригинал · Cyberleg</summary><p>A cybernetical replacement leg. Comes with a free foot.</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "1d6",
+          "static": 3
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "hospital",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade",
+            "cyberware"
+          ],
+          "list": [
+            "bdyyXdO8caNgPmX8"
+          ],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": true,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 100
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 0,
+        "type": "cyberLeg",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 366
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.t6YT7b6GmZ9qxfKv"
+    },
+    {
+      "_id": "bdyyXdO8caNgPmX8",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Jump Booster"
+        },
+        "babele": {
+          "originalName": "Jump Booster"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/jump_booster.svg",
+      "name": "Прыжковый усилитель",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Встроенная гидравлика отменяет наказание за прыжки. Должно быть в паре. </p>\n<hr><details><summary>Оригинал · Jump Booster</summary><p>Built-in hydraulics negates penalty for jumping. Must be paired.</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "1d6",
+          "static": 3
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "clinic",
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 3,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 500
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 2,
+        "type": "cyberLeg",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 366
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.bdyyXdO8caNgPmX8"
+    },
+    {
+      "_id": "3KOQOibk535hgYKp",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Neural Link"
+        },
+        "babele": {
+          "originalName": "Neural Link"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/neural_link.svg",
+      "name": "Нейросвязь",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Доступ к нервной системе. </p>\n<hr><details><summary>Оригинал · Neural Link</summary><p>Access to nervous system.</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "2d6",
+          "static": 7
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "clinic",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade",
+            "cyberware"
+          ],
+          "list": [
+            "RuhpAkVA5tEHfKJL"
+          ],
+          "slots": 5,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": true,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 500
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 0,
+        "type": "neuralWare",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 359
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.3KOQOibk535hgYKp"
+    },
+    {
+      "_id": "RuhpAkVA5tEHfKJL",
+      "name": "Сандевистан",
+      "type": "cyberware",
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/sandevistan.svg",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "critFailEffect": "jammed",
+        "damage": "1d6",
+        "description": {
+          "value": "<p><strong> Стоимость: </strong> 500 €$ (Дорого) <strong> ♦ </strong> <strong> Установка: </strong> Клиника </p><p>За действие повысьте инициативу на 3 на одну минуту (20 раундов). Перезарядка занимает час. Можно установить только один ускоритель реакции.</p><p>Для активации откройте «2077» в шапке листа.</p><hr><details><summary>Оригинал · Sandevistan</summary><p><strong>Cost:</strong> 500eb (Expensive) <strong>♦</strong> <strong>I</strong>nstall: Clinic</p>\n<p><strong>Humanity Loss:</strong> 14 (4d6)</p>\n<p><em>Run the edge at top speed, choomba. There ain’t another way to live.</em></p>\n<p>Speedware. As an Action, the user may activate this cyberware, after which it remains active for the next 60 seconds (20 Rounds). While active, this cyberware provides a +3 bonus to any Initiative Roll made. If activated while the user is already in an Initiative Queue, their current Initiative increases by 3, which is lost if this cyberware deactivates or its duration expires during combat. This cyberware has a 1 hour cooldown before it can be activated again. Only 1 piece of Speedware can be installed at a time.</p>\n<p><strong>Type:</strong> Neuralware<br>\n<strong>Install:</strong> Clinic<br>\n<strong>Option Slots:</strong> uses 1</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>Replaces the core system's Sandevistan; use this one instead of the core item.</li>\n<li>Matches the core item's setup: the +3 shows as a toggle in the initiative roll dialog.</li>\n</ul>\n<p><em>From Corgo's 77 Collection V3 by Corgopolis (Cyberware &gt; Neuralware).</em></p></details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "static": 14,
+          "roll": "4d6"
+        },
+        "ignoreArmorPercent": 50,
+        "ignoreBelowSP": 0,
+        "installLocation": "clinic",
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 0,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 500
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "neuralWare",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Коллекция Корго 2077 • Том 3",
+            "page": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "_id": "OBrfUDwssSAjCri3",
+          "name": "Сандевистан",
+          "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/sandevistan.svg",
+          "description": "",
+          "disabled": true,
+          "flags": {
+            "cyberpunk-red-core": {
+              "changes": {
+                "cats": {
+                  "0": "combat"
+                },
+                "situational": {
+                  "0": {
+                    "isSituational": true,
+                    "onByDefault": true
+                  }
+                }
+              }
+            },
+            "cpr-night-city-2077": {
+              "managed": true
+            }
+          },
+          "statuses": [],
+          "system": {
+            "changes": [
+              {
+                "key": "bonuses.initiative",
+                "value": 3,
+                "type": "add",
+                "phase": "initial"
+              }
+            ]
+          },
+          "transfer": true,
+          "type": "base",
+          "origin": null,
+          "start": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_key": "!actors.items.effects!mNpExQZ741eY5J1m.RuhpAkVA5tEHfKJL.OBrfUDwssSAjCri3"
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {
+        "cpr-night-city-2077": {
+          "original": "Sandevistan"
+        },
+        "babele": {
+          "originalName": "Sandevistan"
+        },
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        }
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.RuhpAkVA5tEHfKJL"
+    },
+    {
+      "_id": "KfAqfgSiYUPg6Q5G",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Radio Communicator"
+        },
+        "babele": {
+          "originalName": "Radio Communicator"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/gear/radio_communicator.svg",
+      "name": "Радиокоммуникатор",
+      "system": {
+        "amount": 1,
+        "brand": "",
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "description": {
+          "value": "<p> Расстояние: 1 миль. В ухо. </p>\n<hr><details><summary>Оригинал · Radio Communicator</summary><p>Range: 1 mile. In-ear.</p>\n</details>"
+        },
+        "equipped": "carried",
+        "favorite": false,
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 0,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "price": {
+          "market": 100
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "usage": "toggled",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 354
+          }
+        ]
+      },
+      "type": "gear",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.KfAqfgSiYUPg6Q5G"
+    },
+    {
+      "_id": "RLPUfl3hmKH5u4pG",
+      "name": "Эс-киф",
+      "type": "drug",
+      "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+      "system": {
+        "amount": 1,
+        "brand": "",
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "consumed": "None",
+        "description": {
+          "value": "<p><strong> Цена дозы: </strong> 150 €$ (Дорого) </p>\n<p><em> Модификация Maelstrom к типичному Black Lace, которая испаряет его, чтобы минимизировать побочные эффекты в обмен на то, что он работает только с определенными видами ингаляторов и метаболизирует гораздо быстрее, что приводит к более короткому высоку. </em></p>\n<p><strong> ⋙ </strong> <strong> Основное действие </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Это длится 1 час. </li>\n<li> Пользователь получает 1d6 Humanity Loss, который возвращается, если пользователь не пострадал от вторичного эффекта S-KEEF. </li>\n<li> На протяжении первичного эффекта пользователь игнорирует последствия состояния тяжёлой раны. </li>\n</ul>\n<p><strong> ⋙ </strong> <strong> Вторичный эффект (dv17) </strong> <strong> ⋘ </strong></p>\n<ul>\n<li> Потеря человечности от первичного эффекта S-KEEF не возвращается. </li>\n<li> Если пользователь уже не был пристрастным к S- KEEF, то теперь он пристрастен. При зависимости, если пользователь в настоящее время не испытывает первичного эффекта S-KEEF, его РЭФ уменьшается на 2. </li>\n</ul>\n<p><strong> ⋙ </strong> <strong> Особенности </strong> ⋘ </p>\n<ul>\n<li> Этот препарат можно принимать только с помощью ингалятора Maxdoc и не совместим с Airhypos, Arrowhypo Ammunition, Multihypos или аналогичными устройствами. Он все еще может быть загружен в боеприпасы Airburst и другие методы применения на основе аэрозолей. </li>\n</ul>\n<p><em> Примечание: Это основано на том, как Dum Dum в 2077 году называет свою конкретную партию Black Lace  ⁇ S-KEEF ⁇  и прямо упоминает аэрозольную версию, уменьшая ее недостатки. </em></p>\n<p><strong> Стоимость: </strong> 150 еб (дорого) на дозу <br>\n<strong> Тип: </strong> Уличные наркотики </p>\n<p><strong> Заметки для Foundry: </strong></p>\n<ul>\n<li> В зависимости от этого, включите эффект \"S-KEEF Addiction\". </li>\n<li> При приеме доз от зависимого персонажа вместо обычного первичного эффекта используйте \"S-KEEF Addicted Primary\"; это отменяет штрафы за отказ на протяжении срока. </li>\n<li> Изменения в статистике и навыках автоматизируются, а ограничения, минимумы, продолжительность и все остальное - нет. </li>\n</ul>\n<p><em> Источник  Коллекция Корго 2077 • Том 3  автор — Corgopolis. </em></p><hr><details><summary>Оригинал · S-KEEF</summary><p><strong>Cost Per Dose:</strong> 150eb (Expensive)</p>\n<p><em>A Maelstrom modification to typical Black Lace that vaporizes it to minimize side effects in exchange for it only working with certain kinds of inhalers and metabolizing much quicker, resulting in a shorter high.</em></p>\n<p><strong>⋙</strong> <strong>PRIMARY EFFECT</strong> <strong>⋘</strong></p>\n<ul>\n<li>Lasts 1 hour.</li>\n<li>User takes 1d6 Humanity Loss that is returned if the user isn’t affected by S-KEEF’s Secondary Effect.</li>\n<li>For the duration of the Primary Effect, the user ignores the effects of the Seriously Wounded Wound State.</li>\n</ul>\n<p><strong>⋙</strong> <strong>SECONDARY EFFECT (DV17)</strong> <strong>⋘</strong></p>\n<ul>\n<li>Humanity Loss from S-KEEF’s Primary Effect isn’t returned.</li>\n<li>If the user wasn’t already addicted to S-KEEF, they are now. While addicted, unless the user is currently experiencing the Primary Effect of S-KEEF, their REF is reduced by 2.</li>\n</ul>\n<p><strong>⋙</strong> <strong>SPECIAL FEATURES</strong>⋘</p>\n<ul>\n<li>This drug can only be consumed via a Maxdoc Inhaler, and is not compatible with Airhypos, Arrowhypo Ammunition, Multihypos, or similar devices. It can still be loaded into Airburst Ammunition and other aerosol-based application methods.</li>\n</ul>\n<p><em>NOTE: This is based on how Dum Dum in 2077 calls his specific batch of Black Lace ‘S-KEEF’ and directly mentions the aerosol version reducing its downsides.</em></p>\n<p><strong>Cost:</strong> 150eb (Expensive) per dose<br>\n<strong>Type:</strong> Street Drug</p>\n<p><strong>Foundry notes:</strong></p>\n<ul>\n<li>While addicted, switch on the \"S-KEEF Addiction\" effect.</li>\n<li>When an addicted character doses, use \"S-KEEF Addicted Primary\" instead of the normal primary effect; it cancels the withdrawal penalties for the duration.</li>\n<li>Stat and skill changes are automated; caps, minimums, durations, and everything else are not.</li>\n</ul>\n<p><em>From Corgo's 77 Collection V3 by Corgopolis (Gear, Drugs, &amp; Frames &gt; Consumables &gt; Street Drugs).</em></p></details>"
+        },
+        "equipped": "owned",
+        "favorite": false,
+        "price": {
+          "market": 150
+        },
+        "revealed": true,
+        "usage": "snorted",
+        "sources": [
+          {
+            "book": "Коллекция Корго 2077 • Том 3",
+            "page": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "_id": "L2WtQF4VGqX7wVVp",
+          "name": "В зависимости от S-KEEF",
+          "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+          "description": "",
+          "disabled": true,
+          "flags": {
+            "cyberpunk-red-core": {
+              "changes": {
+                "cats": {
+                  "0": "stat"
+                },
+                "situational": {
+                  "0": {
+                    "isSituational": false,
+                    "onByDefault": false
+                  }
+                }
+              }
+            }
+          },
+          "statuses": [],
+          "system": {
+            "changes": [
+              {
+                "key": "system.stats.ref.value",
+                "value": -2,
+                "type": "add",
+                "phase": "initial"
+              }
+            ]
+          },
+          "transfer": true,
+          "type": "base",
+          "origin": null,
+          "start": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_key": "!actors.items.effects!mNpExQZ741eY5J1m.RLPUfl3hmKH5u4pG.L2WtQF4VGqX7wVVp"
+        },
+        {
+          "_id": "ehCgo6jIVpd29DsG",
+          "name": "С-КЕЕФ Зависимый начальный класс",
+          "img": "systems/cyberpunk-red-core/icons/compendium/drugs/generic_street_drugs.svg",
+          "description": "",
+          "disabled": true,
+          "flags": {
+            "cyberpunk-red-core": {
+              "changes": {
+                "cats": {
+                  "0": "stat"
+                },
+                "situational": {
+                  "0": {
+                    "isSituational": false,
+                    "onByDefault": false
+                  }
+                }
+              }
+            }
+          },
+          "statuses": [],
+          "system": {
+            "changes": [
+              {
+                "key": "system.stats.ref.value",
+                "value": 2,
+                "type": "add",
+                "phase": "initial"
+              }
+            ]
+          },
+          "transfer": true,
+          "type": "base",
+          "origin": null,
+          "start": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_key": "!actors.items.effects!mNpExQZ741eY5J1m.RLPUfl3hmKH5u4pG.ehCgo6jIVpd29DsG"
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {
+        "cpr-night-city-2077": {
+          "original": "S-KEEF"
+        },
+        "babele": {
+          "originalName": "S-KEEF"
+        },
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        }
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.RLPUfl3hmKH5u4pG"
+    },
+    {
+      "_id": "0J035GpRI5JIHZSQ",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "FleshWeave"
+        },
+        "babele": {
+          "originalName": "FleshWeave"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/default/Default_Cyberware.svg",
+      "name": "Плетёная кожа",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "Sycust",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "damage": "1d6",
+        "description": {
+          "value": "<p> Внешние имплантаты кибернетического тела*. 7 SP для головы и тела. <br /> Плетенная броня с продвинутой функцией самоисцеления. Миллиарды нанороботов восстанавливают повреждения вооружения FleshWeave после 10 минут отдыха. Броня не складывается. </p>\n<p>\n  <em\n    > * импланты Броня не функционирует как броня в системе, пожалуйста, добавьте элемент \"Sycust FleshWeave (Armor) \" к символу / маку для отслеживания </em\n  >\n</p>\n<hr><details><summary>Оригинал · FleshWeave</summary><p>\n  External Body Cyberware*. 7 SP for head and body.<br />Skinweave armor with\n  advanced self-healing functionality. Billions of nanobots repair all damage to\n  FleshWeave(body and head) armor after 10 minutes of rest. Armor does not\n  stack.\n</p>\n<p>\n  <em\n    >* Cyberware Armor does not function as armor in the system, please add the\n    \"Sycust FleshWeave (Armor)\" item to the character/mook to track</em\n  >\n</p>\n</details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "roll": "2d6",
+          "static": 7
+        },
+        "ignoreArmorPercent": 50,
+        "installLocation": "hospital",
+        "installedItems": {
+          "allowed": true,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 0,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 1000
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "cyberwareExternal",
+        "unarmedAutomaticCalculation": true,
+        "usage": "toggled",
+        "usesType": "magazine",
+        "weaponSkill": "",
+        "weaponType": "",
+        "sources": [
+          {
+            "book": "12DoC",
+            "page": 5
+          }
+        ]
+      },
+      "type": "cyberware",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.0J035GpRI5JIHZSQ"
+    },
+    {
+      "_id": "fk9kW1saeii5pfMt",
+      "name": "Титановые кости",
+      "type": "cyberware",
+      "img": "systems/cyberpunk-red-core/icons/compendium/cyberware/grafted_muscle_and_bone_lace.svg",
+      "system": {
+        "ammoVariety": [],
+        "attackmod": 0,
+        "brand": "",
+        "canIgnoreArmor": true,
+        "concealable": {
+          "concealable": false,
+          "isConcealed": false
+        },
+        "core": false,
+        "critFailEffect": "jammed",
+        "damage": "1d6",
+        "description": {
+          "value": "<p><strong> Стоимость: </strong> 1,000 €$ (Очень дорого) <strong> ♦ </strong> <strong> Установка: </strong> Клиника </p>\n<p><strong> Потеря человечности: </strong> 7 (2d6) </p>\n<p><em> Укрепляет кости титановой тканей с помощью наноботов. </em></p>\n<p> Внутренние импланты. Однажды в день, когда вы страдаете от сломанной руки, сломанной ноги, сломанных ребрах, разчлененной руки, разчленённой ноги или критической травмы позвоночника, вы можете отрицать последствия травмы, но все равно страдать дополнительным уроном, если таковой есть. Кроме того, пользователь имеет значительно повышенную повествовательную способность нести тяжелые предметы без урона. </p>\n<p><strong> Тип: </strong> Внутренние импланты <br>\n<strong> Установка: </strong> Клиника <br>\n<strong> Слоты модификаций: </strong> занято 1 </p>\n<p><em> Источник  Коллекция Корго 2077 • Том 3  автор — Corgopolis. </em></p><hr><details><summary>Оригинал · Titanium Bones</summary><p><strong>Cost:</strong> 1,000eb (Very Expensive) <strong>♦</strong> <strong>I</strong>nstall: Clinic</p>\n<p><strong>Humanity Loss:</strong> 7 (2d6)</p>\n<p><em>Reinforces bones with a titanium weave via an injection of nanobots.</em></p>\n<p>Internal Body Cyberware. Once per day, when you would suffer a Broken Arm, Broken Leg, Broken Ribs, Dismembered Arm, Dismembered Leg, or Spinal Injury Critical Injury, you may negate the effect of the injury but still suffer the bonus damage, if any. In addition, the user has a greatly enhanced narrative ability to carry heavy objects without impairment.</p>\n<p><strong>Type:</strong> Internal Body Cyberware<br>\n<strong>Install:</strong> Clinic<br>\n<strong>Option Slots:</strong> uses 1</p>\n<p><em>From Corgo's 77 Collection V3 by Corgopolis (Cyberware &gt; Internal Body Cyberware).</em></p></details>"
+        },
+        "dvTable": "",
+        "favorite": false,
+        "fireModes": {
+          "autoFire": 0,
+          "suppressiveFire": false
+        },
+        "humanityLoss": {
+          "static": 7,
+          "roll": "2d6"
+        },
+        "ignoreArmorPercent": 50,
+        "ignoreBelowSP": 0,
+        "installLocation": "clinic",
+        "installedItems": {
+          "allowed": false,
+          "allowedTypes": [
+            "itemUpgrade"
+          ],
+          "list": [],
+          "slots": 0,
+          "usedSlots": 0
+        },
+        "isElectronic": true,
+        "isFoundational": false,
+        "isRanged": false,
+        "isWeapon": false,
+        "magazine": {
+          "ammoData": null,
+          "max": 0,
+          "value": 0
+        },
+        "price": {
+          "market": 1000
+        },
+        "providesHardening": false,
+        "revealed": true,
+        "rof": 1,
+        "size": 1,
+        "type": "cyberwareInternal",
+        "unarmedAutomaticCalculation": true,
+        "usage": "installed",
+        "usesType": "magazine",
+        "weaponSkill": "Archery",
+        "weaponType": "assaultRifle",
+        "sources": [
+          {
+            "book": "Коллекция Корго 2077 • Том 3",
+            "page": 0
+          }
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {
+        "cpr-night-city-2077": {
+          "original": "Titanium Bones"
+        },
+        "babele": {
+          "originalName": "Titanium Bones"
+        },
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        }
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.fk9kW1saeii5pfMt"
+    },
+    {
+      "_id": "WZVjWx5iNI3OgW9u",
+      "effects": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "_migration": {
+            "current": 50
+          }
+        },
+        "cpr-night-city-2077": {
+          "original": "Heavy Pistol (Basic)"
+        },
+        "babele": {
+          "originalName": "Heavy Pistol (Basic)"
+        }
+      },
+      "img": "systems/cyberpunk-red-core/icons/compendium/ammo/pistolheavy_basic.svg",
+      "name": "Для пистолета крупного калибра (стандартный)",
+      "system": {
+        "ablationValue": 1,
+        "amount": 40,
+        "brand": "",
+        "concealable": {
+          "concealable": true,
+          "isConcealed": false
+        },
+        "description": {
+          "value": "<p> Базовые боеприпасы, ничего особенного. </p>\n<hr><details><summary>Оригинал · Heavy Pistol (Basic)</summary><p>Basic ammo, nothing special.</p>\n</details>"
+        },
+        "favorite": false,
+        "overrides": {
+          "autofire": {
+            "minimum": 3,
+            "mode": "none",
+            "value": -1
+          },
+          "damage": {
+            "minimum": "1d6",
+            "mode": "none",
+            "value": "3d6"
+          }
+        },
+        "price": {
+          "market": 10
+        },
+        "type": "basic",
+        "variety": "heavyPistol",
+        "sources": [
+          {
+            "book": "Core",
+            "page": 345
+          }
+        ]
+      },
+      "type": "ammo",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "_key": "!actors.items!mNpExQZ741eY5J1m.WZVjWx5iNI3OgW9u"
+    }
+  ],
+  "effects": [],
+  "folder": "sp6hMgpjWedMiSYs",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "cpr-night-city-2077": {
+      "original": "Maelstrom Zealot"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Мальстрём · Фанатик",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "derivedStats.hp"
+    },
+    "texture": {
+      "src": "systems/cyberpunk-red-core/night-city/cpr-night-city-2077/art/tokens/maelstrom-zealot.webp",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "depth": 1,
+    "displayName": 0,
+    "width": 1,
+    "height": 1,
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "displayBars": 0,
+    "bar2": {
+      "attribute": null
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
+  },
+  "_key": "!actors!mNpExQZ741eY5J1m"
+}

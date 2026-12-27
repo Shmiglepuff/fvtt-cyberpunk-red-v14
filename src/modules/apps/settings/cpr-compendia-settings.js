@@ -1,3 +1,4 @@
+import { distancePack } from "../../night-city/registry.js";
 import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
@@ -69,7 +70,7 @@ export default class CPRCompendiaSettings extends HandlebarsApplicationMixin(
       game.system.id,
       "netArchRollTableCompendium",
     );
-    const dvCurr = game.settings.get(game.system.id, "dvRollTableCompendium");
+    const dvCurr = distancePack();
     const choicesCrit = {
       [CPR.defaultCriticalInjuryTable]: SystemUtils.Localize(
         "CPR.settings.criticalInjuryRollTableCompendium.default",
@@ -85,6 +86,11 @@ export default class CPRCompendiaSettings extends HandlebarsApplicationMixin(
         "CPR.settings.dvRollTableCompendium.default",
       ),
     };
+    const cityTables = game.modules?.get?.("cpr-night-city-2077")?.active
+      ? "cpr-night-city-2077.dv-tables"
+      : game.system.id + ".nightcity_dv-tables";
+    const cityPack = game.packs.get(cityTables);
+    if (cityPack) choicesDv[cityTables] = cityPack.metadata.label;
     const comps = SystemUtils.GetCompendiaByType("world", "RollTable");
     for (const comp of comps) {
       choicesCrit[comp.metadata.id] = comp.metadata.label;

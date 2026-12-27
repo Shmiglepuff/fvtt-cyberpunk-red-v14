@@ -1,3 +1,4 @@
+import { distancePack } from "../../night-city/registry.js";
 import { corgoAvailable } from "../../apps/browser/pack-visibility.js";
 import { corgoDistances } from "../../system/corgo/distances.js";
 import { GetCompendiumDocs } from "./compendium-cache.js";
@@ -8,7 +9,7 @@ import { GetCompendiumDocs } from "./compendium-cache.js";
  */
 
 export async function GetDvTables() {
-  const packId = game.settings.get(game.system.id, "dvRollTableCompendium");
+  const packId = distancePack();
   const tableList = await GetCompendiumDocs(packId);
   // Respect custom world DV tables. The optional profiles are display data,
   // so looking up a weapon never imports roll tables into the world.

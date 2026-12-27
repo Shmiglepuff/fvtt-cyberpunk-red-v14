@@ -1,0 +1,431 @@
+/* Photo editor shared by the character sheet and the CitiNet profile. */
+.actor-sheet.character[data-profile] .cpr-profile .cp-nav button.agp-trigger {
+  margin-left: auto;
+  color: var(--cp-ice);
+  padding-inline: 0.65rem;
+  gap: 0.4rem;
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--cp-ice) 9%, transparent),
+    transparent
+  );
+}
+.actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  button.agp-trigger
+  + span {
+  margin-left: 0.8rem;
+}
+.actor-sheet.character[data-profile]
+  .cp-nav
+  .agp-trigger[aria-expanded="true"] {
+  box-shadow: inset 0 -2px var(--cp-ice);
+  background: color-mix(in srgb, var(--cp-ice) 16%, var(--cp-base));
+}
+.agp-trigger b {
+  font-weight: 550;
+}
+.agp-overlay[hidden],
+.agp-overlay [hidden],
+.agp-photos [hidden] {
+  display: none !important;
+}
+.agp-overlay {
+  position: absolute;
+  inset: 0;
+  grid-row: 2/-1;
+  grid-column: 1/-1;
+  z-index: 12;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 7, 15, 0.08),
+    rgba(2, 7, 15, 0.56) 52%
+  );
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+.agp-drawer,
+.cpr-agent-phone .agp-photos {
+  --ap-dark: var(--cp-base, var(--cpr-ag-panel-solid));
+  --ap-panel: var(--cp-plate, var(--cpr-ag-elevated));
+  --ap-fg: var(--cp-ink, var(--cpr-ag-text));
+  --ap-muted: var(--cp-soft, var(--cpr-ag-text-muted));
+  --ap-ice: var(--cp-ice, var(--cpr-ag-cyan));
+  --ap-red: var(--cp-red, var(--cpr-ag-crimson-bright));
+  --ap-border: color-mix(in srgb, var(--ap-ice) 25%, transparent);
+  --ap-face: var(--cpr-font-hero, var(--cpr-ag-font-body)), sans-serif;
+  color: var(--ap-fg);
+  font: 500 14px/1.26 var(--ap-face);
+}
+.agp-drawer {
+  position: relative;
+  width: min(415px, 100%);
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-left: 1px solid var(--ap-border);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--ap-red) 8%, var(--ap-dark)),
+    var(--ap-dark) 58%
+  );
+  box-shadow: -16px 0 34px rgba(2, 6, 12, 0.42);
+  container: agent-panel / size;
+}
+.agp-drawer .agp-head,
+.agp-drawer .agp-caption,
+.agp-line,
+.agp-drawer .agp-apps,
+.agp-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.agp-drawer .agp-head {
+  color: var(--ap-ice);
+  height: 46px;
+  padding: 0 12px 0 18px;
+  border-bottom: 1px solid var(--ap-border);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font:
+    600 14px var(--cpr-font-display),
+    sans-serif;
+}
+.agp-head::after {
+  content: "";
+  height: 10px;
+  width: 64px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ap-red) 0 1px,
+    transparent 1px 4px,
+    var(--ap-red) 4px 7px,
+    transparent 7px 10px
+  );
+  opacity: 0.65;
+  order: 1;
+  margin-left: auto;
+}
+.agp-overlay .agp-drawer .agp-head button {
+  order: 2;
+  background: transparent;
+  font-size: 18px;
+}
+.agp-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 14px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.agp-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  min-height: 158px;
+  flex: 1 0 230px;
+  background: #080f1c;
+  clip-path: polygon(
+    13px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%,
+    0 13px
+  );
+}
+.agp-overlay .agp-hero > img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  z-index: -2;
+}
+.agp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      0deg,
+      #060d18f7,
+      transparent 43%,
+      transparent 73%,
+      #060d18c9
+    ),
+    repeating-linear-gradient(0deg, #030c1d24 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 0 1px rgba(103, 242, 255, 0.32);
+}
+.agp-caption {
+  position: absolute;
+  left: 14px;
+  top: 11px;
+  color: #edffff;
+  font-size: 12px;
+  text-shadow: 0 1px 3px #070d18;
+}
+.agp-caption i {
+  color: #65f9ff;
+}
+.agp-who {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  right: 84px;
+  display: grid;
+  gap: 3px;
+}
+.agp-who strong {
+  color: #f4faff;
+  font: 800 italic 29px/1 var(--ap-face);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agp-overlay .agp-drawer .agp-who small {
+  color: #7dfaff;
+  font: 13px var(--cpr-ag-font-mono);
+}
+.agp-wave {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  position: absolute;
+  bottom: 14px;
+  right: 17px;
+}
+.agp-wave i {
+  display: block;
+  width: 3px;
+  background: #60faff;
+  margin: 0;
+}
+.agp-photos {
+  min-width: 0;
+}
+.agp-photos .agp-slots,
+.agp-photos .agp-edit {
+  display: grid;
+  gap: 8px;
+}
+.agp-photos .agp-slot,
+.agp-photos .agp-edit {
+  padding: 9px;
+  background: var(--ap-panel);
+  border-left: 2px solid var(--ap-ice);
+}
+.agp-photos .agp-slot:nth-child(2) {
+  border-color: var(--ap-red);
+}
+.agp-photos .agp-slot {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 5px 10px;
+}
+.agp-photos .agp-slot img,
+.agp-photos .agp-sample {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border: 0;
+  border-radius: 0;
+}
+.agp-photos .agp-sample {
+  width: 66px;
+  height: 66px;
+}
+.agp-photos .agp-slot div,
+.agp-photos .agp-line div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.agp-photos .agp-slot b,
+.agp-photos .agp-line b {
+  font: 650 14px/1.15 var(--ap-face);
+}
+.agp-photos .agp-slot small,
+.agp-photos .agp-line small {
+  color: var(--ap-muted);
+  font: 400 12px/1.25 var(--ap-face);
+}
+.actor-sheet.character[data-profile]
+  .cpr-profile
+  .agp-overlay
+  .agp-drawer
+  button,
+.cpr-agent-phone .agp-photos button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--ap-border);
+  border-radius: 0;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--ap-ice) 7%, var(--ap-dark));
+  color: var(--ap-ice);
+  font: 550 12px/1.15 var(--ap-face);
+  text-transform: none;
+  white-space: normal;
+  min-height: 32px;
+  height: auto;
+  width: auto;
+  padding: 6px 9px;
+  margin: 0;
+  cursor: pointer;
+}
+.agp-overlay .agp-drawer button i,
+.cpr-agent-phone .agp-photos button i {
+  margin: 0;
+}
+.agp-overlay .agp-drawer button:hover,
+.cpr-agent-phone .agp-photos button:hover {
+  border-color: var(--ap-ice);
+  filter: brightness(1.2);
+}
+.agp-overlay .agp-drawer button:focus-visible,
+.cpr-agent-phone .agp-photos button:focus-visible {
+  outline: 2px solid var(--ap-ice);
+  outline-offset: -2px;
+}
+.actor-sheet.character[data-profile]
+  .cpr-profile
+  .agp-overlay
+  .agp-drawer
+  [data-ag-restore],
+.cpr-agent-phone .agp-photos [data-ag-restore] {
+  grid-column: 2/-1;
+  justify-self: start;
+  min-height: 22px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--ap-muted);
+}
+.agp-overlay .agp-photos input,
+.cpr-agent-phone .agp-photos input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  background: var(--ap-dark);
+  color: var(--ap-fg);
+  height: 34px;
+  font: 400 13px var(--ap-face);
+  border: 1px solid var(--ap-border);
+  padding: 4px 7px;
+  border-radius: 0;
+}
+.agp-photos .agp-line:last-child button {
+  flex: 1;
+}
+.actor-sheet.character[data-profile]
+  .agp-overlay
+  .agp-drawer
+  .agp-photos
+  button[data-ag-save],
+.cpr-agent-phone .agp-photos button[data-ag-save] {
+  background: var(--ap-ice);
+  color: var(--ap-dark);
+}
+.agp-photos [disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.agp-error {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--ap-red);
+}
+.actor-sheet.character[data-profile] .agp-overlay .agp-drawer .agp-apps button {
+  flex: 1;
+  min-height: 58px;
+  flex-direction: column;
+  background: var(--ap-panel);
+  color: var(--ap-fg);
+  padding: 7px 3px;
+}
+.agp-overlay .agp-apps button:first-child {
+  flex: 1.35;
+}
+.agp-overlay .agp-apps i {
+  color: var(--ap-ice);
+  font-size: 16px;
+}
+.actor-sheet.character[data-profile]
+  .cpr-profile
+  .agp-overlay
+  .agp-drawer
+  .agp-launch {
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--cp-gold);
+  color: var(--cpr-hud-accent-primary-ink);
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+.cpr-agent-phone .agp-photos .agp-slot {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 5px 7px;
+  padding: 7px;
+}
+.cpr-agent-phone .agp-photos .agp-slot img {
+  height: 40px;
+  width: 40px;
+}
+.cpr-agent-phone .agp-photos .agp-slot button {
+  font-size: 11px;
+  padding-inline: 5px;
+}
+@container profile (width < 49rem) {
+  .agp-trigger b {
+    display: none;
+  }
+}
+@container agent-panel (height < 665px) {
+  .agp-body {
+    padding: 10px 14px;
+    gap: 9px;
+  }
+  .agp-hero {
+    flex-basis: 160px;
+    min-height: 140px;
+  }
+  .agp-drawer .agp-head {
+    height: 38px;
+  }
+  .agp-overlay .agp-apps button {
+    min-height: 48px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .actor-sheet:not(.cpr-fx-off) .agp-drawer {
+    animation: agp-open 0.16s ease-out;
+  }
+}
+@keyframes agp-open {
+  from {
+    transform: translateX(12px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

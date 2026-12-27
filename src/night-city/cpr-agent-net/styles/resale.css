@@ -1,0 +1,171 @@
+.cpr-dn .dn-buyers {
+  border: 1px solid #337474;
+  border-radius: 11px;
+  background: linear-gradient(115deg, #113239, #101c23);
+  color: #89fff0;
+}
+.cpr-dn .dn-buyers summary {
+  display: flex;
+  align-items: center;
+  padding: 11px 12px;
+  gap: 8px;
+  cursor: pointer;
+  font: 680 14px/1.3 var(--os-type);
+}
+.cpr-dn .dn-buyers summary i:last-child {
+  margin-left: auto;
+}
+.cpr-dn .dn-buyers > div {
+  display: grid;
+  max-height: 230px;
+  overflow: auto;
+  gap: 4px;
+  padding: 0 6px 6px;
+}
+.cpr-phone-display .cpr-dn .dn-buyers button {
+  justify-content: flex-start;
+  gap: 9px;
+  min-height: 44px;
+  background: #0b141f;
+  color: #eaebf9;
+  text-align: left;
+  border-radius: 8px;
+}
+.cpr-phone-display .cpr-dn .dn-buyers button i {
+  margin-left: auto;
+  color: #66ece9;
+}
+.cpr-dn .dn-buyers button img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.cpr-agent-phone .deal-sell button {
+  color: #81ffea;
+  border-color: #337975;
+  background: #0f282c;
+}
+.cpr-agent-phone .deal-stock {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 10px;
+}
+.cpr-agent-phone .deal-stock > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  max-height: clamp(150px, 34vh, 330px);
+  overflow: auto;
+}
+.cpr-agent-phone .deal-stock button[data-trade="sell"] {
+  justify-content: flex-start;
+  gap: 9px;
+  background: linear-gradient(122deg, #1b2635, #101d29);
+  text-align: left;
+  padding: 7px;
+  border-color: #233b4a;
+}
+.cpr-agent-phone .deal-stock button[data-trade="sell"]:hover {
+  border-color: #e8bc66;
+}
+.cpr-agent-phone .deal-stock button[hidden] {
+  display: none;
+}
+.cpr-agent-phone .deal-stock button span {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.cpr-agent-phone .deal-stock button b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.cpr-agent-phone .deal-stock button small {
+  font-weight: 500;
+}
+.cpr-agent-phone .deal-stock button img {
+  object-fit: contain;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  background: #0b121e;
+  border-radius: 9px;
+}
+.cpr-agent-phone .deal-stock button strong {
+  color: #ffdc91;
+  white-space: nowrap;
+}
+.cpr-agent-phone .deal-stock input {
+  padding: 8px 11px;
+  background: #0d1420;
+  border: 1px solid #364860;
+  border-radius: 20px;
+  color: white;
+  font: inherit;
+}
+.cpr-agent-phone .deal-check {
+  background: linear-gradient(100deg, #12303a, #131e2d 52%, #28202b);
+  border: 1px solid #355465;
+  border-radius: 11px;
+  color: #c4e7ed;
+  text-align: center;
+  margin: 10px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.cpr-agent-phone .deal-check > div {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  gap: 4px;
+}
+.cpr-agent-phone .deal-check > div > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  column-gap: 5px;
+}
+.cpr-agent-phone .deal-check strong {
+  font: 800 21px/1.1 var(--os-type);
+  grid-area: 1/2/3/3;
+  color: #b6c7d7;
+}
+.cpr-agent-phone .deal-check .won strong {
+  color: #65fddd;
+  text-shadow: 0 0 11px #34efce61;
+}
+.cpr-agent-phone .deal-check b {
+  display: grid;
+  gap: 4px;
+  color: #ffda8a;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.cpr-agent-phone .deal-die {
+  width: 23px;
+  height: 20px;
+  justify-self: center;
+  flex: none;
+}
+.cpr-agent-phone .deal-check > div > div:first-child {
+  grid-template-columns: auto 1fr;
+}
+.cpr-agent-phone .deal-check > div > div:first-child strong {
+  grid-area: 1/1/3/2;
+}
+.cpr-agent-phone .deal-check span {
+  font: 11px var(--cpr-ag-font-mono);
+  white-space: nowrap;
+}
+.cpr-agent-phone .deal-check > small {
+  display: block;
+  border-top: 1px solid #8bcacb2e;
+  margin-top: 6px;
+  padding-top: 5px;
+  color: #eef6ff;
+}

@@ -1,3 +1,4 @@
+import { feature } from "../../night-city/registry.js";
 import { roleKey } from "../../gm-console/core/downtime.js";
 
 export const groups = [
@@ -60,7 +61,9 @@ export function settings() {
 }
 export const enabled = (key) => settings()[key] === true;
 export const companion = () =>
-  Boolean(globalThis.game?.modules?.get?.(moduleId)?.api?.corgo);
+  Boolean(
+    feature(moduleId)?.api?.corgo && feature(moduleId).api.extended !== false,
+  );
 export const rank = (actor, role) =>
   Math.max(
     0,

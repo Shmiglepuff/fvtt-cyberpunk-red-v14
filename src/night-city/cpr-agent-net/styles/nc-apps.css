@@ -1,0 +1,350 @@
+/* NC Pay */
+.cpr-phone-display .ncpay {
+  --pulse: #98f7c8;
+  --base: #08120f;
+  --surface: #172721;
+  --hint: #a2b9b1;
+  background: radial-gradient(ellipse at 70% 8%, #143126, transparent 58%), var(--base);
+}
+.cpr-phone-display .ncpay h2 {
+  gap: 0;
+  letter-spacing: -0.05em;
+}
+.ncpay h2 span {
+  color: var(--pulse);
+}
+.ncpay h2 i {
+  width: 24px;
+  height: 20px;
+  transform: skew(-24deg);
+  background: repeating-linear-gradient(90deg, var(--pulse) 0 6px, transparent 6px 9px);
+  margin: 0 10px 0 4px;
+}
+.pay-card {
+  display: flex;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 20px;
+  padding: 20px 21px 17px;
+  color: #0c291f;
+  background: linear-gradient(119deg, #e1f9a2, #83e7b5 58%, #46b8a2);
+  height: clamp(157px, 23cqh, 195px);
+  box-shadow:
+    inset 0 1px 2px #fdffdfb8,
+    0 11px 26px #01090942;
+}
+.pay-card svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.4;
+  z-index: -1;
+}
+.pay-card div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 16px/1.2 var(--native);
+}
+.pay-card div span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 79%;
+}
+.pay-card small {
+  font: 500 14px/1.4 var(--native);
+}
+.pay-card .fa-wifi {
+  transform: rotate(90deg);
+}
+.pay-card b {
+  font: 800 italic 27px/1 var(--os-type);
+  letter-spacing: -0.08em;
+}
+.pay-card strong {
+  font: 700 clamp(28px, 5cqh, 39px)/1.2 var(--os-type);
+  letter-spacing: -0.05em;
+  margin: 0 0 auto;
+  color: #08261e;
+}
+.pay-ops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.cpr-phone-display .pay-ops button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #1a3028;
+  font-weight: 600;
+  height: 43px;
+  color: #d9f9e6;
+}
+.cpr-phone-display .pay-ops button:first-child {
+  background: var(--pulse);
+  color: #08261f;
+}
+.cpr-phone-display .pay-ops button:first-child:hover {
+  background: #d0f7d8;
+}
+.pay-ops .fa-arrow-up {
+  transform: rotate(40deg);
+}
+.cpr-phone-display .ncpay h4 {
+  font-size: 17px;
+  color: #f1fff8;
+  letter-spacing: -0.025em;
+  margin: 22px 0 10px;
+}
+.pay-rail,
+.os-dial [data-speed-dial] > div {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 3px;
+}
+.cpr-phone-display :is(.pay-rail, [data-speed-dial] > div) button {
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  border-radius: 10px;
+  font: 500 12px var(--native);
+  padding: 3px 0;
+}
+:is(.pay-rail, [data-speed-dial]) button > span:last-child {
+  max-width: 100%;
+}
+.pay-rail .pulse-face {
+  width: 51px;
+  box-shadow: 0 0 0 2px #b1ecc242;
+}
+.ncpay .pulse-face > i:not(.fa-solid) {
+  display: none;
+}
+.cpr-phone-display .ncpay .pay-line,
+.pay-empty {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--stroke);
+  text-align: left;
+}
+.pay-line .pulse-face {
+  width: 39px;
+}
+.pay-line strong,
+.pay-empty span {
+  font: 600 15px var(--native);
+}
+.pay-line b {
+  font: 600 16px var(--native);
+  letter-spacing: -0.02em;
+}
+.pay-line .credit {
+  color: var(--pulse);
+}
+.pay-line small,
+.pay-empty small {
+  font: 400 13px/1.4 var(--native);
+  color: var(--hint);
+}
+.ncpay .pay-empty small {
+  white-space: normal;
+  margin-top: 4px;
+}
+.pay-empty {
+  background: #aafed40a;
+  border-radius: 14px;
+  padding: 14px;
+  gap: 18px;
+  border: 0;
+}
+.pay-empty > i {
+  font-size: 21px;
+  color: var(--pulse);
+  margin-left: 5px;
+}
+.pay-line .fa-chevron-right {
+  font-size: 10px;
+  color: var(--hint);
+}
+.ncpay details {
+  margin-top: 14px;
+}
+.cpr-sheet-dialog:has([data-form-transfer-eb]) {
+  background: #0d1e19;
+  border-color: #263e37;
+}
+.cpr-phone-display [data-form-transfer-eb] :is(input, select) {
+  border-radius: 11px;
+  font:
+    400 15px "Segoe UI",
+    sans-serif;
+  background: #192f27;
+  border: 1px solid #ffffff0f;
+  color: white;
+}
+.cpr-phone-display [data-form-transfer-eb] input[name="amount"] {
+  font-size: 24px;
+  font-weight: 600;
+  height: 54px;
+}
+.cpr-phone-display [data-form-transfer-eb] .cpr-field span {
+  font:
+    500 14px "Segoe UI",
+    sans-serif;
+  color: #c1dfd3;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.cpr-phone-display [data-form-transfer-eb] .cpr-posting-as {
+  background: #1b3c2c;
+  color: #b1fed2;
+  border: 0;
+  font:
+    500 15px "Segoe UI",
+    sans-serif;
+  border-radius: 12px;
+}
+.cpr-phone-display [data-form-transfer-eb] button {
+  border-radius: 22px;
+  clip-path: none;
+  padding: 11px 22px;
+  text-transform: none;
+}
+.cpr-phone-display [data-form-transfer-eb] button[type="submit"] {
+  background: #98f7c8;
+  color: #091c12;
+}
+/* NC Cell directory */
+.cpr-phone-display .cpr-contacts-view .cpr-view-header {
+  padding-block: 15px;
+}
+.cpr-phone-display .cpr-contacts-view .cpr-view-title {
+  font-size: 25px;
+}
+.cpr-phone-display .cpr-contacts-view .cpr-contact-card {
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--stroke);
+  border-radius: 0;
+  gap: 4px;
+}
+.cpr-phone-display .cpr-contacts-view .cpr-contact-card.is-self {
+  background: linear-gradient(106deg, #182637, #101a27);
+  border-radius: 18px;
+  padding: 12px;
+}
+.cpr-contacts-view .is-self .cpr-avatar {
+  width: 51px;
+  height: 51px;
+}
+.cpr-contacts-view .cpr-contact-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cpr-phone-display .cpr-contacts-view .cpr-contact-name {
+  font: 600 15px/1.4 var(--native);
+}
+.cpr-contacts-view .cpr-contact-meta,
+.cpr-contacts-view .cpr-contact-sub {
+  font: 400 13px/1.36 var(--native);
+  color: var(--hint);
+}
+.cpr-contacts-view .cpr-contact-card:not(.is-self) .cpr-contact-sub {
+  display: none;
+}
+.cpr-phone-display .cpr-contacts-view h4 {
+  color: #8cb5ff;
+  margin: 18px 0 3px;
+}
+.cpr-phone-display .cpr-contact-actions button {
+  width: 30px;
+  height: 33px;
+  font-size: 13px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #8496ad;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  clip-path: none;
+}
+.cpr-contacts-view .cpr-contact-actions [data-favorite][aria-pressed="true"] {
+  color: #ffbf59;
+}
+.cpr-contacts-view .cpr-contact-actions button.is-gold {
+  color: #9fc3ff;
+}
+.cpr-contacts-view .cpr-contact-actions [data-start-dm] {
+  background: #192941;
+  color: #8ab9ff;
+}
+.cpr-contacts-view .cpr-contact-actions button[data-call-target] {
+  background: #103328;
+  color: #71edb6;
+}
+.cpr-contacts-view .cpr-contact-actions button:hover {
+  background: #ffffff24;
+}
+.cpr-contacts-view .cpr-contact-card:has([data-switch-persona]) .cpr-contact-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 30px);
+  row-gap: 1px;
+}
+.cpr-phone-display .os-dial .cpr-sheet-pick-meta strong {
+  font: 600 16px var(--native);
+}
+.cpr-phone-display .os-dial .cpr-sheet-pick-meta small {
+  font: 400 13px var(--native);
+}
+.os-dial .os-line-id {
+  font-weight: 650;
+}
+.os-dial [data-speed-dial] button .pulse-face {
+  width: 52px;
+  box-shadow: 0 0 0 2px #37ce9244;
+}
+.cpr-phone-display .os-dial [data-speed-dial] h4 {
+  color: #70edb6;
+}
+.cpr-phone-display .cpr-sheet-dialog:has(.os-dial) {
+  background: #0b141f;
+}
+.cpr-thread-view .cpr-pinned-bar {
+  background: #112633;
+  border: 0;
+  border-left: 3px solid var(--pulse);
+  padding: 7px 10px;
+  color: var(--pulse);
+}
+.cpr-thread-view .cpr-pinned-jump,
+.cpr-thread-view .cpr-pinned-jump :is(span, strong) {
+  font: 400 13px var(--native);
+  color: #cbdde7;
+}
+.cpr-thread-view .cpr-pinned-jump strong {
+  color: var(--pulse);
+  font-weight: 600;
+}
+.cpr-phone-display .cpr-thread-view .cpr-msg-text {
+  font-family: var(--native);
+}

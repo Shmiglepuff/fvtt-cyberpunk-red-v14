@@ -1,3 +1,4 @@
+import { feature } from "../night-city/registry.js";
 /**
  * Unified 14-contract SystemAdapter connecting GM Console 2.0 to
  * Cyberpunk RED / 2077 CEMK (`cyberpunk-red-core` v14) and optional companion
@@ -1713,7 +1714,7 @@ export const SystemAdapter = {
       run: () => CPRCharacterWizard.open(hero ?? null),
     });
 
-    const agentMod = game.modules?.get("cpr-agent-net");
+    const agentMod = feature("cpr-agent-net");
     if (agentMod?.active && typeof agentMod.api?.toggle === "function") {
       wins.push({
         id: "win:agentPhone",
@@ -1725,7 +1726,7 @@ export const SystemAdapter = {
       });
     }
 
-    const mapMod = game.modules?.get("cpr-night-city-map");
+    const mapMod = feature("cpr-night-city-map");
     if (mapMod?.active && typeof mapMod.api?.toggle === "function") {
       wins.push({
         id: "win:ncMap",
@@ -1741,9 +1742,9 @@ export const SystemAdapter = {
   },
 
   getDockTools() {
-    const mapMod = game.modules?.get("cpr-night-city-map");
-    const agentMod = game.modules?.get("cpr-agent-net");
-    const forgeMod = game.modules?.get("cpr-npc-forge");
+    const mapMod = feature("cpr-night-city-map");
+    const agentMod = feature("cpr-agent-net");
+    const forgeMod = feature("cpr-npc-forge");
     const fastOn = Boolean(setting("combatFastMooks", false));
     const era = getWorldEraMode();
 
@@ -1865,7 +1866,7 @@ export const SystemAdapter = {
         icon: "fa-solid fa-map-location-dot",
         label: "3D-карта НС",
         tooltip: mapMod?.active
-          ? "Открыть 3D-карту Найт-Сити (cpr-night-city-map)"
+          ? "Открыть 3D-карту Найт-Сити"
           : "Модуль cpr-night-city-map не активен",
         visible: () => Boolean(mapMod?.active),
         run: () => mapMod?.api?.toggle?.(),
@@ -1919,7 +1920,7 @@ export const SystemAdapter = {
         icon: "fa-solid fa-mobile-screen-button",
         label: "Агент / CitiNet",
         tooltip:
-          "Открыть Агент OS, чаты, CitiNet и новости N54 (cpr-agent-net)",
+          "Открыть Агент OS, чаты, CitiNet и новости N54",
         visible: () => Boolean(agentMod?.active),
         run: () => agentMod?.api?.toggle?.(),
       },
@@ -1961,7 +1962,7 @@ export const SystemAdapter = {
         gmOnly: true,
         icon: "fa-solid fa-cubes",
         label: "NPC Forge 2077",
-        tooltip: "Открыть внешний модуль cpr-npc-forge (30 прегенов)",
+        tooltip: "Генератор NPC и 30 готовых персонажей",
         visible: () => Boolean(forgeMod?.active),
         run: () => forgeMod?.api?.toggle?.(),
       },

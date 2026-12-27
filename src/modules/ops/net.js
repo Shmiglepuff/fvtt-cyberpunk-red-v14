@@ -1,3 +1,4 @@
+import { feature } from "../night-city/registry.js";
 import {
   t,
   esc,
@@ -46,7 +47,7 @@ export function capture(a, file) {
 }
 async function resolve(a, i, op) {
   const data = read(i, "evidence");
-  const pins = game.modules.get("cpr-night-city-map")?.api?.getPins?.() ?? [];
+  const pins = feature("cpr-night-city-map")?.api?.getPins?.() ?? [];
   const f = await prompt(
     t(op),
     line(i.name, data.source) +
@@ -116,7 +117,7 @@ export function files(a) {
     html += button(i.id, t("open"));
     if (d.place) {
       actions["pin" + i.id] = () =>
-        game.modules.get("cpr-night-city-map")?.api?.focusPin(d.place);
+        feature("cpr-night-city-map")?.api?.focusPin(d.place);
       html += button("pin" + i.id, t("map"));
     }
     if (["new", "decode"].includes(d.state))

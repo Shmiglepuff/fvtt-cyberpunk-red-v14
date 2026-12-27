@@ -1,0 +1,604 @@
+/* ==========================================================================
+ * Messenger Views: Chat List, Active DM/Group Thread, EB & Map Pin Cards,
+ * GM Quick-Reply Persona Bar, and IME-Safe Composer
+ * ========================================================================== */
+
+.cpr-chat-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  inline-size: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cpr-ag-hairline);
+  background: var(--cpr-ag-surface);
+  color: var(--cpr-ag-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+}
+
+.cpr-chat-row:hover {
+  border-color: rgb(56 246 255 / 62%);
+  background: var(--cpr-ag-surface-hover);
+  box-shadow: inset 3px 0 0 var(--cpr-ag-cyan);
+}
+
+.cpr-chat-row.has-unread {
+  border-color: rgb(255 40 68 / 60%);
+  box-shadow: inset 3px 0 0 var(--cpr-ag-crimson);
+}
+
+.cpr-chat-row-body {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cpr-chat-row-top,
+.cpr-chat-row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cpr-chat-row-title {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #f6fbff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-grp-hash {
+  color: var(--cpr-ag-yellow);
+  font-size: 0.78rem;
+  margin-inline-end: 3px;
+}
+
+.cpr-chat-row-time {
+  font-family: var(--cpr-ag-font-mono);
+  font-size: 0.72rem;
+  color: var(--cpr-ag-cyan);
+  flex: 0 0 auto;
+}
+
+.cpr-chat-row-preview {
+  font-size: 0.82rem;
+  color: var(--cpr-ag-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-unread-pill {
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--cpr-ag-yellow);
+  color: var(--cpr-ag-yellow-ink);
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 18px;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+/* Thread Header */
+.cpr-thread-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-block-end: 1px solid rgb(56 246 255 / 28%);
+  background: rgb(6 11 20 / 90%);
+  flex: 0 0 auto;
+}
+
+.cpr-thread-peer {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.cpr-thread-peer-text {
+  min-inline-size: 0;
+}
+
+.cpr-thread-title {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #f6fbff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-thread-sub {
+  font-size: 0.74rem;
+  color: var(--cpr-ag-cyan);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-thread-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+/* Message Stream */
+.cpr-messages-scroll {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cpr-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-inline-size: 92%;
+}
+
+.cpr-msg-row.is-mine {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.cpr-msg-avatar-btn {
+  padding: 0;
+  border: 1px solid rgb(56 246 255 / 45%);
+  border-radius: 4px;
+  inline-size: 26px;
+  block-size: 26px;
+  overflow: hidden;
+  background: rgb(10 18 30);
+  color: var(--cpr-ag-cyan);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.cpr-msg-avatar-btn img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cpr-msg-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid rgb(56 246 255 / 26%);
+  background: rgb(11 20 35 / 92%);
+  min-inline-size: 120px;
+}
+
+.cpr-msg-row.is-mine .cpr-msg-bubble {
+  border-color: rgb(255 40 68 / 48%);
+  background: linear-gradient(145deg, rgb(66 11 22 / 90%) 0%, rgb(24 9 18 / 92%) 100%);
+}
+
+.cpr-msg-sender {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--cpr-ag-cyan-bright);
+}
+
+.cpr-msg-row.is-mine .cpr-msg-sender {
+  color: var(--cpr-ag-yellow);
+}
+
+.cpr-msg-sender small {
+  font-family: var(--cpr-ag-font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--cpr-ag-text-dim);
+}
+
+.cpr-msg-quote {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 7px;
+  border-inline-start: 2px solid var(--cpr-ag-yellow);
+  background: rgb(0 0 0 / 32%);
+  border-radius: 2px;
+  font-size: 0.68rem;
+}
+
+.cpr-msg-quote strong {
+  color: var(--cpr-ag-yellow);
+}
+
+.cpr-msg-quote span {
+  color: var(--cpr-ag-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-msg-text {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cpr-msg-media {
+  inline-size: 100%;
+  max-block-size: 185px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgb(56 246 255 / 35%);
+}
+
+/* Golden Eurobucks Transfer Card inside chat */
+.cpr-eb-card {
+  padding: 7px 9px;
+  border: 1.5px solid var(--cpr-ag-yellow);
+  background: linear-gradient(135deg, rgb(64 54 6 / 86%) 0%, rgb(20 17 5 / 94%) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  box-shadow: 0 0 14px rgb(252 238 10 / 24%);
+}
+
+.cpr-eb-card-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--cpr-ag-yellow);
+}
+
+.cpr-eb-card-amount {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #fffde0;
+  margin-block: 2px;
+}
+
+.cpr-eb-card-flow {
+  font-size: 0.7rem;
+  color: var(--cpr-ag-cyan-bright);
+}
+
+.cpr-eb-card-note {
+  margin-block-start: 3px;
+  font-size: 0.7rem;
+  color: rgb(255 250 200 / 85%);
+}
+
+/* Interactive 3D Map Pin Launch Card (shared in Chats & CitiNet) */
+.cpr-mappin-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  padding: 9px 11px;
+  border-radius: 7px;
+  border: 1px solid rgb(56 246 255 / 42%);
+  background: linear-gradient(135deg, rgb(10 34 52 / 90%) 0%, rgb(7 17 30 / 95%) 100%);
+  color: var(--cpr-ag-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.cpr-mappin-card:hover {
+  border-color: var(--cpr-ag-yellow);
+  box-shadow: 0 0 12px rgb(56 246 255 / 35%);
+}
+
+.cpr-mappin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 4px;
+  background: rgb(56 246 255 / 16%);
+  color: var(--cpr-ag-cyan-bright);
+  flex: 0 0 auto;
+}
+
+.cpr-mappin-info {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cpr-mappin-info strong {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.84rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-mappin-info small {
+  font-size: 0.74rem;
+  color: var(--cpr-ag-cyan);
+}
+
+.cpr-mappin-go {
+  color: var(--cpr-ag-yellow);
+  font-size: 0.84rem;
+}
+
+/* Shared CitiNet Post preview card inside chat */
+.cpr-shared-post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  inline-size: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid rgb(255 40 68 / 45%);
+  background: rgb(22 7 14 / 82%);
+  color: var(--cpr-ag-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cpr-shared-post-tag {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.64rem;
+  color: var(--cpr-ag-crimson-bright);
+}
+
+.cpr-shared-post-excerpt {
+  font-size: 0.72rem;
+  color: var(--cpr-ag-text-muted);
+}
+
+/* Footer, reactions & hover actions */
+.cpr-msg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: 1px;
+}
+
+.cpr-msg-time {
+  font-family: var(--cpr-ag-font-mono);
+  font-size: 0.62rem;
+  color: var(--cpr-ag-text-dim);
+}
+
+.cpr-msg-hover-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.45;
+  transition: opacity 120ms ease;
+}
+
+.cpr-msg-bubble:hover .cpr-msg-hover-actions,
+.cpr-msg-bubble:focus-within .cpr-msg-hover-actions {
+  opacity: 1;
+}
+
+.cpr-reactions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cpr-react-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  border: 1px solid rgb(56 246 255 / 32%);
+  background: rgb(6 14 26 / 84%);
+  color: var(--cpr-ag-text);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.cpr-react-chip.is-mine {
+  border-color: var(--cpr-ag-yellow);
+  background: rgb(252 238 10 / 16%);
+}
+
+/* Typing indicator */
+.cpr-typing-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--cpr-ag-cyan);
+  padding: 2px 6px;
+}
+
+.cpr-typing-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.cpr-typing-dots i {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--cpr-ag-cyan);
+  animation: cpr-dot-bounce 1s ease-in-out infinite;
+}
+
+.cpr-typing-dots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.cpr-typing-dots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes cpr-dot-bounce {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* GM Instant NPC Quick-Reply Bar */
+.cpr-gm-quick-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgb(20 6 12 / 86%);
+  border-block-start: 1px solid rgb(255 40 68 / 28%);
+  flex: 0 0 auto;
+}
+
+.cpr-gm-quick-label {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.62rem;
+  color: var(--cpr-ag-crimson-bright);
+  text-transform: uppercase;
+  flex: 0 0 auto;
+}
+
+.cpr-gm-quick-chips {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cpr-gm-chip {
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid rgb(255 40 68 / 40%);
+  background: rgb(14 10 18 / 90%);
+  color: var(--cpr-ag-text-muted);
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cpr-gm-chip.is-active {
+  border-color: var(--cpr-ag-yellow);
+  background: var(--cpr-ag-yellow);
+  color: var(--cpr-ag-yellow-ink);
+}
+
+/* Draft quote / attachment preview strip */
+.cpr-draft-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px 10px;
+  background: rgb(7 12 22 / 94%);
+  border-block-start: 1px solid rgb(56 246 255 / 22%);
+}
+
+.cpr-draft-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-inline-size: 100%;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid rgb(56 246 255 / 38%);
+  background: rgb(12 24 38 / 92%);
+  font-size: 0.68rem;
+}
+
+.cpr-draft-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-draft-pill button {
+  border: 0;
+  background: transparent;
+  color: var(--cpr-ag-crimson-bright);
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+/* IME-Safe Composer */
+.cpr-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 7px 8px;
+  border-block-start: 1px solid rgb(56 246 255 / 28%);
+  background: rgb(5 9 16 / 95%);
+  flex: 0 0 auto;
+}
+
+.cpr-composer-tools {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.cpr-composer-input {
+  flex: 1 1 auto;
+  min-block-size: 36px;
+  max-block-size: 98px;
+  resize: none;
+  padding: 8px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--cpr-ag-hairline);
+  background: rgb(9 16 28 / 94%);
+  color: var(--cpr-ag-text);
+  font-family: var(--cpr-ag-font-body);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.cpr-composer-input:focus {
+  border-color: var(--cpr-ag-cyan);
+  outline: none;
+}
+
+.cpr-send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 38px;
+  block-size: 36px;
+  border: 1px solid var(--cpr-ag-crimson-bright);
+  background: linear-gradient(135deg, var(--cpr-ag-crimson) 0%, #990c22 100%);
+  color: #fff;
+  font-size: 0.92rem;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  flex: 0 0 auto;
+}
+
+.cpr-send-btn:hover {
+  box-shadow: 0 0 12px var(--cpr-ag-crimson-glow);
+}

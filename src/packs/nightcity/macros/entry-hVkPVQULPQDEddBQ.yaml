@@ -1,0 +1,16 @@
+{
+  "_id": "hVkPVQULPQDEddBQ",
+  "name": "Дистанции • Таблицы Corgo",
+  "type": "script",
+  "scope": "global",
+  "command": "// Point Cyberpunk RED - Core's DV ruler at this module's DV tables\n// (Solo of Fortune 2045 range tables plus the core table names). World setting; GM only.\nif (!game.user.isGM) return ui.notifications.warn(\"Таблицы дистанций может менять только ведущий.\");\nconst pack = \"cyberpunk-red-core.nightcity_dv-tables\";\nif (!game.packs.get(pack)) return ui.notifications.error(`Сборник ${pack} не найден.`);\nawait game.settings.set(\"cyberpunk-red-core\", \"dvRollTableCompendium\", pack);\nui.notifications.info(\"Включены таблицы дистанций Корго (Solo of Fortune 2045).\");",
+  "img": "icons/svg/dice-target.svg",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "author": null,
+  "_key": "!macros!hVkPVQULPQDEddBQ"
+}

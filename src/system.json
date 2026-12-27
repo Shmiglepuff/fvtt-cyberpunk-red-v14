@@ -1,11 +1,11 @@
 {
-  "version": "0.108.0",
+  "version": "0.109.0",
   "flags": {
     "featureVideoURL": ""
   },
   "id": "cyberpunk-red-core",
   "title": "Cyberpunk RED / 2077 CEMK (Foundry v14)",
-  "description": "Cyberpunk RED Core, Official DLC & Cyberpunk 2077 (CEMK) unified game system ported for Foundry VTT v14 — featuring 2077 Era mode, Gen-3 Neuroport & Self-ICE, playable 11 Quickhacks, Power/Tech/Smart weapon mechanics, Immunoblockers, Ripperdoc Body-Map, and Night City 3D Map integration.",
+  "description": "Cyberpunk RED Core, Official DLC & Cyberpunk 2077 (CEMK) unified game system ported for Foundry VTT v14 — featuring 2077 Era mode, Gen-3 Neuroport & Self-ICE, playable 11 Quickhacks, Power/Tech/Smart weapon mechanics, Immunoblockers, Ripperdoc Body-Map, and integrated Night City 3D, Agent OS, NPC Forge, VOLT battlemaps and Quickhacks Revised.",
   "compatibility": {
     "minimum": "14",
     "verified": "14.361",
@@ -13,18 +13,7 @@
   },
   "relationships": {
     "requires": [],
-    "recommends": [
-      {
-        "id": "cpr-night-city-map",
-        "type": "module",
-        "manifest": "https://github.com/Shmiglepuff/cpr-night-city-map/releases/latest/download/module.json",
-        "compatibility": {
-          "minimum": "2.0.0",
-          "verified": "4.17.2"
-        },
-        "reason": "Night City 3D provides the ten clothing boutiques used by player wardrobes. Use version 4.17.2 or later for Russian clothing names and consistent district inventories."
-      }
-    ],
+    "recommends": [],
     "conflicts": [
       {
         "id": "cyberpunk-red-dlc",
@@ -43,11 +32,44 @@
   "socket": true,
   "styles": [
     {
+      "src": "night-city/cpr-agent-net/styles/main.css",
+      "layer": "modules"
+    },
+    {
+      "src": "night-city/cpr-night-city-map/styles/night-city-map.css",
+      "layer": "modules"
+    },
+    {
+      "src": "night-city/cpr-npc-forge/styles/main.css",
+      "layer": "modules"
+    },
+    {
+      "src": "night-city/cpr-battlemaps/styles/editor.css",
+      "layer": "modules"
+    },
+    {
+      "src": "night-city/cpr-night-city-2077/night.css",
+      "layer": "modules"
+    },
+    {
       "src": "css/main.css",
       "layer": "system"
     }
   ],
   "packFolders": [
+    {
+      "name": "Найт-Сити 2077",
+      "sorting": "m",
+      "color": "#008a90",
+      "packs": [
+        "nightcity_quick",
+        "nightcity_npcs",
+        "nightcity_dv-tables",
+        "nightcity_macros",
+        "nightcity_guide",
+        "nightcity_gm"
+      ]
+    },
     {
       "name": "Корго 77 · Том 3",
       "sorting": "m",
@@ -159,6 +181,82 @@
     }
   ],
   "packs": [
+    {
+      "name": "nightcity_quick",
+      "label": "Скрипты и кибердеки",
+      "path": "packs/nightcity/quick",
+      "type": "Item",
+      "system": "cyberpunk-red-core",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
+    {
+      "name": "nightcity_npcs",
+      "label": "Персонажи Найт-Сити",
+      "path": "packs/nightcity/npcs",
+      "type": "Actor",
+      "system": "cyberpunk-red-core",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER",
+        "GAMEMASTER": "OWNER"
+      },
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
+    {
+      "name": "nightcity_dv-tables",
+      "label": "Дистанции Корго",
+      "path": "packs/nightcity/dv-tables",
+      "type": "RollTable",
+      "system": "cyberpunk-red-core",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
+    {
+      "name": "nightcity_macros",
+      "label": "Макросы 2077",
+      "path": "packs/nightcity/macros",
+      "type": "Macro",
+      "system": "cyberpunk-red-core",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
+    {
+      "name": "nightcity_guide",
+      "label": "Первые шаги в Найт-Сити",
+      "path": "packs/nightcity/guide",
+      "type": "JournalEntry",
+      "system": "cyberpunk-red-core",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
+    {
+      "name": "nightcity_gm",
+      "label": "Встречи и рикошеты",
+      "path": "packs/nightcity/gm",
+      "type": "JournalEntry",
+      "system": "cyberpunk-red-core",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER",
+        "GAMEMASTER": "OWNER"
+      },
+      "banner": "systems/cyberpunk-red-core/images/compendium-banner.webp"
+    },
     {
       "label": "Корго 77 · Предметы",
       "name": "corgo_items",
@@ -790,6 +888,6 @@
   "url": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14",
   "bugs": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/issues",
   "manifest": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/releases/latest/download/system.json",
-  "download": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/releases/download/v0.108.0/cyberpunk-red-core.zip",
+  "download": "https://github.com/Shmiglepuff/fvtt-cyberpunk-red-v14/releases/download/v0.109.0/cyberpunk-red-core.zip",
   "license": "GPL v3"
 }

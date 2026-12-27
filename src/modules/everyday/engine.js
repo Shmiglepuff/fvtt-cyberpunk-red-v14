@@ -1,3 +1,4 @@
+import { feature } from "../night-city/registry.js";
 import { ledgerChange } from "../actor/blocks/actor-ledger.js";
 import CPRChat from "../chat/cpr-chat.js";
 import { repairQuote } from "../gm-console/core/downtime.js";
@@ -461,7 +462,7 @@ export async function act(a, entry, i, op, f) {
       return "Электроды подключены. Наблюдатель может открыть трансляцию.";
     }
     case "news": {
-      const api = game.modules.get("cpr-agent-net")?.api;
+      const api = feature("cpr-agent-net")?.api;
       guard(api?.openNews, "Для ленты нужен активный модуль Агента.");
       api.openNews();
       return "";

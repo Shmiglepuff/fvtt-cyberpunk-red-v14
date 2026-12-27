@@ -1,3 +1,4 @@
+import { feature } from "../../night-city/registry.js";
 /**
  * Encounter Builder & Presets for Cyberpunk RED / 2077:
  *  - Catalog of world `mook`, NPC `character`, `blackIce`, `demon` actors
@@ -87,7 +88,7 @@ export async function spawnEncounterEntries(
     return refuse("Откройте сцену, чтобы выставить токены.");
   const grid = Number(scene.grid.size) || 100;
   const center = { x: canvas.stage.pivot.x, y: canvas.stage.pivot.y };
-  const forge = game.modules?.get("cpr-npc-forge");
+  const forge = feature("cpr-npc-forge");
   const drafts = [],
     resolved = [];
   let blueprints;
@@ -491,7 +492,7 @@ export class EncounterBuilderApp extends HandlebarsApplicationMixin(
     }
 
     // Optional companion bridge: cpr-npc-forge 30 pregens
-    const forgeMod = game.modules?.get("cpr-npc-forge");
+    const forgeMod = feature("cpr-npc-forge");
     const hasForgeMod = Boolean(forgeMod?.active);
     if (hasForgeMod && typeof forgeMod.api?.listPregens === "function") {
       const pregens = forgeMod.api.listPregens() ?? [];
@@ -812,7 +813,7 @@ export class EncounterBuilderApp extends HandlebarsApplicationMixin(
   }
 
   static #onOpenForgeMod() {
-    game.modules?.get("cpr-npc-forge")?.api?.toggle?.();
+    feature("cpr-npc-forge")?.api?.toggle?.();
   }
 }
 

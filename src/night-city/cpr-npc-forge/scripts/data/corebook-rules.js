@@ -1,0 +1,536 @@
+/**
+ * Cyberpunk RED Core Rulebook (p. 78, 412–416) + Hardened Mooks/Lieutenants/Mini-Bosses DLC
+ * + Cyberpunk 2077 Edgerunners Mission Kit (CEMK) Rules, Factions, Archetypes, Skills & Lifepath.
+ */
+
+export const MODULE_ID = "cpr-npc-forge";
+export const ASSET_VERSION = "1.0.0";
+
+export const SETTINGS_KEYS = Object.freeze({
+  DEFAULT_ERA: "defaultEra",
+  DEFAULT_ACTOR_TYPE: "defaultActorType",
+  AUTO_FOLDER: "autoFolder",
+  SHOW_TOP_BAR: "showTopBar",
+  AUTO_SYNC_AGENT: "autoSyncAgent",
+});
+
+export const STAT_KEYS = ["int", "ref", "dex", "tech", "cool", "will", "luck", "move", "body", "emp"];
+
+/**
+ * Exact Cyberpunk RED Corebook derived stats formula:
+ * - HP = 10 + 5 * ceil((BODY + WILL) / 2)
+ * - Seriously Wounded = ceil(HP / 2)
+ * - Death Save = BODY
+ * - Walk = MOVE * 2 m/turn, Run = MOVE * 4 m/turn
+ * - Humanity = max(0, EMP_max * 10 - cyberwareHL), current EMP = floor(Humanity / 10)
+ * - Bullet Evasion unlocked when REF >= 8
+ */
+export function computeCorebookDerived(stats, cyberwareHL = 0, hpBonus = 0) {
+  const body = Math.max(1, Math.round(Number(stats.body) || 5));
+  const will = Math.max(1, Math.round(Number(stats.will) || 5));
+  const move = Math.max(1, Math.round(Number(stats.move) || 5));
+  const ref = Math.max(1, Math.round(Number(stats.ref) || 5));
+  const empMax = Math.max(1, Math.round(Number(stats.empMax ?? stats.emp) || 5));
+  const hl = Math.max(0, Math.round(Number(cyberwareHL) || 0));
+
+  const maxHp = 10 + 5 * Math.ceil((body + will) / 2) + (Number(hpBonus) || 0);
+  const seriouslyWounded = Math.ceil(maxHp / 2);
+  const humanityMax = empMax * 10;
+  const humanity = Math.max(0, humanityMax - hl);
+  const empCurrent = stats.emp !== undefined && hl === 0
+    ? Math.max(0, Math.round(Number(stats.emp)))
+    : Math.max(0, Math.floor(humanity / 10));
+
+  return {
+    hp: maxHp,
+    seriouslyWounded,
+    deathSave: body,
+    walk: move * 2,
+    run: move * 4,
+    humanityMax,
+    humanity,
+    empMax,
+    empCurrent,
+    canDodgeBullets: ref >= 8,
+    cyberpsychosis: humanity <= 14,
+  };
+}
+
+/**
+ * Threat Tiers aligned with Cyberpunk RED Corebook (p. 412) + Hardened DLCs.
+ */
+export const THREAT_TIERS = Object.freeze([
+  {
+    id: "mook",
+    ru: "Рядовой (Mook)",
+    en: "Mook",
+    shortRu: "РЯДОВОЙ",
+    shortEn: "MOOK",
+    color: "#38f6ff",
+    combatBase: 10,
+    secondaryBase: 8,
+    roleRank: 0,
+    statAvg: 5,
+    statSpread: { primary: 6, secondary: 5, dump: 4 },
+    defaultSp: 7,
+    armorKey: "Kevlar®",
+    ebMin: 40,
+    ebMax: 150,
+    crWeight: 1,
+    sheetType: "mook",
+  },
+  {
+    id: "hardened",
+    ru: "Закалённый (Hardened)",
+    en: "Hardened Mook",
+    shortRu: "ЗАКАЛЁННЫЙ",
+    shortEn: "HARDENED",
+    color: "#22f5a8",
+    combatBase: 12,
+    secondaryBase: 10,
+    roleRank: 2,
+    statAvg: 6,
+    statSpread: { primary: 7, secondary: 6, dump: 4 },
+    defaultSp: 11,
+    armorKey: "Light Armorjack",
+    ebMin: 120,
+    ebMax: 350,
+    crWeight: 1.6,
+    sheetType: "mook",
+  },
+  {
+    id: "lieutenant",
+    ru: "Лейтенант",
+    en: "Lieutenant",
+    shortRu: "ЛЕЙТЕНАНТ",
+    shortEn: "LIEUTENANT",
+    color: "#fcee0a",
+    combatBase: 14,
+    secondaryBase: 11,
+    roleRank: 4,
+    statAvg: 6,
+    statSpread: { primary: 8, secondary: 6, dump: 5 },
+    defaultSp: 11,
+    armorKey: "Light Armorjack",
+    ebMin: 250,
+    ebMax: 700,
+    crWeight: 2.5,
+    sheetType: "mook",
+  },
+  {
+    id: "miniboss",
+    ru: "Мини-босс",
+    en: "Mini-Boss",
+    shortRu: "МИНИ-БОСС",
+    shortEn: "MINI-BOSS",
+    color: "#ff8c24",
+    combatBase: 15,
+    secondaryBase: 12,
+    roleRank: 6,
+    statAvg: 7,
+    statSpread: { primary: 8, secondary: 7, dump: 5 },
+    defaultSp: 12,
+    armorKey: "Medium Armorjack",
+    ebMin: 500,
+    ebMax: 1500,
+    crWeight: 4,
+    sheetType: "character",
+  },
+  {
+    id: "boss",
+    ru: "Босс / Киберпсих",
+    en: "Boss / Cyberpsycho",
+    shortRu: "БОСС",
+    shortEn: "BOSS",
+    color: "#ff2844",
+    combatBase: 17,
+    secondaryBase: 13,
+    roleRank: 7,
+    statAvg: 8,
+    statSpread: { primary: 8, secondary: 8, dump: 5 },
+    defaultSp: 13,
+    armorKey: "Heavy Armorjack",
+    ebMin: 1200,
+    ebMax: 3500,
+    crWeight: 6.5,
+    sheetType: "character",
+  },
+]);
+
+export const THREAT_TIER_MAP = Object.freeze(Object.fromEntries(THREAT_TIERS.map((t) => [t.id, t])));
+
+export const PURPOSE_CATEGORIES = Object.freeze([
+  { id: "all", ru: "Все цели", en: "All" },
+  { id: "combat", ru: "Бой и штурм", en: "Combat" },
+  { id: "net", ru: "Нетраннинг", en: "Netrunning" },
+  { id: "social", ru: "Социалка и сюжет", en: "Social / Story" },
+  { id: "boss", ru: "Боссы и элита", en: "Bosses & Elite" },
+]);
+
+/**
+ * 17 Night City Factions (Corebook RED + 2077 + Dogtown).
+ */
+export const FACTIONS = Object.freeze([
+  { id: "core", ru: "Корбук RED (Канон)", en: "Corebook RED", color: "#ff2844", district: "watson", tag: "RED" },
+  { id: "ncpd", ru: "NCPD", en: "NCPD", color: "#38b6ff", district: "city-center", tag: "NCPD" },
+  { id: "maxtac", ru: "MaxTac (Психоотряд)", en: "MaxTac", color: "#00f0ff", district: "city-center", tag: "MAXTAC" },
+  { id: "trauma", ru: "Trauma Team", en: "Trauma Team", color: "#22f5a8", district: "city-center", tag: "TRAUMA" },
+  { id: "arasaka", ru: "Арасака", en: "Arasaka", color: "#e11d38", district: "city-center", tag: "ARASAKA" },
+  { id: "militech", ru: "Милитех", en: "Militech", color: "#f59e0b", district: "city-center", tag: "MILITECH" },
+  { id: "netwatch", ru: "Сетевой Дозор", en: "NetWatch", color: "#38f6ff", district: "city-center", tag: "NETWATCH" },
+  { id: "barghest", ru: "БАРГЕСТ (Дог-Таун)", en: "BARGHEST (Dogtown)", color: "#a3e635", district: "dogtown", tag: "BARGHEST" },
+  { id: "maelstrom", ru: "Мальстрём", en: "Maelstrom", color: "#ff2844", district: "watson", tag: "MAELSTROM" },
+  { id: "tyger", ru: "Когти Тигра", en: "Tyger Claws", color: "#f43f5e", district: "westbrook", tag: "TYGERS" },
+  { id: "valentinos", ru: "Валентино", en: "Valentinos", color: "#fcee0a", district: "heywood", tag: "VALENTINOS" },
+  { id: "sixth", ru: "6-я улица", en: "6th Street", color: "#fb923c", district: "santo-domingo", tag: "6TH ST" },
+  { id: "voodoo", ru: "Вудуисты", en: "Voodoo Boys", color: "#a855f7", district: "pacifica", tag: "VDB" },
+  { id: "animals", ru: "Животные", en: "Animals", color: "#f97316", district: "pacifica", tag: "ANIMALS" },
+  { id: "mox", ru: "Мокс", en: "The Mox", color: "#ff2a85", district: "watson", tag: "MOX" },
+  { id: "scavs", ru: "Мусорщики", en: "Scavengers", color: "#94a3b8", district: "pacifica", tag: "SCAVS" },
+  { id: "nomads", ru: "Кочевники (Альдекальдо)", en: "Nomads (Aldecaldos)", color: "#eab308", district: "badlands", tag: "NOMAD" },
+  { id: "street", ru: "Улица / Независимые", en: "Street / Independent", color: "#38f6ff", district: "watson", tag: "STREET" },
+]);
+
+export const FACTION_MAP = Object.freeze(Object.fromEntries(FACTIONS.map((f) => [f.id, f])));
+
+/**
+ * Bilingual Skill Reference Table matching exact `cyberpunk-red-core` English & Russian Babele names.
+ */
+export const SKILLS_CATALOG = Object.freeze({
+  handgun: { stat: "ref", en: "Handgun", ru: "Пистолеты" },
+  shoulderArms: { stat: "ref", en: "Shoulder Arms", ru: "Длинноствольное оружие" },
+  autofire: { stat: "ref", en: "Autofire", ru: "Автоогонь" },
+  heavyWeapons: { stat: "ref", en: "Heavy Weapons", ru: "Тяжёлое оружие" },
+  archery: { stat: "ref", en: "Archery", ru: "Стрельба из лука" },
+  meleeWeapon: { stat: "dex", en: "Melee Weapon", ru: "Оружие ближнего боя" },
+  brawling: { stat: "dex", en: "Brawling", ru: "Рукопашный бой" },
+  evasion: { stat: "dex", en: "Evasion", ru: "Уклонение" },
+  athletics: { stat: "dex", en: "Athletics", ru: "Атлетика" },
+  stealth: { stat: "dex", en: "Stealth", ru: "Скрытность" },
+  perception: { stat: "int", en: "Perception", ru: "Внимательность" },
+  tactics: { stat: "int", en: "Tactics", ru: "Тактика" },
+  criminology: { stat: "int", en: "Criminology", ru: "Криминология" },
+  deduction: { stat: "int", en: "Deduction", ru: "Дедукция" },
+  education: { stat: "int", en: "Education", ru: "Образование" },
+  business: { stat: "int", en: "Business", ru: "Бизнес" },
+  bureaucracy: { stat: "int", en: "Bureaucracy", ru: "Бюрократия" },
+  tracking: { stat: "int", en: "Tracking", ru: "Выслеживание" },
+  concealReveal: { stat: "int", en: "Conceal/Reveal Object", ru: "Сокрытие/поиск объекта" },
+  concentration: { stat: "will", en: "Concentration", ru: "Концентрация" },
+  endurance: { stat: "will", en: "Endurance", ru: "Выносливость" },
+  resistTorture: { stat: "will", en: "Resist Torture/Drugs", ru: "Сопротивление пыткам/препаратам" },
+  conversation: { stat: "emp", en: "Conversation", ru: "Беседа" },
+  humanPerception: { stat: "emp", en: "Human Perception", ru: "Понимание людей" },
+  persuasion: { stat: "cool", en: "Persuasion", ru: "Убеждение" },
+  streetwise: { stat: "cool", en: "Streetwise", ru: "Знание улиц" },
+  interrogation: { stat: "cool", en: "Interrogation", ru: "Допрос" },
+  bribery: { stat: "cool", en: "Bribery", ru: "Подкуп" },
+  trading: { stat: "cool", en: "Trading", ru: "Торговля" },
+  wardrobe: { stat: "cool", en: "Wardrobe & Style", ru: "Гардероб и стиль" },
+  acting: { stat: "cool", en: "Acting", ru: "Актёрская игра" },
+  firstAid: { stat: "tech", en: "First Aid", ru: "Первая помощь" },
+  paramedic: { stat: "tech", en: "Paramedic", ru: "Парамедик" },
+  cybertech: { stat: "tech", en: "Cybertech", ru: "Кибертехнологии" },
+  electronics: { stat: "tech", en: "Electronics/Security Tech", ru: "Электроника/системы безопасности" },
+  weaponstech: { stat: "tech", en: "Weaponstech", ru: "Оружейные технологии" },
+  basicTech: { stat: "tech", en: "Basic Tech", ru: "Знание техники" },
+  demolitions: { stat: "tech", en: "Demolitions", ru: "Подрывное дело" },
+  pickLock: { stat: "tech", en: "Pick Lock", ru: "Взлом замков" },
+  landVehicleTech: { stat: "tech", en: "Land Vehicle Tech", ru: "Наземный транспорт" },
+  driveLand: { stat: "ref", en: "Drive Land Vehicle", ru: "Вождение" },
+  pilotAir: { stat: "ref", en: "Pilot Air Vehicle", ru: "Пилотирование" },
+});
+
+/**
+ * 13 Tactical Archetypes / Purposes for the Procedural Corebook Generator.
+ */
+export const ARCHETYPES = Object.freeze([
+  {
+    id: "ganger",
+    ru: "Уличный боевик / Гангстер",
+    en: "Street Ganger",
+    purpose: "combat",
+    roleName: "Solo",
+    primaryStats: ["ref", "dex", "body"],
+    secondaryStats: ["move", "will", "cool"],
+    primarySkills: ["handgun", "brawling", "meleeWeapon", "evasion"],
+    secondarySkills: ["athletics", "streetwise", "perception", "stealth"],
+    weaponsCore: ["Very Heavy Pistol", "Heavy SMG", "Baseball Bat"],
+    weapons2077: ["Very Heavy Pistol", "Heavy SMG", "Combat Knife"],
+    cyberware: ["Rippers", "Cybereye"],
+    cyberwareHL: 10,
+    gear: ["Agent"],
+    drugs: ["Smash"],
+  },
+  {
+    id: "trooper",
+    ru: "Штурмовик / Оперативник",
+    en: "Tactical Trooper",
+    purpose: "combat",
+    roleName: "Solo",
+    primaryStats: ["ref", "dex", "will"],
+    secondaryStats: ["body", "move", "int"],
+    primarySkills: ["shoulderArms", "autofire", "evasion", "handgun"],
+    secondarySkills: ["tactics", "perception", "athletics", "concentration"],
+    weaponsCore: ["Assault Rifle", "Heavy Pistol"],
+    weapons2077: ["Assault Rifle", "Heavy Pistol"],
+    cyberware: ["Kerenzikov", "Cybereye"],
+    cyberwareHL: 14,
+    gear: ["Agent"],
+    drugs: ["Stim"],
+  },
+  {
+    id: "sniper",
+    ru: "Снайпер / Ликвидатор",
+    en: "Sniper / Assassin",
+    purpose: "combat",
+    roleName: "Solo",
+    primaryStats: ["ref", "dex", "int"],
+    secondaryStats: ["cool", "will", "move"],
+    primarySkills: ["shoulderArms", "stealth", "perception", "evasion"],
+    secondarySkills: ["concealReveal", "athletics", "handgun", "concentration"],
+    weaponsCore: ["Sniper Rifle", "Heavy Pistol"],
+    weapons2077: ["Sniper Rifle", "Heavy Pistol"],
+    cyberware: ["Cybereye", "Image Enhance", "Kerenzikov"],
+    cyberwareHL: 17,
+    gear: ["Agent"],
+    drugs: [],
+  },
+  {
+    id: "blade",
+    ru: "Клинок / Кибер-ниндзя",
+    en: "Cyber-Blade / Ninja",
+    purpose: "combat",
+    roleName: "Solo",
+    primaryStats: ["dex", "ref", "move"],
+    secondaryStats: ["will", "body", "cool"],
+    primarySkills: ["meleeWeapon", "evasion", "stealth", "athletics"],
+    secondarySkills: ["brawling", "perception", "handgun", "concentration"],
+    weaponsCore: ["Heavy Melee", "Very Heavy Melee"],
+    weapons2077: ["Very Heavy Melee", "Combat Knife"],
+    cyberware: ["Sandevistan", "Wolvers", "Subdermal Grip"],
+    cyberwareHL: 21,
+    gear: ["Agent"],
+    drugs: [],
+  },
+  {
+    id: "heavy",
+    ru: "Тяжёлый боец / Громила",
+    en: "Heavy Bruiser / Enforcer",
+    purpose: "combat",
+    roleName: "Solo",
+    primaryStats: ["body", "will", "ref"],
+    secondaryStats: ["dex", "move", "cool"],
+    primarySkills: ["shoulderArms", "brawling", "heavyWeapons", "athletics"],
+    secondarySkills: ["endurance", "resistTorture", "perception", "evasion"],
+    weaponsCore: ["Shotgun", "Heavy Melee"],
+    weapons2077: ["Shotgun", "Heavy Melee"],
+    cyberware: ["Grafted Muscle and Bone Lace", "Subdermal Armor"],
+    cyberwareHL: 28,
+    gear: ["Agent"],
+    drugs: ["Black Lace"],
+  },
+  {
+    id: "netrunner",
+    ru: "Нетраннер / Взломщик",
+    en: "Netrunner",
+    purpose: "net",
+    roleName: "Netrunner",
+    primaryStats: ["int", "ref", "tech"],
+    secondaryStats: ["dex", "cool", "will"],
+    primarySkills: ["electronics", "handgun", "perception", "evasion"],
+    secondarySkills: ["stealth", "concentration", "cybertech", "concealReveal"],
+    weaponsCore: ["Heavy Pistol"],
+    weapons2077: ["Heavy Pistol"],
+    cyberware: ["Neural Link", "Interface Plugs", "Cybereye"],
+    cyberwareHL: 14,
+    gear: ["Cyberdeck", "Agent"],
+    programs: ["Sword", "Armor", "Shield", "Banhammer"],
+    drugs: ["Boost"],
+  },
+  {
+    id: "fixer",
+    ru: "Фиксер / Посредник",
+    en: "Fixer / Broker",
+    purpose: "social",
+    roleName: "Fixer",
+    primaryStats: ["cool", "int", "emp"],
+    secondaryStats: ["ref", "will", "dex"],
+    primarySkills: ["streetwise", "trading", "persuasion", "humanPerception"],
+    secondarySkills: ["bribery", "conversation", "handgun", "perception"],
+    weaponsCore: ["Very Heavy Pistol"],
+    weapons2077: ["Very Heavy Pistol"],
+    cyberware: ["Internal Agent", "AudioVox"],
+    cyberwareHL: 7,
+    gear: ["Agent"],
+    drugs: [],
+  },
+  {
+    id: "ripperdoc",
+    ru: "Рипердок / Медтехник",
+    en: "Ripperdoc / Medtech",
+    purpose: "social",
+    roleName: "Medtech",
+    primaryStats: ["tech", "int", "emp"],
+    secondaryStats: ["will", "dex", "cool"],
+    primarySkills: ["paramedic", "cybertech", "firstAid", "humanPerception"],
+    secondarySkills: ["education", "perception", "handgun", "evasion"],
+    weaponsCore: ["Heavy Pistol"],
+    weapons2077: ["Heavy Pistol"],
+    cyberware: ["Medscanner", "Biomonitor", "Cybereye"],
+    cyberwareHL: 10,
+    gear: ["Airhypo", "Medscanner", "Agent"],
+    drugs: ["Speedheal", "Stim"],
+  },
+  {
+    id: "tech",
+    ru: "Техник / Оружейник",
+    en: "Techie / Gunsmith",
+    purpose: "social",
+    roleName: "Tech",
+    primaryStats: ["tech", "int", "ref"],
+    secondaryStats: ["dex", "will", "cool"],
+    primarySkills: ["basicTech", "weaponstech", "electronics", "cybertech"],
+    secondarySkills: ["demolitions", "pickLock", "handgun", "perception"],
+    weaponsCore: ["Heavy SMG", "Heavy Pistol"],
+    weapons2077: ["Heavy SMG", "Heavy Pistol"],
+    cyberware: ["Cybereye", "Image Enhance", "Subdermal Pocket"],
+    cyberwareHL: 10,
+    gear: ["Agent"],
+    drugs: [],
+  },
+  {
+    id: "nomad",
+    ru: "Кочевник / Водитель-разведчик",
+    en: "Nomad / Outrider",
+    purpose: "combat",
+    roleName: "Nomad",
+    primaryStats: ["ref", "tech", "body"],
+    secondaryStats: ["dex", "will", "move"],
+    primarySkills: ["driveLand", "shoulderArms", "landVehicleTech", "perception"],
+    secondarySkills: ["handgun", "evasion", "athletics", "tracking"],
+    weaponsCore: ["Shotgun", "Heavy Pistol"],
+    weapons2077: ["Shotgun", "Heavy Pistol"],
+    cyberware: ["Interface Plugs", "Neural Link"],
+    cyberwareHL: 14,
+    gear: ["Agent"],
+    drugs: [],
+  },
+  {
+    id: "exec",
+    ru: "Корпорат / Менеджер",
+    en: "Corp Exec",
+    purpose: "social",
+    roleName: "Exec",
+    primaryStats: ["cool", "int", "emp"],
+    secondaryStats: ["will", "ref", "dex"],
+    primarySkills: ["business", "bureaucracy", "persuasion", "humanPerception"],
+    secondarySkills: ["wardrobe", "bribery", "conversation", "handgun"],
+    weaponsCore: ["Medium Pistol"],
+    weapons2077: ["Medium Pistol"],
+    cyberware: ["Internal Agent", "Biomonitor"],
+    cyberwareHL: 3,
+    gear: ["Agent"],
+    drugs: [],
+  },
+  {
+    id: "bodyguard",
+    ru: "Телохранитель / Вышибала",
+    en: "Bodyguard / Bouncer",
+    purpose: "combat",
+    roleName: "Solo",
+    primaryStats: ["body", "ref", "will"],
+    secondaryStats: ["dex", "int", "move"],
+    primarySkills: ["brawling", "handgun", "shoulderArms", "perception"],
+    secondarySkills: ["evasion", "athletics", "interrogation", "concealReveal"],
+    weaponsCore: ["Shotgun", "Heavy Pistol"],
+    weapons2077: ["Shotgun", "Heavy Pistol"],
+    cyberware: ["Subdermal Armor", "Biomonitor"],
+    cyberwareHL: 14,
+    gear: ["Agent"],
+    drugs: [],
+  },
+  {
+    id: "cyberpsycho",
+    ru: "Киберпсих / Срыв хрома",
+    en: "Cyberpsycho",
+    purpose: "boss",
+    roleName: "Solo",
+    primaryStats: ["body", "ref", "dex"],
+    secondaryStats: ["will", "move", "int"],
+    primarySkills: ["meleeWeapon", "brawling", "shoulderArms", "evasion"],
+    secondarySkills: ["athletics", "heavyWeapons", "resistTorture", "perception"],
+    weaponsCore: ["Assault Rifle", "Very Heavy Melee"],
+    weapons2077: ["Assault Rifle", "Very Heavy Melee"],
+    cyberware: ["Implanted Linear Frame ∑ (Sigma)", "Subdermal Armor", "Sandevistan", "Wolvers"],
+    cyberwareHL: 52,
+    gear: [],
+    drugs: ["Black Lace"],
+  },
+]);
+
+export const ARCHETYPE_MAP = Object.freeze(Object.fromEntries(ARCHETYPES.map((a) => [a.id, a])));
+
+/**
+ * Cyberpunk 2077 Name, Callsign, Appearance, Quirk, Motivation & Pocket Loot tables.
+ */
+export const LIFEPATH_TABLES = Object.freeze({
+  firstNamesRu: [
+    "Виктор", "Кира", "Данте", "Ребекка", "Такеши", "Матео", "Нова", "Рэй", "Алина", "Маркус",
+    "Сора", "Габриэль", "Яна", "Казуо", "Диего", "Лекс", "Вера", "Сайлас", "Кай", "Элена",
+    "Роман", "Акира", "Бруно", "Зоя", "Декс", "Татьяна", "Лиам", "Мико", "Карлос", "Ирис",
+  ],
+  surnamesRu: [
+    "Кросс", "Сато", "Варгас", "Ковальски", "Мёрфи", "Танака", "Дельгадо", "Новак", "Чэнь", "Рейес",
+    "Волков", "Ким", "Морено", "Келлер", "Исида", "Брукс", "Соколов", "Мендес", "Ватанабэ", "Фокс",
+  ],
+  callsignsRu: [
+    "Глитч", "Бритва", "Спарк", "Шрам", "Вектор", "Пепел", "Хром", "Зеро", "Шип", "Импульс",
+    "Кобра", "Дым", "Вольт", "Тень", "Клык", "Молот", "Синт", "Фантом", "Скальпель", "Байпас",
+  ],
+  appearancesRu: [
+    "Матовый чёрный тренч, светящаяся оптика Кироси с янтарной радужкой, шрам от старого нейропорта.",
+    "Протёртая куртка с неоновым воротником, хромированная левая кисть и татуировки-схемы на шее.",
+    "Тактический бронежилет поверх тёмного комбинезона, дыхательный респиратор и стрижка «ёжик».",
+    "Дорогой корп-костюм с кевларовой подкладкой, идеальная укладка и холодный взгляд визора.",
+    "Яркая уличная куртка с голографическими нашивками, пирсинг и мигающие светодиоды на висках.",
+    "Тяжёлая кожанка с металлическими пластинами на плечах, заметные швы подкожной брони.",
+    "Потёртый рабочий комбинезон, пояс с инструментом, очки с увеличительными линзами.",
+    "Белая стерильная куртка со следами крови, биомонитор на запястье и запах антисептика.",
+  ],
+  quirksRu: [
+    "Постоянно крутит в пальцах старую зашифрованную щепку.",
+    "Говорит отрывистыми фразами, как будто диктует отчёт в голофон.",
+    "Скептически прищуривается — один киберглаз слегка подёргивается при стрессе.",
+    "Жуёт мятный стимулятор и ненавидит, когда к нему подходят со спины.",
+    "Уважает профессионалов: если команда действует чисто, может пойти на сделку.",
+    "Панически боится Сетевого Дозора и проверяет сигнал Нейропорта каждые 2 минуты.",
+    "Самоуверенно блефует, но при тяжёлом ранении первым ищет путь к отступлению.",
+    "Тихо напевает старый синт-панк 2040-х перед началом перестрелки.",
+  ],
+  motivationsRu: [
+    "Копит 5 000 eb на операцию по замене бракованного импланта в клинике.",
+    "Отрабатывает долг местному фиксеру и не может позволить себе провал.",
+    "Выполняет жёсткий контракт — премия зависит от того, останутся ли свидетели.",
+    "Ищет украденную щепку с компроматом на главу своей же фракции.",
+    "Просто прикрывает напарников и хочет дожить до конца смены.",
+    "Охотится за репутацией в СитиНет и записывает стычки на брейнданс.",
+  ],
+  hooksRu: [
+    "В Агенте у него свежее голосовое от неизвестного заказчика с координатами схрона в Дог-Тауне.",
+    "Носит при себе зашифрованный чип-ключ от закрытой двери на ближайшем объекте.",
+    "Знает пароль от локальной камеры/турели, но отдаст его только за жизнь или 300 eb.",
+    "На его биомониторе стоит корпоративный маячок — через 10 минут после смерти прилетит проверка.",
+    "Тайно сливает информацию конкурирующей банде и боится разоблачения.",
+  ],
+  pocketLootRu: [
+    "Зашифрованная щепка с 2D-картой ближайших камер",
+    "Пачка синтетических сигарет и зажигалка Arasaka",
+    "Флакон дешёвого стима (1 доза)",
+    "Потрескавшийся Агент с 3 непрочитанными сообщениями",
+    "Запасной магазин с бронебойными патронами (10 шт.)",
+    "Ключ-карта от технического лифта",
+    "Брейнданс-чип с чёрного рынка Кабуки",
+    "Фонарик-маркер и 2 стяжки",
+  ],
+});

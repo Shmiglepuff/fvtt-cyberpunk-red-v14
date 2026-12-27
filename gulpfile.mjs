@@ -33,7 +33,7 @@ const config = new Config({
   // images are processed by their own tasks; packs are compiled.
   staticExts: [".js", ".json", ".hbs", ".ttf", ".ogg", ".wav", ".txt"],
   imageExts: [".svg", ".png", ".webp", ".jpg", ".jpeg", ".webm"],
-  excludeDirs: ["packs"],
+  excludeDirs: ["packs", "night-city"],
   css: { enabled: true },
   changelog: { enabled: true, packName: "other_changelog" },
   credits: { enabled: true, packName: "other_credits" },
@@ -119,6 +119,16 @@ gulp.task("watchStaticAssets", BuildTools.watchStaticAssets(config));
 gulp.task("watchImages", ImageTools.watchImages(config));
 gulp.task("watchCss", CssTools.watchCss(config));
 
+// Keep the integrated applications' relative imports, CSS, workers and
+// binary map data together. The standard image task re-encodes source art.
+async function copyNightCity() {
+  await fs.promises.cp(
+    path.join(config.root, "src/night-city"),
+    path.join(config.buildDirPath, "night-city"),
+    { recursive: true },
+  );
+}
+
 // All asset building, without cleaning first. Used by `watch` so we don't blow
 // away the build dir while Foundry holds open file descriptors to the packs.
 const assets = gulp.series(
@@ -129,6 +139,7 @@ const assets = gulp.series(
   "compileCss",
   "processImages",
   "copyStaticAssets",
+  copyNightCity,
   "compilePacks",
   "generateDevMode",
 );

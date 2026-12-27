@@ -1,7 +1,11 @@
 import { packs, folders, labels } from "./russian-pack-data.js";
 
 const embedded = new Set(["results", "drawings", "pages", "effects"]);
-const canonical = new Set(["internal_dv-tables", "internal_skills"]);
+const canonical = new Set([
+  "internal_dv-tables",
+  "nightcity_dv-tables",
+  "internal_skills",
+]);
 const installed = new WeakSet();
 
 export function localizeIndex(entry, rows) {

@@ -1,11 +1,12 @@
+import { feature } from "../../night-city/registry.js";
 import { SYSTEM_ID as ID, esc, safeImg, serialByKey } from "../core/util.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 export const t = (key) => SystemUtils.Localize("CPR.nexus." + key);
 export const route = (s) => s?.getFlag(ID, "nightNexus") ?? {};
 export const agents = () =>
-  game.modules.get("cpr-agent-net")?.active
-    ? game.modules.get("cpr-agent-net").api
+  feature("cpr-agent-net")?.active
+    ? feature("cpr-agent-net").api
     : null;
 export const art = (s) =>
   safeImg(

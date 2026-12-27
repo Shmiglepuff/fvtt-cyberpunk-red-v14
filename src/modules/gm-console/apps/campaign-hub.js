@@ -1,3 +1,4 @@
+import { feature } from "../../night-city/registry.js";
 /**
  * Campaign Hub & 30-Second End-of-Session Wizard for Cyberpunk RED / 2077:
  *  - Tab 1: Session Plan (Lazy DM + 8-step Episode Beat Launcher + Secrets checklist)
@@ -492,8 +493,8 @@ export class CampaignHubApp extends HandlebarsApplicationMixin(ApplicationV2) {
       return { ...b, tags };
     });
 
-    const forgeMod = game.modules?.get("cpr-npc-forge");
-    const agentMod = game.modules?.get("cpr-agent-net");
+    const forgeMod = feature("cpr-npc-forge");
+    const agentMod = feature("cpr-agent-net");
     const canSyncAgent = Boolean(
       forgeMod?.active &&
       agentMod?.active &&
@@ -975,7 +976,7 @@ export class CampaignHubApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onSyncNpcAgent(_ev, target) {
     const actor = game.actors?.get(target.dataset.actorId);
-    const forgeMod = game.modules?.get("cpr-npc-forge");
+    const forgeMod = feature("cpr-npc-forge");
     if (
       !actor ||
       !forgeMod?.active ||

@@ -1,3 +1,4 @@
+import { feature } from "../night-city/registry.js";
 import {
   t,
   read,
@@ -21,7 +22,7 @@ import {
 } from "./core.js";
 import { charge, issue, notify, requestJob } from "./work.js";
 import { playInterfaceCue } from "../hooks/foundry/ui/interface-sounds.js";
-const api = () => game.modules.get("cpr-night-city-map")?.api;
+const api = () => feature("cpr-night-city-map")?.api;
 const pins = () => api()?.getPins?.() ?? [];
 const book = () => game.settings.get(sys, "opsVendors");
 const save = (state) => game.settings.set(sys, "opsVendors", state);
@@ -74,7 +75,7 @@ async function configure(a) {
   if (!places.length) return warn("noPins");
   const items = game.items.filter(sellable);
   const chats =
-    game.modules.get("cpr-agent-net")?.api?.getWorldState?.()?.chats ?? [];
+    feature("cpr-agent-net")?.api?.getWorldState?.()?.chats ?? [];
   const f = await prompt(
     t("vendor"),
     "<p>" +
@@ -445,7 +446,7 @@ export function refreshMapStock(
   card.querySelector(".ncm3d-card-actions")?.prepend(b);
 }
 export function watchMap() {
-  if (!game.modules.get("cpr-night-city-map")?.active) return;
+  if (!feature("cpr-night-city-map")?.active) return;
   const attach = (card) => {
     if (!card || card.dataset.ops) return;
     card.dataset.ops = "1";
@@ -509,7 +510,7 @@ export function registerCity() {
     if (newStock.length) {
       const summary = newStock.map((r) => r.shop + " · " + r.name).join(" / ");
       const channel = book().chat;
-      const agent = game.modules.get("cpr-agent-net")?.api;
+      const agent = feature("cpr-agent-net")?.api;
       if (channel && agent)
         await agent
           .dispatch("sendMessage", {

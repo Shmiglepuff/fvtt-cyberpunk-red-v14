@@ -2,6 +2,16 @@
 
 # Changelog
 
+## Version 0.109.0
+
+### Night City tools
+
+- The system includes Agent OS and CitiNet, the Night City map, NPC Forge, VOLT battlemaps, and Scripts and Implants.
+- Six new compendiums provide 128 actors, 34 programs and items, 51 range tables, three macros and two short guides. They reuse the existing Corgo item collection.
+- Open the 2077 panel on an owned character sheet. Extended Corgo item automation is an opt-in world setting.
+- Disable the old modules and reload to use the integrated versions. An active standalone module retains control of its feature. Phone, map and calendar records keep their previous keys.
+- Full books and PDFs are excluded.
+
 ## Version 0.108.0
 
 ### Unified character sheet and Corgo 77 collection

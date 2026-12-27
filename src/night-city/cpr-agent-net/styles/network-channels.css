@@ -1,0 +1,164 @@
+/* Built-in publications keep the actions and links of the phone apps. */
+.cpr-phone-display .cpr-news-view {
+  background: #090e18;
+  .cpr-view-header {
+    background: linear-gradient(
+      110deg,
+      #f63143 0 24%,
+      #ba0c29 24.3% 26%,
+      #df132d 26.4% 72%,
+      #b70c27 72.3% 82%,
+      #d61432 82.4%
+    );
+    border-bottom: 3px solid white;
+    padding: 9px 14px;
+  }
+  .cpr-view-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 800 17px/1.1 var(--os-type);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .cpr-view-title b {
+    font: italic 950 29px/1 var(--os-type);
+    letter-spacing: -0.065em;
+    padding-right: 4px;
+  }
+  .cpr-view-header button {
+    background: #131325;
+    color: white;
+    border: 1px solid #fff4;
+  }
+  .cpr-scroll-body {
+    padding: 0 0 16px;
+    gap: 8px;
+  }
+  .cpr-news-card {
+    padding: 0 16px 16px;
+    border: 0;
+    border-bottom: 1px solid #ffffff30;
+    background: #101624;
+    border-radius: 0;
+    gap: 11px;
+  }
+  .cpr-news-meta {
+    margin: 0 -16px;
+    background: #1a2030;
+    padding: 7px 13px;
+    border-left: 4px solid var(--news-accent);
+    flex-wrap: wrap;
+  }
+  .cpr-news-time,
+  .cpr-news-channel,
+  .cpr-news-priority {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+  }
+  .cpr-news-channel {
+    color: white;
+  }
+  .cpr-news-headline {
+    font: 800 21px/1.08 var(--os-type);
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    text-wrap: pretty;
+  }
+  .cpr-news-image {
+    width: calc(100% + 32px);
+    max-width: none;
+    align-self: center;
+    border: none;
+    border-radius: 0;
+    aspect-ratio: 1.9;
+    object-fit: cover;
+  }
+  .cpr-news-body {
+    font: 450 15px/1.48 var(--os-type);
+    color: #e1e9f8;
+  }
+  .cpr-news-foot {
+    border-top: 1px solid #ffffff21;
+    padding-top: 10px;
+  }
+  .cpr-news-foot .cpr-chip-btn {
+    background: transparent;
+    color: #ffb5bd;
+    border: 1px solid #ff778955;
+  }
+}
+/* Fixers' job board */
+.cpr-phone-display .cpr-gigs-view {
+  --job: #ffc64a;
+  background: repeating-linear-gradient(130deg, #ffffff04 0 1px, transparent 1px 5px), #151418;
+  .cpr-view-header {
+    border-bottom: 1px solid #ffbd4250;
+    background: #211e19;
+    padding: 10px 14px;
+  }
+  .cpr-view-title {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: #fff4db;
+    font:
+      600 14px/1.1 Consolas,
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .cpr-view-title span {
+    color: #151518;
+    background: var(--job);
+    padding: 4px 12px 4px 7px;
+    font: italic 950 21px/1 var(--os-type);
+    letter-spacing: -0.045em;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  }
+  .cpr-gig-card {
+    border: 1px solid #49433a;
+    background: #201e1c;
+    border-radius: 3px;
+    box-shadow: 0 5px 0 #07080a;
+    padding: 14px;
+    gap: 11px;
+  }
+  .cpr-gig-head {
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #fcd98a55;
+  }
+  .cpr-gig-status {
+    font:
+      750 12px/1.2 Consolas,
+      monospace;
+    padding: 3px 6px;
+  }
+  .cpr-gig-reward {
+    color: var(--job);
+    font: 800 18px/1 var(--os-type);
+  }
+  .cpr-gig-title {
+    font: 750 17px/1.15 var(--os-type);
+    color: #fff4db;
+  }
+  .cpr-gig-brief {
+    color: #dbd5c9;
+  }
+  .cpr-gig-fixer {
+    color: var(--job);
+  }
+  .cpr-mappin-card {
+    background: #121314;
+    border: 1px solid #ffce6233;
+  }
+  .cpr-mappin-card :is(small, i) {
+    color: var(--job);
+  }
+  .cpr-gig-actions button[data-toggle-join-gig]:not(.is-cyan) {
+    background: var(--job);
+    color: #151518;
+    border: 0;
+    padding: 9px 15px;
+  }
+}

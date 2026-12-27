@@ -1,0 +1,579 @@
+/* Mobile browser and native app surfaces */
+.nc-browser {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  color: var(--os-text);
+  background: var(--os-bg);
+  font: 450 14px/1.35 var(--os-type);
+}
+.nc-frame {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.nc-address,
+.nc-controls,
+.nc-dialog header,
+.nc-dialog form,
+.nc-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+}
+.nc-address,
+.nc-controls {
+  padding: 5px 11px;
+  background: #0d1623;
+  flex: none;
+}
+.nc-address {
+  border-bottom: 1px solid var(--os-line);
+}
+.nc-controls {
+  padding: 5px 22px;
+  border-top: 1px solid var(--os-line);
+}
+.nc-browser :is(.nc-address, .nc-controls, .nc-page) button {
+  justify-content: center;
+  min-height: 32px;
+  min-width: 28px;
+  gap: 8px;
+  font: 550 14px var(--os-type);
+  color: var(--os-text);
+}
+.nc-browser :is(.nc-address, .nc-controls, .nc-page) i {
+  margin: 0;
+  font-size: 15px;
+}
+.nc-browser .nc-address [data-web="address"] {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  background: #202d40;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 450;
+}
+.nc-address span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nc-browser .nc-address .fa-lock {
+  color: var(--os-accent);
+  font-size: 10px;
+}
+.nc-browser .nc-address button[data-url="saved"] {
+  color: var(--cpr-ag-yellow);
+}
+.nc-browser .nc-controls span {
+  font-size: 12px;
+  min-width: 20px;
+  padding: 1px;
+  border-radius: 6px;
+  border: 2px solid currentColor;
+}
+.nc-browser .nc-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.nc-browser :is(.nc-address, .nc-controls, .nc-page) button:not(:disabled):hover {
+  color: var(--os-accent);
+  filter: brightness(1.18);
+}
+.nc-page {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 12px 16px;
+}
+.nc-launch {
+  background:
+    linear-gradient(180deg, #09101d66 0, #080e18 245px),
+    url("../assets/wallpaper-nightcity.webp") center 35% / cover;
+}
+.nc-logo {
+  font: italic 900 29px/1 var(--os-type);
+  text-align: center;
+  letter-spacing: -0.05em;
+  text-shadow: 0 2px 6px #09111b;
+  margin: 19px 0;
+}
+.nc-logo span {
+  color: var(--os-accent);
+}
+.nc-logo .fa-globe {
+  font-size: 24px;
+  margin-right: 8px;
+  color: var(--os-accent);
+  transform: skewX(-11deg);
+}
+.nc-browser .nc-page button.nc-search {
+  display: flex;
+  justify-content: flex-start;
+  background: #e8f4ff;
+  color: #455260;
+  min-height: 42px;
+  width: 100%;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.nc-browser .nc-page button.nc-search:hover {
+  color: #071325;
+}
+.nc-sites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 20px 0 23px;
+}
+.nc-browser .nc-sites button {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 67px;
+  background: #1a293be6;
+  backdrop-filter: blur(15px);
+  border: 1px solid #ffffff0f;
+  border-radius: 16px;
+  font-size: 12px;
+}
+.nc-browser .nc-sites button i {
+  font-size: 20px;
+  color: var(--os-accent);
+}
+.nc-browser .nc-sites button:nth-child(2) i,
+.nc-browser .nc-sites button:nth-child(3) i {
+  color: #ff5269;
+}
+.nc-browser .nc-sites button:nth-child(4) i,
+.nc-browser .nc-sites button:nth-child(5) i {
+  color: #ffcf56;
+}
+.nc-page header {
+  font: 700 18px var(--os-type);
+  margin-bottom: 5px;
+}
+.nc-browser .nc-page button.nc-link {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--os-line);
+  gap: 12px;
+}
+.nc-link > img,
+.nc-browser .nc-link > i {
+  flex: none;
+  width: 64px;
+  height: 53px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: none;
+}
+.nc-browser .nc-link > i {
+  display: grid;
+  place-items: center;
+  background: var(--os-panel);
+  color: var(--os-accent);
+  font-size: 19px;
+}
+.nc-link > span {
+  display: grid;
+  gap: 2px;
+}
+.nc-link small {
+  color: var(--os-accent);
+  font-size: 11px;
+}
+.nc-link b,
+.nc-link span span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.nc-link span span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--os-sub);
+  -webkit-line-clamp: 1;
+}
+.nc-dialog form {
+  margin: 8px 0;
+  padding: 4px 12px;
+  background: #1b2b3d;
+  border: 1px solid var(--os-accent);
+  border-radius: 16px;
+}
+.nc-dialog input[name="ncQuery"] {
+  font: 450 14px var(--os-type);
+  width: 100%;
+  color: white;
+  min-height: 33px;
+  background: transparent;
+  outline: 0;
+  box-shadow: none;
+}
+.nc-dialog input::placeholder {
+  color: var(--os-sub);
+}
+.nc-page button.nc-new {
+  display: flex;
+  width: 100%;
+  color: var(--os-accent);
+  border-radius: 10px;
+  background: #17404a;
+  margin: 9px 0;
+}
+.nc-page .nc-line {
+  border-bottom: 1px solid var(--os-line);
+  padding: 8px 4px;
+  overflow-wrap: anywhere;
+}
+.nc-page .nc-line button[data-web="select"] {
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+}
+.nc-page .nc-line.nc-active button {
+  color: var(--os-accent);
+}
+.nc-empty {
+  color: var(--os-sub);
+  text-align: center;
+  padding: 24px 12px;
+}
+.cpr-phone-display .cpr-app-view {
+  font: 450 14px/1.35 var(--os-type);
+  background: var(--os-bg);
+}
+.cpr-phone-display .cpr-view-header {
+  background: transparent;
+  min-height: 44px;
+  border: 0;
+  padding: 7px 16px;
+}
+.cpr-phone-display .cpr-view-title {
+  font: 750 20px/1.1 var(--os-type);
+  color: #f9fbff;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  text-shadow: none;
+}
+.cpr-phone-display .cpr-view-header :is(.cpr-primary-btn, .cpr-chip-btn) {
+  font: 600 12px var(--os-type);
+  border-radius: 22px;
+  clip-path: none;
+  min-height: 31px;
+}
+.cpr-phone-display .cpr-tablist {
+  background: #1b2737;
+  border: 0;
+  border-radius: 12px;
+  padding: 3px;
+  margin: 2px 13px 8px;
+  gap: 3px;
+}
+.cpr-phone-display .cpr-tablist .cpr-tab {
+  border: none;
+  border-radius: 9px;
+  color: #b5c7d9;
+  min-height: 29px;
+  font: 550 12px var(--os-type);
+  text-transform: none;
+  background: none;
+  letter-spacing: 0;
+}
+.cpr-phone-display .cpr-tablist .cpr-tab[aria-selected="true"] {
+  background: #32465b;
+  color: white;
+  box-shadow: 0 1px 5px #01081144;
+}
+.cpr-phone-display
+  :is(
+    .cpr-chat-row,
+    .cpr-contact-card,
+    .cpr-post-card,
+    .cpr-gig-card,
+    .cpr-news-card,
+    .cpr-wallet-card,
+    .cpr-tx-row,
+    .cpr-thread-header,
+    .cpr-post-image,
+    .cpr-news-image
+  ) {
+  clip-path: none;
+  border-radius: 15px;
+}
+.cpr-phone-display :is(.cpr-chat-row, .cpr-contact-card, .cpr-post-card, .cpr-gig-card, .cpr-news-card) {
+  background: #101b29;
+  border: 1px solid #ffffff0d;
+  box-shadow: none;
+}
+.cpr-phone-display :is(.cpr-chat-row-title, .cpr-news-headline, .cpr-gig-title, .cpr-post-author) {
+  font-family: var(--os-type);
+  letter-spacing: 0;
+}
+.cpr-phone-display .cpr-wallet-card {
+  background: linear-gradient(135deg, #143f51, #0c212e 68%, #233344);
+  box-shadow: none;
+}
+.cpr-phone-display .cpr-wallet-amount {
+  font: 750 31px/1.2 var(--os-type);
+  letter-spacing: -0.04em;
+}
+.cpr-phone-display .cpr-dn .dn-head {
+  background: #0d1320;
+  border: 0;
+}
+.cpr-phone-display .cpr-dn nav {
+  background: #1a2231;
+  margin: 0 12px 9px;
+  border-radius: 13px;
+  padding: 3px;
+  gap: 3px;
+}
+.cpr-phone-display .cpr-dn nav button {
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  min-height: 31px;
+  padding: 4px;
+}
+.cpr-phone-display .cpr-dn nav button.dn-on {
+  background: #2b404e;
+  color: var(--ice);
+}
+.cpr-phone-display .cpr-dn :is(.dn-post, .dn-slot, .dn-art, .dn-related, .dn-answer, .dn-warning) {
+  border-radius: 15px;
+  overflow: hidden;
+}
+.cpr-phone-display .cpr-dn .dn-post:before {
+  display: none;
+}
+.cpr-phone-display .cpr-dn .dn-art {
+  margin: 0 13px;
+  min-height: 115px;
+}
+.cpr-phone-display .cpr-dn .dn-slot {
+  padding: 6px 9px;
+  min-height: 78px;
+}
+.cpr-phone-display .cpr-dn :is(.dn-thumb, .dn-status) {
+  border-radius: 10px;
+  clip-path: none;
+}
+.cpr-phone-display .cpr-dn :is(button, input, textarea, select) {
+  border-radius: 11px;
+  clip-path: none;
+}
+.cpr-phone-display .cpr-dn .dn-filters button {
+  border-radius: 17px;
+}
+.cpr-phone-display .cpr-dn .dn-primary {
+  border-radius: 22px;
+  min-height: 39px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .os-home,
+  .nc-dialog {
+    animation: os-in 0.16s ease-out;
+  }
+  .os-swipe {
+    animation: os-pull 0.17s ease-out;
+  }
+}
+@keyframes os-in {
+  from {
+    transform: scale(0.986);
+    opacity: 0.73;
+  }
+}
+@keyframes os-pull {
+  from {
+    transform: translateY(-13px);
+    opacity: 0.5;
+  }
+}
+.cpr-phone-display .cpr-tablist .cpr-tab[aria-selected="true"]::after {
+  display: none;
+}
+.cpr-phone-display
+  :is(.cpr-avatar, .cpr-avatar-fallback, .cpr-msg-avatar-btn, .cpr-msg-avatar-btn img, .cpr-send-btn) {
+  border-radius: 50%;
+  clip-path: none;
+}
+.cpr-phone-display :is(.cpr-contact-name, .cpr-msg-sender, .cpr-msg-text, .cpr-thread-title) {
+  font-family: var(--os-type);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.cpr-phone-display .cpr-view-header button,
+.cpr-phone-display .cpr-chat-row-title {
+  text-transform: none;
+}
+.cpr-phone-display .cpr-msg-row:not(.is-breach) .cpr-msg-bubble {
+  border: 0;
+  border-radius: 17px 17px 17px 5px;
+  background: #162334;
+}
+.cpr-phone-display .cpr-msg-row.is-mine:not(.is-breach) .cpr-msg-bubble {
+  border-radius: 17px 17px 5px 17px;
+  background: #542134;
+}
+.cpr-phone-display .cpr-composer-input {
+  font: 450 14px/1.35 var(--os-type);
+  border-radius: 18px;
+  background: #172435;
+  border: none;
+  padding-inline: 15px;
+}
+.cpr-phone-display .cpr-icon-btn {
+  border-radius: 11px;
+}
+.os-people {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-bottom: 7px;
+}
+.os-people button {
+  width: 63px;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font: 500 11px var(--os-type);
+  color: var(--os-text);
+  cursor: pointer;
+}
+.os-people button span:last-child {
+  max-width: 62px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.os-portrait {
+  height: 52px;
+  width: 52px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #172231;
+  padding: 2px;
+  border: 1px solid #405d75;
+}
+.os-people button:hover .os-portrait {
+  border-color: var(--os-accent);
+}
+.os-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.os-portrait .cpr-online-dot {
+  right: 1px;
+  bottom: 1px;
+}
+.cpr-phone-display .cpr-sheet-dialog {
+  border: 1px solid #243347;
+  border-radius: 23px;
+  background: #0d1624;
+  box-shadow: 0 12px 40px #0008;
+}
+.cpr-phone-display .cpr-sheet-header {
+  background: transparent;
+  padding: 12px 16px;
+}
+.cpr-phone-display .cpr-sheet-header h3 {
+  font: 700 19px/1.16 var(--os-type);
+  color: var(--os-text);
+  letter-spacing: 0;
+}
+.cpr-phone-display .cpr-sheet-dialog:has(.os-dial) {
+  height: 90%;
+}
+.os-dial {
+  font: 500 14px/1.4 var(--os-type);
+  color: var(--os-text);
+}
+.os-dial [hidden] {
+  display: none;
+}
+.os-line-id,
+.os-dial label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #53eeac;
+  font-size: 12px;
+}
+.os-line-id span {
+  color: var(--os-text);
+  margin-left: auto;
+  max-width: 65%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.os-dial label {
+  border-radius: 14px;
+  background: #1a293c;
+  padding: 1px 14px;
+  margin: 12px 0;
+  color: var(--os-sub);
+}
+.os-dial label input {
+  font: 450 14px var(--os-type);
+  border: none;
+  background: none;
+  padding: 0;
+  min-height: 36px;
+  color: white;
+}
+.os-dial h4 {
+  font: 600 14px var(--os-type);
+  color: var(--os-sub);
+  margin: 18px 0 7px;
+  text-transform: none;
+}
+.os-dial .cpr-sheet-pick-row {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #ffffff0f;
+  border-radius: 0;
+  padding: 9px 5px;
+}
+.os-dial .cpr-sheet-pick-row:hover {
+  background: #19293d;
+  border-radius: 12px;
+}
+.os-dial .cpr-sheet-pick-meta strong {
+  font: 600 15px var(--os-type);
+  color: #eaf2fe;
+}
+.os-dial .os-missed .cpr-sheet-pick-meta strong {
+  color: #ff6275;
+}
+.os-dial .fa-phone {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  width: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: #1b3a36;
+  color: #5ef0b6;
+}

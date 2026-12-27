@@ -1,0 +1,103 @@
+/* Goods purchased by a fixer, and the GM's unit price editor. */
+.cpr-dn .dn-used {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  margin-right: 6px;
+  border-radius: 4px;
+  font: 720 10px/1.2 var(--os-type);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  background: #103a38;
+  color: #70f6d2;
+  vertical-align: 1px;
+}
+.cpr-phone-display .cpr-dn.dn-phone button.dn-slot.dn-resold,
+.cpr-dn .dn-product.dn-resold {
+  border-color: #287069;
+  background: linear-gradient(112deg, #123236, #0c1926 85%);
+}
+.cpr-dn .dn-product strong {
+  white-space: normal;
+}
+.cpr-dn .dn-product button.dn-edit-price {
+  color: #ffda8b;
+  background: #2c2317;
+  border: 1px solid #876635;
+  gap: 6px;
+}
+.cpr-dn .dn-product button.dn-edit-price:hover {
+  color: #120f09;
+  background: #ffdb88;
+}
+.dn-broker .dn-work .dn-pricing {
+  display: grid;
+  gap: 13px;
+  border: 1px solid #385366;
+  border-radius: 10px;
+  padding: 14px;
+  background: linear-gradient(126deg, #132739, #0b131e);
+}
+.dn-broker .dn-work .dn-pricing .dn-preview-line {
+  background: none;
+  border: none;
+  padding: 0;
+  gap: 12px;
+}
+.dn-broker .dn-pricing .dn-preview-line b {
+  font-size: 18px;
+}
+.dn-broker .dn-pricing .dn-pair > div {
+  display: grid;
+  gap: 4px;
+  padding: 11px;
+  border: 1px solid #2b4353;
+  border-radius: 7px;
+  background: #0b1521;
+}
+.dn-broker .dn-pricing .dn-pair b,
+.dn-broker .dn-price-summary b {
+  font: 720 18px/1.25 var(--digit);
+  color: var(--gold);
+}
+.dn-broker .dn-pricing .dn-pair small,
+.dn-broker .dn-price-summary small {
+  margin: 0;
+  color: #cee2ee;
+}
+.dn-broker .dn-work .dn-pricing input[name="price"] {
+  font: 700 22px/1.1 var(--digit);
+  min-height: 44px;
+  color: #ffdc95;
+  background: #080f18;
+  border-color: #a87f41;
+}
+.dn-broker .dn-preset {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.dn-broker .dn-preset button {
+  justify-content: center;
+  min-height: 33px;
+}
+.dn-broker .dn-price-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed #396576;
+  padding-top: 12px;
+}
+.dn-broker .dn-price-summary b {
+  color: #70f6d2;
+}
+.dn-broker .dn-price-summary .dn-loss {
+  color: #ff8792;
+}
+.dn-broker .dn-work form:has(.dn-pricing) .dn-acts {
+  position: sticky;
+  bottom: 0;
+  padding: 5px 0;
+  background: #080f19;
+}

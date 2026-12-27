@@ -7,6 +7,11 @@ export function corgoAvailable(rules = settings()) {
 }
 
 export function packAvailable(id) {
+  if (
+    id.startsWith("cyberpunk-red-core.nightcity_") &&
+    game.modules?.get?.("cpr-night-city-2077")?.active
+  )
+    return false;
   return id !== CORGO_PACK || corgoAvailable();
 }
 

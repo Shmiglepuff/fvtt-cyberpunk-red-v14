@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 244">
+<defs>
+ <linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#31102f"/><stop offset="1" stop-color="#ea4529"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffe17f"/><stop offset=".6" stop-color="#ff7627"/><stop offset="1" stop-color="#ac0b1d"/></radialGradient>
+ <radialGradient id="haze"><stop stop-color="#ff66126e"/><stop offset="1" stop-color="#ff8f1400"/></radialGradient>
+ <pattern id="line" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M0 1H8" stroke="#601335" opacity=".56" stroke-width="1.6"/></pattern>
+ <pattern id="window" width="13" height="25" patternUnits="userSpaceOnUse"><rect width="10" height="21" x="1" y="1" fill="#ffc650" stroke="#54132c" stroke-width="2"/><path d="M0 12H11" stroke="#54132c" stroke-width="2"/></pattern>
+ <g id="lamp">
+  <path d="M0-43V8M-30-4H30V5H-30ZM-30 123H30V134H-30Z" stroke="#20091b" fill="#241026" stroke-width="4"/>
+  <path d="M-10 135l-7 29M0 135l-2 34M8 135l4 31" stroke="#e43920" stroke-width="6"/>
+  <rect x="-53" y="3" width="106" height="123" rx="35" fill="url(#glow)" stroke="#ff773e" stroke-width="2"/>
+  <rect x="-53" y="3" width="106" height="123" rx="35" fill="url(#line)"/>
+  <circle cy="64" r="36" fill="#8f1326" stroke="#ffe688" stroke-width="3"/>
+  <path d="M-16 46V82L17 46V82L0 64H17M-25 51H25" stroke="#ffdb7f" fill="none" stroke-width="6"/>
+ </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h390v244H0z"/>
+<path fill="#31132f" d="M0 66H79V43H91V113H166V91H178V198H268V65H306V37H342V24H390V244H0Z"/>
+<path fill="url(#window)" d="M0 97H71V161H0zM88 122H158V142H88zM326 60H390V180H326z"/>
+<path d="M0 75H83L120 119L63 94H0ZM390 86H294L199 153L314 105H390Z" fill="#190c21"/>
+<path d="M0 81H80l30 29M390 92H302l-62 42" fill="none" stroke="#ff4947" stroke-width="4"/>
+<path d="M-25 10Q172 82 405-1M-25 21Q214 92 405 1" stroke="#270b22" stroke-width="3" fill="none"/>
+<circle cx="283" cy="102" r="145" fill="url(#haze)"/>
+<use href="#lamp" transform="translate(166 52) scale(.29) rotate(12)"/>
+<use href="#lamp" transform="translate(213 44) scale(.43) rotate(11)"/>
+<use href="#lamp" transform="translate(298 42) rotate(11)"/>
+<use href="#lamp" transform="translate(394 17) scale(.5) rotate(9)"/>
+</svg>

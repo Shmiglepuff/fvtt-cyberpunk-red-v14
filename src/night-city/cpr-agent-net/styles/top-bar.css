@@ -1,0 +1,83 @@
+/* ==========================================================================
+ * Top-Bar HUD Launcher Button inside Foundry v14 `#ui-top`
+ * Pairs cleanly in a single horizontal row next to Night City 3D Map button
+ * ========================================================================== */
+
+.cpr-agent-topbar-dock,
+.cpr-agent-shared-row {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-block-start: 0.2rem;
+  z-index: 5;
+}
+
+.cpr-agent-topbar-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  block-size: auto;
+  min-block-size: 32px;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgb(56 246 255 / 72%);
+  border-top: 2px solid var(--cpr-ag-crimson);
+  border-radius: 0;
+  background: linear-gradient(135deg, rgb(24 6 14 / 94%) 0%, rgb(6 14 26 / 94%) 100%);
+  color: #f3f7ff;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px));
+  box-shadow: 0 6px 18px rgb(0 0 0 / 50%), 0 0 12px rgb(56 246 255 / 22%);
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.cpr-agent-topbar-btn i {
+  color: var(--cpr-ag-crimson-bright);
+  text-shadow: 0 0 8px var(--cpr-ag-crimson-glow);
+}
+
+@media (hover: hover) {
+  .cpr-agent-topbar-btn:hover {
+    border-color: var(--cpr-ag-cyan);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 60%), 0 0 16px rgb(56 246 255 / 42%);
+    transform: translateY(-1px);
+  }
+}
+
+.cpr-agent-topbar-btn.is-active {
+  border-color: var(--cpr-ag-yellow);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 60%), 0 0 16px rgb(252 238 10 / 35%);
+}
+
+.cpr-agent-topbar-btn.has-unread {
+  border-color: var(--cpr-ag-crimson);
+}
+
+.cpr-agent-topbar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding: 0 0.32rem;
+  background: var(--cpr-ag-yellow);
+  color: var(--cpr-ag-yellow-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
+  box-shadow: 0 0 10px rgb(252 238 10 / 55%);
+}
+
+.cpr-agent-topbar-badge[hidden] {
+  display: none;
+}

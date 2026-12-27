@@ -1,0 +1,259 @@
+.os-tile[data-app="scanner"] {
+  --light: #0d5f66;
+  --dark: #051625;
+  --mark: #71ffdc;
+}
+.os-tile[data-app="scanner"] .os-glyph {
+  background:
+    repeating-radial-gradient(circle, #61ffd031 0 1px, transparent 1px 9px),
+    conic-gradient(#2cffe545, transparent 33%), linear-gradient(155deg, var(--light), var(--dark));
+}
+.nn-scan {
+  --scan: #67ffe0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #080f17;
+  color: #eef8ff;
+  font: 500 14px/1.3 var(--os-type);
+  container-type: inline-size;
+}
+.nn-scan :is(.scan-head, .scan-caption, nav),
+.nn-scan button.scan-signal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.nn-scan button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: var(--scan);
+  font: 550 12px/1.3 var(--os-type);
+  min-height: 32px;
+}
+.nn-scan button:hover {
+  filter: brightness(1.3);
+  background: #173439;
+}
+.nn-scan .scan-head {
+  padding: 9px 15px;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+.nn-scan .scan-head i {
+  color: var(--scan);
+}
+.nn-scan :is(.scan-head, .scan-caption) button {
+  margin-left: auto;
+  background: #11252d;
+  padding: 4px 12px;
+  border: 1px solid #6effe530;
+  border-radius: 20px;
+}
+.scan-map {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-block: 1px solid #347173;
+  flex: none;
+  height: clamp(196px, 38cqh, 292px);
+  background: #072429;
+}
+.scan-map .nn-cover {
+  z-index: -2;
+}
+.scan-map:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(circle at center, transparent 0 46px, #3ed5d043 46px 47px);
+}
+.scan-beam {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  background: conic-gradient(transparent 75%, #56fce534 99%, #6afeea7a);
+  border-radius: 50%;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  animation: nn-sweep 9s linear infinite;
+}
+@keyframes nn-sweep {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-beam {
+    animation: none;
+  }
+}
+[data-agent-fx="false"] .scan-beam {
+  animation: none;
+}
+.scan-map > span {
+  position: absolute;
+  top: 6%;
+  left: 4%;
+  font:
+    700 11px Consolas,
+    monospace;
+  color: var(--scan);
+  letter-spacing: 0.08em;
+}
+.nn-scan .scan-map button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: 600 clamp(10px, 3.15cqw, 13px)/1.15 var(--os-type);
+  color: white;
+  white-space: nowrap;
+  min-height: 28px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  border: 1px solid #49c5c484;
+  background: #05131fee;
+  box-shadow: 0 3px 8px #0006;
+}
+.scan-map button:before {
+  content: "";
+  border-radius: 50%;
+  height: 7px;
+  width: 7px;
+  background: var(--scan);
+  box-shadow:
+    0 0 0 3px #4bfadc28,
+    0 0 8px #4bfadcaa;
+}
+.nn-scan .scan-map button:is([aria-pressed="true"], :hover) {
+  background: var(--scan);
+  color: #082223;
+  border-color: white;
+  box-shadow: 0 0 16px #2cfde984;
+}
+.scan-map button[aria-pressed="true"]:before {
+  background: #06363b;
+}
+.scan-map [data-id="watson"] {
+  top: 13%;
+  left: 50%;
+}
+.scan-map [data-id="morro-rock"] {
+  top: 30%;
+  left: 17%;
+}
+.scan-map [data-id="westbrook"] {
+  top: 31%;
+  left: 78%;
+}
+.scan-map [data-id="city-center"] {
+  top: 39%;
+  left: 44%;
+}
+.scan-map [data-id="heywood"] {
+  top: 57%;
+  left: 35%;
+}
+.scan-map [data-id="santo-domingo"] {
+  top: 55%;
+  left: 76%;
+}
+.scan-map [data-id="pacifica"] {
+  top: 75%;
+  left: 18%;
+}
+.scan-map [data-id="dogtown"] {
+  top: 86%;
+  left: 46%;
+}
+.scan-map [data-id="badlands"] {
+  top: 80%;
+  left: 83%;
+}
+.nn-scan .scan-caption {
+  padding: 12px 14px 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.scan-caption b {
+  color: var(--scan);
+  font:
+    700 14px Consolas,
+    monospace;
+}
+.nn-scan nav {
+  padding: 3px 12px 8px;
+  gap: 4px;
+  border-bottom: 1px solid #ffffff16;
+}
+.nn-scan nav button {
+  border-radius: 7px;
+  padding: 4px;
+  flex: 1;
+  color: #b1c6d6;
+  font-size: clamp(10px, 3.15cqw, 13px);
+}
+.nn-scan nav button[aria-pressed="true"] {
+  color: #04262e;
+  background: var(--scan);
+}
+.nn-scan .scan-list {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 14px 16px;
+}
+.nn-scan .scan-list > div {
+  text-align: center;
+  padding: 25px 10px;
+  color: #b1c6d6;
+}
+.nn-scan .scan-list > div button {
+  margin: auto;
+}
+.nn-scan button.scan-signal {
+  border-bottom: 1px solid #ffffff1a;
+  text-align: left;
+  width: 100%;
+  padding: 11px 0;
+  gap: 11px;
+  color: white;
+}
+.scan-signal span:first-child {
+  color: var(--signal, var(--scan));
+  width: 45px;
+  border-left: 3px solid;
+  text-align: center;
+  padding-left: 6px;
+  display: grid;
+  place-items: center;
+  min-height: 26px;
+  font-size: 17px;
+}
+.scan-signal span:nth-child(2) {
+  flex: 1;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 3px;
+}
+.scan-signal b {
+  font: 600 14px/1.26 var(--os-type);
+}
+.scan-signal small {
+  color: #acc3d4;
+  font:
+    12px Consolas,
+    monospace;
+}
+.scan-signal > i {
+  color: var(--scan);
+  font-size: 11px;
+}

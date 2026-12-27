@@ -1,0 +1,257 @@
+/* ==========================================================================
+ * Night City Agent OS — Core Design Tokens, Scrollbars & Accessibility
+ * Palette harmonized with Night City 2077 + Crimson/Ice-Cyan Agent Reference
+ * ========================================================================== */
+
+:root {
+  --cpr-ag-void: #040509;
+  --cpr-ag-obsidian: #080b12;
+  --cpr-ag-panel: rgb(9 13 22 / 86%);
+  --cpr-ag-panel-solid: #0a101b;
+  --cpr-ag-elevated: rgb(15 22 35 / 92%);
+  --cpr-ag-glass: rgb(7 10 17 / 74%);
+
+  --cpr-ag-cyan: #38f6ff;
+  --cpr-ag-cyan-bright: #98fdff;
+  --cpr-ag-cyan-dim: rgb(56 246 255 / 42%);
+  --cpr-ag-cyan-glow: rgb(56 246 255 / 55%);
+
+  --cpr-ag-crimson: #ff2844;
+  --cpr-ag-crimson-bright: #ff586e;
+  --cpr-ag-crimson-deep: #7a0919;
+  --cpr-ag-crimson-glow: rgb(255 40 68 / 60%);
+
+  --cpr-ag-yellow: #fcee0a;
+  --cpr-ag-yellow-ink: #070a10;
+  --cpr-ag-green: #22f5a8;
+
+  --cpr-ag-text: #f3f8ff;
+  --cpr-ag-text-muted: #a6bfd8;
+  --cpr-ag-text-dim: #7c97b3;
+
+  --cpr-ag-font-display: var(--cpr-font-pause, "Tektur"), "Orbitron", "Segoe UI", sans-serif;
+  --cpr-ag-font-body: var(--cpr-font-primary, "Jost"), "Segoe UI", system-ui, sans-serif;
+  --cpr-ag-font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --cpr-ag-scroll-thumb: rgb(56 246 255 / 38%);
+  --cpr-ag-scroll-track: rgb(5 8 14 / 35%);
+  --cpr-ag-hairline: rgb(118 214 255 / 16%);
+  --cpr-ag-surface: rgb(12 20 34 / 80%);
+  --cpr-ag-surface-hover: rgb(20 34 54 / 92%);
+}
+
+.cpr-agent-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cpr-agent-phone,
+.cpr-agent-toast,
+.cpr-holocall-hud,
+.cpr-lightbox-backdrop {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.cpr-agent-phone *,
+.cpr-agent-toast *,
+.cpr-holocall-hud *,
+.cpr-lightbox-backdrop * {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+ * Foundry VTT v14 `@layer elements` Isolation Reset (zero-specificity unlayered)
+ * Neutralizes Foundry's global `button { height: 28px; min-height: 28px;
+ * justify-content: center; padding: 0 0.5rem; }`, `textarea { min-height: 60px }`,
+ * `select`, `input`, `label`, and heading rules without overriding any `.cpr-*` class.
+ * ========================================================================== */
+:where(
+  .cpr-agent-phone button,
+  .cpr-agent-phone button:hover,
+  .cpr-agent-phone button:focus,
+  .cpr-agent-phone button:active,
+  .cpr-agent-toast button,
+  .cpr-agent-toast button:hover,
+  .cpr-agent-toast button:focus,
+  .cpr-holocall-hud button,
+  .cpr-holocall-hud button:hover,
+  .cpr-holocall-hud button:focus,
+  .cpr-lightbox-backdrop button,
+  .cpr-lightbox-backdrop button:hover,
+  .cpr-agent-topbar-btn,
+  .cpr-agent-topbar-btn:hover,
+  .cpr-agent-topbar-btn:focus
+) {
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  transition: none;
+}
+
+:where(
+  .cpr-agent-phone :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+  .cpr-holocall-hud :is(input, select, textarea)
+) {
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+}
+
+:where(.cpr-agent-phone, .cpr-agent-toast, .cpr-holocall-hud) :where(h1, h2, h3, h4, p, ul, ol, li) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+
+:where(.cpr-agent-phone, .cpr-agent-toast, .cpr-holocall-hud) :where(label) {
+  flex: initial;
+  margin: 0;
+  padding: 0;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  white-space: normal;
+}
+
+:where(.cpr-agent-phone, .cpr-agent-toast, .cpr-holocall-hud) :where(img) {
+  border: 0;
+  max-width: 100%;
+}
+
+.cpr-agent-phone select option {
+  background: #0c1626;
+  color: #f1f7ff;
+}
+
+.cpr-agent-phone input[type="checkbox"] {
+  accent-color: var(--cpr-ag-cyan);
+  border-color: rgb(56 246 255 / 55%);
+}
+
+.cpr-agent-phone :focus-visible,
+.cpr-agent-topbar-btn:focus-visible,
+.cpr-agent-toast :focus-visible,
+.cpr-holocall-hud :focus-visible {
+  outline: 2px solid var(--cpr-ag-yellow);
+  outline-offset: 2px;
+}
+
+/* Prevent flex-column scroll containers from ever crushing child cards/rows */
+.cpr-scroll-body > *,
+.cpr-messages-scroll > *,
+.cpr-sheet-list > *,
+.cpr-member-checklist > *,
+.cpr-sheet-content > *,
+.cpr-profile-feed > *,
+.cpr-holocall-lines > * {
+  flex-shrink: 0;
+}
+
+/* Sleek ultra-slim glass scrollbars (Modern Web Guidance) */
+.cpr-scroll-body,
+.cpr-messages-scroll,
+.cpr-sheet-content,
+.cpr-sheet-list,
+.cpr-member-checklist,
+.cpr-holocall-lines {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cpr-ag-scroll-thumb) transparent;
+}
+
+.cpr-scroll-body::-webkit-scrollbar,
+.cpr-messages-scroll::-webkit-scrollbar,
+.cpr-sheet-content::-webkit-scrollbar,
+.cpr-sheet-list::-webkit-scrollbar,
+.cpr-member-checklist::-webkit-scrollbar,
+.cpr-holocall-lines::-webkit-scrollbar {
+  inline-size: 4px;
+  block-size: 4px;
+}
+
+.cpr-scroll-body::-webkit-scrollbar-thumb,
+.cpr-messages-scroll::-webkit-scrollbar-thumb,
+.cpr-sheet-content::-webkit-scrollbar-thumb,
+.cpr-sheet-list::-webkit-scrollbar-thumb,
+.cpr-member-checklist::-webkit-scrollbar-thumb,
+.cpr-holocall-lines::-webkit-scrollbar-thumb {
+  background: var(--cpr-ag-scroll-thumb);
+  border-radius: 999px;
+}
+
+.cpr-scroll-body::-webkit-scrollbar-track,
+.cpr-messages-scroll::-webkit-scrollbar-track,
+.cpr-sheet-content::-webkit-scrollbar-track,
+.cpr-sheet-list::-webkit-scrollbar-track,
+.cpr-member-checklist::-webkit-scrollbar-track,
+.cpr-holocall-lines::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cpr-scroll-body::-webkit-scrollbar-button,
+.cpr-messages-scroll::-webkit-scrollbar-button,
+.cpr-sheet-content::-webkit-scrollbar-button,
+.cpr-sheet-list::-webkit-scrollbar-button,
+.cpr-member-checklist::-webkit-scrollbar-button,
+.cpr-holocall-lines::-webkit-scrollbar-button {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpr-agent-phone *,
+  .cpr-agent-toast,
+  .cpr-holocall-hud * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .cpr-phone-chassis,
+  .cpr-agent-topbar-btn,
+  .cpr-agent-toast,
+  .cpr-holocall-hud {
+    border: 2px solid ButtonText;
+    forced-color-adjust: auto;
+  }
+}

@@ -1,0 +1,695 @@
+/* VOLT */
+.volt-editor .vb-root [data-inspect] [data-b="replace"] {
+  width: 100%;
+  margin-bottom: 6px;
+}
+.volt-editor .vb-root [data-swap] {
+  white-space: normal;
+  line-height: 1.2;
+  height: auto;
+  color: #fff482;
+  padding: 6px;
+  border-color: #857d48;
+}
+.volt-editor .vb-layout.catalog {
+  grid-template-columns: min(282px, 26vw) minmax(0, 1fr) 196px;
+}
+.volt-editor .vb-root [hidden] {
+  display: none !important;
+}
+.volt-editor .vb-root [data-catalog] {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 12px 10px;
+}
+.volt-editor [data-catalog] .vb-label {
+  margin: 8px 0 0;
+}
+.volt-editor [data-catalog] .vb-label button {
+  order: 2;
+}
+.volt-editor [data-results] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  align-content: start;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 2px;
+  min-height: 35px;
+}
+.volt-editor .vb-root [data-results] button {
+  height: 88px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0c1320;
+  gap: 4px;
+  padding: 4px;
+  font-size: 11.5px;
+  cursor: grab;
+}
+.volt-editor .vb-root [data-results]:has(button.map) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.volt-editor .vb-root [data-results] button.map {
+  height: 108px;
+  cursor: pointer;
+}
+.volt-editor .vb-root [data-results].vb-suites:has(button.map) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.volt-editor .vb-root [data-results].vb-suites button.map {
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  height: 78px;
+  text-align: left;
+  padding: 5px;
+  column-gap: 9px;
+  white-space: normal;
+  line-height: 1.15;
+}
+.volt-editor .vb-root .vb-suites button.map img {
+  grid-row: span 2;
+  height: 66px;
+  border-radius: 2px;
+}
+.volt-editor .vb-root .vb-suites button.map span {
+  align-self: end;
+  font-size: 12px;
+  color: #e4edf7;
+  font-weight: 650;
+}
+.volt-editor .vb-suites button.map small {
+  align-self: start;
+  font-size: 11px;
+  color: var(--a);
+}
+.vb-suite-preview img {
+  width: 100%;
+  height: auto;
+  max-height: 31vh;
+  object-fit: contain;
+  background: #0a101d;
+  border: 0;
+}
+.vb-suite-preview label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+}
+.volt-editor .vb-root [data-results] button:is(:hover, .on) {
+  background: #173439;
+  border-color: var(--a);
+  color: var(--a);
+}
+.volt-editor .vb-root [data-results] img {
+  width: 100%;
+  height: 52px;
+  object-fit: contain;
+  pointer-events: none;
+  border: 0;
+}
+.volt-editor .vb-root [data-results] .map img {
+  height: 68px;
+}
+.volt-editor [data-results] span {
+  white-space: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-height: 27px;
+}
+.volt-editor .vb-root [data-hint] {
+  font-size: 12px;
+  color: #b6c8d6;
+  margin: 0;
+}
+.volt-editor .vb-pages,
+.volt-editor .vb-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: #9eb4cd;
+}
+.volt-editor .vb-pages [data-total],
+.volt-editor .vb-backups {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 5px;
+}
+.volt-editor .vb-root .vb-backups button {
+  min-width: 0;
+  min-height: 28px;
+  font-size: 11.5px;
+  color: #a6e4e6;
+  background: #0f232e;
+  border-color: #275565;
+  padding: 2px;
+}
+.volt-editor .vb-root .vb-backups button:hover {
+  color: #081c21;
+  background: var(--a);
+}
+.volt-editor .vb-actions button:first-child {
+  flex: 1;
+}
+.volt-editor .vb-root .vb-pages button {
+  font-size: 20px;
+  min-height: 26px;
+  height: 26px;
+}
+.volt-editor .vb-root [data-b="zip"],
+.volt-editor .vb-root .vb-top [data-b="catalog"] {
+  color: var(--a);
+  border-color: #347478;
+}
+.volt-editor .vb-root [data-inspect] h3 {
+  overflow-wrap: anywhere;
+}
+.vb-weather {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+[data-volt-map] {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+[data-volt-map] button:first-child {
+  color: #66fff4;
+  border-color: #00b9bf;
+}
+.vb-launch {
+  width: 100%;
+  margin: 5px 0;
+  color: #7af7e7;
+}
+.application.volt-editor {
+  min-width: min(880px, 98vw);
+  min-height: min(540px, 95vh);
+  background: #090d15;
+  border: 1px solid #536274;
+  --color-scrollbar: #496176;
+  --color-scrollbar-track: #131b27;
+}
+.application.volt-editor .window-content {
+  padding: 0;
+  display: block;
+  overflow: hidden;
+}
+.volt-editor .window-header {
+  background: #121927;
+  border-bottom: 1px solid #2c3948;
+}
+.volt-editor .vb-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font:
+    14px/1.35 "Segoe UI",
+    sans-serif;
+  color: #dfe9f3;
+  --vl: #2c3949;
+  --a: #62f5e3;
+  --vb: #121a25;
+  --fx: #f5eb64;
+}
+.volt-editor .vb-root * {
+  box-sizing: border-box;
+}
+.vb-top,
+.vb-controls,
+.vb-foot,
+.vb-mark,
+.vb-edit,
+[data-levels] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vb-top {
+  background: #0e1520;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--vl);
+}
+.vb-mark {
+  width: 192px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--fx);
+  font-style: italic;
+  gap: 8px;
+}
+.vb-mark span {
+  font-size: 11px;
+  font-style: normal;
+  color: #e3eefa;
+  letter-spacing: 1px;
+}
+.volt-editor .vb-root :is(button, input, select) {
+  border-radius: 4px;
+  box-shadow: none;
+  background: #1a2532;
+  color: #deebf8;
+  border: 1px solid #334254;
+  font:
+    600 13px/1.15 "Segoe UI",
+    sans-serif;
+  min-height: 32px;
+  height: 34px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  outline: none;
+}
+.volt-editor .vb-root button i {
+  margin: 0;
+  color: inherit;
+}
+.volt-editor .vb-root :is(input, select) {
+  background: #090e18;
+  min-width: 0;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.volt-editor .vb-root input[type="checkbox"] {
+  width: 17px;
+}
+.volt-editor .vb-root .vb-top input {
+  font-size: 16px;
+  flex: 1;
+}
+.volt-editor .vb-root .vb-primary {
+  background: var(--fx);
+  color: #171717;
+  border-color: transparent;
+  padding: 0 15px;
+}
+.volt-editor
+  .vb-root
+  :is(
+    button:hover,
+    button.on,
+    button:focus-visible,
+    input:focus,
+    select:focus
+  ) {
+  border-color: var(--a);
+  color: var(--a);
+  background-color: #153437;
+}
+.volt-editor .vb-root button:disabled {
+  opacity: 0.42;
+}
+.vb-layout {
+  display: grid;
+  grid-template-columns: 202px minmax(0, 1fr) 196px;
+  flex: 1;
+  min-height: 0;
+}
+.vb-rail {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0 10px 12px;
+  background: var(--vb);
+  border-right: 1px solid var(--vl);
+}
+.vb-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.55px;
+  color: #90a8bd;
+  text-transform: uppercase;
+  margin: 16px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.vb-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--vl);
+}
+[data-tools],
+[data-props],
+[data-floor] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.volt-editor .vb-root [data-tools] button,
+.volt-editor .vb-root [data-props] button,
+.volt-editor .vb-root .vb-edit button {
+  flex-direction: column;
+  font-size: 11.5px;
+  gap: 4px;
+  height: 50px;
+  padding: 3px;
+  white-space: nowrap;
+  min-width: 0;
+}
+.volt-editor .vb-root [data-tools] i {
+  font-size: 15px;
+}
+.volt-editor .vb-root [data-props] button {
+  height: 66px;
+  background-color: #0e1521;
+}
+.volt-editor .vb-root [data-props] img {
+  width: 64px;
+  height: 38px;
+  object-fit: contain;
+  pointer-events: none;
+  border: 0;
+}
+.volt-editor .vb-root [data-floor] button {
+  font-size: 11px;
+  background-size: cover;
+  color: white;
+  text-shadow: 0 1px 3px black;
+}
+.vb-work {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+.vb-controls,
+.vb-foot {
+  padding: 8px;
+  background: #0f1621;
+}
+[data-levels] {
+  overflow: auto;
+  scrollbar-width: thin;
+  max-width: 62%;
+}
+.vb-spacer {
+  flex: 1;
+}
+.volt-editor .vb-root :is(.vb-foot, .vb-controls) > button {
+  min-width: 30px;
+  font-size: 12px;
+  height: 30px;
+  min-height: 28px;
+  padding: 0 7px;
+}
+.vb-foot {
+  font-size: 12px;
+  color: #b1c2d5;
+  padding: 6px 12px;
+  font-variant-numeric: tabular-nums;
+}
+.vb-foot [data-pos] {
+  margin-left: 10px;
+  color: var(--a);
+}
+.vb-stage {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  cursor: crosshair;
+  outline: none;
+  touch-action: none;
+  background: radial-gradient(#253349 1px, transparent 1px) #070b11 0 0/19px
+    19px;
+}
+.vb-stage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.volt-editor .vb-root:not(.vb-peek) .vb-peek-only,
+.volt-editor
+  .vb-root.vb-peek
+  :is(
+    .vb-top,
+    .vb-rail,
+    [data-b="add"],
+    [data-b="undo"],
+    [data-b="redo"],
+    [data-b="overlay"],
+    [data-pos],
+    [data-size]
+  ) {
+  display: none;
+}
+.volt-editor .vb-root.vb-peek .vb-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.volt-editor .vb-root .vb-controls button[data-b="preview"] {
+  padding-inline: 11px;
+  background: #103238;
+  border-color: #377c7e;
+  color: var(--a);
+  white-space: nowrap;
+}
+.volt-editor
+  .vb-root
+  .vb-controls
+  button[data-b="preview"]:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: var(--a);
+  border-color: var(--a);
+  color: #07191f;
+}
+.volt-editor .vb-peek [data-preview-name] {
+  font-size: 15px;
+  padding: 0 10px 0 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 35%;
+}
+.volt-editor .vb-peek .vb-pov,
+.volt-editor .vb-peek .vb-pov label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.volt-editor .vb-peek .vb-work {
+  container-type: inline-size;
+}
+@container (max-width: 1010px) {
+  .volt-editor .vb-peek .vb-controls [data-preview-name] {
+    display: none;
+  }
+}
+@container (max-width: 770px) {
+  .volt-editor .vb-peek [data-pov-hint] {
+    display: none;
+  }
+}
+.volt-editor .vb-peek .vb-pov {
+  flex: 0 0 clamp(214px, 24cqw, 316px);
+}
+.volt-editor .vb-peek .vb-pov label {
+  background: #10232d;
+  border: 1px solid #326065;
+  border-radius: 4px;
+  color: var(--a);
+  flex: 1;
+  padding-left: 10px;
+}
+.volt-editor .vb-peek .vb-pov select {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  text-overflow: ellipsis;
+  height: 28px;
+  font-size: 13px;
+  color: #e7fffc;
+  font-weight: 600;
+  background-color: transparent;
+  border: none;
+}
+.volt-editor .vb-peek .vb-pov button {
+  height: 30px;
+  width: 30px;
+  padding: 0;
+  flex: none;
+}
+.volt-editor .vb-peek [data-levels] {
+  min-width: 86px;
+}
+.volt-editor .vb-peek [data-levels] button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.volt-editor .vb-peek .vb-foot {
+  min-height: 40px;
+}
+.volt-editor .vb-peek .vb-foot > button {
+  flex-shrink: 0;
+}
+.volt-editor .vb-peek [data-pov-legend]:not([hidden]) {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: #ced8e3;
+}
+.volt-editor .vb-peek [data-pov-legend] span::before {
+  display: inline-block;
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+  border: 1px solid #6f879c;
+  background: #04080e;
+}
+.volt-editor .vb-peek [data-pov-legend] span:first-child::before {
+  background: var(--a);
+  border-color: var(--a);
+}
+.volt-editor .vb-peek [data-pov-legend] span:nth-child(2)::before {
+  background: #345477;
+}
+@container (max-width:1110px) {
+  .volt-editor .vb-peek [data-pov-legend]:not([hidden]) {
+    display: none;
+  }
+}
+.volt-editor .vb-peek .vb-stage {
+  cursor: grab;
+  background: #080d15;
+}
+.volt-editor .vb-peek .vb-stage.vb-grab-token {
+  cursor: move;
+}
+.volt-editor .vb-peek .vb-controls button[data-b="povhome"] {
+  flex: none;
+  background: #392b19;
+  color: #ffd176;
+  border-color: #967344;
+  white-space: nowrap;
+}
+.volt-editor .vb-peek .vb-controls button[data-b="povhome"]:hover {
+  background: #ffd176;
+  color: #271909;
+}
+.volt-editor .vb-peek.vb-walking .vb-pov label,
+.volt-editor .vb-peek.vb-walking [data-pov-note] {
+  border-color: #967344;
+  color: #ffd176;
+}
+@container (max-width:770px) {
+  .volt-editor .vb-peek .vb-controls button[data-b="povhome"] span {
+    display: none;
+  }
+  .volt-editor .vb-peek .vb-pov {
+    flex-basis: 186px;
+  }
+}
+.volt-editor .vb-peek .vb-stage:active {
+  cursor: grabbing;
+}
+.volt-editor .vb-peek .vb-foot i {
+  color: var(--a);
+  margin-right: 5px;
+}
+.vb-info {
+  border-right: none;
+  border-left: 1px solid var(--vl);
+}
+.volt-editor .vb-root h3 {
+  margin: 0 0 6px;
+  color: var(--a);
+  font:
+    700 18px/1.3 "Segoe UI",
+    sans-serif;
+  text-shadow: none;
+  border: 0;
+}
+.volt-editor .vb-root p,
+.vb-state {
+  color: #b6c8d9;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0 10px;
+}
+.vb-info label {
+  font-size: 12px;
+  color: #c0ccda;
+  display: block;
+  margin-bottom: 8px;
+}
+.vb-info label :is(input, select) {
+  margin-top: 4px;
+}
+.vb-edit {
+  margin: 6px 0;
+}
+.vb-edit button {
+  flex: 1;
+}
+.volt-editor .vb-root .vb-edit button {
+  font-size: 10px;
+}
+.volt-editor .vb-root [data-play] button {
+  margin-bottom: 5px;
+  width: 100%;
+  font-size: 12px;
+  justify-content: flex-start;
+  gap: 9px;
+}
+.volt-editor .vb-root [data-play] [data-b="party"] {
+  background: #194345;
+  color: var(--a);
+}
+.volt-editor .vb-root .vb-preview {
+  background:
+    linear-gradient(transparent 8%, #090d18ed 85%),
+    url("../assets/club.webp") center 35% / cover;
+  height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  width: 100%;
+  padding: 10px;
+}
+.vb-preview small {
+  color: #cadaea;
+}
+.vb-state {
+  color: var(--a);
+  font-size: 11px;
+}
+@media (max-width: 1150px) {
+  .vb-layout {
+    grid-template-columns: 176px minmax(0, 1fr) 174px;
+  }
+  .vb-mark {
+    width: 158px;
+  }
+  .vb-rail {
+    padding-inline: 6px;
+  }
+  .vb-controls {
+    gap: 3px;
+  }
+  .volt-editor .vb-root [data-levels] button {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+}

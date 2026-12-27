@@ -1,3 +1,4 @@
+import { registerNightCity } from "./modules/night-city/index.js";
 import "./modules/everyday/index.js";
 import { registerOperations, readyOperations } from "./modules/ops/index.js";
 import LOGGER from "./modules/utils/cpr-logger.js";
@@ -28,6 +29,7 @@ Hooks.once("init", () => {
   game.cpr.templatesReady = preloadHandlebarsTemplates();
   registerHandlebarsHelpers();
   registerSystemSettings();
+  registerNightCity();
   registerGmConsoleInit();
   registerOperations();
 

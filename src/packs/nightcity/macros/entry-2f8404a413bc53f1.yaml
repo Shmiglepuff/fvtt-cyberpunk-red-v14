@@ -1,0 +1,16 @@
+{
+  "name": "Открыть кибердеку • Скрипты",
+  "type": "script",
+  "scope": "global",
+  "img": "systems/cyberpunk-red-core/icons/compendium/programs/vrizzbolt.svg",
+  "command": "const a = canvas.tokens.controlled[0]?.actor ?? game.user.character; if (a) game.cpr.nightCity.chrome.openDeck(a); else ui.notifications.warn(\"Выберите токен персонажа.\");",
+  "ownership": {
+    "default": 0
+  },
+  "_id": "2f8404a413bc53f1",
+  "author": null,
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!macros!2f8404a413bc53f1"
+}

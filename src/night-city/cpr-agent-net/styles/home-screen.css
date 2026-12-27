@@ -1,0 +1,494 @@
+/* ==========================================================================
+ * Agent OS Home Screen — Reference-Matched Dark Crimson + Ice-Cyan HUD
+ * Sculpted directly from user's uploaded cyberpunk smartphone photo
+ * ========================================================================== */
+
+.cpr-home-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 8px 16px 6px;
+  overflow: hidden;
+}
+
+/* Hero Display Day + Red Digital Clock + Cyan Divider Rail */
+.cpr-home-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cpr-home-day-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cpr-home-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 34px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #d5ffff 0%, var(--cpr-ag-cyan) 100%);
+  color: #04131c;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.94rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 16px var(--cpr-ag-cyan-glow);
+  flex: 0 0 auto;
+}
+
+.cpr-home-day {
+  margin: 0;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 1.72rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  color: #f4feff;
+  text-shadow: 0 0 14px rgb(152 253 255 / 62%), 0 2px 10px rgb(0 0 0 / 85%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-home-clock-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cpr-home-time {
+  font-family: var(--cpr-ag-font-mono);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ff6b6b;
+  text-shadow: 0 0 8px var(--cpr-ag-crimson-glow);
+  flex: 0 0 auto;
+}
+
+.cpr-home-rail {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cpr-home-rail-bar {
+  display: block;
+  block-size: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cpr-ag-cyan-bright) 0%, var(--cpr-ag-cyan) 68%, rgb(56 246 255 / 22%) 100%);
+  box-shadow: 0 0 8px var(--cpr-ag-cyan-glow);
+}
+
+.cpr-home-rail-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-family: var(--cpr-ag-font-mono);
+  font-size: 0.72rem;
+  color: var(--cpr-ag-cyan-bright);
+  opacity: 0.92;
+}
+
+.cpr-home-rail-meta i {
+  color: var(--cpr-ag-crimson-bright);
+  font-size: 0.64rem;
+}
+
+/* Compact live recent alert tickers with glowing red corner-bracket icons */
+.cpr-home-tickers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-block-start: 2px;
+}
+
+.cpr-home-ticker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid rgb(255 40 68 / 26%);
+  background: rgb(6 10 18 / 72%);
+  color: var(--cpr-ag-text);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 130ms ease, background 130ms ease;
+}
+
+.cpr-home-ticker:hover:not(.is-idle) {
+  border-color: var(--cpr-ag-cyan);
+  background: rgb(10 18 30 / 82%);
+}
+
+.cpr-home-ticker.is-idle {
+  cursor: default;
+  border-color: rgb(56 246 255 / 22%);
+}
+
+.cpr-home-ticker-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 5px;
+  border: 1.5px solid var(--cpr-ag-crimson-bright);
+  background: rgb(120 12 26 / 42%);
+  color: #ffe3e7;
+  font-size: 0.78rem;
+  box-shadow: 0 0 8px rgb(255 40 68 / 42%);
+  flex: 0 0 auto;
+}
+
+.cpr-home-ticker-text {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.24;
+}
+
+.cpr-home-ticker-text strong {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: #f5fbff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-home-ticker-text span {
+  font-size: 0.74rem;
+  color: var(--cpr-ag-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-home-ticker-time {
+  font-family: var(--cpr-ag-font-mono);
+  font-size: 0.7rem;
+  color: var(--cpr-ag-cyan);
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+ * Glowing Cyan Holographic Live Center Widget (N54 / CitiNet Preview)
+ * ========================================================================== */
+
+.cpr-home-holo-card {
+  position: relative;
+  border-radius: 12px;
+  border: 2px solid var(--cpr-ag-cyan-bright);
+  background:
+    linear-gradient(135deg, rgb(12 72 94 / 78%) 0%, rgb(6 32 48 / 88%) 55%, rgb(10 48 68 / 80%) 100%);
+  box-shadow:
+    0 0 20px rgb(56 246 255 / 40%),
+    0 0 38px rgb(56 246 255 / 16%),
+    inset 0 0 24px rgb(152 253 255 / 22%);
+  overflow: hidden;
+  padding: 12px 12px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cpr-home-holo-bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--holo-bg, none);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.24;
+  mix-blend-mode: screen;
+  filter: hue-rotate(155deg) saturate(1.4) contrast(1.1);
+  pointer-events: none;
+}
+
+.cpr-home-holo-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+/* Circular Sci-Fi Radar Dial with glowing crimson center (straight from reference!) */
+.cpr-home-dial {
+  position: relative;
+  inline-size: 70px;
+  block-size: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgb(185 254 255 / 88%);
+  background: radial-gradient(circle, rgb(12 42 58 / 88%) 0%, rgb(4 16 26 / 92%) 100%);
+  box-shadow: 0 0 14px var(--cpr-ag-cyan-glow), inset 0 0 12px rgb(56 246 255 / 40%);
+  flex: 0 0 auto;
+}
+
+.cpr-home-dial-ring {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 2px dashed rgb(152 253 255 / 72%);
+  animation: cpr-dial-spin 18s linear infinite;
+}
+
+@keyframes cpr-dial-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cpr-home-dial-core {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  border: 2px solid #ffd8df;
+  background: radial-gradient(circle, #ff566c 0%, #990a1f 100%);
+  color: #fff;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.85rem;
+  font-weight: 900;
+  box-shadow: 0 0 12px var(--cpr-ag-crimson-glow);
+}
+
+.cpr-home-holo-copy {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cpr-home-holo-tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff7068;
+  text-shadow: 0 0 6px rgb(255 40 68 / 65%);
+}
+
+.cpr-home-holo-dist {
+  color: var(--cpr-ag-yellow);
+  text-shadow: none;
+}
+
+.cpr-home-holo-title {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.22;
+  color: #f6ffff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cpr-home-holo-excerpt {
+  font-size: 0.78rem;
+  line-height: 1.32;
+  color: rgb(222 248 255 / 90%);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cpr-home-holo-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 2px;
+}
+
+.cpr-home-holo-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 18px;
+  border: 1px solid rgb(152 253 255 / 45%);
+  border-radius: 3px;
+  background: rgb(4 18 28 / 68%);
+  color: var(--cpr-ag-cyan-bright);
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.cpr-home-holo-arrow:hover {
+  background: rgb(56 246 255 / 22%);
+}
+
+.cpr-home-holo-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cpr-home-holo-dots i {
+  display: block;
+  inline-size: 10px;
+  block-size: 3px;
+  border-radius: 2px;
+  background: rgb(152 253 255 / 35%);
+}
+
+.cpr-home-holo-dots i.is-active {
+  inline-size: 18px;
+  background: var(--cpr-ag-yellow);
+  box-shadow: 0 0 8px rgb(252 238 10 / 70%);
+}
+
+/* ==========================================================================
+ * 4x2 Glowing Crimson-Red Neon Beveled App Icon Grid
+ * ========================================================================== */
+
+.cpr-home-grid-wrap {
+  padding: 2px 2px 0;
+}
+
+.cpr-home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 10px;
+}
+
+.cpr-home-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cpr-ag-text);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.cpr-home-tile:hover {
+  transform: translateY(-2px);
+}
+
+.cpr-home-tile-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 60px;
+  block-size: 60px;
+  border-radius: 9px;
+  border: 2px solid #ff566a;
+  background:
+    linear-gradient(145deg, rgb(125 14 28 / 58%) 0%, rgb(24 5 10 / 82%) 100%);
+  color: #fff6f8;
+  font-size: 1.35rem;
+  backdrop-filter: blur(5px);
+  box-shadow:
+    0 0 14px rgb(255 40 68 / 48%),
+    inset 0 0 12px rgb(255 40 68 / 26%);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.cpr-home-tile:hover .cpr-home-tile-box {
+  border-color: var(--cpr-ag-cyan-bright);
+  background: linear-gradient(145deg, rgb(165 20 40 / 70%) 0%, rgb(12 24 38 / 88%) 100%);
+  box-shadow:
+    0 0 16px var(--cpr-ag-cyan-glow),
+    0 0 14px var(--cpr-ag-crimson-glow),
+    inset 0 0 12px rgb(56 246 255 / 26%);
+}
+
+.cpr-home-tile-badge {
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-end: -6px;
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--cpr-ag-yellow);
+  color: var(--cpr-ag-yellow-ink);
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.65rem;
+  font-weight: 900;
+  line-height: 18px;
+  box-shadow: 0 0 10px rgb(252 238 10 / 75%);
+}
+
+.cpr-home-tile-label {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(242 248 255 / 95%);
+  text-shadow: 0 1px 5px rgb(0 0 0 / 92%);
+}
+
+/* Lower Cyan HUD Divider Bracket + Greeting */
+.cpr-home-bracket-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 0;
+}
+
+.cpr-home-bracket-line {
+  flex: 1 1 auto;
+  block-size: 8px;
+  border-block-end: 2px solid var(--cpr-ag-cyan-bright);
+  filter: drop-shadow(0 0 5px var(--cpr-ag-cyan));
+}
+
+.cpr-home-bracket-line:first-child {
+  border-inline-start: 2px solid var(--cpr-ag-cyan-bright);
+  transform: skewX(24deg);
+}
+
+.cpr-home-bracket-line:last-child {
+  border-inline-end: 2px solid var(--cpr-ag-cyan-bright);
+  transform: skewX(-24deg);
+}
+
+.cpr-home-greeting {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ff9a8b;
+  text-shadow: 0 0 8px rgb(255 40 68 / 55%);
+  white-space: nowrap;
+}

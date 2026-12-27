@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 244" fill="none">
+<defs>
+ <linearGradient id="sand" x2="1" y2="1"><stop stop-color="#303027"/><stop offset="1" stop-color="#9d8341"/></linearGradient>
+ <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" stroke="#fff1b866" stroke-width=".48"/></pattern>
+ <pattern id="slash" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M-1 10L10 -1M8 10L10 8" stroke="#ffcc5e" stroke-width="2"/></pattern>
+ <pattern id="rig" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M1 3h7v4H1z" fill="#141914" stroke="#9f965d" stroke-width=".5"/></pattern>
+ <g id="half">
+ <path d="M0-51L-10-55 -17-77 -42-68 -41-42Q-40-18 -62-8L-57 69 -8 75 0 74" fill="#22251f" stroke="#fff1b8" stroke-width="1.5"/>
+ <path d="M-3-45L-16-50 -22-72 -37-65 -36-43 -27-30 -25-20 -43-9 -43 64 -3 70Z" fill="#494735" stroke="#d8c481"/>
+ <path d="M-18-62l-19 6 -2-11 19-7ZM-18-57l-14 4M-16-52l-14 5M-50 0l-7 6 3 49 9 2" stroke="#fddc86" stroke-width="1.5"/>
+ <path d="M0-34H-22L-39-15V57L-23 64H0" fill="#151a16" stroke="#eece7c"/>
+ <path d="M-4-29H-22L-33-13V4H-4Z" fill="url(#rig)"/>
+ <path d="M-39 14H-5V56H-39Z" fill="url(#rig)" stroke="#ffda91"/>
+ <path d="M-35 22h12v29h-12zM-19 22h12v29h-12z" fill="#454536" stroke="#f1c578"/>
+ <path d="M-35 27l6 4 6-4m4 0 6 4 6-4M-35 40h12m4 0h12" stroke="#fff1b8"/>
+ </g>
+</defs>
+<path fill="url(#sand)" d="M0 0h390v244H0z"/><path fill="url(#grid)" d="M0 0h390v244H0z"/>
+<path d="M56-10L-32 99H26L116-10ZM140-20L-12 168M160-20L-12 194" fill="#1e2524" stroke="#33382d" stroke-width="7"/>
+<circle cx="284" cy="118" r="95" stroke="#fff4ba77" stroke-dasharray="2 5"/>
+<circle cx="284" cy="118" r="84" stroke="#fff4ba66"/>
+<g transform="translate(282 120) rotate(9)"><use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+ <path fill="#f3cb66" d="M-17-31l17 6 17-6v6L0-19l-17-6ZM-17-21l17 6 17-6v6L0-9l-17-6Z"/>
+ <path d="M-3 5H3V49H-3Z" fill="#111713" stroke="#c1b087"/>
+</g>
+<path stroke="#ffdf95" d="M259 71h-39l-15-17h-38M310 143h44l13-17h23M234 161h-12l-15 17h-31"/>
+<path d="M149 49h32v7h-32zM346 100h20v7h-20zM320 202h60v6h-60z" fill="url(#slash)"/>
+<g fill="#fff1d2"><circle cx="259" cy="71" r="3"/><circle cx="311" cy="143" r="3"/><circle cx="235" cy="161" r="3"/></g>
+</svg>

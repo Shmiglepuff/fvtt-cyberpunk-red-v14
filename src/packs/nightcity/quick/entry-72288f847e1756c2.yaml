@@ -1,0 +1,48 @@
+{
+  "name": "Перегорание синапсов",
+  "type": "program",
+  "folder": "6993bd82ae24510d",
+  "img": "systems/cyberpunk-red-core/icons/compendium/programs/deckkrash.svg",
+  "effects": [],
+  "flags": {
+    "cpr-night-city-2077": {
+      "dv": 10,
+      "script": "Synapse Burnout",
+      "original": "Перегорание синапсов · Synapse Burnout"
+    },
+    "babele": {
+      "originalName": "Перегорание синапсов · Synapse Burnout"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    }
+  },
+  "system": {
+    "description": {
+      "value": "<p><strong>СЛ 10 • 1 сл. • 500 eb</strong>　Скрипт</p><p>3d6 урона мимо брони без её износа.</p><hr><p> Отправьте повреждение 3D6 непосредственно на HP цели. Этот урон обходит брони и не уничтожает ее. </p><p><em> Jorahm • Quickhacks Revised V3, стр. 5 </em></p><hr><details><summary>Оригинал · Перегорание синапсов · Synapse Burnout</summary><p><strong>DV 10 • 1 сл. • 500 eb</strong>　Скрипт</p><p>3d6 урона мимо брони без её износа.</p><hr><p>Deal 3d6 damage directly to the target&#x27;s HP. This damage bypasses armor and does not ablate it.</p><p><em>Jorahm • Quickhacks Revised V3, стр. 5</em></p></details>"
+    },
+    "price": {
+      "market": 500
+    },
+    "size": 1,
+    "damage": {
+      "standard": "3d6",
+      "blackIce": ""
+    },
+    "class": "antipersonnelattacker",
+    "sources": [
+      {
+        "book": "Скрипты • Пересмотренные правила V3",
+        "page": 5
+      }
+    ]
+  },
+  "_id": "72288f847e1756c2",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!72288f847e1756c2"
+}

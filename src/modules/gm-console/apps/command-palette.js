@@ -1,3 +1,4 @@
+import { feature } from "../../night-city/registry.js";
 /**
  * Unified Command Palette (`Ctrl+K`) using native `<dialog closedby="any">` in the Top Layer.
  * - GM Mode: all GM Console + CPR + companion tools, scenes, actors (with npcMeta), journals,
@@ -611,7 +612,7 @@ export function queryCommandPalette(rawQuery = "") {
     }
 
     // Companion module: 3D Night City Map pins
-    const mapMod = game.modules?.get("cpr-night-city-map");
+    const mapMod = feature("cpr-night-city-map");
     if (mapMod?.active && typeof mapMod.api?.getPins === "function") {
       const pins = mapMod.api.getPins() ?? [];
       for (const pin of pins) {

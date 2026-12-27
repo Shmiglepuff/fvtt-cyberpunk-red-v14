@@ -1,0 +1,601 @@
+/* ==========================================================================
+ * 1. In-Phone Overlay Drawers / Modals
+ * 2. Floating HUD Push-Notification Toasts (`popover="manual"`)
+ * 3. Cyberpunk 2077 Iconic Corner Holo-Call HUD Widget
+ * ========================================================================== */
+
+/* --- In-Phone Overlay Sheet --- */
+.cpr-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgb(2 5 11 / 82%);
+  backdrop-filter: blur(7px);
+  display: flex;
+  align-items: flex-end;
+  padding: 14px 12px 12px;
+}
+
+.cpr-sheet-dialog {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-block-size: 90%;
+  border-radius: 12px;
+  border: 1px solid rgb(56 246 255 / 42%);
+  border-block-start: 2px solid var(--cpr-ag-cyan);
+  background: linear-gradient(170deg, #0d1626 0%, #070c16 100%);
+  box-shadow:
+    0 24px 56px rgb(0 0 0 / 88%),
+    0 0 28px rgb(56 246 255 / 16%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
+  overflow: hidden;
+}
+
+.cpr-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  border-block-end: 1px solid var(--cpr-ag-hairline);
+  background: rgb(6 11 20 / 92%);
+  flex: 0 0 auto;
+}
+
+.cpr-sheet-header h3 {
+  margin: 0;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--cpr-ag-yellow);
+}
+
+.cpr-sheet-content {
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cpr-sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cpr-posting-as {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--cpr-ag-hairline);
+  background: rgb(14 24 40 / 72%);
+  font-size: 0.84rem;
+}
+
+.cpr-posting-as.is-gold {
+  border-color: rgb(252 238 10 / 48%);
+  background: rgb(42 36 8 / 45%);
+  color: var(--cpr-ag-yellow);
+}
+
+.cpr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cpr-field span,
+.cpr-field-label {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cpr-ag-cyan-bright);
+}
+
+.cpr-field input,
+.cpr-field select,
+.cpr-field textarea {
+  inline-size: 100%;
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--cpr-ag-hairline);
+  background: rgb(9 16 28 / 92%);
+  color: var(--cpr-ag-text);
+  font-family: var(--cpr-ag-font-body);
+  font-size: 0.88rem;
+}
+
+.cpr-field input:focus,
+.cpr-field select:focus,
+.cpr-field textarea:focus {
+  border-color: var(--cpr-ag-cyan);
+  box-shadow: 0 0 0 2px rgb(56 246 255 / 16%);
+  outline: none;
+}
+
+.cpr-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cpr-input-with-btn {
+  display: flex;
+  gap: 5px;
+}
+
+.cpr-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--cpr-ag-text);
+  cursor: pointer;
+}
+
+.cpr-member-checklist {
+  max-block-size: 210px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 7px;
+  border: 1px solid var(--cpr-ag-hairline);
+  background: rgb(6 11 20 / 88%);
+}
+
+.cpr-member-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.cpr-member-check:hover {
+  background: rgb(56 246 255 / 10%);
+}
+
+.cpr-member-check-name {
+  flex: 1 1 auto;
+}
+
+.cpr-kind-pill {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.cpr-kind-pill.is-player {
+  background: rgb(56 246 255 / 20%);
+  color: var(--cpr-ag-cyan-bright);
+}
+
+.cpr-kind-pill.is-npc {
+  background: rgb(255 40 68 / 24%);
+  color: var(--cpr-ag-crimson-bright);
+}
+
+.cpr-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-block-size: 400px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+
+.cpr-sheet-pick-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: 0 0 auto;
+  inline-size: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cpr-ag-hairline);
+  background: var(--cpr-ag-surface);
+  color: var(--cpr-ag-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 130ms ease, background 130ms ease, box-shadow 130ms ease, transform 120ms ease;
+}
+
+.cpr-sheet-pick-row:hover,
+.cpr-sheet-pick-row.is-selected {
+  border-color: rgb(56 246 255 / 65%);
+  background: var(--cpr-ag-surface-hover);
+  box-shadow: inset 3px 0 0 var(--cpr-ag-cyan), 0 4px 14px rgb(0 0 0 / 35%);
+}
+
+.cpr-sheet-pick-row.is-selected {
+  border-color: var(--cpr-ag-yellow);
+  box-shadow: inset 3px 0 0 var(--cpr-ag-yellow);
+}
+
+.cpr-sheet-pick-meta {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cpr-sheet-pick-meta strong {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #f6fbff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-sheet-pick-meta small {
+  font-size: 0.76rem;
+  color: var(--cpr-ag-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-cyan-icon {
+  color: var(--cpr-ag-cyan);
+  font-size: 0.96rem;
+}
+
+.cpr-hint-text {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--cpr-ag-crimson-bright);
+}
+
+.cpr-sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-block-start: 4px;
+}
+
+/* ==========================================================================
+ * Floating HUD Push-Notification Toasts (Modern Web Guidance `popover="manual"`)
+ * ========================================================================== */
+
+.cpr-agent-toast-region {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 120;
+}
+
+.cpr-agent-toast {
+  position: fixed;
+  inset: var(--cpr-toast-y, 58px) auto auto 88px;
+  margin: 0;
+  padding: 9px 10px 9px 13px;
+  inline-size: min(350px, calc(100vw - 32px));
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border: 1px solid rgb(56 246 255 / 68%);
+  background: linear-gradient(135deg, rgb(12 18 32 / 96%) 0%, rgb(6 10 18 / 96%) 100%);
+  color: var(--cpr-ag-text);
+  font-family: var(--cpr-ag-font-body);
+  pointer-events: auto;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 74%), 0 0 18px rgb(56 246 255 / 26%);
+  transition: transform 200ms ease, opacity 200ms ease;
+  transition-behavior: allow-discrete;
+}
+
+.cpr-agent-toast-region[data-dock-side="left"] .cpr-agent-toast {
+  inset: var(--cpr-toast-y, 58px) 310px auto auto;
+}
+
+.cpr-agent-toast.is-citinet-post {
+  border-color: var(--cpr-ag-cyan);
+}
+
+.cpr-agent-toast.is-news-breaking {
+  border-color: var(--cpr-ag-crimson-bright);
+  background: linear-gradient(135deg, rgb(64 8 18 / 97%) 0%, rgb(16 6 12 / 97%) 100%);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 82%), 0 0 24px rgb(255 40 68 / 50%);
+}
+
+.cpr-agent-toast.is-eb-transfer {
+  border-color: var(--cpr-ag-yellow);
+  background: linear-gradient(135deg, rgb(52 44 6 / 96%) 0%, rgb(14 13 6 / 96%) 100%);
+  box-shadow: 0 16px 38px rgb(0 0 0 / 80%), 0 0 22px rgb(252 238 10 / 38%);
+}
+
+.cpr-agent-toast-accent {
+  position: absolute;
+  inset: 0 auto 0 0;
+  inline-size: 4px;
+  background: var(--cpr-ag-cyan);
+}
+
+.cpr-agent-toast.is-news-breaking .cpr-agent-toast-accent {
+  background: var(--cpr-ag-crimson);
+}
+
+.cpr-agent-toast.is-eb-transfer .cpr-agent-toast-accent {
+  background: var(--cpr-ag-yellow);
+}
+
+.cpr-agent-toast-media img,
+.cpr-agent-toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1.5px solid rgb(56 246 255 / 55%);
+  background: rgb(12 24 38);
+  color: var(--cpr-ag-cyan-bright);
+  flex: 0 0 auto;
+}
+
+.cpr-agent-toast-content {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.cpr-agent-toast-title {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--cpr-ag-yellow);
+}
+
+.cpr-agent-toast-body {
+  margin: 3px 0 6px;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--cpr-ag-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cpr-agent-toast-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid rgb(56 246 255 / 50%);
+  border-radius: 3px;
+  background: rgb(10 34 50 / 88%);
+  color: var(--cpr-ag-cyan-bright);
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cpr-agent-toast-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--cpr-ag-text-muted);
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 0.85rem;
+}
+
+.cpr-agent-toast-close:hover {
+  color: var(--cpr-ag-crimson-bright);
+}
+
+/* ==========================================================================
+ * Iconic Cyberpunk 2077 Floating Corner Holo-Call HUD Widget
+ * ========================================================================== */
+
+.cpr-holocall-hud {
+  position: fixed;
+  inset-block-start: 68px;
+  inset-inline-start: 88px;
+  inline-size: 312px;
+  z-index: 115;
+  padding: 12px 13px 13px;
+  border: 1.5px solid var(--cpr-ag-crimson-bright);
+  border-block-start: 3px solid var(--cpr-ag-crimson);
+  background: linear-gradient(145deg, rgb(42 6 14 / 95%) 0%, rgb(6 11 20 / 96%) 100%);
+  color: var(--cpr-ag-text);
+  font-family: var(--cpr-ag-font-body);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  box-shadow: 0 20px 48px rgb(0 0 0 / 85%), 0 0 28px rgb(255 40 68 / 42%);
+  backdrop-filter: blur(10px);
+}
+
+.cpr-holocall-hud[data-dock-side="left"] {
+  inset-inline-start: auto;
+  inset-inline-end: 310px;
+}
+
+.cpr-holocall-hud.is-connected {
+  border-color: var(--cpr-ag-cyan);
+  border-block-start-color: var(--cpr-ag-cyan);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 82%), 0 0 26px rgb(56 246 255 / 38%);
+}
+
+.cpr-holocall-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: 10px;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cpr-ag-crimson-bright);
+  white-space: nowrap;
+}
+
+.cpr-holocall-hud.is-connected .cpr-holocall-top {
+  color: var(--cpr-ag-cyan-bright);
+}
+
+.cpr-holocall-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--cpr-ag-crimson);
+  box-shadow: 0 0 10px var(--cpr-ag-crimson);
+  animation: cpr-holo-blink 0.9s ease-in-out infinite;
+}
+
+.cpr-holocall-hud.is-connected .cpr-holocall-dot {
+  background: var(--cpr-ag-green);
+  box-shadow: 0 0 10px var(--cpr-ag-green);
+}
+
+@keyframes cpr-holo-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.cpr-holocall-timer {
+  margin-inline-start: auto;
+  font-family: var(--cpr-ag-font-mono);
+  color: var(--cpr-ag-yellow);
+}
+
+.cpr-holocall-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 9px;
+}
+
+.cpr-holocall-portrait {
+  position: relative;
+  inline-size: 70px;
+  block-size: 70px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid var(--cpr-ag-cyan);
+  background: #0a1424;
+  flex: 0 0 auto;
+}
+
+.cpr-holocall-portrait img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: contrast(1.12) saturate(1.15);
+}
+
+.cpr-holocall-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 2px,
+    rgb(56 246 255 / 16%) 2px,
+    rgb(56 246 255 / 16%) 3px
+  );
+  pointer-events: none;
+}
+
+.cpr-holocall-meta {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.cpr-holocall-name {
+  font-family: var(--cpr-ag-font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpr-holocall-sub {
+  font-size: 0.78rem;
+  color: var(--cpr-ag-cyan);
+  margin-block-end: 7px;
+}
+
+.cpr-holocall-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  block-size: 18px;
+}
+
+.cpr-holocall-eq span {
+  inline-size: 4px;
+  block-size: 6px;
+  background: var(--cpr-ag-cyan-bright);
+  box-shadow: 0 0 6px var(--cpr-ag-cyan);
+  animation: cpr-eq-wave 0.75s ease-in-out infinite alternate;
+}
+
+.cpr-holocall-eq span:nth-child(2) { animation-delay: 0.1s; }
+.cpr-holocall-eq span:nth-child(3) { animation-delay: 0.25s; }
+.cpr-holocall-eq span:nth-child(4) { animation-delay: 0.05s; }
+.cpr-holocall-eq span:nth-child(5) { animation-delay: 0.3s; }
+.cpr-holocall-eq span:nth-child(6) { animation-delay: 0.15s; }
+.cpr-holocall-eq span:nth-child(7) { animation-delay: 0.2s; }
+
+@keyframes cpr-eq-wave {
+  from { block-size: 4px; opacity: 0.55; }
+  to { block-size: 18px; opacity: 1; }
+}
+
+.cpr-holocall-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.cpr-holocall-btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  font-family: var(--cpr-ag-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+}
+
+.cpr-holocall-btn.is-accept {
+  background: var(--cpr-ag-green);
+  color: #03150e;
+}
+
+.cpr-holocall-btn.is-decline {
+  background: var(--cpr-ag-crimson);
+  color: #fff;
+}

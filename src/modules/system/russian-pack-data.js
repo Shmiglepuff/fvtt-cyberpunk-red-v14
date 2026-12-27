@@ -7,6 +7,12 @@ export const folders = {
   "Cyberpunk RED: Other": "Киберпанк РЕД — Прочее"
 };
 export const labels = {
+  "nightcity_quick": "Скрипты и кибердеки",
+  "nightcity_npcs": "Персонажи Найт-Сити",
+  "nightcity_dv-tables": "Дистанции Корго",
+  "nightcity_macros": "Макросы 2077",
+  "nightcity_guide": "Первые шаги в Найт-Сити",
+  "nightcity_gm": "Встречи и рикошеты",
   "corgo_items": "Корго 77 · Предметы",
   "danger-gal_actors": "Персонажи",
   "danger-gal_items": "Снаряжение и транспорт",
@@ -72,6 +78,890 @@ export const labels = {
   "other_scenes": "Сцены"
 };
 export const packs = {
+  "nightcity_quick": {
+    "01799b9648795a44": {
+      "original": "Туман памяти · Memory Haze",
+      "name": "Туман памяти"
+    },
+    "07228c02219355ab": {
+      "original": "Марионетка · Puppet",
+      "name": "Марионетка"
+    },
+    "1584fd941d605659": {
+      "original": "Точный выстрел · Partner’s Precision",
+      "name": "Точный выстрел"
+    },
+    "1d297f32cfb55889": {
+      "original": "Polska Redhanded",
+      "name": "Кибердека · Polska Redhanded"
+    },
+    "2a18304c39e35d65": {
+      "original": "Вызов подкрепления · Request Backup",
+      "name": "Вызов подкрепления"
+    },
+    "398d5cbabaa25c58": {
+      "original": "Снижение нагрузки · Lighten Load",
+      "name": "Снижение нагрузки"
+    },
+    "3c539a0052fd52da": {
+      "original": "Замедление времени · Bullet Time",
+      "name": "Замедление времени"
+    },
+    "3fd898ebe3d85440": {
+      "original": "Сбой импланта · Cyberware Malfunction",
+      "name": "Сбой импланта"
+    },
+    "406e1cd4e3055092": {
+      "original": "Arasaka Ninja",
+      "name": "Кибердека · Arasaka Ninja"
+    },
+    "5063d52443055ccf": {
+      "original": "Nu-Tek Deck’d Out",
+      "name": "Кибердека · Nu-Tek Deck’d Out"
+    },
+    "547f1abc6ea35ae4": {
+      "original": "Короткое замыкание · Short Circuit",
+      "name": "Короткое замыкание"
+    },
+    "6d14c584d30c5d06": {
+      "original": "Замедление · Slow",
+      "name": "Замедление"
+    },
+    "72288f847e1756c2": {
+      "original": "Перегорание синапсов · Synapse Burnout",
+      "name": "Перегорание синапсов"
+    },
+    "734b17c341cf5c68": {
+      "original": "Разряд · Zap",
+      "name": "Разряд"
+    },
+    "7531859bb27657f1": {
+      "original": "Детонация боезапаса · Hotbox",
+      "name": "Детонация боезапаса"
+    },
+    "758ec51a43d25281": {
+      "original": "Самоубийство · Suicide",
+      "name": "Самоубийство"
+    },
+    "79eb39d7babb5f37": {
+      "original": "Синхронизация коры · Cortex Co-operation",
+      "name": "Синхронизация коры"
+    },
+    "7a29fd42f5205b31": {
+      "original": "Призрачная оболочка · Ghostly Shell",
+      "name": "Призрачная оболочка"
+    },
+    "7f3eec6067a75036": {
+      "original": "Braindance Inc. Neural Cinema",
+      "name": "Кибердека · Braindance Inc. Neural Cinema"
+    },
+    "833de32be40c5c59": {
+      "original": "Ретранслятор · Relay System",
+      "name": "Ретранслятор"
+    },
+    "879a8e6367e15ddc": {
+      "original": "Стойкость · Fortitude",
+      "name": "Стойкость"
+    },
+    "93490f1113765043": {
+      "original": "Извлечение чипа · Shard Ejection",
+      "name": "Извлечение чипа"
+    },
+    "994ab03b61e8537d": {
+      "original": "Перегрев · Overheat",
+      "name": "Перегрев"
+    },
+    "a16f15a8f5a558d1": {
+      "original": "Берсерк · Berserk",
+      "name": "Берсерк"
+    },
+    "a87218376dee5943": {
+      "original": "Сбой оружия · Weapon Glitch",
+      "name": "Сбой оружия"
+    },
+    "ab18531646815ae7": {
+      "original": "Шок и трепет · Shock and Awe",
+      "name": "Шок и трепет"
+    },
+    "c0a874b7d8965d9f": {
+      "original": "Заражение · Contagion",
+      "name": "Заражение"
+    },
+    "d18be87a705d5436": {
+      "original": "Wyzard Timekeeper",
+      "name": "Кибердека · Wyzard Timekeeper"
+    },
+    "d60206b0b3285840": {
+      "original": "Звуковой шок · Sonic Shock",
+      "name": "Звуковой шок"
+    },
+    "da00bd7ff5e85dfb": {
+      "original": "Пинг · Ping",
+      "name": "Пинг"
+    },
+    "ee133c9167285322": {
+      "original": "Помеха движению · Impair Movement",
+      "name": "Помеха движению"
+    },
+    "ef685b43b6ab542b": {
+      "original": "Сброс системы · System Reset",
+      "name": "Сброс системы"
+    },
+    "f067190f90625a93": {
+      "original": "Segotari Joystick",
+      "name": "Кибердека · Segotari Joystick"
+    },
+    "f3f2dc63207957e0": {
+      "original": "Приманка · Lure",
+      "name": "Приманка"
+    }
+  },
+  "nightcity_npcs": {
+    "00N3fHcqLh2KpYSM": {
+      "original": "Valentino Macho",
+      "name": "Валентино · Мачо"
+    },
+    "14IA9di3TGGRkoWW": {
+      "original": "Scavenger Spider",
+      "name": "Мусорщики · Паук"
+    },
+    "17c0B9iuetysuY8e": {
+      "original": "Netwatch Special Agent",
+      "name": "Сетевой дозор · Спецагент"
+    },
+    "27HL3xoBq31nXY6a": {
+      "original": "Security Guard",
+      "name": "Охранник"
+    },
+    "2PuwS4EA6V363R0B": {
+      "original": "Barghest Gunner",
+      "name": "Баргест · Стрелок"
+    },
+    "3LMjhScOfIu588WI": {
+      "original": "Wraiths Devil",
+      "name": "Духи · Дьявол"
+    },
+    "3sR3DS9Zg8Lk5alE": {
+      "original": "Valentino Sanguinario",
+      "name": "Валентино · Сангвинарио"
+    },
+    "3VuWX5XSFrT0mILp": {
+      "original": "Maelstrom Ironstormer",
+      "name": "Мальстрём · Железный штурмовик"
+    },
+    "4QAPRDCWMjAVr9fh": {
+      "original": "Barghest Veteran Sergeant",
+      "name": "Баргест · Сержант-ветеран"
+    },
+    "4RK3tielDjkNV92O": {
+      "original": "Animals Raptor",
+      "name": "Животные · Раптор"
+    },
+    "4VXJcLjpQtb3YNTC": {
+      "original": "Valentino Seasoned Thug",
+      "name": "Валентино · Опытный громила"
+    },
+    "4Y95ZucXA1KmP3cL": {
+      "original": "Trauma Team Pilot",
+      "name": "Траума Тим · Пилот"
+    },
+    "5Qy0SVG7q45NENNm": {
+      "original": "Afterlife Merc",
+      "name": "Наёмники · Наёмник «Посмертия»"
+    },
+    "76n1mDrbJyz8GMju": {
+      "original": "Maelstrom Goon",
+      "name": "Мальстрём · Бандит"
+    },
+    "8BmMrZ6AZzF20BES": {
+      "original": "Superheavy Guard",
+      "name": "Сверхтяжёлый охранник"
+    },
+    "8c6xJ3xnF4D3UWgG": {
+      "original": "Scavenger Rat",
+      "name": "Мусорщики · Крыса"
+    },
+    "8qbjLgxiZzT2YSNk": {
+      "original": "Wraiths Sniper",
+      "name": "Духи · Снайпер"
+    },
+    "95BsqAfqYb5Cw9B7": {
+      "original": "Animals Ogre",
+      "name": "Животные · Огр"
+    },
+    "9RptUs28kGP3tPHt": {
+      "original": "Aldecaldos Nomad",
+      "name": "Альдекальдо · Кочевник"
+    },
+    "9Yp0PhvBLxqURwci": {
+      "original": "Triggerman",
+      "name": "Наёмники · Стрелок"
+    },
+    "apIXuebn6JgtTUCf": {
+      "original": "Heavy Guard",
+      "name": "Тяжёлый охранник"
+    },
+    "aRS0GF55dJPpaiJ0": {
+      "original": "Valentino Guerrero",
+      "name": "Валентино · Герреро"
+    },
+    "B6yKBE2GelHUCaeS": {
+      "original": "Barghest Sergeant",
+      "name": "Баргест · Сержант"
+    },
+    "b7uKgXPIQxR9qHa2": {
+      "original": "Wraiths Goliath",
+      "name": "Духи · Голиаф"
+    },
+    "Bh1ENOutmDX6Z1rd": {
+      "original": "NCPD Beat Cop",
+      "name": "Полиция Найт-Сити · Участковый"
+    },
+    "BListnhKe1qKbfVv": {
+      "original": "Scavenger Vulture",
+      "name": "Мусорщики · Стервятник"
+    },
+    "bvArqTpB0sRNxjjr": {
+      "original": "Valentino Matón",
+      "name": "Валентино · Матон"
+    },
+    "bWGPoP1GhTvnMnRL": {
+      "original": "Arasaka Agent/Executioner",
+      "name": "Арасака · Агент-палач"
+    },
+    "BxzUUscmjN2wQ5Mr": {
+      "original": "Barghest Sniper",
+      "name": "Баргест · Снайпер"
+    },
+    "bzQTtyWBlLNOkUJ1": {
+      "original": "Wraiths Ghoul",
+      "name": "Духи · Упырь"
+    },
+    "BzvrlzEpLaAAVgNB": {
+      "original": "Militech Infantry Scout",
+      "name": "Милитех · Пехотный разведчик"
+    },
+    "c9ma8eixV3bpHkmn": {
+      "original": "Barghest Private",
+      "name": "Баргест · Рядовой"
+    },
+    "CKcubptJFlVSVNnX": {
+      "original": "Scavenger Hyena",
+      "name": "Мусорщики · Гиена"
+    },
+    "cpq10QcXwqEnVWSv": {
+      "original": "Barghest Commando",
+      "name": "Баргест · Коммандос"
+    },
+    "d2fIXYChif6sFubt": {
+      "original": "Generic Merc",
+      "name": "Наёмники · Наёмник"
+    },
+    "DImbKmps1XzNUq6J": {
+      "original": "Arasaka Soldier",
+      "name": "Арасака · Солдат"
+    },
+    "dIp35tYMJSlDyDpg": {
+      "original": "Scavenger Hound",
+      "name": "Мусорщики · Гончая"
+    },
+    "DjBQ0AqmQ7roOq1c": {
+      "original": "Aldecaldos Gunslinger",
+      "name": "Альдекальдо · Стрелок"
+    },
+    "Drc4brMTJPqlw9Dw": {
+      "original": "Animals Gunner",
+      "name": "Животные · Пулемётчик"
+    },
+    "Em6jfkbRJylZbL0r": {
+      "original": "Trauma Team Assault Specialist",
+      "name": "Траума Тим · Штурмовик"
+    },
+    "eUZln3AePwDTGIgt": {
+      "original": "Tyger Claw Thug",
+      "name": "Тигриные когти · Громила"
+    },
+    "f06muBiO5oMnmJn3": {
+      "original": "Animals Undertaker",
+      "name": "Животные · Могильщик"
+    },
+    "GbBrSGiyxHU65HyO": {
+      "original": "Animals Mauler",
+      "name": "Животные · Костолом"
+    },
+    "hbZBZmS5yQNl4gEP": {
+      "original": "Arasaka Special Agent",
+      "name": "Арасака · Спецагент"
+    },
+    "iehLfl4GHYiKS2od": {
+      "original": "Veteran Security Guard",
+      "name": "Охранник-ветеран"
+    },
+    "Ih5eCTVEEfuAgY5C": {
+      "original": "Maelstrom Techie",
+      "name": "Мальстрём · Техник"
+    },
+    "iWY464tSexDZ8V2e": {
+      "original": "Tyger Claw Hunter",
+      "name": "Тигриные когти · Охотник"
+    },
+    "IX1xUzO6agSo4Yt4": {
+      "original": "Valentino Toro",
+      "name": "Валентино · Торо"
+    },
+    "IxGSwbiw6wKe5MOd": {
+      "original": "Street Scrapper",
+      "name": "Наёмники · Уличный драчун"
+    },
+    "jNwBNDkV12ruZR6K": {
+      "original": "Maelstrom Maniac",
+      "name": "Мальстрём · Маньяк"
+    },
+    "JZgoVxWc8Owcvu8L": {
+      "original": "Barghest Veteran Sniper",
+      "name": "Баргест · Снайпер-ветеран"
+    },
+    "kbotPZ3FxBw4E19T": {
+      "original": "Trauma Team Medic",
+      "name": "Траума Тим · Медик"
+    },
+    "KKHxpw5502NvlBrj": {
+      "original": "Kurt Hansen",
+      "name": "Курт Хансен"
+    },
+    "l1A5UU632liJu821": {
+      "original": "Netwatch Officer",
+      "name": "Сетевой дозор · Офицер"
+    },
+    "LapJ5TJhOiqXqODg": {
+      "original": "Militech Advanced Recon Support",
+      "name": "Милитех · Передовая разведка"
+    },
+    "liePrL22wVOe6Zcb": {
+      "original": "Heavy Support Merc",
+      "name": "Наёмники · Тяжёлая поддержка"
+    },
+    "LjFqQAiOKW1EwrOd": {
+      "original": "Militech Sharpshooter",
+      "name": "Милитех · Меткий стрелок"
+    },
+    "lJWIoadmyWpLEQl5": {
+      "original": "Arasaka White Division Soldier",
+      "name": "Арасака · Боец белой дивизии"
+    },
+    "m7UG8BlMY3U0AfyN": {
+      "original": "Animals Brutalizer",
+      "name": "Животные · Изверг"
+    },
+    "MBe6uOc8yVS3RY1e": {
+      "original": "Valentino Sicario",
+      "name": "Валентино · Сикарио"
+    },
+    "MF6rQaYrGk3v96Gi": {
+      "original": "Afterlife Pro Merc",
+      "name": "Наёмники · Профи из «Посмертия»"
+    },
+    "mikawOeJCmqSESsg": {
+      "original": "Trauma Team Support",
+      "name": "Траума Тим · Поддержка"
+    },
+    "MM8Igb2GIcIQtdrg": {
+      "original": "NCPD Veteran Patrol Officer",
+      "name": "Полиция Найт-Сити · Патрульный-ветеран"
+    },
+    "mNpExQZ741eY5J1m": {
+      "original": "Maelstrom Zealot",
+      "name": "Мальстрём · Фанатик"
+    },
+    "n8HwiBz59ohsuq75": {
+      "original": "Scavenger Cur",
+      "name": "Мусорщики · Пёс"
+    },
+    "n8rcVgeA64jBCWzv": {
+      "original": "Voodoo Boys Malfini",
+      "name": "Вудуисты · Мальфини"
+    },
+    "NbXBwvfFkhRDqGuy": {
+      "original": "Tyger Claw Dragon",
+      "name": "Тигриные когти · Дракон"
+    },
+    "nr8MQ5V1pkCeoCFE": {
+      "original": "NCPD Investigator",
+      "name": "Полиция Найт-Сити · Следователь"
+    },
+    "NUPlhRuYVttJNOs6": {
+      "original": "Militech Recon Support",
+      "name": "Милитех · Поддержка разведки"
+    },
+    "OfOKla3ji7vylkUO": {
+      "original": "Maelstrom Fiend",
+      "name": "Мальстрём · Бес"
+    },
+    "OHefVuuDAMaUK78X": {
+      "original": "Arasaka Bodyguard",
+      "name": "Арасака · Телохранитель"
+    },
+    "OLYL5RVPbsSMdOiq": {
+      "original": "MAX-TAC Mantis",
+      "name": "Макс-так · Богомол"
+    },
+    "onCYEEln9uCMeHgL": {
+      "original": "Scavenger Thug",
+      "name": "Мусорщики · Громила"
+    },
+    "OSpfSOGAb6HQZkh7": {
+      "original": "Arasaka Elite Assault Specialist",
+      "name": "Арасака · Элитный штурмовик"
+    },
+    "ouxuPIFyY0wGKaeD": {
+      "original": "Scavenger Crow",
+      "name": "Мусорщики · Ворон"
+    },
+    "oWc4hQ2vgXeeKTVT": {
+      "original": "Arasaka Ranger",
+      "name": "Арасака · Рейнджер"
+    },
+    "Pb8HWVMAP9aMkqLw": {
+      "original": "Voodoo Boys Fierce Malfini",
+      "name": "Вудуисты · Свирепый мальфини"
+    },
+    "PiqDWvyQqeKF05eX": {
+      "original": "NCPD Superheavy Patrol Officer",
+      "name": "Полиция Найт-Сити · Сверхтяжёлый патрульный"
+    },
+    "PLEfGr6hz1d6pTRz": {
+      "original": "Militech Heavy Gunner",
+      "name": "Милитех · Пулемётчик"
+    },
+    "PWfeVSP6IqJIHFxh": {
+      "original": "Tyger Claw Ozeki Prime",
+      "name": "Тигриные когти · Одзэки-прим"
+    },
+    "pXToBWZ3qtJXHTgZ": {
+      "original": "Valentino Brutal Sanguinario",
+      "name": "Валентино · Жестокий сангвинарио"
+    },
+    "pyoK6oVyhTKv13Ho": {
+      "original": "Tyger Claw Tyger",
+      "name": "Тигриные когти · Тигр"
+    },
+    "Q5IdLBGzJCdyvvPZ": {
+      "original": "Scavenger Jackal",
+      "name": "Мусорщики · Шакал"
+    },
+    "QnfFzGHnBFhzCXh2": {
+      "original": "Arasaka Special Mantis Agent",
+      "name": "Арасака · Спецагент «Богомол»"
+    },
+    "qQoxxlOoZWLym9SA": {
+      "original": "Arasaka Guard",
+      "name": "Арасака · Охранник"
+    },
+    "quFJCKjOdafWwTGL": {
+      "original": "NCPD Patrol Officer",
+      "name": "Полиция Найт-Сити · Патрульный"
+    },
+    "RLsKJAA4OBny6Ny4": {
+      "original": "Voodoo Boys Spirit",
+      "name": "Вудуисты · Дух"
+    },
+    "RPmUvXsrlhfro5gI": {
+      "original": "Maelstrom Fanatic",
+      "name": "Мальстрём · Одержимый"
+    },
+    "RrhiAHpr2nI5xkys": {
+      "original": "Tyger Claw Kunoichi",
+      "name": "Тигриные когти · Куноити"
+    },
+    "s3YC9FGq6uArD1si": {
+      "original": "Maelstrom Scout",
+      "name": "Мальстрём · Разведчик"
+    },
+    "s65BSCoRpCX2Tq4Z": {
+      "original": "Kang Tao Soldier",
+      "name": "Кан Тао · Солдат"
+    },
+    "S6Ip2N6lkQAiDVuM": {
+      "original": "Wraiths Marauder",
+      "name": "Духи · Мародёр"
+    },
+    "SazrZrlkmld4vmbr": {
+      "original": "Arasaka Sniper",
+      "name": "Арасака · Снайпер"
+    },
+    "SRREZekD3L28pgQs": {
+      "original": "Arasaka Counter-Intel Field Agent",
+      "name": "Арасака · Полевой контрразведчик"
+    },
+    "t2X0AgUiPxGIvZjc": {
+      "original": "Animals Bouncer",
+      "name": "Животные · Вышибала"
+    },
+    "t4p1GA3dsxDmOdDw": {
+      "original": "Arasaka Assassin",
+      "name": "Арасака · Убийца"
+    },
+    "T5FPysQN40SCiNtG": {
+      "original": "Voodoo Boys Punisher",
+      "name": "Вудуисты · Каратель"
+    },
+    "tXkOS6mSPvG9KsiJ": {
+      "original": "Tyger Claw Ozeki",
+      "name": "Тигриные когти · Одзэки"
+    },
+    "UaQaGZodbkzp4A7M": {
+      "original": "Wraiths Bane",
+      "name": "Духи · Погибель"
+    },
+    "uFCgrHxRh9fjVrZQ": {
+      "original": "Scavenger Sniper",
+      "name": "Мусорщики · Снайпер"
+    },
+    "ufiVI09N3yIEawpP": {
+      "original": "Animals Thickskull",
+      "name": "Животные · Толстолоб"
+    },
+    "ugUonAALjBNvKjAj": {
+      "original": "Militech Commando",
+      "name": "Милитех · Коммандос"
+    },
+    "VcTFfzzPO7kATf3s": {
+      "original": "Tyger Claw Blitzer",
+      "name": "Тигриные когти · Налётчик"
+    },
+    "vgvYhVfVyddLMT7S": {
+      "original": "MAX-TAC Heavy",
+      "name": "Макс-так · Тяжёлый боец"
+    },
+    "vVViuGhOQCoUuydn": {
+      "original": "Blazer",
+      "name": "Наёмники · Поджигатель"
+    },
+    "W2o3fJyUpj4TMQF6": {
+      "original": "Hardened Triggerman",
+      "name": "Наёмники · Матёрый стрелок"
+    },
+    "wHbXlaCc6Kfn3Dlf": {
+      "original": "Melissa Rory",
+      "name": "Мелисса Рори"
+    },
+    "wmq4UIccMlTuqJeO": {
+      "original": "Sandayu Oda",
+      "name": "Сандаю Ода"
+    },
+    "WuAwt1K6JkAMliWH": {
+      "original": "Voodoo Boys Netrunner",
+      "name": "Вудуисты · Нетраннер"
+    },
+    "wuYkQ6ZI3ec7ltQl": {
+      "original": "NCPD Tactical Officer",
+      "name": "Полиция Найт-Сити · Тактический офицер"
+    },
+    "x15wdBx4lIrXmnxw": {
+      "original": "Valentino Gangoon",
+      "name": "Валентино · Бандит"
+    },
+    "xH7oh5XR3OWLSyTW": {
+      "original": "Animals Crusher",
+      "name": "Животные · Крушитель"
+    },
+    "Xv9pG2CyzskGa4nN": {
+      "original": "Barghest Warrior",
+      "name": "Баргест · Воин"
+    },
+    "xw1AGpsED4S43ZLU": {
+      "original": "Barghest Punisher",
+      "name": "Баргест · Каратель"
+    },
+    "XXop02ppMIwByiK8": {
+      "original": "Lazarus Operator",
+      "name": "Группа «Лазарь» · Оперативник"
+    },
+    "y87B4q9C5eak6dKg": {
+      "original": "Tyger Claw Jonin",
+      "name": "Тигриные когти · Дзёнин"
+    },
+    "yblBCoSl50Ej3rrb": {
+      "original": "NCPD Heavy Patrol Officer",
+      "name": "Полиция Найт-Сити · Тяжёлый патрульный"
+    },
+    "ybR1gbq92BrZkjyN": {
+      "original": "Arasaka Senior Guard",
+      "name": "Арасака · Старший охранник"
+    },
+    "YJrxdPQBo3eLnpUb": {
+      "original": "Tyger Claw Adept",
+      "name": "Тигриные когти · Адепт"
+    },
+    "YkdPd9a3uk2jXm2u": {
+      "original": "Tyger Claw Racketeer",
+      "name": "Тигриные когти · Рэкетир"
+    },
+    "yLynVfMjZeQPspFy": {
+      "original": "NUSA Black Ops Operative",
+      "name": "Новые США · Оперативник спецслужб"
+    },
+    "ySU42ObSLgQOi5x2": {
+      "original": "Voodoo Boys Snakecharmer",
+      "name": "Вудуисты · Заклинатель змей"
+    },
+    "YuwMJcDRcpyaPZtb": {
+      "original": "Arasaka Netrunner",
+      "name": "Арасака · Нетраннер"
+    },
+    "YZhSEGik0sdXaLjp": {
+      "original": "Animals Jackhammer",
+      "name": "Животные · Отбойник"
+    },
+    "Z8RJC8TxapmfWOOL": {
+      "original": "Arasaka Assault Specialist",
+      "name": "Арасака · Штурмовик"
+    },
+    "Z8t4jeJpAUANXFvv": {
+      "original": "Kang Tao Heavy",
+      "name": "Кан Тао · Тяжёлый боец"
+    },
+    "zGJMUq4GlABfK1pL": {
+      "original": "Kang Tao Rapid Soldier",
+      "name": "Кан Тао · Боец быстрого реагирования"
+    },
+    "zm8nk9ppWJegAhl6": {
+      "original": "Voodoo Boys Manbo",
+      "name": "Вудуисты · Мамбо"
+    }
+  },
+  "nightcity_dv-tables": {
+    "0MZfNYYFgIVLI5VP": {
+      "original": "DV Carbine",
+      "name": "СЛ Карабин"
+    },
+    "49lqxQbM5Zl1ZwfW": {
+      "original": "DV Pistol",
+      "name": "СЛ Пистолет"
+    },
+    "4BVVFXpJ8FFiw7Ae": {
+      "original": "DV SMG (Autofire)",
+      "name": "СЛ ПП (Автоогонь)"
+    },
+    "4FRkNJx7XdtY1nnH": {
+      "original": "DV SMG",
+      "name": "СЛ ПП"
+    },
+    "5SCQXChBD1liBdZb": {
+      "original": "DV Battle Rifle [AR]",
+      "name": "СЛ Боевая винтовка [ШВ]"
+    },
+    "6c3zLCFqkpr6M3u6": {
+      "original": "DV Carbine [MP] (Autofire)",
+      "name": "СЛ Карабин [АП] (Автоогонь)"
+    },
+    "6Tava3YZDMi2CJot": {
+      "original": "DV Thrown Weapon",
+      "name": "СЛ Метательное оружие"
+    },
+    "6XaGO1qI13si7V8r": {
+      "original": "DV Battle Rifle [AR] (Autofire)",
+      "name": "СЛ Боевая винтовка [ШВ] (Автоогонь)"
+    },
+    "AnK7Vfv9jPyRTPQD": {
+      "original": "DV Anti-materiel Rifle",
+      "name": "СЛ Крупнокалиберная винтовка"
+    },
+    "AUuzY2gxjBYW2O2F": {
+      "original": "DV Long-Barrel Pistol (Autofire)",
+      "name": "СЛ Длинноствольный пистолет (Автоогонь)"
+    },
+    "b6O0aPLp6QLbsz81": {
+      "original": "DV Subcompact SMG",
+      "name": "СЛ Сверхкомпактный ПП"
+    },
+    "bUJ6XrliiWhEn11b": {
+      "original": "DV Subcompact SMG [MP] (Autofire)",
+      "name": "СЛ Сверхкомпактный ПП [АП] (Автоогонь)"
+    },
+    "dJIWw5FQb0iWjNpP": {
+      "original": "DV Bows & Crossbows",
+      "name": "СЛ Луки и арбалеты"
+    },
+    "DlAg6286g0R84BO5": {
+      "original": "DV Long-Barrel Shotgun (Autofire)",
+      "name": "СЛ Длинноствольный дробовик (Автоогонь)"
+    },
+    "DrgORISJpSLlGkLh": {
+      "original": "DV Short-Barrel Shotgun (Autofire)",
+      "name": "СЛ Короткоствольный дробовик (Автоогонь)"
+    },
+    "DZOyltZBqd0l0enx": {
+      "original": "DV Short-Barrel Shotgun",
+      "name": "СЛ Короткоствольный дробовик"
+    },
+    "fd1wrxtWkiWmw5gn": {
+      "original": "DV Snubnose Pistol (Autofire)",
+      "name": "СЛ Курносый пистолет (Автоогонь)"
+    },
+    "G1B3SvjOIk6xjibW": {
+      "original": "DV Shotgun (Slug)",
+      "name": "СЛ Дробовик (Жакан)"
+    },
+    "GATqugKhgnnyxPYj": {
+      "original": "DV Carbine [MG] (Autofire)",
+      "name": "СЛ Карабин [ПЛМ] (Автоогонь)"
+    },
+    "GQduCblZrD29wDHQ": {
+      "original": "DV Long-Barrel Pistol",
+      "name": "СЛ Длинноствольный пистолет"
+    },
+    "HIho0fVeiuKNvxpx": {
+      "original": "DV Carbine (Autofire)",
+      "name": "СЛ Карабин (Автоогонь)"
+    },
+    "hxjVqSMDanGiXGsp": {
+      "original": "DV Battle Rifle",
+      "name": "СЛ Боевая винтовка"
+    },
+    "i1sPjdlG58ABLAQx": {
+      "original": "DV Marksman Rifle (Autofire)",
+      "name": "СЛ Марксманская винтовка (Автоогонь)"
+    },
+    "ijpb1k9lA9V8RZQs": {
+      "original": "DV Carbine [MP]",
+      "name": "СЛ Карабин [АП]"
+    },
+    "K4EhQEyvETK68BBN": {
+      "original": "DV Grenade Launcher",
+      "name": "СЛ Гранатомёт"
+    },
+    "KIhpLOHPPTvWSapK": {
+      "original": "DV Carbine [SMG] (Autofire)",
+      "name": "СЛ Карабин [ПП] (Автоогонь)"
+    },
+    "LMHPfVPYwYAl94U8": {
+      "original": "DV Carbine [MG]",
+      "name": "СЛ Карабин [ПЛМ]"
+    },
+    "M7RSYuo73BDiv8NJ": {
+      "original": "DV Assault Rifle (Autofire)",
+      "name": "СЛ Штурмовая винтовка (Автоогонь)"
+    },
+    "mN1jNP44arGc5k6x": {
+      "original": "DV Longbow",
+      "name": "СЛ Длинный лук"
+    },
+    "NfAvZCHyEKxmeYz0": {
+      "original": "DV Long-Barrel Shotgun",
+      "name": "СЛ Длинноствольный дробовик"
+    },
+    "NHJJylbmzj4ureWW": {
+      "original": "DV Shortbow",
+      "name": "СЛ Короткий лук"
+    },
+    "ofsxYOtbwfBqhTYt": {
+      "original": "DV Scout Rifle",
+      "name": "СЛ Разведывательная винтовка"
+    },
+    "Q60wcWbGfen602ZN": {
+      "original": "DV Battle Rifle (Autofire)",
+      "name": "СЛ Боевая винтовка (Автоогонь)"
+    },
+    "r7rXplxzHupTku8M": {
+      "original": "DV Assault Rifle [MG]",
+      "name": "СЛ Штурмовая винтовка [ПЛМ]"
+    },
+    "rCaKNWeMkF7oaeZL": {
+      "original": "DV Long-Barrel Pistol [SMG]",
+      "name": "СЛ Длинноствольный пистолет [ПП]"
+    },
+    "rwrD2ZzwFwxuWIB3": {
+      "original": "DV Shotgun (Slug) (Autofire)",
+      "name": "СЛ Дробовик (Жакан) (Автоогонь)"
+    },
+    "S3PKvTbUpy9YbpJX": {
+      "original": "DV Subcompact SMG (Autofire)",
+      "name": "СЛ Сверхкомпактный ПП (Автоогонь)"
+    },
+    "SIsmUjSU19YuA5Do": {
+      "original": "DV Machine Gun (Autofire)",
+      "name": "СЛ Пулемёт (Автоогонь)"
+    },
+    "SRShCnIIgIqd2LOJ": {
+      "original": "DV Assault Rifle",
+      "name": "СЛ Штурмовая винтовка"
+    },
+    "sXzKAgycPZbSfACV": {
+      "original": "DV Pistol (Autofire)",
+      "name": "СЛ Пистолет (Автоогонь)"
+    },
+    "TPhTMM0awi64O8uR": {
+      "original": "DV Marksman Rifle",
+      "name": "СЛ Марксманская винтовка"
+    },
+    "TpuZRCWipoAIuG7z": {
+      "original": "DV Long-Barrel Pistol [SMG] (Autofire)",
+      "name": "СЛ Длинноствольный пистолет [ПП] (Автоогонь)"
+    },
+    "Trtek757dVFn4uqS": {
+      "original": "DV Sniper Rifle",
+      "name": "СЛ Снайперская винтовка"
+    },
+    "varLBNpv1ZXy0BvD": {
+      "original": "DV Machine Pistol (Autofire)",
+      "name": "СЛ Автоматический пистолет (Автоогонь)"
+    },
+    "vtTUlSE8rtU28HCK": {
+      "original": "DV Snubnose Pistol",
+      "name": "СЛ Курносый пистолет"
+    },
+    "W5e9aI6pPOauzeG1": {
+      "original": "DV Assault Rifle [MG] (Autofire)",
+      "name": "СЛ Штурмовая винтовка [ПЛМ] (Автоогонь)"
+    },
+    "WZBqNYNfuImiIkmt": {
+      "original": "DV Subcompact SMG [MP]",
+      "name": "СЛ Сверхкомпактный ПП [АП]"
+    },
+    "X6OPTgK7gtbd3RCg": {
+      "original": "DV Missile Launcher",
+      "name": "СЛ Установка управляемых ракет"
+    },
+    "XShMgzG4zgWOL06d": {
+      "original": "DV Rocket Launcher",
+      "name": "СЛ Ракетница"
+    },
+    "Yh26ktJAiLyi0jU7": {
+      "original": "DV Generic",
+      "name": "СЛ общая"
+    },
+    "YmnB0rvrb9gatKZa": {
+      "original": "DV Carbine [SMG]",
+      "name": "СЛ Карабин [ПП]"
+    }
+  },
+  "nightcity_macros": {
+    "2f8404a413bc53f1": {
+      "original": "Открыть кибердеку • Скрипты",
+      "name": "Открыть кибердеку • Скрипты"
+    },
+    "9Lq4wvNHq78JA5JB": {
+      "original": "Дистанции • Стандарт RED",
+      "name": "Дистанции • Стандарт RED"
+    },
+    "hVkPVQULPQDEddBQ": {
+      "original": "Дистанции • Таблицы Corgo",
+      "name": "Дистанции • Таблицы Corgo"
+    }
+  },
+  "nightcity_guide": {
+    "4839e7eb34e752a3": {
+      "original": "00 • Начать здесь",
+      "name": "00 • Начать здесь"
+    }
+  },
+  "nightcity_gm": {
+    "fd89343dee905336": {
+      "original": "Ведущему • Встречи и рикошеты",
+      "name": "Ведущему • Встречи и рикошеты"
+    }
+  },
   "corgo_items": {
     "0Qc0Tuo04qutd93N": {
       "original": "Budget Arms Carnage",

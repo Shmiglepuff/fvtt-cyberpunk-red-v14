@@ -1,3 +1,4 @@
+import { feature } from "../../night-city/registry.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 const NIGHT_CITY_MAP_MODULE_ID = "cpr-night-city-map";
@@ -10,7 +11,7 @@ const TOP_BAR_SELECTOR = "[data-cpr-ncm-topbar]";
  * @returns {Promise<object|null>}
  */
 export async function openNightCityMap() {
-  const mod = game.modules.get(NIGHT_CITY_MAP_MODULE_ID);
+  const mod = feature(NIGHT_CITY_MAP_MODULE_ID);
   if (mod?.active && typeof mod.api?.toggle === "function") {
     return mod.api.toggle();
   }
@@ -66,7 +67,7 @@ const nightCityMapSupport = () => {
     if (game.cpr) {
       game.cpr.openNightCityMap = openNightCityMap;
     }
-    const mod = game.modules.get(NIGHT_CITY_MAP_MODULE_ID);
+    const mod = feature(NIGHT_CITY_MAP_MODULE_ID);
     if (!mod?.active) {
       injectTopBarButton();
     }

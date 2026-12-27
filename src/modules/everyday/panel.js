@@ -1,3 +1,4 @@
+import { feature } from "../night-city/registry.js";
 import { catalog } from "./catalog.js";
 import {
   sys,
@@ -229,7 +230,7 @@ function tools(a, x, i) {
         use("Переключить"),
       );
     case "news":
-      return game.modules.get("cpr-agent-net")?.api?.openNews
+      return feature("cpr-agent-net")?.api?.openNews
         ? use("Открыть новости")
         : "";
     case "chop": {

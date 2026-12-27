@@ -1,0 +1,16 @@
+{
+  "_id": "9Lq4wvNHq78JA5JB",
+  "name": "Дистанции • Стандарт RED",
+  "type": "script",
+  "scope": "global",
+  "command": "// Point Cyberpunk RED - Core's DV ruler back at the system's own DV tables. GM only.\nif (!game.user.isGM) return ui.notifications.warn(\"Таблицы дистанций может менять только ведущий.\");\nconst setting = game.settings.settings.get(\"cyberpunk-red-core.dvRollTableCompendium\");\nawait game.settings.set(\"cyberpunk-red-core\", \"dvRollTableCompendium\", setting.default);\nui.notifications.info(\"Восстановлены стандартные таблицы дистанций.\");",
+  "img": "icons/svg/dice-target.svg",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "author": null,
+  "_key": "!macros!9Lq4wvNHq78JA5JB"
+}

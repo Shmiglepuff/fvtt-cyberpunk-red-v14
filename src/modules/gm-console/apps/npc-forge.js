@@ -1,3 +1,4 @@
+import { feature } from "../../night-city/registry.js";
 /**
  * Full-featured Corebook-accurate NPC & Squad Generator for GM Console 2.0:
  *  - Tab 1: Procedural NPC Constructor (13 archetypes × 17 factions × 5 threat tiers × 2077/2045)
@@ -813,8 +814,8 @@ export class NpcForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
       value: k === "emp" ? bp.derived.empCurrent : bp.stats[k],
     }));
 
-    const forgeMod = game.modules?.get("cpr-npc-forge");
-    const agentMod = game.modules?.get("cpr-agent-net");
+    const forgeMod = feature("cpr-npc-forge");
+    const agentMod = feature("cpr-agent-net");
 
     return {
       isBuilder: this.activeTab === "builder",
@@ -1074,7 +1075,7 @@ export class NpcForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onSyncAgent() {
-    const agentMod = game.modules?.get("cpr-agent-net");
+    const agentMod = feature("cpr-agent-net");
     if (!agentMod?.active || !agentMod.api?.dispatch || !this.blueprint) return;
     const bp = this.blueprint;
     const handle = normName(bp.name).replace(/[^a-zа-я0-9]+/gi, "_") || "npc";
@@ -1094,7 +1095,7 @@ export class NpcForgeApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static #onOpenExternalForge() {
-    game.modules?.get("cpr-npc-forge")?.api?.toggle?.();
+    feature("cpr-npc-forge")?.api?.toggle?.();
   }
 
   static #onPickPreset(_ev, target) {

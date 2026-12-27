@@ -1,0 +1,48 @@
+{
+  "name": "Сброс системы",
+  "type": "program",
+  "folder": "dae3f6abbf0b5801",
+  "img": "systems/cyberpunk-red-core/icons/compendium/programs/sword.svg",
+  "effects": [],
+  "flags": {
+    "cpr-night-city-2077": {
+      "dv": 12,
+      "script": "System Reset",
+      "original": "Сброс системы · System Reset"
+    },
+    "babele": {
+      "originalName": "Сброс системы · System Reset"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    }
+  },
+  "system": {
+    "description": {
+      "value": "<p><strong>СЛ 12 • 2 сл. • 1000 eb</strong>　Скрипт</p><p>Цель падает и теряет сознание на 20 раундов или до получения урона.</p><p>Перезарядка после применения составляет 10 раундов.</p><hr><p> Цель падает без сознания в течение 60 секунд (20 раундов) или до тех пор, пока они не проснутся, получив урон. Кроме того, они склонны. Рек. нейронные имплантаты или большинство кибернетики организма. </p><p><em> Jorahm • Quickhacks Revised V3, стр. 7 </em></p><hr><details><summary>Оригинал · Сброс системы · System Reset</summary><p><strong>DV 12 • 2 сл. • 1000 eb</strong>　Скрипт</p><p>Цель падает и теряет сознание на 20 раундов или до получения урона.</p><p>Перезарядка после применения составляет 10 раундов.</p><hr><p>Target falls Unconscious for 60 seconds (20 Rounds) or until they are woken by taking damage. In addition, they fall Prone. Req. Neuralware or majority of the body cybernetics.</p><p><em>Jorahm • Quickhacks Revised V3, стр. 7</em></p></details>"
+    },
+    "price": {
+      "market": 1000
+    },
+    "size": 2,
+    "damage": {
+      "standard": "",
+      "blackIce": ""
+    },
+    "class": "booster",
+    "sources": [
+      {
+        "book": "Скрипты • Пересмотренные правила V3",
+        "page": 7
+      }
+    ]
+  },
+  "_id": "ef685b43b6ab542b",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!ef685b43b6ab542b"
+}

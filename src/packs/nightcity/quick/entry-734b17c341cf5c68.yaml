@@ -1,0 +1,48 @@
+{
+  "name": "Разряд",
+  "type": "program",
+  "folder": "64dfa46524c85862",
+  "img": "systems/cyberpunk-red-core/icons/compendium/programs/vrizzbolt.svg",
+  "effects": [],
+  "flags": {
+    "cpr-night-city-2077": {
+      "dv": 6,
+      "script": "Zap",
+      "original": "Разряд · Zap"
+    },
+    "babele": {
+      "originalName": "Разряд · Zap"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    }
+  },
+  "system": {
+    "description": {
+      "value": "<p><strong>СЛ 6 • 1 сл. • 50 eb</strong>　Скрипт</p><p>1d6 урона мимо брони. На единице программа остаётся активна.</p><hr><p> Ты нанесёшь 1D6 урона цели. Ущерб игнорирует SP и не разрушает брони. Ролинг 1 на Zap, независимо от качества деки, не оставляет быстрого взлома. </p><p><em> Jorahm • Quickhacks Revised V3, стр. 4 </em></p><hr><details><summary>Оригинал · Разряд · Zap</summary><p><strong>DV 6 • 1 сл. • 50 eb</strong>　Скрипт</p><p>1d6 урона мимо брони. На единице программа остаётся активна.</p><hr><p>You do 1d6 damage to the target. The damage ignores SP and does not ablate armour. Rolling a 1 on Zap, regardless of Deck Quality, does not derezz the quickhack.</p><p><em>Jorahm • Quickhacks Revised V3, стр. 4</em></p></details>"
+    },
+    "price": {
+      "market": 50
+    },
+    "size": 1,
+    "damage": {
+      "standard": "1d6",
+      "blackIce": ""
+    },
+    "class": "antipersonnelattacker",
+    "sources": [
+      {
+        "book": "Скрипты • Пересмотренные правила V3",
+        "page": 4
+      }
+    ]
+  },
+  "_id": "734b17c341cf5c68",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!734b17c341cf5c68"
+}

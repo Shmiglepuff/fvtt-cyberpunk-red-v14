@@ -1,3 +1,4 @@
+import { feature } from "../../night-city/registry.js";
 import { SYSTEM_ID as ID, compareRu } from "../core/util.js";
 import { t, route, art, title, image } from "./store.js";
 import { e, btn, icon, ask, field, select } from "./forms.js";
@@ -35,8 +36,8 @@ export function catalog() {
   return starters.map(([id, district, file]) => ({
     id,
     district,
-    art: game.modules.get("cpr-agent-net")?.active
-      ? "modules/cpr-agent-net/assets/" + file
+    art: feature("cpr-agent-net")?.active
+      ? "systems/cyberpunk-red-core/night-city/cpr-agent-net/assets/" + file
       : "systems/" + ID + "/images/wizard/nc-map.jpg",
   }));
 }

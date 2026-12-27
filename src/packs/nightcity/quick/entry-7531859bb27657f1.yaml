@@ -1,0 +1,48 @@
+{
+  "name": "Детонация боезапаса",
+  "type": "program",
+  "folder": "dae3f6abbf0b5801",
+  "img": "systems/cyberpunk-red-core/icons/compendium/programs/sword.svg",
+  "effects": [],
+  "flags": {
+    "cpr-night-city-2077": {
+      "dv": 12,
+      "script": "Hotbox",
+      "original": "Детонация боезапаса · Hotbox"
+    },
+    "babele": {
+      "originalName": "Детонация боезапаса · Hotbox"
+    },
+    "cyberpunk-red-core": {
+      "_migration": {
+        "current": 50
+      }
+    }
+  },
+  "system": {
+    "description": {
+      "value": "<p><strong>СЛ 12 • 2 сл. • 1000 eb</strong>　Скрипт</p><p>Активирует боезапас цели. Число срабатываний определяется броском 1d6.</p><p>Перезарядка после применения составляет 10 раундов.</p><hr><p> Боеприпасы, находящиеся на цели, такие как гранаты, взрывчатые вещества и заряженное оружие, будут активироваться самоповредительно. Оружие без электронных компонентов (например, низкотехнологичные пистолеты, луки/крестовые луки и т.д.) не подвергаются этой атаке. Ролл 1d6, результатом будет количество оружия, которое цель несет, активировано. Если цель имеет меньше оружия, чем результат костей, оружие может снова запуститься до тех пор, пока результат не будет достигнут. Это наносит урон, пропорциональный боеприпасам, которые таит цель. Например, если цель носит только пистолет, они будут страдать от последствий выстрела из пистолета. Если цель несет ракетоноситель и жизнеспособный пистолет, наносится повреждение пуска и пистолета. После взрывного взлома не взрывчатое оружие по-прежнему будет использоваться, а взрывное оружие - нет. </p><p><em> Jorahm • Quickhacks Revised V3, стр. 7 </em></p><hr><details><summary>Оригинал · Детонация боезапаса · Hotbox</summary><p><strong>DV 12 • 2 сл. • 1000 eb</strong>　Скрипт</p><p>Активирует боезапас цели. Число срабатываний определяется броском 1d6.</p><p>Перезарядка после применения составляет 10 раундов.</p><hr><p>Munitions that are on the target, such as grenades, explosives and loaded weapons, will activate in a self-damaging way. Weapons without electronic components (e.g, low tech handguns, bows/crossbows, etc) are not affected by this hack. Roll 1d6, the outcome being how many weapons that the target is carrying are activated. If the target has less weapons than the dice’s result, weapons can trigger again until the result is met. This causes damage proportional to the munitions that the target is carrying. E.g, if the target is only carrying a handgun, they will suffer the effects of a gunshot of their handgun. If a target is carrying a missile launcher and a viable handgun, the launcher and handgun damage will be applied. Non-explosive weapons will still be usable after the quickhack, while explosive weapons will not.</p><p><em>Jorahm • Quickhacks Revised V3, стр. 7</em></p></details>"
+    },
+    "price": {
+      "market": 1000
+    },
+    "size": 2,
+    "damage": {
+      "standard": "",
+      "blackIce": ""
+    },
+    "class": "booster",
+    "sources": [
+      {
+        "book": "Скрипты • Пересмотренные правила V3",
+        "page": 7
+      }
+    ]
+  },
+  "_id": "7531859bb27657f1",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!7531859bb27657f1"
+}
