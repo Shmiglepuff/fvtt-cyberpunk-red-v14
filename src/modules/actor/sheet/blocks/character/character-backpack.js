@@ -35,13 +35,11 @@ export function backpackSelection(
   return { counts, visible };
 }
 
-// Move the original list only while the backpack is open. This keeps Foundry's
-// drag handlers, item actions, nested upgrades and amount inputs on a single node.
+// Bind directly to the single inventory list rendered in the profile.
 export function bindBackpack(sheet, root, state, catalog) {
   const pack = root.querySelector(".cp-pack");
-  const home = root.querySelector(".gear-tab-data");
-  const list = home.querySelector(":scope > ol.items-list");
   const scroller = pack.querySelector(".cp-pack-list");
+  const list = scroller.querySelector(":scope > ol.items-list");
   const search = pack.querySelector('input[type="search"]');
   const categories = pack.querySelectorAll("[data-pack-type]");
   const filters = pack.querySelectorAll("[data-pack-filter]");
@@ -130,16 +128,8 @@ export function bindBackpack(sheet, root, state, catalog) {
   };
   return {
     setActive(active) {
-      if (!active) {
-        if (list.parentElement === scroller) home.append(list);
-        return;
-      }
-      // The detail sheet has a separate filter which hides rows with !important.
-      // Reset it before moving the list so all items are available here.
-      const all = home.querySelector('[data-gear-filter="all"]');
-      if (all?.getAttribute("aria-pressed") === "false") all.click();
+      if (!active) return;
       if (!sections.length) indexItems();
-      scroller.append(list);
       show(false);
     },
   };

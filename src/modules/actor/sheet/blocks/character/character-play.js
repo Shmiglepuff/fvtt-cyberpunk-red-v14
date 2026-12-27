@@ -262,7 +262,7 @@ export function countEffectStates(rows) {
   };
 }
 
-export function drawProfileEffects(root, panel, state) {
+export function drawProfileEffects(root, panel, state, editable) {
   const dest = panel.querySelector(".cpr-play-effects");
   const source = root.querySelector(".cpr-effect-bank");
   if (!source || !dest) return;
@@ -340,7 +340,7 @@ export function drawProfileEffects(root, panel, state) {
         if (disabled) add(controls, "small", "", uiText("condition"));
         add(controls, "b", "cpr-play-condition", reason);
       }
-      if (toggle)
+      if (editable && toggle)
         action(
           controls,
           uiText(row.dataset.disabled === "true" ? "enable" : "disable"),
@@ -351,6 +351,7 @@ export function drawProfileEffects(root, panel, state) {
       for (const a of row.querySelectorAll(
         ".cp-source,.effect-control:not([data-action=toggle])",
       )) {
+        if (!editable && !a.classList.contains("cp-source")) continue;
         const b = action(tools, undefined, () => a.click());
         const description = a.getAttribute("aria-label") || a.dataset.tooltip;
         b.title = description;
@@ -375,7 +376,7 @@ export function drawProfileEffects(root, panel, state) {
   if (!counts.active && counts.all)
     add(footer, "small", "", uiText("activeHint"));
   const create = source.querySelector('[data-action="create"]');
-  if (create)
+  if (editable && create)
     action(
       footer,
       "+ " + create.textContent.trim(),

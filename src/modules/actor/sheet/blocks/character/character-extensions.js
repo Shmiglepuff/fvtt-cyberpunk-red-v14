@@ -42,112 +42,6 @@ export function injuryRegion(item) {
   return "torso";
 }
 
-const points = {
-  head: [50, 8],
-  eyes: [43, 14],
-  audio: [57, 14],
-  arms: [23, 37],
-  skin: [65, 26],
-  torso: [50, 35],
-  style: [36, 23],
-  frame: [50, 49],
-  legs: [59, 69],
-};
-function anatomy(root, actor, activated) {
-  const figure = root.querySelector(".cpr-ripper-body-figure");
-  if (!figure) return;
-  const stage = figure.closest(".cpr-ripper-stage");
-  if (!stage) return;
-  const display = stage.querySelector(".cpr-ripper-telemetry-live");
-  const zones = [...stage.querySelectorAll(".cpr-ripper-zone")];
-  const injuries = actor.itemTypes.criticalInjury ?? [];
-  const nodes = new Map();
-  function highlight(zone) {
-    for (const [z, dot] of nodes) {
-      dot.classList.toggle("is-selected", z === zone);
-      z.classList.toggle("is-hotspot-active", z === zone);
-    }
-    if (display) {
-      display.textContent = zone
-        ? nodes.get(zone).getAttribute("aria-label")
-        : display.dataset.defaultText;
-      display.classList.toggle("is-zone-locked", !!zone);
-    }
-  }
-  for (const z of zones) {
-    const key = z.dataset.hotspot;
-    if (!points[key]) continue;
-    const injuriesHere = injuries.filter((i) => injuryRegion(i) === key);
-    const tiles = [...z.querySelectorAll(".cpr-ripper-tile.is-filled")];
-    const names = tiles
-      .map((t) => actor.items.get(t.dataset.itemId)?.name)
-      .filter(Boolean);
-    const text = [
-      z.dataset.telemetry,
-      ...names,
-      ...injuriesHere.map((i) => "⚠ " + i.name),
-    ].join(" · ");
-    const dot = button(figure, text, "cpr-bio-point");
-    dot.textContent = injuriesHere.length ? "!" : tiles.length ? "●" : "+";
-    dot.style.left = points[key][0] + "%";
-    dot.style.top = points[key][1] + "%";
-    dot.classList.toggle("wired", !!tiles.length);
-    dot.classList.toggle("hurt", !!injuriesHere.length);
-    z.classList.toggle("cpr-injured", !!injuriesHere.length);
-    if (tiles.some((t) => activated.has(t.dataset.itemId)))
-      dot.classList.add("cpr-implant-pulse");
-    nodes.set(z, dot);
-    for (const el of [dot, z]) {
-      el.addEventListener("mouseenter", () => highlight(z));
-      el.addEventListener("focusin", () => highlight(z));
-    }
-    dot.addEventListener("click", () => {
-      highlight(z);
-      const old = stage.querySelector(".cpr-bio-detail");
-      const same = old?.dataset.zone === key;
-      old?.remove();
-      if (same) return;
-      const panel = figure.ownerDocument.createElement("div");
-      panel.className = "cpr-bio-detail";
-      panel.dataset.zone = key;
-      const close = button(panel, label("close"), "cpr-bio-close", "xmark");
-      close.onclick = () => {
-        panel.remove();
-        dot.focus();
-      };
-      const title = figure.ownerDocument.createElement("strong");
-      title.textContent =
-        z.querySelector(".cpr-ripper-zone-title")?.textContent ?? key;
-      panel.append(title);
-      for (const i of injuriesHere)
-        button(panel, "⚠ " + i.name, "cpr-bio-injury").onclick = () =>
-          i.sheet.render({ force: true });
-      for (const t of tiles) {
-        const item = actor.items.get(t.dataset.itemId);
-        if (item)
-          button(panel, item.name, "cpr-bio-item").onclick = () =>
-            t.querySelector(".item-view")?.click();
-      }
-      const catalog = stage.parentElement.querySelector(
-        ".cpr-ripper-open-catalog",
-      );
-      if (!tiles.length && !injuriesHere.length) {
-        panel.append(
-          figure.ownerDocument.createTextNode(
-            game.i18n.localize("CPR.characterSheet.ripperdoc.zoneEmpty"),
-          ),
-        );
-      }
-      if (catalog)
-        button(panel, label("catalog"), "cpr-bio-item").onclick = () =>
-          catalog.click();
-      figure.append(panel);
-      close.focus();
-    });
-  }
-  stage.addEventListener("mouseleave", () => highlight(null));
-}
-
 export function getShortcuts(actor, cp) {
   const list = [];
   for (const item of actor.system.weapons?.equipped ?? []) {
@@ -212,14 +106,8 @@ export function getShortcuts(actor, cp) {
 }
 
 function quickBar(sheet, root, state, cp, actions) {
-  const anchor = root.querySelector(".cpr-hud-breach-right");
-  if (!sheet.isEditable || !anchor) return;
-  const toggle = button(
-    anchor,
-    label("quick"),
-    "cpr-hud-icon-btn cpr-shortcuts-toggle",
-    "grip",
-  );
+  const toggle = root.querySelector("[data-quick]");
+  if (!sheet.isEditable || !toggle) return;
   const bar = root.ownerDocument.createElement("div");
   bar.className = "cpr-shortcuts";
   const refresh = () => {
@@ -231,7 +119,7 @@ function quickBar(sheet, root, state, cp, actions) {
     state.open = !state.open;
     refresh();
   };
-  root.querySelector(".cpr-hud-header").append(bar);
+  root.querySelector(".cpr-profile").append(bar);
   const icons = {
     weapon: "crosshairs",
     supply: "box",
@@ -329,151 +217,8 @@ export function bindDeckScreen(app) {
   });
 }
 
-export function bindCharacterExtensions(
-  sheet,
-  root,
-  { hudData, cp2077, fightData },
-  actions,
-) {
+export function bindCharacterExtensions(sheet, root, { cp2077 }, actions) {
   const state = states.get(sheet) ?? {};
-  const actor = sheet.actor;
-  const portrait = root.querySelector(".actor-details-image");
-  const hp = hudData.hp;
-  const critical =
-    ["mortal", "serious"].includes(hp.state) || hudData.breach.critCount > 0;
-  portrait?.classList.toggle("cpr-wounded", critical);
-  portrait?.classList.toggle(
-    "cpr-unstable",
-    hudData.humanity.state === "critical",
-  );
-  if (hudData.humanity.state === "critical") {
-    const tag = portrait?.querySelector(".cpr-hud-portrait-tag");
-    if (tag) {
-      tag.textContent = "⚠ EMP";
-      tag.dataset.tooltip = game.i18n.localize(
-        "CPR.characterSheet.hud.cyberpsychosisRisk",
-      );
-    }
-  }
-  const active = new Set(),
-    activated = new Set();
-  for (const item of actor.itemTypes.cyberware ?? []) {
-    if (
-      item.system.core ||
-      !(item.system.isInstalled || item.system.isInstalledInActor)
-    )
-      continue;
-    const tokens = [
-      item.id,
-      ...Array.from(item.effects ?? [])
-        .filter((e) => !e.disabled && !e.isSuppressed)
-        .map((e) => item.id + "/" + e.id),
-    ];
-    for (const token of tokens) {
-      active.add(token);
-      if (state.active && !state.active.has(token)) activated.add(item.id);
-    }
-  }
-  if (state.hp > hp.value)
-    root
-      .querySelectorAll(
-        ".actor-details-image,.actor-details-hp,.cpr-hud-status-chip",
-      )
-      .forEach((el) => el.classList.add("cpr-hit-pulse"));
-  if (activated.size) {
-    root
-      .querySelector(".cpr-hud-portrait-tag")
-      ?.classList.add("cpr-implant-pulse");
-    root.querySelectorAll(".cpr-ripper-tile").forEach((t) => {
-      if (activated.has(t.dataset.itemId)) t.classList.add("cpr-implant-pulse");
-    });
-  }
-  state.hp = hp.value;
-  state.active = active;
   states.set(sheet, state);
-  anatomy(root, actor, activated);
   quickBar(sheet, root, state, cp2077, actions);
-  // Shift retains the original within-window focus mode.
-  const focusButtons = root.querySelectorAll(
-    ".cpr-inv-focus-btn,.cpr-ripper-focus-btn",
-  );
-  if (!root.matches(".is-gear-focus,.is-ripper-focus")) state.localOnly = false;
-  root.classList.toggle("cpr-local-only", !!state.localOnly);
-  for (const btn of focusButtons) {
-    btn.addEventListener(
-      "click",
-      (event) => {
-        state.localOnly =
-          event.shiftKey && btn.getAttribute("aria-pressed") !== "true";
-        root.classList.toggle("cpr-local-only", state.localOnly);
-      },
-      true,
-    );
-  }
-  const isNet = fightData.fightState === "Netspace";
-  const nav = root.querySelector(".cpr-hud-breach-right");
-  if (!isNet) state.net = false;
-  const net =
-    isNet && nav
-      ? button(nav, label("net"), "cpr-hud-icon-btn cpr-net-expand", "expand")
-      : null;
-  const setNet = (on) => {
-    state.net = on;
-    root.classList.toggle("is-net-focus", on);
-    if (net) {
-      net.setAttribute("aria-pressed", String(on));
-      net.firstChild.className = "fa-solid fa-" + (on ? "compress" : "expand");
-    }
-  };
-  setNet(!!state.net);
-  if (net)
-    net.onclick = () => {
-      if (!state.net) {
-        root
-          .querySelector(
-            ".cpr-ripper-focus-btn.is-active,.cpr-inv-focus-btn.is-active",
-          )
-          ?.click();
-        root.querySelector('.navtabs-bottom a[data-tab="fight"]')?.click();
-      }
-      setNet(!state.net);
-    };
-  root.addEventListener(
-    "click",
-    (event) => {
-      const tab = event.target.closest(
-        ".navtabs-bottom [data-tab],.navtabs-right [data-tab]",
-      );
-      if (!tab) return;
-      const bottom = tab.closest(".navtabs-bottom");
-      if (bottom && tab.dataset.tab !== "fight") setNet(false);
-      const target = root.querySelector(
-        bottom ? ".bottom-content-section" : ".right-content-section",
-      );
-      if (
-        !root.classList.contains("cpr-fx-off") &&
-        !root.ownerDocument.defaultView.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches
-      )
-        target?.animate(
-          [
-            { opacity: 0.72, transform: "translateY(0.15rem)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 145, easing: "ease-out" },
-        );
-    },
-    true,
-  );
-  exitKey(sheet, () => {
-    const current = sheet.element.querySelector(".actor-sheet.character");
-    const close =
-      current?.querySelector(".cyberware-tab.active .cpr-bio-close") ??
-      current?.querySelector(
-        ".cpr-net-expand[aria-pressed=true],.cpr-inv-focus-btn.is-active,.cpr-ripper-focus-btn.is-active",
-      );
-    close?.click();
-    return !!close;
-  });
 }

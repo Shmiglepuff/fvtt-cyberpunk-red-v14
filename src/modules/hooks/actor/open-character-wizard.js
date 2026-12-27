@@ -87,39 +87,6 @@ function triggerCreationChoicePrompt(actor, sheetApp = null, element = null) {
 }
 
 /**
- * Inject a compact relaunch button inside the character sheet HUD breach bar
- * without modifying the character sheet Handlebars template.
- *
- * @param {ApplicationV2} app
- * @param {HTMLElement} element
- */
-function injectSheetWizardButton(app, element) {
-  if (!app?.isEditable || app?.actor?.type !== "character") return;
-  const root = element instanceof HTMLElement ? element : element?.[0];
-  if (!root || root.querySelector(".cpr-hud-wizard-btn")) return;
-
-  const host =
-    root.querySelector(".cpr-hud-breach-right") ||
-    root.querySelector(".window-header");
-  if (!host) return;
-
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "cpr-hud-wizard-btn";
-  btn.dataset.tooltip =
-    game?.i18n?.localize?.("CPR.characterWizard.reopenTooltip") ||
-    "Открыть Мастер создания персонажа 2077";
-  btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> ${game?.i18n?.localize?.("CPR.characterWizard.reopenButton") || "Мастер"}`;
-  btn.addEventListener("click", (ev) => {
-    ev.preventDefault();
-    ev.stopPropagation();
-    CPRCharacterWizard.open(app.actor, { resume: true });
-  });
-
-  host.prepend(btn);
-}
-
-/**
  * Inject a 1-click "Мастер создания персонажа 2077" button into the Actors
  * directory footer for users who can create actors.
  *
@@ -196,7 +163,6 @@ const OpenCharacterWizard = () => {
 
   // Primary trigger: right after Actor.createDialog finishes rendering the new sheet.
   Hooks.on("renderCPRCharacterActorSheet", (app, element) => {
-    injectSheetWizardButton(app, element);
     if (app?.actor?.isOwner && shouldPromptCharacterWizard(app.actor)) {
       triggerCreationChoicePrompt(app.actor, app, element);
     }

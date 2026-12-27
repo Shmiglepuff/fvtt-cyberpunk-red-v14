@@ -3,29 +3,9 @@ import LOGGER from "../utils/cpr-logger.js";
 export default function preloadHandlebarsTemplates() {
   LOGGER.log("Calling Preload Handlebars");
   return foundry.applications.handlebars.loadTemplates([
-    // Actor: Character - Left Pane & HUD Topbar
-    `systems/${game.system.id}/templates/actor/character/cpr-hud-topbar.hbs`,
-    `systems/${game.system.id}/templates/actor/character/cpr-left-pane.hbs`,
-    `systems/${game.system.id}/templates/actor/character/left-pane/cpr-left-pane-info.hbs`,
-    `systems/${game.system.id}/templates/actor/character/left-pane/cpr-left-pane-stats.hbs`,
-
-    // Actor: Character - Right Pane
-    `systems/${game.system.id}/templates/actor/character/cpr-right-pane.hbs`,
-    `systems/${game.system.id}/templates/actor/character/right-pane/cpr-cyberware.hbs`,
+    // Character profile: shared inventory rows and effect controls.
     `systems/${game.system.id}/templates/actor/character/right-pane/cpr-effects.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/cpr-gear.hbs`,
-    `systems/${game.system.id}/templates/actor/character/right-pane/cpr-skills.hbs`,
-
-    // Actor: Character - Bottom Pane
-    `systems/${game.system.id}/templates/actor/character/cpr-bottom-pane.hbs`,
-
-    `systems/${game.system.id}/templates/actor/character/bottom-pane/cpr-fight-tab.hbs`,
-    `systems/${game.system.id}/templates/actor/character/bottom-pane/cpr-lifepath-tab.hbs`,
-    `systems/${game.system.id}/templates/actor/character/bottom-pane/cpr-role-tab.hbs`,
-    `systems/${game.system.id}/templates/actor/character/bottom-pane/fight/cpr-criticalInjuries.hbs`,
-
-    // Actor: Character - Skill Tab
-    `systems/${game.system.id}/templates/actor/character/right-pane/tabs/skills/cpr-skills-category.hbs`,
 
     // Actor: Character - Gear Tab
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-ammo-content.hbs`,
@@ -35,7 +15,6 @@ export default function preloadHandlebarsTemplates() {
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-cyberware-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-drug-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-gear-content.hbs`,
-    `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-gear-slot.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-itemUpgrade-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-netarch-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/gear/cpr-program-content.hbs`,
@@ -46,7 +25,6 @@ export default function preloadHandlebarsTemplates() {
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/cyberware/cpr-cyberware-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/cyberware/cpr-cyberware-foundational-content.hbs`,
     `systems/${game.system.id}/templates/actor/character/right-pane/tabs/cyberware/cpr-cyberware-optional-content.hbs`,
-    `systems/${game.system.id}/templates/actor/character/right-pane/tabs/cyberware/cpr-ripperdoc-zone.hbs`,
 
     // Actor: Character - Debug
     `systems/${game.system.id}/templates/actor/character/debug/cpr-item-debug.hbs`,

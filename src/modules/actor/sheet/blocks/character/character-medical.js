@@ -130,10 +130,7 @@ export function bindRegistry(actor, root, ripper, state) {
   function index() {
     return [...ripper.leftZones, ...ripper.rightZones].map((zone) => {
       const section = list.querySelector(`[data-zone-list="${zone.type}"]`);
-      const heading = root.querySelector(
-        `.cyberware-list [data-section-id="cyberwareTab-${zone.type}"]`,
-      );
-      const items = heading?.closest("li")?.nextElementSibling;
+      const items = section?.querySelector(":scope > ol.items-list");
       if (!items) return { section, rows: [], type: zone.type };
       const tiles = new Map(zone.tiles.map((tile) => [tile.id, tile]));
       const rows = [];
@@ -143,7 +140,6 @@ export function bindRegistry(actor, root, ripper, state) {
         prepareRow(row, item, tiles.get(item.id));
         rows.push({ row, name: item.name.toLowerCase() });
       }
-      section.append(items);
       return { section, rows, type: zone.type };
     });
   }

@@ -42,7 +42,6 @@ import {
 import { attachActorSheetPartListeners } from "./blocks/sheet-listeners.js";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
-const DragDrop = foundry.applications.ux.DragDrop.implementation;
 
 /**
  * Modular ActorSheetV2 base class shared by Character, Mook, and Container
@@ -69,10 +68,7 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
       submitOnChange: true,
       closeOnSubmit: false,
     },
-    dragDrop: [{ dragSelector: ".item", dropSelector: null }],
   };
-
-  #dragDrop;
 
   constructor(options) {
     super(options);
@@ -84,7 +80,9 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
       ) || [];
     this.cprContentFilter = "";
     this._contentFilterTimer = null;
-    this.#dragDrop = this.#createDragDropHandlers();
+    // ActorSheetV2 already binds this handler to the window on every render.
+    // Binding drop on the form as well processes a single drop twice.
+    this._dragDrop.dragSelector = ".draggable, .item";
   }
 
   /** @override */
@@ -114,7 +112,6 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
   _attachPartListeners(partId, htmlElement, options) {
     super._attachPartListeners(partId, htmlElement, options);
     if (!htmlElement) return;
-    this.#dragDrop.forEach((d) => d.bind(htmlElement));
     attachActorSheetPartListeners(this, htmlElement);
   }
 
@@ -253,24 +250,6 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
     return this.actor.clearLedger("improvementPoints");
   }
 
-  #createDragDropHandlers() {
-    return this.options.dragDrop.map(
-      (d) =>
-        new DragDrop({
-          ...d,
-          permissions: {
-            dragstart: this._canDragStart.bind(this),
-            drop: this._canDragDrop.bind(this),
-          },
-          callbacks: {
-            dragstart: this._onDragStart.bind(this),
-            dragover: this._onDragOver.bind(this),
-            drop: this._onDrop.bind(this),
-          },
-        }),
-    );
-  }
-
   _canDragStart(_selector) {
     return this.isEditable;
   }
@@ -299,7 +278,7 @@ export default class CPRActorSheet extends CPRScrollableSheetMixin(
   _createActorImageContextMenu(html) {
     return createImageContextMenu(
       html,
-      ".image-block, .actor-details-image, .mook-image-block, .mook-image-limited",
+      ".image-block, [data-portrait], .mook-image-block, .mook-image-limited",
       this.actor,
     );
   }

@@ -57,10 +57,6 @@ export default function registerDocumentsAndSheets(systemId) {
     types: ["mook"],
     makeDefault: true,
   });
-  Actors.registerSheet(systemId, CPRMookActorSheet, {
-    label: "CPR.sheets.mookSheet",
-    types: ["character"],
-  });
   Actors.registerSheet(systemId, CPRBlackIceActorSheet, {
     label: "CPR.sheets.blackiceSheet",
     types: ["blackIce"],

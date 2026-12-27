@@ -170,6 +170,7 @@ function drawOutfit(sheet, panel, state, outfit, actions) {
       });
     };
   }
+  if (!sheet.isEditable) return;
   const entries = available(slot);
   if (active && !entries.some((e) => e.id === active.id))
     entries.unshift(active);
@@ -502,10 +503,19 @@ export function bindCharacterProfile(
   const panel = root.querySelector(".cpr-profile");
   let state = profiles.get(sheet);
   state?.stopRelations?.();
-  if (!sheet.isEditable || !panel || !gear || !ripper) return;
-  bindManualEditor(sheet, panel);
-  bindCorgo(sheet.actor, panel);
-  bindOperations(sheet, panel, root);
+  if (!panel || !gear || !ripper) return;
+  if (sheet.isEditable) {
+    // Foundry edits the IMG, while the profile's keyboard and pointer target
+    // is its wrapping button. Do not forward the bubbled image click twice.
+    panel.querySelector("[data-portrait]").onclick = (event) => {
+      if (event.target === event.currentTarget) {
+        event.currentTarget.querySelector("img[data-edit]")?.click();
+      }
+    };
+    bindManualEditor(sheet, panel);
+    bindCorgo(sheet.actor, panel);
+    bindOperations(sheet, panel, root);
+  }
   if (!state) {
     state = selectProfileView({});
     profiles.set(sheet, state);
@@ -521,8 +531,6 @@ export function bindCharacterProfile(
     );
   }
   const find = (s) => root.querySelector(s);
-  const tab = (key) => find('.navtabs-right a[data-tab="' + key + '"]');
-  const shortcuts = find(".cpr-shortcuts");
   const registry = bindRegistry(
     sheet.actor,
     root,
@@ -552,16 +560,10 @@ export function bindCharacterProfile(
     if (state.view === "registry") registry();
     if (state.view === "injuries") injuries.restore();
     root.classList.toggle("cp-scanning", state.scan);
-    if (
-      ["skills", "effects"].includes(state.view) &&
-      !tab(state.view)?.classList.contains("active")
-    )
-      tab(state.view)?.click();
     const parentView =
       { registry: "chrome", injuries: "fight" }[state.view] ?? state.view;
     for (const b of panel.querySelectorAll(".cp-nav [data-view]"))
       pressed(b, parentView === b.dataset.view);
-    if (shortcuts) panel.append(shortcuts);
   }
   function change(view) {
     Object.assign(state, selectProfileView(state, view));
@@ -597,19 +599,13 @@ export function bindCharacterProfile(
     b.onclick = () => change(b.dataset.return);
   for (const b of panel.querySelectorAll("[data-library]"))
     b.onclick = () =>
+      sheet.isEditable &&
       actions.wardrobe(sheet, {
         initialSlot:
           b.dataset.library === "slot" ? state.slot : b.dataset.library,
       });
   for (const b of panel.querySelectorAll("[data-roll-type=stat]"))
     b.onclick = (e) => sheet.isEditable && sheet._onRoll(e);
-  find("[data-init]").onclick = () => find(".cpr-hud-roll-initiative")?.click();
-  find("[data-quick]").onclick = () => find(".cpr-shortcuts-toggle")?.click();
-  find("[data-portrait]").onclick = () =>
-    find(".actor-details-image .profile-img")?.click();
-  for (const b of panel.querySelectorAll("[data-death-save]"))
-    b.onclick = () =>
-      find(".actor-details-death-save [data-roll-type=deathsave]")?.click();
   for (const b of panel.querySelectorAll("[data-equip]"))
     b.onclick = () =>
       sheet.isEditable &&
@@ -666,7 +662,7 @@ export function bindCharacterProfile(
     displayName.textContent = parts[1] + " ";
     node(displayName, "span", "cpr-play-alias", parts[2]);
   }
-  drawProfileEffects(root, panel, state);
+  drawProfileEffects(root, panel, state, sheet.isEditable);
   const updateRack = drawKit(sheet, panel, state, gear, actions);
   drawWeapon(sheet, panel, state, gear, updateRack);
   draw();
