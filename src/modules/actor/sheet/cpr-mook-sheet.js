@@ -1,5 +1,6 @@
 import CPRActorSheet from "./cpr-actor-sheet.js";
 import CPR from "../../system/config.js";
+import { prepareMookPanel, bindMookPanel } from "./blocks/mook/mook-panel.js";
 import { runMookSkillWizard } from "./blocks/mook/mook-skill-wizard.js";
 import {
   handleMookInstallAction,
@@ -17,15 +18,15 @@ export default class CPRMookActorSheet extends CPRActorSheet {
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     position: {
-      width: 800,
-      height: 600,
+      width: 976,
+      height: 724,
     },
   };
 
   /** @inheritDoc */
   static PARTS = {
     // template chosen per-instance in _configureRenderParts (full vs limited view).
-    form: { template: "" },
+    form: { template: "", scrollable: [".nc-list", ".nc-aside", ".nc-notes"] },
   };
 
   /** @override */
@@ -57,20 +58,29 @@ export default class CPRMookActorSheet extends CPRActorSheet {
       equippedArmor,
       equippedWeapons,
     });
+    if (game.user.isGM || !this.actor.limited) {
+      foundryData.npc = await prepareMookPanel(this.actor, foundryData);
+      foundryData.npc.canImport = this.options.canImport;
+    }
     return foundryData;
   }
 
   /** @override */
   _attachPartListeners(partId, htmlElement, options) {
     super._attachPartListeners(partId, htmlElement, options);
+    if (htmlElement?.matches(".nc-npc")) bindMookPanel(this, htmlElement);
     if (!this.isEditable || !htmlElement) return;
 
-    this._on(".mod-mook-skill", "click", () => this._modMookSkills(), htmlElement);
-    this._on(".change-mook-name", "click", () => this._changeMookName(), htmlElement);
     this._on(
-      ".changeable",
-      "mouseenter",
-      (event) => event.currentTarget.focus(),
+      ".mod-mook-skill",
+      "click",
+      () => this._modMookSkills(),
+      htmlElement,
+    );
+    this._on(
+      ".change-mook-name",
+      "click",
+      () => this._changeMookName(),
       htmlElement,
     );
     this._on(
@@ -85,6 +95,17 @@ export default class CPRMookActorSheet extends CPRActorSheet {
       (event) => this._handleInstallAction(event),
       htmlElement,
     );
+  }
+
+  /** Foundry disables every form element in observer mode, including navigation. */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if (!this.isEditable) {
+      for (const control of this.element.querySelectorAll(
+        ".nc-npc [data-npc-ui]",
+      ))
+        control.disabled = false;
+    }
   }
 
   async _modMookSkills() {

@@ -1,102 +1,204 @@
-  <div class="mook-sheet">
-    <div class="mook-name text-hero side-banner">
-      <div class="text-largest">
-        <a class="change-mook-name">{{actor.name}}</a>
+<div class="mook-sheet nc-npc">
+  <header class="nc-bar">
+    <div class="nc-name">
+      <div>
+        <input data-npc-name type="text" value="{{actor.name}}" aria-label="{{localize 'CPR.global.generic.name'}}" title="{{actor.name}}" />
+        {{#if editable}}<a class="change-mook-name" data-tooltip="{{localize 'CPR.mookSheet.dialog.modNameTitle'}}"><i class="fa-solid fa-pen"></i></a>{{else}}<i class="fa-solid fa-lock"></i>{{/if}}
       </div>
+      <input type="text" name="system.roleInfo.activeRole" value="{{actor.system.roleInfo.activeRole}}" placeholder="{{localize 'CPR.global.generic.role'}}" aria-label="{{localize 'CPR.global.generic.role'}}"/>
     </div>
-    <div class="mook-details">
-      <div class="mook-img-and-stats">
-        <div class="mook-image">
-          {{> "systems/cyberpunk-red-core/templates/actor/mook/cpr-mook-image.hbs"}}
+    <nav class="cpr-tabs nc-tabs">
+      <button type="button" data-npc-ui data-npc-tab="skills"><i class="fa-solid fa-crosshairs"></i>{{localize "CPR.global.generic.stats"}} <span> / {{localize "CPR.mookSheet.skills.title"}}</span></button>
+      <button type="button" data-npc-ui data-npc-tab="gear"><i class="fa-solid fa-briefcase"></i>{{localize "CPR.play.gear"}}<small>{{npc.gearCount}}</small></button>
+      <button type="button" data-npc-ui data-npc-tab="chrome"><i class="fa-solid fa-microchip"></i>{{localize "CPR.hotbar.chrome"}}<small>{{npc.chromeCount}}</small></button>
+      <button type="button" data-npc-ui data-npc-tab="notes"><i class="fa-solid fa-file-lines"></i>{{localize "CPR.global.generic.notes"}}</button>
+    </nav>
+  </header>
+  <div class="nc-body">
+    <aside class="nc-aside">
+      {{#if npc.canImport}}
+        <button type="button" data-action="importDocument" data-npc-ui><i class="fa-solid fa-download"></i>{{localize "CPR.site.import"}}</button>
+      {{/if}}
+      <div class="mook-image-block nc-portrait">
+        <img class="mook-image-block-img" src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}/>
+        {{#if editable}}<i class="fa-solid fa-camera"></i>{{/if}}
+      </div>
+      <div class="nc-condition mook-wounded-stat" data-wound="{{npc.woundState}}">
+        <i class="fa-solid fa-heart-pulse"></i>{{localize (cprFindConfigValue "woundState" npc.woundState)}}
+      </div>
+      {{#each npc.resources as |resource|}}
+        <div class="nc-meter nc-{{resource.key}}">
+          <label>{{localize resource.label}}<input type="number" data-dtype="Number" min="{{resource.min}}" step="1" required name="system.derivedStats.{{resource.key}}.value" value="{{resource.value}}"/></label>
+          <span>/</span><input type="number" data-dtype="Number" min="0" step="1" required name="system.derivedStats.{{resource.key}}.max" value="{{resource.max}}" aria-label="{{localize resource.label}} max"/>
+          <div class="nc-gauge"><div style="width: {{cprPercent resource.value resource.max}}%"></div></div>
         </div>
-        <div class="mook-stats-and-derived">
-          <div class="mook-stats pad-thin text-semi">
-            {{> "systems/cyberpunk-red-core/templates/actor/mook/cpr-mook-stats.hbs"}}
+        {{#if (cprCompare resource.key "===" "hp")}}
+          {{#if ../editable}}<div class="nc-adjust">
+            <button type="button" data-npc-delta="-5">−5</button><button type="button" data-npc-delta="-1">−1</button>
+            <button type="button" data-npc-delta="1">+1</button><button type="button" data-npc-delta="5">+5</button>
+          </div>{{/if}}
+        {{/if}}
+      {{/each}}
+      <div class="nc-protection">
+        <span data-tooltip="{{localize 'CPR.manual.headSp'}}"><i class="fa-solid fa-helmet-safety"></i>{{localize "CPR.play.head"}}<b>{{npc.head}}</b></span>
+        <span data-tooltip="{{localize 'CPR.manual.bodySp'}}"><i class="fa-solid fa-shield-halved"></i>{{localize "CPR.play.body"}}<b>{{npc.body}}</b></span>
+      </div>
+      <div class="nc-pair">
+        <a class="rollable" data-roll-type="facedown" data-roll-title="{{localize 'CPR.global.generic.facedown'}}">{{localize "CPR.manual.reputation"}}</a><b>{{actor.system.reputation.value}}</b>
+        {{#if editable}}<a class="reputation-open-ledger" data-tooltip="{{localize 'CPR.ledger.ledgerOpen'}}"><i class="fa-solid fa-pen"></i></a>{{/if}}
+      </div>
+      <div class="nc-pair">
+        <a class="rollable" data-roll-type="deathsave" data-roll-title="{{localize 'CPR.mookSheet.deathSave.title'}}"><i class="fa-solid fa-skull"></i> {{localize "CPR.mookSheet.deathSave.title"}}</a>
+        <a class="reset-deathsave-value" data-tooltip="{{localize 'CPR.mookSheet.deathSave.reset'}}">{{actor.system.derivedStats.deathSave.value}}</a>
+        {{#if editable}}<a class="increase-deathsave-value" data-tooltip="{{localize 'CPR.mookSheet.deathSave.increase'}}"><i class="fa-solid fa-circle-plus"></i></a>{{/if}}
+      </div>
+      <div class="nc-injuries">
+        <div class="nc-pair">{{localize "CPR.mookSheet.criticalInjuries"}}
+        {{#if editable}}<button type="button" class="roll-critical-injury" data-item-type="criticalInjury" data-tooltip="{{localize 'CPR.mookSheet.criticalInjuryRoll'}}"><i class="fa-solid fa-dice"></i></button>{{/if}}</div>
+        {{#each actor.itemTypes.criticalInjury as |injury|}}
+          <div class="nc-injury" data-item-id="{{injury.id}}">
+            <a class="{{#if ../editable}}item-edit changeable{{else}}item-view{{/if}}" tabindex="0">{{injury.name}}</a>
+            {{#if ../editable}}<button type="button" class="item-action" data-action-type="delete" data-tooltip="{{localize 'CPR.actorSheets.commonActions.deleteItem'}}"><i class="fa-solid fa-trash-can"></i></button>{{/if}}
           </div>
-          <div class="mook-derived-stats pad-thin">
-            <div class="mook-hp">
-              <span class="text-padding-left-smallest text-semi">
-                {{localize "CPR.global.generic.hitpoints"}}
-              </span>
-              <div class="min-of-max-container text-normal block-data">
-                <input class="text-center"
-                       name="system.derivedStats.hp.value"
-                       type="number"
-                       value="{{actor.system.derivedStats.hp.value}}"
-                       data-dtype="Number"/>
-                <div class="of text-normal text-semi">/</div>
-                <input class="text-center"
-                       name="system.derivedStats.hp.max"
-                       type="number"
-                       value="{{actor.system.derivedStats.hp.max}}"
-                       data-dtype="Number"/>
-              </div>
-              <div class="cpr-hud-meter cpr-hud-meter-hp is-{{actor.system.derivedStats.currentWoundState}}" aria-hidden="true">
-                <span class="cpr-hud-meter-fill" style="width: {{cprPercent actor.system.derivedStats.hp.value actor.system.derivedStats.hp.max}}%;"></span>
-              </div>
-            </div>
-            <div class="mook-wounded">
-              <span class="text-padding-left-smallest text-semi">
-                {{localize "CPR.mookSheet.woundState"}}
-              </span>
-              <div class="mook-wounded-stat text-center text-normal">
-                {{localize (cprFindConfigValue "woundState" actor.system.derivedStats.currentWoundState)}}
-              </div>
-            </div>
-            <div class="mook-deathsave">
-              <span class="text-padding-right-smallest text-semi"
-                    data-tooltip="{{localize "CPR.mookSheet.deathSave.roll"}}">
-                <a class="rollable"
-                   data-roll-title="{{localize "CPR.mookSheet.deathSave.title"}}"
-                   data-roll-type="deathsave">
-                  {{localize "CPR.mookSheet.deathSave.title"}}
-                </a>
-              </span>
-              <div class="mook-deathsave-value width-full text-center text-normal text-semi">
-                <span data-tooltip="{{localize "CPR.mookSheet.deathSave.reset"}}
-                  <br/>
-                  {{localize "CPR.global.generic.deathPenalty" }}: {{actor.system.derivedStats.deathSave.penalty}}
-                  <br/>
-                  {{localize "CPR.mookSheet.deathSave.hoverCriticalInjuryPenalty" }}: {{actor.system.derivedStats.deathSave.basePenalty}}">
-                  <a class="reset-deathsave-value text-semi">{{actor.system.derivedStats.deathSave.value}}</a>
-                </span>
-                <a class="increase-deathsave-value"><i class="far fa-circle-up text-smaller"
-   data-tooltip="{{localize "CPR.mookSheet.deathSave.increase"}}"></i></a>
-              </div>
-            </div>
+        {{/each}}
+      </div>
+      <div class="nc-quick">
+        <button type="button" data-npc-tab="fight" data-npc-ui><i class="fa-solid fa-crosshairs"></i>{{localize "CPR.hotbar.fight"}}</button>
+        {{#if editable}}<button type="button" data-npc-init><i class="fa-solid fa-bolt"></i>{{localize "CPR.characterSheet.hud.rollInitiative"}}</button>{{/if}}
+      </div>
+    </aside>
+    <section class="nc-panel nc-skills" data-npc-panel="skills">
+      <div class="nc-stats">
+        {{#each npc.stats as |stat|}}
+          <div class="nc-stat">
+            <button type="button" class="rollable" data-roll-type="stat" data-roll-title="{{stat.key}}" data-tooltip="{{cprGetStatToolTip stat.key}}">{{localize (cprFindConfigValue "statList" stat.key)}}</button>
+            <input type="number" name="system.stats.{{stat.key}}.value" data-dtype="Number" value="{{stat.value}}" min="{{stat.min}}" step="1" required aria-label="{{localize (cprFindConfigValue 'statList' stat.key)}}"/>
+            {{#if stat.modified}}<small data-tooltip="{{localize 'CPR.mookSheet.skills.total'}}">→ {{stat.actual}}</small>{{/if}}
           </div>
+        {{/each}}
+      </div>
+      <div class="nc-heading">
+        <h2><i class="fa-solid fa-dice-d10"></i>{{localize "CPR.mookSheet.skills.title"}} <small class="nc-count"></small></h2>
+        {{#if editable}}
+          {{#if npc.hasSkills}}<a class="mod-mook-skill" data-tooltip="{{localize 'CPR.mookSheet.dialog.modSkillTitle'}}"><i class="fa-solid fa-pen-to-square"></i>{{localize "CPR.nexus.change"}}</a>{{/if}}
+          {{#if npc.canCreate}}<button type="button" data-npc-new><i class="fa-solid fa-plus"></i>{{localize "CPR.global.generic.skill"}}</button>{{/if}}
+        {{/if}}
+      </div>
+      <div class="nc-tools">
+        <label><i class="fa-solid fa-magnifying-glass"></i><input type="search" data-npc-ui data-npc-search placeholder="{{localize 'CPR.browser.searchPlaceholder'}}"/></label>
+        <select data-npc-ui data-npc-group aria-label="{{localize 'CPR.itemSheet.skills.category'}}">
+          <option value="">{{localize "CPR.characterSheet.hud.filterAll"}}</option>
+          {{#each npc.categories}}<option value="{{key}}">{{label}}</option>{{/each}}
+        </select>
+        <button type="button" data-npc-ui data-npc-filter>{{localize "CPR.play.trained"}} <b>{{npc.trained}}</b></button>
+      </div>
+      <div class="nc-list mook-skills-content">
+        <div class="nc-skill-grid" data-npc-section>
+          {{#each npc.skillRows as |row|}}
+            <div class="nc-skill {{#if row.owned}}item{{else}}nc-catalog{{/if}}"
+                 data-npc-row="{{row.item.system.category}}" {{#if row.level}}data-active{{/if}}
+                 {{#if row.owned}}data-item-id="{{row.item.id}}"{{else}}data-catalog="{{row.item.id}}"{{/if}}>
+              {{#if row.owned}}
+                <button type="button" class="nc-title rollable" data-roll-type="skill" data-roll-title="{{row.item.name}}" data-tooltip="{{localize row.category}}"><i class="fa-solid fa-dice-d10"></i>{{row.name}}</button>
+                {{#unless row.item.system.core}}{{#if ../editable}}<a class="item-edit" data-tooltip="{{localize 'CPR.actorSheets.commonActions.editCustomSkill'}}"><i class="fa-solid fa-pen"></i></a>{{/if}}{{/unless}}
+              {{else}}
+                <button type="button" class="nc-title" data-npc-learn data-tooltip="{{localize 'CPR.global.generic.add'}} · {{row.name}}"><i class="fa-solid fa-plus"></i>{{row.name}}</button>
+              {{/if}}
+              <span class="nc-s-stat" data-tooltip="{{localize row.category}}">{{localize (cprFindConfigValue "statList" row.item.system.stat)}}</span>
+              <input type="number" value="{{row.level}}" min="0" max="99" required step="1" {{#if row.owned}}data-npc-level data-item-prop="system.level"{{/if}} aria-label="{{localize 'CPR.mookSheet.skills.level'}} · {{row.name}}" data-tooltip="{{localize 'CPR.mookSheet.skills.level'}}"/>
+              <b data-tooltip="{{localize 'CPR.mookSheet.skills.total'}}">{{cprMath "sum" row.level row.base (cprGetSkillModInfo row.item.name ../actor "modTotal")}}</b>
+            </div>
+          {{/each}}
         </div>
+        <p class="nc-none" hidden>{{localize "CPR.characterSheet.wardrobe.noResults"}}</p>
       </div>
-      <div class="mook-gear pad-thin">
-        <div class="mook-weapon-list">
-          <span class="mook-weapon-header text-semi">
-            {{localize "CPR.characterSheet.bottomPane.fight.weapons"}}
-          </span>
-          {{> "systems/cyberpunk-red-core/templates/actor/mixin/fight/cpr-weapons-list.hbs" this}}
+    </section>
+    {{#*inline "npcBag"}}
+    <section class="nc-panel nc-bag" data-npc-panel="{{page}}" hidden>
+      <div class="nc-heading">
+        <h2><i class="fa-solid {{#if chrome}}fa-microchip{{else}}fa-briefcase{{/if}}"></i>{{localize title}} <small class="nc-count"></small></h2>
+        {{#if @root.npc.canCreate}}
+          {{#unless chrome}}<select data-npc-create-type aria-label="{{localize 'CPR.dialog.container.vendor.itemType'}}">
+            {{#each @root.npc.createTypes}}<option value="{{key}}">{{label}}</option>{{/each}}
+          </select>{{/unless}}
+          <button type="button" data-npc-new><i class="fa-solid fa-plus"></i>{{#if chrome}}{{localize "CPR.characterSheet.ripperdoc.createImplant"}}{{else}}{{localize "CPR.characterSheet.inventory.createItem"}}{{/if}}</button>
+        {{/if}}
+      </div>
+      <div class="nc-tools">
+        <label><i class="fa-solid fa-magnifying-glass"></i><input type="search" data-npc-ui data-npc-search placeholder="{{localize 'CPR.browser.searchPlaceholder'}}"/></label>
+        <select data-npc-ui data-npc-group aria-label="{{localize 'CPR.dialog.container.vendor.itemType'}}">
+          <option value="">{{localize "CPR.characterSheet.hud.filterAll"}}</option>
+          {{#each groups}}<option value="{{key}}">{{label}}</option>{{/each}}
+        </select>
+        <button type="button" data-npc-ui data-npc-filter>{{#if chrome}}{{localize "CPR.characterSheet.bottomPane.fight.installed"}}{{else}}{{localize "CPR.global.equipState.equipped"}}{{/if}}</button>
+      </div>
+      <div class="nc-list mook-special-content">
+        {{#each groups as |group|}}
+          <div class="nc-section" data-npc-section>
+            <h3>{{group.label}}</h3>
+            {{#each group.items as |row|}}
+              <div class="nc-entry item" data-item-id="{{row.item.id}}" data-npc-row="{{group.key}}"
+                   {{#if row.item.system.isInstalled}}data-active{{else if (cprCompare row.item.system.equipped "===" "equipped")}}data-active{{/if}}>
+                <img class="item-thumb" src="{{row.item.img}}" alt=""/>
+                <div class="nc-info">
+                  <a tabindex="0" class="nc-title name {{#if @root.editable}}item-edit{{else}}item-view{{/if}}" data-tooltip="{{localize 'CPR.actorSheets.commonActions.ctrlClickToSendToChat'}}">{{row.item.name}}</a>
+                  {{#if row.parent}}<small><i class="fa-solid fa-turn-up fa-rotate-90"></i> {{row.parent}}</small>{{/if}}
+                  {{#if row.weapon}}<small>{{localize "CPR.global.generic.damage"}} {{cprApplyUpgrade row.item (cprGetWeaponDamage row.item) "damage"}}{{#if row.item.system.isRanged}} · {{row.item.system.magazine.value}} / {{cprApplyUpgrade row.item row.item.system.magazine.max "magazine"}}{{/if}}</small>{{/if}}
+                  {{#if row.armor}}<small>{{#if row.item.system.isHeadLocation}}{{localize "CPR.play.head"}} {{row.item.system.headLocation.sp}} {{/if}}{{#if row.item.system.isBodyLocation}}{{localize "CPR.play.body"}} {{row.item.system.bodyLocation.sp}}{{/if}}</small>{{/if}}
+                  {{#if row.role}}<small>{{localize "CPR.mookSheet.skills.level"}} {{row.item.system.rank}}</small>{{/if}}
+                </div>
+                <div class="nc-actions">
+                  {{#if row.stackable}}<label>× <input type="number" step="1" min="0" required data-npc-amount data-item-prop="system.amount" value="{{row.item.system.amount}}" aria-label="{{localize 'CPR.global.generic.amount'}} · {{row.item.name}}"/></label>{{/if}}
+                  {{#if row.equippable}}
+                    <select data-npc-equip aria-label="{{row.item.name}}">
+                        <option value="owned" {{#if (cprCompare row.item.system.equipped "===" "owned")}}selected{{/if}}>{{localize "CPR.characterSheet.hud.filterOwned"}}</option>
+                        <option value="carried" {{#if (cprCompare row.item.system.equipped "===" "carried")}}selected{{/if}}>{{localize "CPR.global.equipState.carried"}}</option>
+                        <option value="equipped" {{#if (cprCompare row.item.system.equipped "===" "equipped")}}selected{{/if}}>{{localize "CPR.global.equipState.equipped"}}</option>
+                    </select>
+                  {{/if}}
+                  {{#if ../../chrome}}
+                    {{#if row.item.system.isInstalled}}<small class="nc-installed"><i class="fa-solid fa-check"></i> {{localize "CPR.global.generic.installed"}}</small>{{/if}}
+                    {{#if @root.editable}}<button type="button" data-npc-install data-installation-id="{{row.item.system.installedIn.[0]}}">{{#if row.item.system.isInstalled}}{{localize "CPR.actorSheets.commonActions.uninstall"}}{{else}}{{localize "CPR.global.generic.install"}}{{/if}}</button>{{/if}}
+                  {{/if}}
+                  {{#if @root.editable}}
+                    {{#if row.upgrade}}<button type="button" class="item-action" data-action-type="{{#if row.item.system.isInstalled}}uninstall-item{{else}}install-item{{/if}}">{{#if row.item.system.isInstalled}}{{localize "CPR.actorSheets.commonActions.uninstall"}}{{else}}{{localize "CPR.global.generic.install"}}{{/if}}</button>{{/if}}
+                    {{#if row.deck}}<button type="button" class="item-action" data-action-type="manage-programs" data-tooltip="{{localize 'CPR.actorSheets.commonActions.managePrograms'}}"><i class="fa-solid fa-terminal"></i></button>{{/if}}
+                    {{#if row.armor}}<button type="button" data-npc-repair data-tooltip="{{localize 'CPR.actorSheets.commonActions.repair'}}"><i class="fa-solid fa-screwdriver-wrench"></i></button>{{/if}}
+                    {{#if row.drug}}<button type="button" class="item-action" data-action-type="snort" data-tooltip="{{localize 'CPR.global.generic.snort'}}"><i class="fa-solid fa-pills"></i></button>{{/if}}
+                    <button type="button" class="item-edit" data-tooltip="{{localize 'CPR.nexus.change'}}"><i class="fa-solid fa-pen"></i></button>
+                    {{#if row.removable}}<button type="button" class="item-action" data-action-type="delete" data-tooltip="{{localize 'CPR.actorSheets.commonActions.deleteItem'}}"><i class="fa-solid fa-trash-can"></i></button>{{/if}}
+                  {{/if}}
+                </div>
+              </div>
+            {{/each}}
+          </div>
+        {{/each}}
+        <p class="nc-none" hidden>{{localize "CPR.characterSheet.wardrobe.noResults"}}</p>
+      </div>
+    </section>
+    {{/inline}}
+    {{> npcBag groups=npc.gear page="gear" chrome=false title="CPR.play.gear"}}
+    {{> npcBag groups=npc.chrome page="chrome" chrome=true title="CPR.hotbar.chrome"}}
+    <section class="nc-panel nc-notes mook-notes" data-npc-panel="notes" hidden>
+      {{#each npc.editors as |editor|}}
+        <div class="nc-note nc-note-{{editor.field}} {{#if (cprCompare editor.field '===' 'notes')}}mook-notes-content{{/if}}">
+          <h3>{{localize editor.label}}</h3>
+          {{cprProseMirror ../actor editor.path editor.content editable=../editable}}
         </div>
-        <div class="mook-armor">
-          <span class="mook-armor-header text-semi">
-            {{localize "CPR.global.itemTypes.armor"}}
-          </span>
-          {{> "systems/cyberpunk-red-core/templates/actor/mixin/fight/cpr-armor-list.hbs"}}
-        </div>
+      {{/each}}
+    </section>
+    <section class="nc-panel nc-fight nc-list" data-npc-panel="fight" hidden>
+      <div class="nc-heading"><h2><i class="fa-solid fa-crosshairs"></i>{{localize "CPR.hotbar.fight"}}</h2>
+        <button type="button" data-npc-ui data-npc-tab="gear"><i class="fa-solid fa-briefcase"></i>{{localize "CPR.play.gear"}}</button>
       </div>
-      <div class="mook-skills pad-thin">
-        {{> "systems/cyberpunk-red-core/templates/actor/mook/cpr-mook-skills.hbs"}}
+      <div class="mook-weapon-list">
+        <h3>{{localize "CPR.characterSheet.bottomPane.fight.weapons"}}</h3>
+        {{> "systems/cyberpunk-red-core/templates/actor/mixin/fight/cpr-weapons-list.hbs" this}}
       </div>
-      <div class="mook-special pad-thin">
-        {{> "systems/cyberpunk-red-core/templates/actor/mook/cpr-mook-gear.hbs"}}
+      <div class="mook-armor">
+        <h3>{{localize "CPR.global.itemTypes.armor"}}</h3>
+        {{> "systems/cyberpunk-red-core/templates/actor/mixin/fight/cpr-armor-list.hbs"}}
       </div>
-      <div class="mook-crit pad-thin">
-        {{> "systems/cyberpunk-red-core/templates/actor/mook/cpr-mook-criticalInjury.hbs"}}
-      </div>
-      <div class="mook-notes pad-thin">
-        <div class="mook-notes-header text-semi">
-          <span>{{localize "CPR.global.generic.notes"}}</span>
-        </div>
-        <div class="mook-notes-content">
-          {{cprProseMirror actor "system.information.notes" enrichedHTML.systemInformationNotes editable=editable}}
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
+</div>

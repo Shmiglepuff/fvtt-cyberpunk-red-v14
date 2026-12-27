@@ -628,11 +628,11 @@
 
 /* Scale only the side controls, keeping the anchor and edit fields
    aligned with the actual token on the canvas. */
-#hud:has(> #token-hud) {
+:where(html[data-cpr-theme-foundry]) #hud:has(> #token-hud) {
   z-index: 2;
 }
 
-body:has(#token-hud .col) #pause {
+:where(html[data-cpr-theme-foundry]) body:has(#token-hud .col) #pause {
   opacity: 0.22;
 }
 
@@ -647,7 +647,7 @@ html[data-cpr-theme-foundry] #token-hud {
   }
 }
 
-#token-hud {
+:where(html[data-cpr-theme-foundry]) #token-hud {
   --bt-ico-size: 1.28rem;
   --control-size: 2.25rem;
   --column-width: 3rem;
@@ -954,13 +954,13 @@ html[data-cpr-theme-foundry] #token-hud {
 }
 
 .combat-sidebar button.icon[data-action="trackerSettings"],
-#token-hud .fa-gear {
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-gear {
   --bt-icon: url("../icons/hud/battle/w-settings.svg");
 }
 
 .combat-sidebar button.icon[data-action="toggleHidden"],
 .combat-sidebar [data-gmc-ct="maskName"] .fa-eye-slash,
-#token-hud .fa-eye-slash {
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-eye-slash {
   --bt-icon: url("../icons/hud/battle/w-eyeClosed.svg");
 }
 
@@ -1010,7 +1010,7 @@ html[data-cpr-theme-foundry] #token-hud {
 }
 
 .combat-sidebar button[data-action="startCombat"] i,
-#token-hud .fa-swords,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-swords,
 button[data-tab="combat"].ui-control {
   --bt-icon: url("../icons/hud/battle/l-swords.svg");
 }
@@ -1036,7 +1036,7 @@ button[data-tab="combat"].ui-control {
 }
 
 .combat-sidebar [data-gmc-ct="maskName"] .fa-eye,
-#token-hud .fa-eye {
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-eye {
   --bt-icon: url("../icons/hud/battle/w-eye.svg");
 }
 
@@ -1045,7 +1045,7 @@ button[data-tab="combat"].ui-control {
 }
 
 .combat-sidebar [data-gmc-ct="toggleSb"] .fa-chevron-up,
-#token-hud .fa-angle-up {
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-angle-up {
   --bt-icon: url("../icons/hud/battle/w-collapse.svg");
 }
 
@@ -1054,7 +1054,7 @@ button[data-tab="combat"].ui-control {
 }
 
 .combat-sidebar [data-gmc-ct="quickAttack"] i,
-#token-hud .fa-bullseye,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-bullseye,
 #scene-controls:has([data-control="tokens"][aria-pressed="true"])
   button[data-tool="target"] {
   --bt-icon: url("../icons/hud/battle/l-crosshair.svg");
@@ -1074,7 +1074,7 @@ button[data-tab="combat"].ui-control {
 }
 
 .combat-sidebar [data-ct-tool="groupInit"] i,
-#token-hud .fa-layer-group {
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-layer-group {
   --bt-icon: url("../icons/hud/battle/l-layers.svg");
 }
 
@@ -1087,19 +1087,19 @@ button[data-tab="combat"].ui-control {
   --bt-icon: url("../icons/hud/battle/l-arrow-up-down.svg");
 }
 
-#token-hud .fa-lock {
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-lock {
   --bt-icon: url("../icons/hud/battle/w-lock.svg");
 }
 
-#token-hud .fa-lock-open {
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-lock-open {
   --bt-icon: url("../icons/hud/battle/w-unLock.svg");
 }
 
-#token-hud .fa-bring-forward {
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-bring-forward {
   --bt-icon: url("../icons/hud/battle/l-bring-to-front.svg");
 }
 
-#token-hud .cpr-gmc-spotlight-hud i {
+:where(html[data-cpr-theme-foundry]) #token-hud .cpr-gmc-spotlight-hud i {
   --bt-icon: url("../icons/hud/battle/w-image.svg");
 }
 
@@ -1145,10 +1145,10 @@ button[data-tab="combat"].ui-control {
 .combat-sidebar button.icon[data-action="rollAll"]::before,
 .combat-sidebar button.icon[data-action="rollNPC"]::before,
 .combat-sidebar button.icon[data-action="trackerSettings"]::before,
-#token-hud .fa-gear::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-gear::before,
 .combat-sidebar button.icon[data-action="toggleHidden"]::before,
 .combat-sidebar [data-gmc-ct="maskName"] .fa-eye-slash::before,
-#token-hud .fa-eye-slash::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-eye-slash::before,
 .combat-sidebar button.icon[data-action="toggleDefeated"]::before,
 .combat-sidebar button.icon[data-action="pingCombatant"]::before,
 .combat-sidebar button.icon[data-action="panToCombatant"]::before,
@@ -1162,7 +1162,7 @@ button[data-tab="combat"].ui-control {
 .combat-sidebar button.icon[data-action="createCombat"]::before,
 .combat-sidebar button[data-action="createCombat"] i::before,
 .combat-sidebar button[data-action="startCombat"] i::before,
-#token-hud .fa-swords::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-swords::before,
 button[data-tab="combat"].ui-control::before,
 .combat-sidebar button[data-action="endCombat"] i::before,
 .combat-sidebar button[data-action="nextTurn"] i::before,
@@ -1170,13 +1170,13 @@ button[data-tab="combat"].ui-control::before,
 .combat-sidebar .gmc-ct-nextup i::before,
 .combat-sidebar [data-gmc-ct="holdTurn"]::before,
 .combat-sidebar [data-gmc-ct="maskName"] .fa-eye::before,
-#token-hud .fa-eye::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-eye::before,
 .combat-sidebar [data-gmc-ct="nudge"] i::before,
 .combat-sidebar [data-gmc-ct="toggleSb"] .fa-chevron-up::before,
-#token-hud .fa-angle-up::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-angle-up::before,
 .combat-sidebar [data-gmc-ct="toggleSb"] .fa-chevron-down::before,
 .combat-sidebar [data-gmc-ct="quickAttack"] i::before,
-#token-hud .fa-bullseye::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-bullseye::before,
 #scene-controls:has([data-control="tokens"][aria-pressed="true"])
   button[data-tool="target"]::before,
 .combat-sidebar [data-gmc-ct="quickDamage"] i::before,
@@ -1184,14 +1184,17 @@ button[data-tab="combat"].ui-control::before,
 .combat-sidebar [data-gmc-ct="critInjury"] i::before,
 .combat-sidebar [data-ct-tool="swarm"] i::before,
 .combat-sidebar [data-ct-tool="groupInit"] i::before,
-#token-hud .fa-layer-group::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-layer-group::before,
 .combat-sidebar [data-ct-tool="batch"] i::before,
 .application.cpr:has([name="hpDelta"]) .window-icon::before,
 .combat-sidebar [data-ct-tool="followLevel"] i::before,
-#token-hud .fa-lock::before,
-#token-hud .fa-lock-open::before,
-#token-hud .fa-bring-forward::before,
-#token-hud .cpr-gmc-spotlight-hud i::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-lock::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-lock-open::before,
+:where(html[data-cpr-theme-foundry]) #token-hud .fa-bring-forward::before,
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  .cpr-gmc-spotlight-hud
+  i::before,
 #scene-controls:has([data-control="tokens"][aria-pressed="true"])
   button[data-tool="select"]::before,
 #scene-controls:has([data-control="tokens"][aria-pressed="true"])
@@ -1218,282 +1221,377 @@ button[data-tab="combat"].ui-control::before,
   pointer-events: none;
 }
 
-#token-hud img.effect-control[data-status-id="sleep"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="sleep"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="sleep"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/sleep.svg"] {
   content: url("../icons/hud/battle/l-moon-star.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="bleeding"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="bleeding"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="bleeding"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/blood.svg"] {
   content: url("../icons/hud/battle/l-droplets.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="bless"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="bless"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="bless"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/angel.svg"] {
   content: url("../icons/hud/battle/l-sparkles.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="blind"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="blind"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="blind"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/blind.svg"] {
   content: url("../icons/hud/battle/l-eye-off.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="burning"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="burning"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="burning"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/fire.svg"] {
   content: url("../icons/hud/battle/l-flame.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="burrow"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="burrow"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="burrow"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/mole.svg"],
-#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/burrow.svg"] {
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  :is(button, .palette-list-entry)
+  img[src$="icons/svg/burrow.svg"] {
   content: url("../icons/hud/battle/l-pickaxe.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="corrode"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="corrode"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="corrode"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/acid.svg"] {
   content: url("../icons/hud/battle/l-flask-conical.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="curse"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="curse"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="curse"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/sun.svg"] {
   content: url("../icons/hud/battle/l-eclipse.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="dead"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="dead"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="dead"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/skull.svg"] {
   content: url("../icons/hud/battle/l-skull.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="deaf"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="deaf"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="deaf"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/deaf.svg"] {
   content: url("../icons/hud/battle/l-ear-off.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="degen"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="degen"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="degen"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/degen.svg"] {
   content: url("../icons/hud/battle/l-trending-down.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="disease"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="disease"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="disease"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/biohazard.svg"] {
   content: url("../icons/hud/battle/l-biohazard.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="downgrade"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="downgrade"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="downgrade"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/downgrade.svg"] {
   content: url("../icons/hud/battle/l-chevrons-down.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="fear"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="fear"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="fear"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/terror.svg"] {
   content: url("../icons/hud/battle/l-ghost.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="fireShield"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="fireShield"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="fireShield"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/fire-shield.svg"] {
   content: url("../icons/hud/battle/l-flame-kindling.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="fly"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="fly"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="fly"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/wing.svg"],
-#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/wing.svg"] {
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  :is(button, .palette-list-entry)
+  img[src$="icons/svg/wing.svg"] {
   content: url("../icons/hud/battle/l-feather.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="frozen"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="frozen"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="frozen"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/frozen.svg"] {
   content: url("../icons/hud/battle/l-snowflake.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="holyShield"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="holyShield"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="holyShield"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/holy-shield.svg"] {
   content: url("../icons/hud/battle/l-shield-plus.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="hover"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="hover"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="hover"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/wingfoot.svg"] {
   content: url("../icons/hud/battle/l-wind.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="coldShield"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="coldShield"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="coldShield"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/ice-shield.svg"] {
   content: url("../icons/hud/battle/l-shield-half.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="invisible"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="invisible"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="invisible"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/invisible.svg"] {
   content: url("../icons/hud/battle/l-scan-face.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="magicShield"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="magicShield"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="magicShield"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/mage-shield.svg"] {
   content: url("../icons/hud/battle/l-shield-check.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="eye"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="eye"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="eye"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/eye.svg"] {
   content: url("../icons/hud/battle/w-eye.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="paralysis"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="paralysis"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="paralysis"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/paralysis.svg"] {
   content: url("../icons/hud/battle/l-person-standing.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="poison"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="poison"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="poison"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/poison.svg"] {
   content: url("../icons/hud/battle/l-flask-round.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="prone"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="prone"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="prone"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/falling.svg"] {
   content: url("../icons/hud/battle/l-bed.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="regen"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="regen"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="regen"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/regen.svg"] {
   content: url("../icons/hud/battle/l-heart-pulse.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="restrain"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="restrain"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="restrain"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/net.svg"] {
   content: url("../icons/hud/battle/l-link.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="shock"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="shock"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="shock"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/lightning.svg"] {
   content: url("../icons/hud/battle/l-zap.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="silence"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="silence"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="silence"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/silenced.svg"] {
   content: url("../icons/hud/battle/l-mic-off.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="stun"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="stun"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="stun"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/daze.svg"] {
   content: url("../icons/hud/battle/l-brain-circuit.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="target"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="target"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="target"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/target.svg"] {
   content: url("../icons/hud/battle/l-crosshair.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="unconscious"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="unconscious"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="unconscious"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/unconscious.svg"] {
   content: url("../icons/hud/battle/l-brain-off.svg");
   filter: invert(1);
 }
 
-#token-hud img.effect-control[data-status-id="upgrade"],
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  img.effect-control[data-status-id="upgrade"],
 .combat-sidebar .gmc-ct-status-btn[data-status-id="upgrade"] img,
 .combat-sidebar img.token-effect[src$="icons/svg/upgrade.svg"] {
   content: url("../icons/hud/battle/l-chevrons-up.svg");
   filter: invert(1);
 }
 
-#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/aura.svg"] {
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  :is(button, .palette-list-entry)
+  img[src$="icons/svg/aura.svg"] {
   content: url("../icons/hud/battle/l-activity.svg");
   filter: invert(1);
 }
 
-#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/walk.svg"] {
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  :is(button, .palette-list-entry)
+  img[src$="icons/svg/walk.svg"] {
   content: url("../icons/hud/battle/l-person-walking.svg");
   filter: invert(1);
 }
 
-#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/whale.svg"] {
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  :is(button, .palette-list-entry)
+  img[src$="icons/svg/whale.svg"] {
   content: url("../icons/hud/battle/l-person-swimming.svg");
   filter: invert(1);
 }
 
-#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/leg.svg"] {
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  :is(button, .palette-list-entry)
+  img[src$="icons/svg/leg.svg"] {
   content: url("../icons/hud/battle/l-footprints.svg");
   filter: invert(1);
 }
 
-#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/ladder.svg"] {
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  :is(button, .palette-list-entry)
+  img[src$="icons/svg/ladder.svg"] {
   content: url("../icons/hud/battle/l-mountain.svg");
   filter: invert(1);
 }
 
-#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/jump.svg"] {
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  :is(button, .palette-list-entry)
+  img[src$="icons/svg/jump.svg"] {
   content: url("../icons/hud/battle/l-arrow-up-right.svg");
   filter: invert(1);
 }
 
-#token-hud :is(button, .palette-list-entry) img[src$="icons/svg/teleport.svg"] {
+:where(html[data-cpr-theme-foundry])
+  #token-hud
+  :is(button, .palette-list-entry)
+  img[src$="icons/svg/teleport.svg"] {
   content: url("../icons/hud/battle/l-orbit.svg");
   filter: invert(1);
 }
 
-#token-hud .dv-table-selector img {
+:where(html[data-cpr-theme-foundry]) #token-hud .dv-table-selector img {
   content: url("../icons/hud/battle/l-scan-line.svg");
   filter: invert(1);
 }

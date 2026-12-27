@@ -1,3 +1,5 @@
+@import url("../../variables/mook.css");
+
 /* Cyberpunk 2077 / Night City Mook Sheet Styling */
 
 /* Overall Sheet Layout */
@@ -10,430 +12,1040 @@
   outline-offset: 0.063rem;
 }
 
-.mook-sheet .side-banner {
-  writing-mode: vertical-lr;
-  transform: rotate(180deg);
-  min-height: 100%;
-  text-align: center;
-}
+/* Full NPC dossier. Leave the limited sheet and player skin independent. */
+.mook-sheet.nc-npc {
+  --nc-hot: var(--cpr-npc-red);
+  --nc-ice: var(--cpr-npc-cyan);
+  --nc-muted: var(--cpr-npc-muted);
+  --nc-line: var(--cpr-npc-rule);
+  --nc-deep: var(--cpr-npc-field);
+  --nc-display: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
+  --nc-rail: clamp(12.125rem, 24%, 15.5rem);
 
-.mook-sheet {
-  font-family: var(--cpr-font-primary);
-  display: grid;
-  grid-template-columns: 2.6rem minmax(0, 1fr);
-  grid-template-areas: "mook-name mook-details";
-  background-color: var(--cpr-hud-surface-0);
-  background-image:
-    linear-gradient(var(--cpr-hud-grid-line) 0.0625rem, transparent 0.0625rem),
-    linear-gradient(
-      90deg,
-      var(--cpr-hud-grid-line) 0.0625rem,
-      transparent 0.0625rem
-    );
-  background-size: 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  min-height: 0;
+  min-width: 0;
+  container-type: inline-size;
+  background:
+    radial-gradient(
+      ellipse at 2% 0%,
+      var(--cpr-npc-corner) 0%,
+      transparent 58%
+    ),
+    linear-gradient(145deg, var(--cpr-npc-shade), var(--cpr-npc-ink) 68%);
+  font:
+    500 0.875rem/1.26 var(--cpr-font-primary),
+    sans-serif;
+  color: var(--cpr-npc-text);
+  color-scheme: dark;
 
-  .mook-name {
-    grid-area: mook-name;
-    background-color: var(--cpr-hud-handle-bg);
-    color: var(--cpr-hud-handle-text);
-    border-right: 0.1875rem solid var(--cpr-hud-handle-accent);
+  [hidden] {
+    display: none !important;
+  }
+
+  :is(button, input, select, a) {
+    box-shadow: none;
+    text-shadow: none;
+  }
+
+  button:where(:not(.toggle, .editor-menu button)),
+  .mod-mook-skill {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+    min-height: 0;
+    height: 1.9375rem;
+    width: auto;
+    margin: 0;
+    padding: 0 0.625rem;
+    background: var(--cpr-npc-raised);
+    color: var(--cpr-npc-text);
+    border: 0.0625rem solid transparent;
+    border-radius: 0;
+    font:
+      600 0.8125rem/1.1 var(--cpr-font-primary),
+      sans-serif;
+    cursor: pointer;
+  }
+
+  :is(button, a) i {
+    margin: 0;
+    pointer-events: none;
+  }
+
+  a {
+    cursor: pointer;
+    color: inherit;
+  }
+
+  :is(button, a):hover {
+    color: var(--nc-ice);
+  }
+
+  button:not(:disabled):hover,
+  .mod-mook-skill:hover {
+    border-color: var(--nc-ice);
+    color: var(--nc-ice);
+    background-color: var(--cpr-npc-selected);
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 0.0625rem solid var(--nc-ice);
+    outline-offset: -0.0625rem;
+  }
+
+  :is(input[type="number"], input[type="text"], input[type="search"], select) {
+    background-color: var(--cpr-npc-field);
+    border: 0.0625rem solid var(--cpr-npc-border);
+    color: var(--cpr-npc-text);
+    border-radius: 0.125rem;
+    box-shadow: none;
+    width: 100%;
+    min-width: 0;
+    height: 2rem;
+    margin: 0;
+    padding: 0 0.5rem;
+    font:
+      500 0.875rem/1.2 var(--cpr-font-primary),
+      sans-serif;
+  }
+
+  input[type="number"] {
+    width: 2.4375rem;
+    height: 1.6875rem;
+    padding: 0;
+    text-align: center;
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button {
+    appearance: none;
+  }
+
+  :is(input, select):not(:disabled):is(:hover, :focus) {
+    border-color: var(--nc-ice);
+    background: var(--cpr-npc-selected);
+    outline: none;
+  }
+
+  input::placeholder {
+    color: var(--nc-muted);
+  }
+
+  :is(input, select):disabled {
+    opacity: 1;
+    border-color: transparent;
+  }
+
+  option {
+    background: var(--cpr-npc-panel);
+    color: var(--cpr-npc-text);
+  }
+
+  .nc-bar {
+    display: grid;
+    grid-template-columns: var(--nc-rail) 1fr;
+    align-items: stretch;
+    flex: none;
+    background: linear-gradient(
+      103deg,
+      color-mix(in srgb, var(--cpr-npc-corner) 68%, transparent),
+      color-mix(in srgb, var(--cpr-npc-ink) 92%, transparent) 70%
+    );
+    border-bottom: 0.0625rem solid var(--cpr-npc-frame);
+  }
+
+  .nc-name {
+    min-width: 0;
+    display: grid;
+    align-content: center;
+    padding: 0.5rem 0.875rem;
+    border-right: 0.0625rem solid var(--cpr-npc-frame);
+  }
+
+  .nc-name > div {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nc-name i {
+    color: var(--nc-hot);
+    font-size: 0.6875rem;
+  }
+
+  .nc-name input[type="text"] {
+    height: 1.1875rem;
+    text-overflow: ellipsis;
+    border-color: transparent;
+    border-block-end-color: var(--cpr-npc-detail);
+    background: transparent;
+    color: var(--nc-ice);
+    font-size: 0.75rem;
+    padding: 0 0.125rem;
+  }
+
+  .nc-name input[data-npc-name] {
+    height: 1.8125rem;
+    font-size: 1rem;
+    line-height: 1.1;
+    font-weight: 850;
+    font-style: italic;
+    color: var(--cpr-npc-text);
+  }
+
+  .nc-name input:focus {
+    border-color: var(--nc-ice);
+    background: var(--cpr-npc-raised);
+  }
+
+  .nc-tabs {
+    display: flex;
+    min-width: 0;
+    align-items: stretch;
+    justify-content: space-evenly;
+    gap: 0.125rem;
+  }
+
+  .nc-tabs button[data-npc-tab] {
+    flex: 1 1 auto;
+    height: auto;
+    background: none;
+    font-size: 0.8125rem;
+    font-weight: 750;
+    color: var(--nc-hot);
+    text-transform: uppercase;
+    white-space: nowrap;
+    gap: 0.3125rem;
+    padding: 0 0.375rem;
+  }
+
+  .nc-tabs small {
+    font-size: 0.6875rem;
+    color: var(--nc-muted);
+    margin-left: 0.1875rem;
+  }
+
+  .nc-tabs button[aria-pressed="true"],
+  button[data-npc-filter][aria-pressed="true"],
+  .nc-quick [aria-pressed="true"] {
+    color: var(--nc-ice);
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--cpr-npc-selected) 68%, transparent),
+      transparent
+    );
+    border-bottom: 0.125rem solid var(--nc-ice);
+  }
+
+  .nc-body {
+    display: grid;
+    grid-template-columns: var(--nc-rail) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+  }
+
+  .nc-list,
+  .nc-aside,
+  .nc-notes {
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cpr-npc-scroll) transparent;
+    overscroll-behavior: contain;
+  }
+
+  .nc-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5625rem;
+    padding: 0.875rem;
+    background: color-mix(in srgb, var(--cpr-npc-field) 27%, transparent);
+    border-right: 0.0625rem solid var(--cpr-npc-frame);
+  }
+
+  .nc-aside > * {
+    flex: none;
+  }
+
+  .nc-portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 5.9375rem;
+    max-height: 14.75rem;
+    flex: 1 1 11.875rem;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--cpr-npc-frame) 12%, transparent) 0 0.125rem,
+        color-mix(in srgb, var(--cpr-npc-text) 1%, transparent) 0.125rem
+          0.1875rem
+      ),
+      radial-gradient(
+        ellipse at 50% 56%,
+        var(--cpr-npc-glow),
+        var(--cpr-npc-panel) 87%
+      );
+    border: 0.0625rem solid var(--cpr-npc-detail);
+    clip-path: polygon(
+      0 0.8125rem,
+      0.8125rem 0,
+      100% 0,
+      100% calc(100% - 0.8125rem),
+      calc(100% - 0.8125rem) 100%,
+      0 100%
+    );
+  }
+
+  .nc-portrait::before,
+  .nc-portrait::after {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    pointer-events: none;
+  }
+
+  .nc-portrait::before {
+    background: repeating-radial-gradient(
+      circle,
+      color-mix(in srgb, var(--cpr-npc-red) 16%, transparent) 0 0.0625rem,
+      transparent 0.0625rem 2.0625rem
+    );
+  }
+
+  .nc-portrait::after {
+    background: linear-gradient(
+      135deg,
+      var(--cpr-npc-red) 0 0.6875rem,
+      transparent 0.6875rem calc(100% - 0.6875rem),
+      var(--cpr-npc-red) calc(100% - 0.6875rem)
+    );
+  }
+
+  .nc-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    inset: 0;
+    border: none;
+  }
+
+  .nc-portrait i {
+    position: absolute;
+    bottom: 0.4375rem;
+    right: 0.5625rem;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--cpr-npc-ink) 79%, transparent);
+    padding: 0.3125rem 0.4375rem;
+    color: var(--nc-ice);
+  }
+
+  .nc-condition {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0.5rem 0.15rem;
-
-    a.change-mook-name {
-      color: var(--cpr-hud-handle-text);
-      font-family: var(--cpr-font-display), var(--cpr-font-hero), sans-serif;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-
-      &:hover {
-        text-shadow: none;
-        opacity: 0.85;
-      }
-    }
+    gap: 0.4375rem;
+    color: var(--nc-hot);
+    font:
+      650 0.8125rem/1.3 var(--cpr-font-primary),
+      sans-serif;
   }
 
-  .mook-details {
+  .nc-condition[data-wound="notWounded"] {
+    color: var(--nc-ice);
+  }
+
+  .nc-meter {
     display: grid;
-    grid-area: mook-details;
-    padding: 0.35rem;
-    gap: 0.3rem;
-    grid-template-areas:
-      "mook-img-and-stats"
-      "mook-gear"
-      "mook-skills"
-      "mook-special"
-      "mook-crit"
-      "mook-notes";
-    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.25rem;
+    align-items: center;
+
+    --nc-meter: var(--nc-ice);
   }
 
-  .mook-img-and-stats {
-    display: grid;
-    grid-template-columns: 10.25rem minmax(0, 1fr);
-    gap: 0.35rem;
-    grid-template-areas: "mook-image mook-stats-and-derived";
+  .nc-hp {
+    --nc-meter: var(--nc-hot);
   }
 
-  .mook-image {
-    grid-area: mook-image;
-    display: grid;
-    width: 10.25rem;
-    height: 10.25rem;
-    overflow: hidden;
-    padding: 0.2rem;
-    background-color: var(--cpr-hud-surface-void);
-    border: 0.0625rem solid var(--cpr-hud-border-strong);
+  .nc-meter label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8125rem;
   }
 
-  .mook-image-block {
-    clip-path: polygon(
-      1.1rem 0,
-      100% 0,
-      100% calc(100% - 0.65rem),
-      calc(100% - 0.65rem) 100%,
-      0 100%,
-      0 1.1rem
+  .nc-meter input {
+    flex: none;
+    font-weight: 700;
+    width: 2.1875rem;
+  }
+
+  .nc-meter label input {
+    color: var(--nc-meter);
+    font-size: 1rem;
+  }
+
+  .nc-gauge {
+    grid-column: 1/-1;
+    background: var(--cpr-npc-rule);
+    height: 0.375rem;
+    mask-image: repeating-linear-gradient(
+      to right,
+      currentcolor 0 0.4375rem,
+      transparent 0.4375rem 0.5625rem
     );
+  }
+
+  .nc-gauge div {
     height: 100%;
-    width: 100%;
-    overflow: hidden;
+    background: var(--nc-meter);
   }
 
-  .mook-image-block-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: 0;
+  .nc-adjust,
+  .nc-protection,
+  .nc-quick {
+    display: flex;
+    gap: 0.25rem;
   }
 
-  .mook-stats-and-derived {
-    display: grid;
-    grid-template-rows: auto auto;
-    gap: 0.3rem;
-    grid-area: mook-stats-and-derived;
-    grid-template-areas:
-      "mook-stats"
-      "mook-derived";
-    min-width: 26.25rem;
+  .nc-adjust button {
+    flex: 1;
+    height: 1.5rem;
+    padding: 0;
+    color: var(--nc-ice);
   }
 
-  .mook-stats {
-    display: grid;
-    grid-area: mook-stats;
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-areas:
-      "mook-int-stat mook-ref-stat mook-dex-stat mook-tech-stat mook-cool-stat"
-      "mook-will-stat mook-luck-stat mook-move-stat mook-body-stat mook-emp-stat";
-    gap: 0.28rem;
-    padding: 0.3rem;
-    background-color: var(--cpr-hud-surface-void);
-    border: 0.0625rem solid var(--cpr-hud-border-strong);
-    color: var(--cpr-hud-stat-label);
-
-    > div {
-      background-color: var(--cpr-hud-surface-1);
-      border: 0.0625rem solid var(--cpr-hud-border-subtle);
-      border-top: 0.125rem solid var(--cpr-hud-border-strong);
-      padding: 0.12rem 0.15rem;
-    }
-
-    a.rollable {
-      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--cpr-hud-stat-label);
-
-      &:hover {
-        color: var(--cpr-hud-accent-primary);
-        text-shadow: none;
-      }
-    }
-
-    input {
-      color: var(--cpr-text-mook-normal);
-      background-color: transparent;
-      font-family: var(--cpr-font-hero), var(--cpr-font-primary), sans-serif;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      border: 0;
-      outline: 0;
-      border-radius: unset;
-    }
-
-    .mook-int-stat {
-      grid-area: mook-int-stat;
-    }
-
-    .mook-ref-stat {
-      grid-area: mook-ref-stat;
-    }
-
-    .mook-dex-stat {
-      grid-area: mook-dex-stat;
-    }
-
-    .mook-tech-stat {
-      grid-area: mook-tech-stat;
-    }
-
-    .mook-cool-stat {
-      grid-area: mook-cool-stat;
-    }
-
-    .mook-will-stat {
-      grid-area: mook-will-stat;
-    }
-
-    .mook-luck-stat {
-      grid-area: mook-luck-stat;
-    }
-
-    .mook-move-stat {
-      grid-area: mook-move-stat;
-    }
-
-    .mook-body-stat {
-      grid-area: mook-body-stat;
-    }
-
-    .mook-emp-stat {
-      grid-area: mook-emp-stat;
-    }
+  .nc-adjust button:nth-child(-n + 2) {
+    color: var(--nc-hot);
+    background: var(--cpr-npc-corner);
   }
 
-  .mook-derived-stats {
-    gap: 0.3rem;
-    display: grid;
-    grid-area: mook-derived;
-    grid-template-columns: 1fr 1fr 0.6fr;
-    grid-template-areas: "mook-hp mook-wounded mook-deathsave";
-    padding: 0.3rem;
-    background-color: var(--cpr-hud-surface-void);
-    border: 0.0625rem solid var(--cpr-hud-border-strong);
-    color: var(--cpr-text-mook-header);
-
-    > div {
-      background-color: var(--cpr-hud-surface-1);
-      border: 0.0625rem solid var(--cpr-hud-border-subtle);
-      padding: 0.18rem 0.3rem;
-      color: var(--cpr-text-normal);
-    }
-
-    > div > span {
-      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--cpr-hud-stat-label);
-    }
-
-    .mook-hp {
-      grid-area: mook-hp;
-
-      .min-of-max-container {
-        margin-bottom: 0.2rem;
-      }
-    }
-
-    .mook-wounded {
-      grid-area: mook-wounded;
-
-      .mook-wounded-stat {
-        background-color: var(--cpr-hud-surface-2);
-        color: var(--cpr-text-normal);
-        height: 1.65rem;
-        display: grid;
-        justify-content: center;
-        align-content: center;
-        font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-        font-size: 0.8rem;
-      }
-    }
-
-    .mook-deathsave {
-      grid-area: mook-deathsave;
-
-      .mook-deathsave-value {
-        background-color: var(--cpr-hud-surface-2);
-        color: var(--cpr-text-normal);
-        height: 1.65rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.35rem;
-      }
-    }
+  .nc-protection span {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+    flex: 1;
+    padding: 0.5rem 0.375rem;
+    background: var(--cpr-npc-raised);
+    font-size: 0.75rem;
   }
 
-  .mook-gear {
-    gap: 0.35rem;
-    display: grid;
-    grid-template-columns: 1fr 0.66fr;
-    grid-area: mook-gear;
-    grid-template-areas: "mook-weapon-list mook-armor";
-
-    .mook-weapon-list,
-    .mook-armor {
-      background-color: var(--cpr-hud-surface-1);
-      border: 0.0625rem solid var(--cpr-hud-border-subtle);
-      border-top: 0.125rem solid var(--cpr-hud-accent-primary);
-    }
-
-    .mook-weapon-list {
-      grid-area: mook-weapon-list;
-
-      .items-header {
-        color: var(--cpr-text-header);
-        background-color: var(--cpr-hud-surface-void);
-        font-weight: 600;
-      }
-
-      .mook-weapon-header {
-        display: block;
-        padding: 0.2rem 0.4rem;
-        background-color: var(--cpr-hud-surface-void);
-        color: var(--cpr-text-mook-header);
-        font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-        font-size: 0.74rem;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-      }
-
-      .weapon-content {
-        background-color: var(--cpr-hud-surface-1);
-      }
-    }
-
-    .mook-armor {
-      grid-area: mook-armor;
-      border-top-color: var(--cpr-hud-accent-secondary);
-
-      .mook-armor-header {
-        display: block;
-        padding: 0.2rem 0.4rem;
-        background-color: var(--cpr-hud-surface-void);
-        color: var(--cpr-hud-topbar-accent-cyan);
-        font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-        font-size: 0.74rem;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-      }
-
-      .armor-content {
-        background-color: var(--cpr-hud-surface-1);
-      }
-    }
+  .nc-protection i {
+    color: var(--nc-muted);
   }
 
-  .mook-skills,
-  .mook-special,
-  .mook-crit,
-  .mook-notes {
-    background-color: var(--cpr-hud-surface-1);
-    border: 0.0625rem solid var(--cpr-hud-border-subtle);
+  .nc-protection b {
+    margin-left: auto;
+    color: var(--nc-ice);
+    font-size: 0.9375rem;
   }
 
-  .mook-skills {
-    grid-area: mook-skills;
-
-    .mook-skills-header {
-      padding: 0.2rem 0.4rem;
-      background-color: var(--cpr-hud-surface-void);
-      border-left: 0.1875rem solid var(--cpr-hud-accent-primary);
-      color: var(--cpr-text-mook-header);
-      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-      font-size: 0.74rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-
-    .mook-skills-content {
-      background-color: var(--cpr-hud-surface-1);
-      padding: 0.25rem 0.4rem;
-    }
+  .nc-pair,
+  .nc-injury {
+    display: flex;
+    gap: 0.5625rem;
+    align-items: center;
+    min-height: 1.5rem;
+    font-size: 0.8125rem;
   }
 
-  .mook-special {
-    grid-area: mook-special;
-
-    .mook-special-header {
-      padding: 0.2rem 0.4rem;
-      background-color: var(--cpr-hud-surface-void);
-      border-left: 0.1875rem solid var(--cpr-hud-accent-secondary);
-      color: var(--cpr-text-mook-header);
-      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-      font-size: 0.74rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-
-    .mook-special-content {
-      background-color: var(--cpr-hud-surface-1);
-      padding: 0.25rem 0.4rem;
-    }
+  .nc-pair a:first-child,
+  .nc-injury a {
+    flex: 1;
   }
 
-  .mook-special-list {
-    min-height: 0.625rem;
+  .nc-pair a:last-child {
+    color: var(--nc-ice);
   }
 
-  .mook-crit {
-    grid-area: mook-crit;
-    border-top: 0.125rem solid var(--cpr-hud-accent-danger);
-
-    .mook-crit-header {
-      padding: 0.2rem 0.4rem;
-      background-color: var(--cpr-hud-surface-void);
-      border-left: 0.1875rem solid var(--cpr-hud-accent-danger);
-      color: var(--cpr-hud-topbar-accent-danger);
-      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-      font-size: 0.74rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-
-    .mook-crit-content {
-      background-color: var(--cpr-hud-surface-1);
-      padding: 0.25rem 0.4rem;
-    }
+  .nc-injuries {
+    border-block-start: 0.0625rem solid var(--cpr-npc-frame);
+    color: var(--nc-hot);
+    padding-top: 0.3125rem;
   }
 
-  .mook-crit-list {
-    min-height: 0.625rem;
+  .nc-injuries button {
+    margin-left: auto;
+    background: transparent;
+    height: 1.375rem;
+    padding: 0 0.3125rem;
+    color: var(--nc-hot);
   }
 
-  .mook-notes {
+  .nc-quick {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    box-shadow: 0 0.4375rem 0 var(--cpr-npc-field);
+  }
+
+  .nc-quick button {
+    flex: 1;
+    padding: 0 0.375rem;
+    height: 2.125rem;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+
+  .nc-quick button[data-npc-init] {
+    flex: 1.6;
+    background: var(--cpr-npc-yellow);
+    color: var(--cpr-npc-ink);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 0.5rem),
+      calc(100% - 0.5rem) 100%,
+      0 100%
+    );
+  }
+
+  .nc-panel {
+    min-height: 0;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    flex: auto;
-    grid-area: mook-notes;
-    min-height: 3.75rem;
-    min-width: 26.875rem;
+    gap: 0.75rem;
+    padding: 1rem 1.125rem;
+  }
 
-    .mook-notes-header {
-      padding: 0.2rem 0.4rem;
-      background-color: var(--cpr-hud-surface-void);
-      border-left: 0.1875rem solid var(--cpr-hud-accent-primary);
-      color: var(--cpr-text-mook-header);
-      font-family: var(--cpr-font-display), var(--cpr-font-primary), sans-serif;
-      font-size: 0.74rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
+  .nc-panel > *:not(.nc-list) {
+    flex-shrink: 0;
+  }
+
+  .nc-stats {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .nc-stat {
+    background: linear-gradient(
+      180deg,
+      var(--cpr-npc-faint),
+      var(--cpr-npc-field)
+    );
+    border-top: 0.125rem solid var(--nc-hot);
+    padding: 0.1875rem 0.25rem 0.375rem;
+    text-align: center;
+  }
+
+  .nc-stat button {
+    color: var(--nc-hot);
+    padding: 0 0.125rem;
+    background: none;
+    height: 1.4375rem;
+    width: 100%;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .nc-stat input[type="number"] {
+    width: 100%;
+    height: 1.875rem;
+    font: 700 1.125rem/1 var(--nc-display);
+  }
+
+  .nc-stat small {
+    display: block;
+    color: var(--nc-ice);
+  }
+
+  .nc-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+  }
+
+  .nc-heading h2 {
+    border: 0;
+    margin: 0 auto 0 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font: 850 italic 1.375rem/1.1 var(--nc-display);
+    color: var(--cpr-npc-text);
+    text-transform: uppercase;
+  }
+
+  .nc-heading h2 i {
+    font-size: 1.0625rem;
+    color: var(--nc-ice);
+  }
+
+  .nc-heading h2 small {
+    font: 600 0.8125rem var(--nc-display);
+    color: var(--nc-muted);
+  }
+
+  .nc-heading select {
+    max-width: 11rem;
+  }
+
+  .nc-heading button {
+    background: var(--cpr-npc-selected);
+    color: var(--nc-ice);
+  }
+
+  .nc-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+  }
+
+  .nc-tools label {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+  }
+
+  .nc-tools label i {
+    position: absolute;
+    left: 0.6875rem;
+    top: 0.625rem;
+    color: var(--cpr-npc-muted);
+    font-size: 0.8125rem;
+    pointer-events: none;
+  }
+
+  .nc-tools input[type="search"] {
+    padding-left: 2rem;
+  }
+
+  .nc-tools select {
+    max-width: 36%;
+    font-size: 0.8125rem;
+  }
+
+  .nc-tools button {
+    flex: none;
+    height: 2rem;
+  }
+
+  .nc-count,
+  .nc-tools b {
+    font-variant-numeric: tabular-nums;
+    color: var(--nc-ice);
+  }
+
+  .nc-list {
+    flex: 1;
+  }
+
+  .nc-skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+    row-gap: 0.1875rem;
+  }
+
+  .nc-skill {
+    min-width: 0;
+    display: flex;
+    gap: 0.3125rem;
+    align-items: center;
+    background: var(--nc-deep);
+    padding: 0.25rem 0.4375rem;
+    border-left: 0.125rem solid var(--cpr-npc-rule);
+  }
+
+  .nc-skill[data-active],
+  .nc-entry[data-active] {
+    border-left-color: var(--nc-ice);
+    background: linear-gradient(
+      100deg,
+      var(--cpr-npc-selected),
+      var(--cpr-npc-panel) 82%
+    );
+  }
+
+  .nc-skill button.nc-title {
+    flex: 1;
+    justify-content: flex-start;
+    background: none;
+    width: 100%;
+    height: auto;
+    min-height: 1.6875rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+    padding: 0 0.125rem;
+    line-height: 1.22;
+  }
+
+  .nc-skill i {
+    color: var(--cpr-npc-muted);
+    font-size: 0.6875rem;
+  }
+
+  .nc-skill[data-active] .nc-title i {
+    color: var(--nc-ice);
+  }
+
+  .nc-skill .nc-s-stat {
+    font-size: 0.6875rem;
+    color: var(--cpr-npc-muted);
+    font-weight: 700;
+  }
+
+  .nc-skill input[type="number"] {
+    width: 2.1875rem;
+    flex: none;
+  }
+
+  .nc-skill b {
+    font-size: 1rem;
+    flex: none;
+    width: 1.5625rem;
+    text-align: center;
+    color: var(--nc-ice);
+  }
+
+  .nc-catalog .nc-title {
+    color: var(--cpr-npc-secondary);
+  }
+
+  .nc-aside .nc-pair .rollable:hover,
+  .nc-skill a:hover i {
+    color: var(--nc-ice);
+  }
+
+  .nc-panel h3 {
+    margin: 0;
+    padding: 0.5rem 0.6875rem;
+    background: linear-gradient(
+      90deg,
+      var(--cpr-npc-selected),
+      var(--cpr-npc-field)
+    );
+    font:
+      700 0.8125rem/1.2 var(--cpr-font-primary),
+      sans-serif;
+    color: var(--nc-ice);
+    border: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .nc-section {
+    margin-bottom: 0.8125rem;
+  }
+
+  .nc-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.625rem;
+    min-height: 3.375rem;
+    background: var(--nc-deep);
+    border-bottom: 0.0625rem solid var(--cpr-npc-faint);
+    border-left: 0.125rem solid var(--cpr-npc-rule);
+  }
+
+  .nc-entry .item-thumb {
+    width: 2.4375rem;
+    height: 2.4375rem;
+    object-fit: contain;
+    flex: none;
+    border: 0.0625rem solid var(--nc-line);
+    background: var(--cpr-npc-panel);
+  }
+
+  .nc-info {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .nc-info .nc-title {
+    font:
+      650 0.875rem/1.25 var(--cpr-font-primary),
+      sans-serif;
+  }
+
+  .nc-info small {
+    display: block;
+    margin-top: 0.1875rem;
+    font-size: 0.75rem;
+    color: var(--nc-muted);
+  }
+
+  .nc-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 63%;
+  }
+
+  .nc-actions label {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+    color: var(--nc-ice);
+  }
+
+  .nc-actions select {
+    font-size: 0.75rem;
+    width: 8.0625rem;
+    height: 1.8125rem;
+  }
+
+  .nc-actions button {
+    color: var(--cpr-npc-secondary);
+    min-width: 1.6875rem;
+    height: 1.8125rem;
+    padding: 0 0.375rem;
+  }
+
+  .nc-actions button[data-npc-install],
+  .nc-actions .nc-installed,
+  .nc-entry[data-active] select {
+    color: var(--nc-ice);
+    font-size: 0.75rem;
+  }
+
+  .nc-actions button[data-action-type="delete"]:hover {
+    color: var(--nc-hot);
+    border-color: var(--nc-hot);
+  }
+
+  .nc-entry:hover,
+  .nc-skill:hover {
+    background: var(--cpr-npc-selected);
+  }
+
+  .nc-none {
+    margin: 2rem auto;
+    text-align: center;
+    color: var(--nc-muted);
+  }
+
+  .nc-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(7.75rem, 0.6fr) minmax(11.125rem, 1fr) minmax(
+        11.125rem,
+        1fr
+      );
+    gap: 0.625rem;
+  }
+
+  .nc-note {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    border-bottom: 0.0625rem solid var(--nc-line);
+    background: var(--cpr-npc-field);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .nc-note-notes {
+    grid-column: 2;
+    grid-row: 1/4;
+  }
+
+  .nc-note-alias {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nc-note > h3 {
+    font-size: 0.8125rem;
+    flex: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  .nc-note prose-mirror.editor {
+    min-height: 0;
+    height: auto;
+    flex: 1 1 0;
+    overflow: auto;
+    background: none;
+    color: var(--cpr-npc-text);
+  }
+
+  .nc-note prose-mirror.editor .editor-content {
+    padding: 0.5rem 0.75rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    color: inherit;
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .nc-note prose-mirror.editor.inactive .editor-content {
+    padding: 0.5rem 2.5rem 0.625rem 0.75rem;
+  }
+
+  .nc-note prose-mirror.inactive button.toggle {
+    opacity: 1;
+    display: flex;
+    position: absolute;
+    top: 0.1875rem;
+    right: 0.3125rem;
+    width: 1.875rem;
+    height: 1.625rem;
+    border: 0;
+    background: var(--cpr-npc-selected);
+    color: var(--nc-ice);
+    font-size: 0.8125rem;
+  }
+
+  .nc-note prose-mirror:not(.inactive) button.toggle {
+    display: none;
+  }
+
+  .nc-note .editor-menu {
+    color-scheme: light;
+  }
+
+  .nc-note .editor-content :is(h1, h2, h3, h4, p, ol, ul) {
+    display: block;
+    color: inherit;
+    text-transform: none;
+  }
+
+  .nc-fight {
+    display: block;
+  }
+
+  .nc-fight .nc-heading {
+    margin-bottom: 0.875rem;
+  }
+
+  .nc-fight .mook-weapon-list,
+  .nc-fight .mook-armor {
+    min-width: 0;
+    margin-bottom: 1rem;
+  }
+
+  .nc-fight .weapon-content,
+  .nc-fight .armor-content {
+    overflow: visible;
+    height: auto;
+    max-height: none;
+  }
+
+  @container (max-width:53.125rem) {
+    .nc-quick button {
+      font-size: 0.6875rem;
+      padding: 0 0.1875rem;
+      gap: 0.1875rem;
     }
 
-    .mook-notes-content {
-      background-color: var(--cpr-hud-surface-1);
-      min-height: 5rem;
-      min-width: 8.438rem;
-      display: flex;
-      flex: 1 0 auto;
-      flex-wrap: wrap;
+    .nc-tabs button span,
+    .nc-tabs small {
+      display: none;
+    }
+
+    .nc-panel {
+      padding: 0.75rem;
+      gap: 0.5625rem;
+    }
+
+    .nc-tools input[type="search"],
+    .nc-tools select {
+      font-size: 0.75rem;
+    }
+
+    .nc-skill-grid {
+      column-gap: 0.3125rem;
+    }
+
+    .nc-skill {
+      gap: 0.1875rem;
       padding: 0.25rem;
+    }
+
+    .nc-aside {
+      padding: 0.625rem;
+      gap: 0.375rem;
+    }
+
+    .nc-heading select {
+      max-width: 8.75rem;
+    }
+
+    .nc-tabs button[data-npc-tab] {
+      font-size: 0.75rem;
+    }
+
+    .nc-heading h2 {
+      font-size: 1.0625rem;
+    }
+  }
+
+  @container (max-width:47.0625rem) {
+    .nc-skill-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .nc-stats {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .nc-stat {
+      display: flex;
+      align-items: center;
+      padding: 0.1875rem;
+    }
+
+    .nc-stat input[type="number"] {
+      font-size: 0.9375rem;
+      height: 1.5625rem;
+    }
+
+    .nc-tools,
+    .nc-heading {
+      flex-wrap: wrap;
+    }
+
+    .nc-heading select {
+      max-width: 7.625rem;
+    }
+
+    .nc-entry {
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+
+    .nc-actions {
+      max-width: 100%;
+    }
+
+    .nc-tabs button[data-npc-tab] {
+      font-size: 0.6875rem;
+      padding: 0 0.125rem;
+    }
+
+    .nc-notes {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(4, minmax(9.6875rem, auto));
+    }
+
+    .nc-note-notes {
+      grid-column: auto;
+      grid-row: auto;
     }
   }
 }
@@ -483,9 +1095,9 @@
   }
 }
 
-
 /* Full-length portraits in the dossier should fit the square NPC frame. */
-:is(.mook-sheet, .mook-sheet-limited) img.mook-image-block-img[src*="/images/danger-gal/"] {
+:is(.mook-sheet, .mook-sheet-limited)
+  img.mook-image-block-img[src*="/images/danger-gal/"] {
   object-fit: contain;
-  background: #fff;
+  background: var(--color-text-light-0);
 }
