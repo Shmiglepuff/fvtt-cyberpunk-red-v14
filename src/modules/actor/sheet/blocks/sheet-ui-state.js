@@ -91,13 +91,22 @@ export function handleApplyContentFilter(sheet, event) {
   sheet._contentFilterTimer = setTimeout(async () => {
     sheet._contentFilterTimer = null;
     if (!sheet.element) return;
+    const previous = sheet.element.querySelector(".filter-contents");
+    // Tabbing past the search box or moving on to another field while
+    // filtering must never redirect subsequent typing back to search.
+    const focused = previous?.matches(":focus");
+    const start = previous?.selectionStart;
+    const end = previous?.selectionEnd;
     sheet.cprContentFilter = filterValue;
     await sheet.render();
     const input = sheet.element?.querySelector(".filter-contents");
-    if (input) {
+    if (
+      focused &&
+      input &&
+      !sheet.element.querySelector(":focus:not(.filter-contents)")
+    ) {
       input.focus();
-      input.value = "";
-      input.value = filterValue;
+      input.setSelectionRange(start, end);
     }
   }, CONTENT_FILTER_DEBOUNCE_MS);
 }

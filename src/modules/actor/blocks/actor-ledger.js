@@ -1,3 +1,4 @@
+import Rules from "../../utils/cpr-rules.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
 /**
@@ -100,4 +101,28 @@ export function setLedgerProperty(actor, prop, value, reason) {
     [valProp]: value,
     [ledgerProp]: [...existingLedger, entry],
   });
+}
+
+export function loseLedgerValue(actor, ledgerName, value, reason) {
+  const currentVal = actor.system?.[ledgerName]?.value ?? 0;
+  const delta = -Math.abs(value);
+  const resultantValue = currentVal + delta;
+  let rulesWarning = "";
+  switch (ledgerName) {
+    case "improvementPoints":
+      rulesWarning = "CPR.messages.warningNotEnoughIp";
+      break;
+    case "wealth":
+      rulesWarning = "CPR.messages.warningNotEnoughEb";
+      break;
+    case "reputation":
+      rulesWarning = "CPR.messages.warningNotEnoughReputation";
+      break;
+    default:
+      break;
+  }
+  // Spending exact remaining balance to 0 is legal; warn only if dropping below 0.
+  Rules.lawyer(resultantValue >= 0, rulesWarning);
+
+  return actor.deltaLedgerProperty(ledgerName, delta, reason);
 }

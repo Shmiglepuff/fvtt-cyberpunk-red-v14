@@ -36,7 +36,7 @@ export function attachActorSheetPartListeners(sheet, root) {
   // Read-only & local-UI listeners available even on non-editable sheets.
   on(".rollable", "click", (event) => sheet._onRoll(event));
   on(".item-view", "click", (event) => sheet._renderReadOnlyItemCard(event));
-  on(".filter-contents", "keyup", (event) => sheet._applyContentFilter(event));
+  on(".filter-contents", "input", (event) => sheet._applyContentFilter(event));
   on(".reset-content-filter", "click", () => sheet._clearContentFilter());
   on(".expand-button", "click", (event) => sheet._expandButton(event));
   on(".toggle-installed-visibility", "click", (event) =>

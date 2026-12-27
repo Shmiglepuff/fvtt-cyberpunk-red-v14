@@ -134,6 +134,18 @@ export default function CPRScrollableSheetMixin(Base) {
           "click",
           (event) => {
             if (event.target?.closest?.("button.toggle")) capture();
+            // The v14 menu refocuses its view after executing a command.
+            // Saving a toggled editor destroys that view synchronously.
+            // Run the same public save operation without that extra focus.
+            if (
+              event.target?.closest?.('button[data-action="save"]') &&
+              typeof editor.save === "function" &&
+              editor.hasAttribute("toggled")
+            ) {
+              event.preventDefault();
+              event.stopPropagation();
+              editor.save();
+            }
           },
           { capture: true, signal },
         );

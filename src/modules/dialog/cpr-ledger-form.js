@@ -1,3 +1,4 @@
+import { loseLedgerValue } from "../actor/blocks/actor-ledger.js";
 import CPR from "../system/config.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 import {
@@ -107,8 +108,7 @@ export default class CPRLedger extends HandlebarsApplicationMixin(
         await this.actor.deltaLedgerProperty(ledgerProp, value, note);
         break;
       case "subtract": {
-        const delta = value <= 0 ? value : -value;
-        await this.actor.deltaLedgerProperty(ledgerProp, delta, note);
+        await loseLedgerValue(this.actor, ledgerProp, value, note);
         break;
       }
       case "set":

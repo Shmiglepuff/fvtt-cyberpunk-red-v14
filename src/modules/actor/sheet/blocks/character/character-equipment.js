@@ -131,6 +131,16 @@ export async function cycleEquipState(sheet, event, getObjProp) {
       break;
   }
 
+  // Cycling must still reach owned when a different deck occupies the slot.
+  // An explicit equip request keeps its previous state on rejection.
+  if (
+    nextState === "equipped" &&
+    item.type === "cyberdeck" &&
+    sheet.actor.hasItemTypeEquipped("cyberdeck")
+  ) {
+    Rules.lawyer(false, "CPR.messages.errorTooManyCyberdecks");
+    nextState = "owned";
+  }
   await setItemEquipState(sheet.actor, item, nextState, prop);
 }
 

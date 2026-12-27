@@ -17,7 +17,7 @@ import {
 
 export { configureVendorSellTo };
 
-export async function sellItemToContainer(sheet, tradePartnerId, item) {
+export async function sellItemToContainer(sheet, tradePartnerId, droppedItem) {
   if (!sheet.actor.isOwner) {
     SystemUtils.DisplayMessage(
       "warn",
@@ -28,11 +28,17 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
 
   // Prefer `item.parent` so selling from an unlinked token never targets the base World Actor.
   const tradePartnerActor =
-    (item.parent?.documentName === "Actor" ? item.parent : null) ??
-    game.actors.get(tradePartnerId);
+    (droppedItem.parent?.documentName === "Actor"
+      ? droppedItem.parent
+      : null) ?? game.actors.get(tradePartnerId);
   if (!tradePartnerActor || tradePartnerActor.uuid === sheet.actor.uuid) {
     return;
   }
+
+  // A drag payload can hold a snapshot. Read the owned item before pricing
+  // and again after unloading so the shop never receives the old magazine.
+  let item = tradePartnerActor.items.get(droppedItem.id);
+  if (!item || !tradePartnerActor.isOwner) return;
 
   if (enabled("iconic") && iconic(item) && rank(tradePartnerActor, "fixer") < 9)
     return ui.notifications.warn(text("error.fixer"));
@@ -93,10 +99,14 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
     ),
   });
   if (!confirmed) return;
+  item = tradePartnerActor.items.get(droppedItem.id);
+  if (!item) return;
 
   const loadableTypes = SystemUtils.getDocTypesFromMixin("loadable");
   if (loadableTypes.includes(item.type) && item.system.hasAmmoLoaded) {
     await item.unload();
+    item = tradePartnerActor.items.get(droppedItem.id);
+    if (!item || item.system.magazine.value !== 0) return;
   }
 
   let createItems = [];
@@ -121,6 +131,9 @@ export async function sellItemToContainer(sheet, tradePartnerId, item) {
 
   if (containerTypes.includes(item.type) && item.system.hasInstalled) {
     for (const installedItem of item.recursiveGetAllInstalledItems()) {
+      // The install tree carries an empty ammo reference, never the reserve.
+      if (installedItem.type === "ammo" && installedItem.system.amount > 0)
+        continue;
       deleteItems.push(installedItem._id);
     }
   }
