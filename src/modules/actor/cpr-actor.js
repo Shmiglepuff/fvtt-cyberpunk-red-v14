@@ -77,9 +77,7 @@ import {
 export default class CPRActor extends Actor {
   /** @override */
   static async create(data, options) {
-    return createBootstrappedActor(data, options, (d, o) =>
-      super.create(d, o),
-    );
+    return createBootstrappedActor(data, options, (d, o) => super.create(d, o));
   }
 
   /**
@@ -98,6 +96,26 @@ export default class CPRActor extends Actor {
     super.prepareBaseData();
     this.loadMixins();
     initActorBonuses(this);
+    // Interface RED: only installed FBC hydraulics raise the unmodified floor.
+    if (this.flags?.["cyberpunk-red-core"]?.krShell?.now && this.system.stats) {
+      let floor = 0;
+      for (const item of this.items) {
+        const part = item.flags?.["cyberpunk-red-core"]?.krPart;
+        if (
+          !part?.startsWith?.("Гидравлика ПКТ · ") ||
+          !item.system.isInstalledInActor
+        )
+          continue;
+        const tier = Number(part.slice(-1));
+        if ([4, 6, 8].includes(tier)) floor = Math.max(floor, tier);
+      }
+      if (floor) {
+        for (const key of ["ref", "dex", "move"]) {
+          const stat = this.system.stats[key];
+          if (stat) stat.value = Math.max(stat.value, floor);
+        }
+      }
+    }
   }
 
   /** @override */

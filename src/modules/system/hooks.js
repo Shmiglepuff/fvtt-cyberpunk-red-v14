@@ -1,3 +1,4 @@
+import registerInterfaceBook from "../kr45/main.js";
 import registerWindowTools from "../hooks/foundry/ui/window-tools.js";
 import checkEmpAndLuck from "../hooks/actor/check-emp-and-luck.js";
 import openCharacterWizard from "../hooks/actor/open-character-wizard.js";
@@ -38,6 +39,7 @@ import registerNetrunning2070Hooks from "../hooks/netrunning/netrunning-hooks.js
 import LOGGER from "../utils/cpr-logger.js";
 
 const HOOK_REGISTRARS = [
+  registerInterfaceBook,
   registerWindowTools,
   checkEmpAndLuck,
   openCharacterWizard,
