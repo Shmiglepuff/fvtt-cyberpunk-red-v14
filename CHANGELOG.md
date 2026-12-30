@@ -2,6 +2,16 @@
 
 # Changelog
 
+## Version 0.110.0
+
+### Character actions, CORGO gear and Interface Kr45n1y
+
+- Press Shift + J to open character actions for grappling, treatment, advancement, drugs, role abilities and CORGO gear. You can also open CORGO directly from the character sheet.
+- Added actions and calculations for 137 CORGO items. Fixed duplicate bonuses from helmets, implants and upgrades. Switching weapons or deactivating speedware now preserves the other initiative modifiers.
+- Gun shields use the durability on the sheet and account for two-handed grip and movement during the round. Installing or removing a weapon from the MAW preserves loaded ammunition.
+- Press Shift + K to open the 23 chapters of Interface Kr45n1y, including maneuvers, gear faults, companions and full body conversions.
+- Updated window layouts and keyboard navigation. Added search to the compendium catalog and a guided tour with highlighted controls to the VOLT battlemap editor.
+
 ## Version 0.109.0
 
 ### Night City tools
