@@ -2,6 +2,14 @@
 
 # Changelog
 
+## Version 0.110.1
+
+### Bar map and release checks
+
+- Restored the VA-11 HALL-A bar map in chapter 13 of Interface Kr45n1y. The Foundry installation archive now includes the image for both preview and scene creation.
+- Bar, train and track scenes now use a Foundry 14 level background. GMs can restore a missing background on a previously created single-level scene from the same chapter.
+- Packaging now checks the archive against the build output, maps, stylesheets, imports and compendium records. Missing files or records stop publication.
+
 ## Version 0.110.0
 
 ### Character actions, CORGO gear and Interface Kr45n1y
