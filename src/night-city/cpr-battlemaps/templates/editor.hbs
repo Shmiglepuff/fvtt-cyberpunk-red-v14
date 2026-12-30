@@ -2,6 +2,7 @@
 <header class="vb-top">
  <div class="vb-mark"><i class="fa-solid fa-layer-group"></i> VOLT <span>БАТЛМАПЫ</span></div>
  <input data-field="name" aria-label="Название карты" maxlength="64">
+ <button type="button" data-b="tour" aria-haspopup="dialog" aria-expanded="false" title="{{localize 'CPR.voltTour.launch'}}" aria-label="{{localize 'CPR.voltTour.launch'}}"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>{{localize "CPR.voltTour.launch"}}</span></button>
  <button data-b="catalog"><i class="fa-solid fa-boxes-stacked"></i> Из системы</button>
  <button data-b="new"><i class="fa-solid fa-plus"></i> Новая</button>
  <button data-b="library"><i class="fa-solid fa-folder-open"></i> Мои карты</button>
@@ -38,6 +39,7 @@
    <button data-b="redo" title="Повторить • Ctrl+Y"><i class="fa-solid fa-rotate-right"></i></button>
    <button data-b="grid" title="Сетка"><i class="fa-solid fa-border-all"></i></button>
    <button data-b="overlay" title="Разметка стен и проходов"><i class="fa-solid fa-draw-polygon"></i></button>
+   <button class="vb-peek-only" type="button" data-b="tour" aria-haspopup="dialog" aria-expanded="false" title="{{localize 'CPR.voltTour.launch'}}" aria-label="{{localize 'CPR.voltTour.launch'}}"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>{{localize "CPR.voltTour.launch"}}</span></button>
    <button type="button" data-b="preview" title="Посмотреть карту без маркеров или глазами персонажа" aria-pressed="false"><i class="fa-solid fa-eye"></i><span>Вид игрока</span></button>
   </div>
   <div class="vb-stage" tabindex="0"><canvas></canvas></div>
@@ -60,4 +62,30 @@
   <button class="vb-preview" data-b="club"><strong>Тёмная материя</strong><small>Джапан-таун · 2 этажа</small></button>
   <div class="vb-state" role="status"></div>
  </aside>
-</div></div>
+</div>
+<div class="vb-tour" data-tour hidden role="dialog" aria-labelledby="vb-tour-heading" aria-describedby="vb-tour-text">
+  <div class="vb-tour-ring" aria-hidden="true"></div>
+  <section class="vb-tour-card" tabindex="-1">
+    <div class="vb-tour-head">
+      <strong><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> {{localize "CPR.voltTour.title"}}</strong>
+      <button type="button" data-guide="close" aria-label="{{localize 'CPR.voltTour.pause'}}" title="{{localize 'CPR.voltTour.pause'}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="vb-tour-routes">
+      <button type="button" data-route="club">{{localize "CPR.voltTour.club"}}</button>
+      <button type="button" data-route="custom">{{localize "CPR.voltTour.custom"}}</button>
+    </div>
+    <div class="vb-tour-steps"></div>
+    <div class="vb-tour-message" aria-live="polite" aria-atomic="true">
+      <span data-count></span>
+      <h2 id="vb-tour-heading"></h2>
+      <p id="vb-tour-text"></p>
+    </div>
+    <div class="vb-tour-actions">
+      <button type="button" data-guide="try">{{localize "CPR.voltTour.resume"}}</button>
+      <button type="button" data-guide="back">{{localize "CPR.voltTour.back"}}</button>
+      <button type="button" data-guide="next"></button>
+    </div>
+    <small>{{localize "CPR.voltTour.hint"}}</small>
+  </section>
+</div>
+</div>

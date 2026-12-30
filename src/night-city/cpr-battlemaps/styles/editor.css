@@ -693,3 +693,221 @@
     padding: 0 4px;
   }
 }
+
+/* Guided tour. Keep the scrim and the spotlight inside the movable editor. */
+.volt-editor .vb-root {
+  position: relative;
+  isolation: isolate;
+  container: volt-map / inline-size;
+}
+.volt-editor .vb-root button[data-b="tour"] {
+  color: var(--a);
+  border-color: #347778;
+  background: #102f36;
+}
+.volt-editor .vb-tour {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 20;
+  color: #edf5fd;
+  font:
+    14px/1.45 "Segoe UI",
+    sans-serif;
+  overscroll-behavior: contain;
+}
+.volt-editor .vb-tour-ring {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid #ffe26a;
+  box-shadow:
+    0 0 0 150vmax #020612a8,
+    0 0 18px #ffdf6338;
+  border-radius: 7px;
+}
+.volt-editor .vb-tour-card {
+  position: absolute;
+  width: min(358px, 100% - 20px);
+  max-height: calc(100% - 20px);
+  overflow: auto;
+  padding: 14px 18px 16px;
+  background: linear-gradient(115deg, #113040 0, #101c2a 28%, #0d1623 80%);
+  border: 1px solid #3a737d;
+  border-top: 3px solid var(--a);
+  border-radius: 7px;
+  box-shadow: 0 16px 48px #020508ad;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.volt-editor .vb-tour-head,
+.volt-editor .vb-tour-routes,
+.volt-editor .vb-tour-actions,
+.volt-editor .vb-tour-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.volt-editor .vb-tour-head {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.volt-editor .vb-tour-head strong {
+  color: var(--a);
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.volt-editor .vb-tour-head i {
+  margin-right: 5px;
+}
+.volt-editor .vb-root .vb-tour-head button,
+.volt-editor .vb-root .vb-tour-actions button:first-child {
+  color: #c3d0e1;
+  background: transparent;
+  border-color: transparent;
+}
+.volt-editor .vb-root .vb-tour-head button {
+  width: 30px;
+  min-height: 28px;
+  height: 28px;
+  font-size: 16px;
+}
+.volt-editor .vb-root .vb-tour-routes button {
+  flex: 1;
+  padding-inline: 5px;
+}
+.volt-editor .vb-root .vb-tour-routes button[aria-pressed="true"] {
+  background: #113c43;
+  border-color: #479c9c;
+  color: var(--a);
+}
+.volt-editor .vb-tour-steps {
+  gap: 4px;
+  margin: 6px 0 3px;
+}
+.volt-editor .vb-root .vb-tour-steps button {
+  flex: 1;
+  padding: 0;
+  height: 25px;
+  min-height: 25px;
+  border: none;
+  background: transparent;
+}
+.volt-editor .vb-tour-steps button::after {
+  content: "";
+  width: 100%;
+  height: 4px;
+  background: #344459;
+  border-radius: 4px;
+}
+.volt-editor .vb-tour-steps .passed::after {
+  background: #42bcb4;
+}
+.volt-editor .vb-tour-steps button:is([aria-current="step"], :hover)::after {
+  background: #ffe26a;
+}
+.volt-editor .vb-tour [data-count] {
+  color: #ffe26a;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+}
+.volt-editor .vb-root .vb-tour-card h2 {
+  margin: 4px 0 8px;
+  font:
+    700 21px/1.2 "Segoe UI",
+    sans-serif;
+  color: #f5f8ff;
+  text-transform: none;
+  text-shadow: none;
+  border: none;
+}
+.volt-editor .vb-root .vb-tour-card p {
+  margin: 0 0 16px;
+  color: #d5e0ed;
+  font:
+    400 14px/1.5 "Segoe UI",
+    sans-serif;
+}
+.volt-editor .vb-tour-actions {
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid #293d52;
+}
+.volt-editor .vb-tour-actions button:first-child {
+  margin-right: auto;
+}
+.volt-editor .vb-root .vb-tour-actions button[data-guide="next"] {
+  background: var(--a);
+  border-color: var(--a);
+  color: #061a21;
+  min-width: 90px;
+}
+.volt-editor .vb-root .vb-tour-card button:focus-visible {
+  outline: 2px solid #ffe26a;
+  outline-offset: 2px;
+}
+.volt-editor .vb-root .vb-tour-card button:enabled:hover {
+  border-color: var(--a);
+  filter: brightness(1.15);
+}
+.volt-editor .vb-tour-card small {
+  display: block;
+  color: #acbdd2;
+  margin-top: 10px;
+  font:
+    12px/1.4 "Segoe UI",
+    sans-serif;
+}
+@container volt-map (max-width: 965px) {
+  .volt-editor .vb-top .vb-mark span,
+  .volt-editor .vb-controls [data-b="tour"] span {
+    display: none;
+  }
+  .volt-editor .vb-top .vb-mark {
+    width: auto;
+  }
+}
+@container volt-map (max-width: 825px) {
+  .volt-editor .vb-top {
+    padding: 7px;
+    flex-wrap: wrap;
+  }
+  .volt-editor .vb-root .vb-top input {
+    min-width: 110px;
+  }
+  .volt-editor .vb-top [data-b="tour"] span {
+    display: none;
+  }
+  .volt-editor .vb-root:not(.vb-peek) .vb-layout:not(.catalog) {
+    grid-template-columns: 170px minmax(0, 1fr) 168px;
+  }
+  .volt-editor .vb-root:not(.vb-peek) .vb-controls {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 5px;
+  }
+  .volt-editor .vb-rail {
+    padding-inline: 6px;
+  }
+}
+@container volt-map (max-width: 700px) {
+  .volt-editor .vb-tour-card {
+    width: min(300px, 100% - 20px);
+    padding: 10px 12px;
+  }
+  .volt-editor .vb-root .vb-tour-card p {
+    font-size: 13px;
+  }
+  .volt-editor .vb-root .vb-tour-actions button {
+    padding-inline: 6px;
+  }
+}
+
+.volt-editor .vb-root button.vb-tour-return:focus {
+  outline: 2px solid #ffe26a;
+  outline-offset: -2px;
+}
+.volt-editor .vb-tour-card:focus {
+  outline: none;
+}

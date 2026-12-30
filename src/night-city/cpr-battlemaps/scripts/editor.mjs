@@ -12,6 +12,7 @@ import {
 import { changeUnit } from "./apartments.mjs";
 import { Library } from "./catalog.mjs";
 import { Board } from "./draw.mjs";
+import { VoltTour } from "./tour.mjs";
 import { Observer } from "./pov.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } =
   foundry.applications.api;
@@ -118,9 +119,11 @@ export class Editor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   _onRender(ctx, opts) {
     super._onRender(ctx, opts);
+    this.tour?.close();
     this.board?.preview?.observer?.close();
     this.board?.ob.disconnect();
     this.root = this.element.querySelector(".vb-root");
+    this.tour = new VoltTour(this.root);
     this.base = "carbon";
     this.color = "#00ecff";
     this.radius = 8;
@@ -202,6 +205,7 @@ export class Editor extends HandlebarsApplicationMixin(ApplicationV2) {
     this.initial = null;
   }
   _onClose(opts) {
+    this.tour?.close();
     this.board?.preview?.observer?.close();
     this.board?.ob.disconnect();
     return super._onClose(opts);
@@ -265,6 +269,7 @@ export class Editor extends HandlebarsApplicationMixin(ApplicationV2) {
     this.q('[data-b="overlay"]').classList.toggle("on", this.board.overlay);
     const scene = this.source;
     const same = scene && this.snapshot() === JSON.stringify(getPlan(scene));
+    this.q('[data-b="publish"]').dataset.copy = String(!!scene);
     this.q('[data-b="publish"]').lastChild.textContent = scene
       ? " Сохранить копию"
       : " Создать сцену";
@@ -486,7 +491,8 @@ export class Editor extends HandlebarsApplicationMixin(ApplicationV2) {
       node.classList.toggle("on", node.dataset.b === "level-" + this.index);
   }
   async handle(key) {
-    if (!game.user.isGM || this.busy) return;
+    if (!game.user.isGM || this.busy || this.tour.active) return;
+    if (key === "tour") return this.tour.open();
     const [kind, v] = key.split("-"),
       a = this.selected,
       b = this.board;
