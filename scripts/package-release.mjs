@@ -1,3 +1,4 @@
+import { verifyRelease } from "./verify-release.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,6 +25,7 @@ const zip = new AdmZip();
 zip.addLocalFolder(distDir);
 const zipPath = path.join(releaseDir, zipName);
 zip.writeZip(zipPath);
+await verifyRelease(root, new AdmZip(zipPath));
 
 // Copy system.json alongside zip for GitHub Releases latest/download/system.json
 fs.copyFileSync(manifestPath, path.join(releaseDir, "system.json"));
