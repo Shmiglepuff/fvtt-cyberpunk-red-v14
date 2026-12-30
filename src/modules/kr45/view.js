@@ -1,3 +1,4 @@
+import { mapImages, mapLevel, canRestoreMap } from "./maps.js";
 import {
   ensure,
   band,
@@ -153,7 +154,9 @@ export function chapter(c) {
 
   const map = (k, title, width, height, cell) => {
     if (!gm) return "";
-    const src = "systems/" + SYS + "/images/kr45/" + k + ".jpg";
+    const src = "systems/" + SYS + "/" + mapImages[k];
+    const existing = () =>
+      game.scenes.find((t) => t.getFlag(SYS, "krMap") === k);
     return part(
       "Карта · " + E(title),
       line(
@@ -163,39 +166,58 @@ export function chapter(c) {
             window: { title },
           }).render({ force: true });
         }),
-        B("scene", "Создать сцену", async () => {
-          ensure(
-            !game.scenes.some((t) => t.getFlag(SYS, "krMap") === k),
-            "Такая сцена уже создана",
-          );
-          if (
-            !(await dialog(
-              "Добавить сцену",
-              title + " · без активации и показа игрокам?",
-            ))
-          )
-            return;
-          const scene = await foundry.documents.Scene.create(
-            {
-              name: title,
-              active: false,
-              navigation: false,
-              background: { src },
-              width,
-              height,
-              grid: {
-                type: cell ? 1 : 0,
-                size: cell || 100,
-                distance: 2,
-                units: "м",
+        B(
+          "scene",
+          canRestoreMap(existing()) ? "Восстановить фон" : "Создать сцену",
+          async () => {
+            const prior = existing();
+            if (prior) {
+              ensure(canRestoreMap(prior), "Такая сцена уже создана");
+              if (
+                !(await dialog(
+                  "Восстановить фон",
+                  title +
+                    " · добавить изображение в существующую сцену? Стены и токены сохранятся.",
+                ))
+              )
+                return;
+              ensure(
+                existing() === prior && canRestoreMap(prior),
+                "Сцена изменилась. Откройте главу заново.",
+              );
+              await prior.firstLevel.update({ "background.src": src });
+              return "Фон восстановлен · " + title;
+            }
+
+            if (
+              !(await dialog(
+                "Добавить сцену",
+                title + " · без активации и показа игрокам?",
+              ))
+            )
+              return;
+            const scene = await foundry.documents.Scene.create(
+              {
+                name: title,
+                active: false,
+                navigation: false,
+                ...mapLevel(src),
+                width,
+                height,
+                grid: {
+                  type: cell ? 1 : 0,
+                  size: cell || 100,
+                  distance: 2,
+                  units: "м",
+                },
+                flags: { [SYS]: { krMap: k } },
               },
-              flags: { [SYS]: { krMap: k } },
-            },
-            { activate: false },
-          );
-          ensure(scene, "Не удалось создать сцену");
-          return "Сцена создана · " + title;
-        }),
+              { activate: false, renderSheet: false },
+            );
+            ensure(scene, "Не удалось создать сцену");
+            return "Сцена создана · " + title;
+          },
+        ),
       ),
       note(
         "Схема из присланной книги. При необходимости подгоните сетку. Стены и токены расставляются отдельно.",
