@@ -1,3 +1,4 @@
+import { substance } from "../../automation/rules.js";
 import CPRItem from "../cpr-item.js";
 import Rules from "../../utils/cpr-rules.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
@@ -20,6 +21,10 @@ export default class CPRDrugItem extends CPRItem {
    * @returns the updated info
    */
   async snort() {
+    if (this.actor && substance(this)) {
+      const { useItem } = await import("../../automation/health.js");
+      return useItem(this.actor, this);
+    }
     Rules.lawyer(
       this.system.amount > 0,
       SystemUtils.Localize("CPR.messages.notEnoughDrugs"),

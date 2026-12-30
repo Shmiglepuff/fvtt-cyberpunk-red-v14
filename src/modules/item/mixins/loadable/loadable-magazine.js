@@ -1,3 +1,4 @@
+import { reserve } from "../../../automation/c93/ammo.js";
 import { fireProfile, fireCost } from "../../../system/corgo/gear.js";
 import * as CPRRolls from "../../../rolls/cpr-rolls.js";
 import SystemUtils from "../../../utils/cpr-systemUtils.js";
@@ -36,7 +37,9 @@ export function getMagazineCapacity() {
 }
 
 export function getMagazineSpace() {
-  return this.getMagazineCapacity() - this.system.magazine.value;
+  return (
+    this.getMagazineCapacity() - reserve(this) - this.system.magazine.value
+  );
 }
 
 export function bulletConsumption(cprRoll) {
@@ -56,7 +59,7 @@ export function setWeaponAmmo(value, { fired = false } = {}) {
   if (!SystemUtils.hasMixin(this.type, "loadable")) {
     return Promise.resolve();
   }
-  const maxAmmo = this.getMagazineCapacity();
+  const maxAmmo = this.getMagazineCapacity() - reserve(this);
   const strValue = String(value).trim();
   const parsed = Number.parseInt(strValue, 10);
   if (!Number.isFinite(parsed)) return Promise.resolve();

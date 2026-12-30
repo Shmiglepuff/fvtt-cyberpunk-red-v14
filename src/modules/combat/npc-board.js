@@ -1,3 +1,4 @@
+import { state as actionState } from "../automation/rules.js";
 import { careOptions, installed } from "./npc-care.js";
 import { getTrackedArmorMetrics } from "../actor/blocks/actor-armor-queries.js";
 import {
@@ -395,9 +396,15 @@ export function battlefield(c) {
     s = a.system.derivedStats;
   self.team = -1;
   const penalty = a.getArmorPenaltyMods("move");
-  const rooted = ["prone", "restrained", "grappled", "immobilized"].some((k) =>
-    a.statuses.has(k),
-  );
+  const six = actionState(a);
+  const rooted =
+    six.ko ||
+    six.prone ||
+    six.skipMove ||
+    (six.hold && !six.hold.lead) ||
+    ["prone", "restrained", "grappled", "immobilized"].some((k) =>
+      a.statuses.has(k),
+    );
   self.walk = rooted ? 0 : Math.max(0, s.walk.value + 2 * penalty);
   self.run = rooted ? 0 : Math.max(0, s.run.value + 4 * penalty);
   if (c.getFlag(sys, "earLock") === c.parent.round) self.walk = self.run = 0;

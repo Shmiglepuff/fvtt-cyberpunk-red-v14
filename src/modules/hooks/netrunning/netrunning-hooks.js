@@ -1,3 +1,4 @@
+import { burn, has } from "../../automation/c93/profiles.js";
 import { computeNeuroportProfile } from "../../system/era-2077.js";
 import CPRNetrunningDeckApp, {
   registerSiteNet,
@@ -51,7 +52,7 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-async function handleOverheatEndOfTurn(combatant) {
+async function handleOverheatEndOfTurn(combatant, start = false) {
   const actor = combatant?.actor;
   if (!actor || !isActiveGm()) return;
   const sysId = getSysId();
@@ -60,7 +61,11 @@ async function handleOverheatEndOfTurn(combatant) {
   );
   if (!fireEffect) return;
 
-  const dmg = Number(fireEffect.flags[sysId].quickhack2077.tickDamage) || 4;
+  const meta = fireEffect.flags[sysId].quickhack2077;
+  const runner = game.actors.get(meta.runnerActorId);
+  if ((!!runner && has(runner, 62)) !== start) return;
+  const dmg = burn(actor, Number(meta.tickDamage) || 4);
+  if (!dmg) return;
   const result = await applyQuickhackDirectDamage(actor, dmg);
   if (!result) return;
 
@@ -68,7 +73,7 @@ async function handleOverheatEndOfTurn(combatant) {
   const runnerActorId =
     fireEffect.flags[sysId].quickhack2077.runnerActorId || "";
   const bodyHtml = `
-    <div class="cpr-nd-txt-warn">🔥 <b>Перегрев (Overheat)</b>: в конце хода цель получает <b>${dmg} урона</b> напрямую в ПЗ (${result.oldHp} → ${result.newHp}, игнор брони).</div>
+    <div class="cpr-nd-txt-warn">🔥 <b>Перегрев (Overheat)</b>: в ${start ? "начале" : "конце"} хода цель получает <b>${dmg} урона</b> напрямую в ПЗ (${result.oldHp} → ${result.newHp}, игнор брони).</div>
     <div class="cpr-2077-chat-dmg-row">
       <span>Потушить огонь: Действие (СКА1) в ход цели</span>
       <a class="clickable cpr-2077-chat-btn" data-action="extinguishOverheat" data-actor-id="${escapeHtml(actor.id)}" data-token-id="${escapeHtml(tokenId)}">
@@ -342,6 +347,10 @@ const registerNetrunning2070Hooks = () => {
     CPRNetrunningDeckApp.ingestChatLog(logMeta);
   });
 
+  Hooks.on("updateCombat", (combat, data) => {
+    if (combat.started && ("turn" in data || "round" in data))
+      void handleOverheatEndOfTurn(combat.combatant, true);
+  });
   for (const hook of ["combatTurn", "combatRound"]) {
     Hooks.on(hook, async (combat) => {
       const prev = combat.combatant;

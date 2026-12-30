@@ -1,3 +1,4 @@
+import {has as fitted93,slot as slot93,items as modules93,turn as round93,meta as state93} from "../../modules/automation/c93/profiles.js";
 import { updateFeatureFlag, withFeature } from "../../modules/night-city/registry.js";
 import {ID,SYS,programs,check,resolve,support} from "./rules.mjs";
 import {deck,flag,esc,make,guard,warn,timer,left,available,skill,hardware,activate} from "./effects.mjs";
@@ -67,7 +68,13 @@ async function apply(a,b,q,i){
   const mode={6:"shortCircuit",8:"shardEject",14:"malfunction"}[q.i];
   const pick=mode?await choose({mode,targetActor:b}):null;
   if(mode&&!pick?.ids?.length){warn("Подходящие устройства не выбраны.");return false}
-  const extraValue=q.i===10?await roll("1d6"):q.i===16?await roll(damageDice(a,3)):null;
+  const synapse=q.i===16?await new Roll(damageDice(a,3)).evaluate():null;
+  const extraValue=q.i===10?await roll("1d6"):synapse?.total??null;
+  if(synapse&&fitted93(a,62)&&synapse.dice[0].results.filter(r=>r.active&&r.result===6).length>=2){
+   const {hit}=await import("../../modules/ops/impact.js");
+   await hit(b,{location:"brain",bio:true,bonusDamage:5,damage:synapse.total,ablation:0,ignoreArmorPercent:100,ignoreBelowSP:0,damageLethal:true},{},null,()=>{});
+   await chat(a,"Критическая травма головы • "+esc(b.name),[synapse]);return true;
+  }
   const {createdEffect}=await native({targetActor:b,quickhackId:q.native,runnerActorId:a.id,extraValue,selectedCyberwareIds:pick?.ids,selectedCyberwareNames:pick?.names,limbKind:pick?.limbKind,shardId:pick?.ids?.[0]});
   if(createdEffect){
    const rounds=(q.i===5?0:q.i===22&&flag(deck(a)).original==="Segotari Joystick"?2:[15,22].includes(q.i)?1:20)*(netdriver(a)?2:1);
@@ -183,8 +190,11 @@ async function run(app,i,q,viral=false){
   s.netActions-=n;
   await app._savePersistedState(s);await updateFeatureFlag(i, ID, "recovery", null);return;
  }
+ const wire93=state93(a).freeHack;
+ const direct93=wire93?.turn===round93()&&wire93.id===q.native&&t&&!t.isVirtual&&resolveTargetActorDoc(t)?.uuid===wire93.target;
+ if(q.native&&modules93(a,106).some(v=>slot93(v).quickhack===q.native)&&!direct93)return warn("Скрипт загружен в моноструну");
  const used=app._getPersistedState().connections[t?.id]?.revUsed??[];
- const attempt={vm:viral?{...vm,netActions:1}:vm,t,q,blocked:false,cooldown:viral?0:left(flag(i).cooldown),extra:available(a,"RAM Upgrade").length,used};
+ const attempt={vm:viral||direct93?{...vm,netActions:1}:vm,t,q,blocked:false,cooldown:viral?0:left(flag(i).cooldown),extra:available(a,"RAM Upgrade").length,used};
  const err=check(attempt);
  const nugs=a.effects.find(e=>flag(e).dose==="RAM Nugs"&&!e.disabled&&left(flag(e).stamp));
  let paid=false;
@@ -221,6 +231,7 @@ async function run(app,i,q,viral=false){
  const result=resolve(q,meta,vm.interfaceRank,mod,quality,flag(d).original);
  const additional=other?resolve(other,pairRoll.meta,vm.interfaceRank,mod-luck,quality,flag(d).original):null;
  if(additional&&!additional.success)result.success=false;
+ if(direct93){await a.update({["flags."+SYS+".six.loadout.freeHack"]:null});result.cost=0}
  if(viral)result.cost=0;
  const s=app._getPersistedState(),c=s.connections[t.id]??={status:t.status,breachedIds:[],effects:[]};
  for(const old of Object.values(s.connections))delete old.biotech;

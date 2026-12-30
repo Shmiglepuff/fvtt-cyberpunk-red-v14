@@ -74,6 +74,15 @@ export async function make(a,name,mods,extra={},rounds=0,img="icons/svg/lightnin
  if(!effect)throw Error("Эффект не создан.");
  return effect;
 }
+// Keep other active speedware and the first-round Mox modifier when one effect ends.
+function initiativeBase(a,c,skip){
+ let base=c.initiative-Number(!!c.flags?.[game.system.id]?.mox);
+ for(const effect of a.effects){
+  const init=flag(effect).initiative;
+  if(effect.id!==skip && flag(effect).owned && init?.combat===game.combat?.id && init.id===c.id && Number.isFinite(init.base))base-=init.after-init.before;
+ }
+ return base;
+}
 export async function activate(i){
  const a=i.actor,key=flag(i).original;let {rounds,delay,note,delta,os}=profile(i);
  if(!installed(i)||blocked(i))return warn("Имплант не установлен или отключён.");
@@ -116,7 +125,7 @@ export async function activate(i){
  const c=game.combat?.started&&game.combat.combatants.find(t=>t.actor?.uuid===a.uuid);
  if(delta){
   mods.initiative=delta;
-  if(c&&Number.isFinite(c.initiative))meta.initiative={id:c.id,combat:game.combat.id,before:c.initiative,after:c.initiative+delta};
+  if(c&&Number.isFinite(c.initiative))meta.initiative={id:c.id,combat:game.combat.id,base:initiativeBase(a,c),before:c.initiative,after:c.initiative+delta};
  }
  const ef=await make(a,i.name,mods,meta,key==="Adrenaline Convertor"&&game.combat?.started?rounds+1-game.combat.round:rounds,i.img);
  try{
@@ -205,7 +214,10 @@ export function installEffects(){
   const a=e.parent,f=flag(e);
   if(!f.owned||a?.documentName!=="Actor"||!writer(a))return;
   const init=f.initiative,c=game.combat;
-  if(init&&c?.id===init.combat&&c.combatants.get(init.id)?.actor?.uuid===a.uuid&&c.combatants.get(init.id).initiative===init.after&&[2,3,4,5,6].includes(init.after-init.before))await c.setInitiative(init.id,init.before);
+  if(init&&c?.id===init.combat&&c.combatants.get(init.id)?.actor?.uuid===a.uuid&&[2,3,4,5,6].includes(init.after-init.before)){
+   const current=c.combatants.get(init.id),delta=init.after-init.before;
+   if(Number.isFinite(init.base)?initiativeBase(a,current,e.id)===init.base+delta:current.initiative===init.after)await c.setInitiative(init.id,current.initiative-delta);
+  }
   if(f.os==="Baldur"&&f.implant==="Berserk"&&f.stamp&&!left(f.stamp)){
    const hp=a.system.derivedStats.hp;
    if(hp.value<hp.max)await a.update({"system.derivedStats.hp.value":Math.min(hp.max,hp.value+5)});

@@ -1,3 +1,4 @@
+import { pending } from "../automation/c93/rolls.js";
 import {
   t,
   esc,
@@ -32,7 +33,8 @@ function options(form, i) {
   );
 }
 function summary(actor, attack, data) {
-  const { current, newHp, card, sp } = forecast(actor, attack, data);
+  const p = pending(actor, attack, data);
+  const { current, newHp, card, sp } = forecast(actor, p.attack, p.form);
   return (
     (card.rezReduction ? t("rezShort") + " " : t("healthShort") + " ") +
     current +

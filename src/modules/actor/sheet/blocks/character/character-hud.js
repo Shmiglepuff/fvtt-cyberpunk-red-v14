@@ -1,3 +1,4 @@
+import { rollStart } from "../../../../automation/rules.js";
 import * as CPRRolls from "../../../../rolls/cpr-rolls.js";
 import CPRMod from "../../../../rolls/cpr-modifiers.js";
 import CPRChat from "../../../../chat/cpr-chat.js";
@@ -118,6 +119,8 @@ export async function rollCharacterInitiative(sheet, event) {
     allRoleMods.filter((m) => !m.isSituational || m.onByDefault),
   );
 
+  if (rollStart(actor))
+    cprInitiative.addMod([{ value: rollStart(actor), source: "CORGO" }]);
   const keepRolling = await cprInitiative.handleRollDialog(event ?? {}, actor);
   if (!keepRolling) return;
 

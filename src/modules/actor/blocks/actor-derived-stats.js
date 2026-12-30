@@ -1,3 +1,5 @@
+import { gear as corgo } from "../../automation/rules.js";
+import { active as usingDose, fixed, limits } from "../../automation/rules.js";
 import { relief, passiveRelief } from "../../combat/npc-care.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
 
@@ -70,13 +72,16 @@ export function calculateDerivedStats(actor) {
   const cprData = actor.system;
   const { derivedStats } = cprData;
 
+  limits(actor);
   derivedStats.walk.value = Math.max(
     0,
     cprData.stats.move.value * 2 + (actor.bonuses?.walk ?? 0),
   );
   derivedStats.run.value = Math.max(
     0,
-    cprData.stats.move.value * 4 + (actor.bonuses?.run ?? 0),
+    cprData.stats.move.value * 4 +
+      (corgo(actor, 120) ? 8 : 0) +
+      (actor.bonuses?.run ?? 0),
   );
   derivedStats.seriouslyWounded = Math.ceil(derivedStats.hp.max / 2);
 
@@ -92,7 +97,7 @@ export function calculateDerivedStats(actor) {
 
   let basePenalty = 0;
   for (const criticalInjury of actor.itemTypes.criticalInjury ?? []) {
-    if (criticalInjury.system.deathSaveIncrease) {
+    if (!fixed(criticalInjury) && criticalInjury.system.deathSaveIncrease) {
       basePenalty += 1;
     }
   }
@@ -112,6 +117,11 @@ export function calculateDerivedStats(actor) {
 export function getWoundStateMods(actor) {
   const state = actor.getWoundState();
   if (state === "mortallyWounded") return relief(actor, true) ? 0 : -4;
+  if (
+    state === "seriouslyWounded" &&
+    (usingDose(actor, "Stim") || usingDose(actor, "Black Lace"))
+  )
+    return 0;
   if (state === "seriouslyWounded" && relief(actor)) return 0;
   if (state === "seriouslyWounded" && !passiveRelief(actor)) {
     return -2;

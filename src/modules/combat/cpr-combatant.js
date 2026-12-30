@@ -1,3 +1,4 @@
+import { rollStart } from "../automation/rules.js";
 import SystemUtils from "../utils/cpr-systemUtils.js";
 import * as CPRRolls from "../rolls/cpr-rolls.js";
 import CPRMod from "../rolls/cpr-modifiers.js";
@@ -92,6 +93,9 @@ export default class CPRCombatant extends Combatant {
         "initiative",
       );
       cprInitiative.addMod(initiativeMods);
+      cprInitiative.addMod([
+        { value: rollStart(actor), source: "Снаряжение CORGO" },
+      ]);
 
       let allRoleMods = [];
       for (const r of actor.itemTypes?.role ?? []) {

@@ -1,3 +1,5 @@
+import { suppressed } from "./automation/c93/profiles.js";
+import { fixed, helmet } from "./automation/rules.js";
 import { jammed } from "./combat/npc-field.js";
 /**
  * Extend the base ActiveEffect class to implement system-specific suppression logic.
@@ -64,7 +66,7 @@ export default class CPRActiveEffect extends ActiveEffect {
     const doc = this.parent;
     if (!doc) return;
     if (doc.documentName === "Actor") return;
-    if (jammed(doc)) {
+    if (suppressed(doc) || fixed(doc) || !helmet(doc) || jammed(doc)) {
       this.system.isSuppressed = true;
       return;
     }

@@ -1,3 +1,12 @@
+import { card as profileId } from "../automation/rules.js";
+import { threshold } from "../automation/c93/dv.js";
+import { enabled as enabled93 } from "../automation/c93/profiles.js";
+import { has as fitted } from "../automation/c93/profiles.js";
+import {
+  state as sixState,
+  has as sixHas,
+  gear as sixGear,
+} from "../automation/rules.js";
 import { SYSTEM_ID as sys, esc } from "../gm-console/core/util.js";
 import { skillName } from "../apps/netrunning/site-turret.js";
 import { rollTypes, CPRSkillRoll, CPRDamageRoll } from "../rolls/cpr-rolls.js";
@@ -56,10 +65,10 @@ export function registerReactions() {
   };
 }
 
-export function check(actor, skill) {
+export function check(actor, skill, context = {}) {
   const name = skillName(actor, skill);
   const found = actor.itemTypes.skill.find((x) => x.name === name);
-  if (found) return found.createRoll(rollTypes.SKILL, actor);
+  if (found) return found.createRoll(rollTypes.SKILL, actor, context);
   const stat = ["cybertech", "firstAid", "paramedic", "basicTech"].includes(
     skill,
   )
@@ -92,7 +101,10 @@ export function check(actor, skill) {
 }
 export async function dodge(c, dv, mode, blast = false) {
   const a = c.actor;
-  if (a.getStat("ref") + a.getArmorPenaltyMods("ref") < 8 || mode === "fixed")
+  if (
+    (a.getStat("ref") + a.getArmorPenaltyMods("ref") < 8 && !fitted(a, 66)) ||
+    mode === "fixed"
+  )
     return false;
   const player = game.users.find(
     (u) => u.active && !u.isGM && a.testUserPermission(u, "OWNER"),
@@ -140,7 +152,14 @@ export function line(c, target, id, burst = false) {
   if (!w || !enemy || !board.clear(self.p, enemy.p)) return null;
   if (burst && (!w.burst || !board.squad?.options.burst)) return null;
   const d = board.distance(self.p, enemy.p),
-    dv = burst ? burstDV(w.row, d) : difficulty(w.row, d);
+    gun = c.actor.items.get(id),
+    dv =
+      gun && enabled93(gun) && w.row >= 0
+        ? (threshold(gun.system.dvTable + (burst ? " (Autofire)" : ""), d) ??
+          (burst ? burstDV(w.row, d) : difficulty(w.row, d)))
+        : burst
+          ? burstDV(w.row, d)
+          : difficulty(w.row, d);
   return dv === null ? null : { dv, d, w };
 }
 export const alias = (c) =>
@@ -160,8 +179,11 @@ export async function strike(
   const aim = line(c, target, weapon.id, burst);
   if (!aim) throw Error(t("pauseReason"));
   const evade =
-    weapon.row < 0 ||
-    (await Promise.race([dodge(target, aim.dv, mode), interrupted]));
+    !sixState(target.actor).ko &&
+    !sixState(target.actor).hold?.shield &&
+    !sixHas(target.actor, "Dismembered Leg") &&
+    (weapon.row < 0 ||
+      (await Promise.race([dodge(target, aim.dv, mode), interrupted])));
   assertCurrent();
   const live = line(c, target, weapon.id, burst);
   if (!live || live.dv !== aim.dv) throw Error(t("pauseReason"));
@@ -170,10 +192,22 @@ export async function strike(
   const item = actor.items.get(weapon.id);
   const attack = item
     ? item.createRoll(burst ? rollTypes.AUTOFIRE : rollTypes.ATTACK, actor, {
+        corgoTarget: target.token,
+        corgoMeters: live.d,
         npcAim: { from: c.token, to: target.token.getMovementOrigin() },
       })
     : check(actor, "brawling");
-  const defense = evade ? check(defender, "evasion") : null;
+  const defense = evade
+    ? check(defender, "evasion", {
+        c93Melee: weapon.row < 0,
+        corgoTarget: c.token,
+        corgoMeters: live.d,
+      })
+    : null;
+  if (defense && attack.rollCardExtraArgs?.c93Evade)
+    defense.addMod([
+      { value: attack.rollCardExtraArgs.c93Evade, source: "HVAP" },
+    ]);
   const rolls = [attack];
   if (defense) rolls.push(defense);
   // Once a shot is committed, resolve its damage and ammunition as one action.
@@ -190,7 +224,13 @@ export async function strike(
   const total = attack.resultTotal;
   const hit = total > dv;
   const jam =
-    item?.system.quality === "poor" &&
+    !(
+      item &&
+      enabled93(item) &&
+      [28, 30, 36, 37, 38].includes(profileId(item))
+    ) &&
+    (item?.system.quality === "poor" ||
+      item?.flags?.["cyberpunk-red-core"]?.krUnreliable) &&
     item.system.critFailEffect === "jammed" &&
     weapon.row >= 0 &&
     attack.wasCritFail();
@@ -266,6 +306,19 @@ export async function strike(
       item &&
       item.system.weaponType !== "unarmed" &&
       !/brawling|драка/i.test(item.system.weaponSkill);
+    if (weapon.row < 0 && sixGear(actor, 88)) {
+      const { put } = await import("../automation/actions.js");
+      await put(defender, { offBalance: true });
+    }
+    if (
+      weapon.row >= 0 &&
+      sixState(defender).hold?.lead &&
+      sixState(defender).hold.shield
+    ) {
+      const { fight } = await import("../automation/actions.js");
+      await fight(defender, null, "intercept", damage.resultTotal + bonus);
+      return { hit, jam, result, total, dv };
+    }
     await defender._applyDamage(
       damage.resultTotal,
       bonus,
@@ -275,7 +328,14 @@ export async function strike(
       Math.max(half ? 50 : 0, extra.ignoreArmorPercent ?? 0),
       extra.ignoreBelowSP ?? 0,
       true,
-      { damageReductionRole: true, damageReductionAE: true, useShield: true },
+      {
+        damageReductionRole: true,
+        damageReductionAE: true,
+        useShield: true,
+        weaponRef: item?.uuid,
+        distance: live.d,
+        ranged: weapon.row >= 0,
+      },
     );
   }
   return { hit, jam, result, total, dv };

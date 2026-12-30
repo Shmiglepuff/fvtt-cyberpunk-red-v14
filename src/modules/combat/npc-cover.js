@@ -163,14 +163,14 @@ export async function manageCover() {
   else if (Number.isInteger(dialog.loss) && dialog.loss > 0)
     await hitCover(scene, marked, dialog.loss);
 }
-export function blastWalls(point, scale) {
+export function blastWalls(point, scale, radius = 5) {
   return barriers().filter(
     (w) =>
       w.hp > 0 &&
       crosses(
         { x: w.c[0], y: w.c[1] },
         { x: w.c[2], y: w.c[3] },
-        { ...point, r: 5 / scale },
+        { ...point, r: radius / scale },
       ),
   );
 }
@@ -218,7 +218,8 @@ export async function breakCover(c, plan) {
     stop = !left;
   } else result += " · " + t("miss");
   if (
-    item.system.quality === "poor" &&
+    (item.system.quality === "poor" ||
+      item?.flags?.["cyberpunk-red-core"]?.krUnreliable) &&
     item.system.critFailEffect === "jammed" &&
     roll.wasCritFail()
   ) {

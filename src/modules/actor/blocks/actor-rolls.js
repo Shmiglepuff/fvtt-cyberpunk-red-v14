@@ -1,3 +1,6 @@
+import { mode, relicStage, has } from "../../automation/c93/profiles.js";
+import { awaken } from "../../automation/c93/time.js";
+import { modify } from "../../automation/rules.js";
 import CPR from "../../system/config.js";
 import * as CPRRolls from "../../rolls/cpr-rolls.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
@@ -42,14 +45,18 @@ export function createStatRoll(actor, statName) {
       ),
     },
   ]);
-  return cprRoll;
+  return modify(cprRoll, actor);
 }
 
 export function createFacedownRoll(actor) {
   const statName = "cool";
   const niceStatName = SystemUtils.Localize(CPR.statList[statName]);
   const statValue = actor.getStat(statName);
-  const repValue = actor.system.reputation.value;
+  const repValue =
+    actor.system.reputation.value +
+    (has(actor, 136) && mode(actor, "witness") && relicStage(actor) < 9
+      ? 2
+      : 0);
   const cprRoll = CPRRolls.CPRFacedownRoll.create(
     niceStatName,
     statValue,
@@ -64,7 +71,7 @@ export function createFacedownRoll(actor) {
       "allActionsHands",
     ]),
   );
-  return cprRoll;
+  return modify(cprRoll, actor);
 }
 
 export function createDeathSaveRoll(actor) {
@@ -112,9 +119,13 @@ export async function processDeathSave(actor, cprRoll) {
   if (cprRoll.initialRoll === 10) {
     saveResult = failed;
   }
+  if (saveResult === failed && (await awaken(actor)))
+    return "Релик • пробуждение через 6 ч";
   if (saveResult === success) {
     const deathPenalty = actor.system.derivedStats.deathSave.penalty + 1;
-    await actor.update({ "system.derivedStats.deathSave.penalty": deathPenalty });
+    await actor.update({
+      "system.derivedStats.deathSave.penalty": deathPenalty,
+    });
   }
   return saveResult;
 }

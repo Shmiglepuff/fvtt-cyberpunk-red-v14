@@ -1,3 +1,5 @@
+import { modifyNative, damageNative } from "../../automation/c93/rolls.js";
+import { modify, card as profileCard } from "../../automation/rules.js";
 import { jammed, smokeRoll } from "../../combat/npc-field.js";
 import { label as npcLabel } from "../../combat/npc-labels.js";
 import * as CPRRolls from "../../rolls/cpr-rolls.js";
@@ -44,6 +46,10 @@ export async function confirmItemRoll(item, cprRoll) {
     if (localCprRoll instanceof CPRRolls.CPRAttackRoll) {
       if (cprItemData.isRanged) {
         await item.dischargeItem(localCprRoll);
+        if (item.actor && profileCard(item) === 18) {
+          const { afterShot } = await import("../../automation/equipment.js");
+          await afterShot(item, localCprRoll);
+        }
         const ammoType = item._getLoadedAmmoProp("type");
         if (ammoType !== undefined && ammoType !== "undefined") {
           localCprRoll.rollCardExtraArgs.ammoType = ammoType;
@@ -67,11 +73,22 @@ export function dispatchCreateItemRoll(item, type, actor, extraData = {}) {
   }
   switch (type) {
     case CPRRolls.rollTypes.SKILL:
-      return item._createSkillRoll(actor);
+      return modifyNative(
+        modify(item._createSkillRoll(actor), actor, item, type, extraData),
+        actor,
+        item,
+        type,
+        extraData,
+      );
     case CPRRolls.rollTypes.INTERFACEABILITY:
       return item._createInterfaceRoll(actor, extraData);
     case CPRRolls.rollTypes.ROLEABILITY:
-      return item._createRoleRoll(type, actor, extraData);
+      return modify(
+        item._createRoleRoll(type, actor, extraData),
+        actor,
+        item,
+        type,
+      );
     case CPRRolls.rollTypes.SUPPRESSIVE:
     case CPRRolls.rollTypes.AUTOFIRE:
     case CPRRolls.rollTypes.AIMED:
@@ -81,11 +98,21 @@ export function dispatchCreateItemRoll(item, type, actor, extraData = {}) {
       const roll = item._createAttackRoll(type, actor);
       if (type !== CPRRolls.rollTypes.SUPPRESSIVE)
         smokeRoll(roll, actor, item, extraData?.npcAim);
-      return roll;
+      return modifyNative(
+        modify(roll, actor, item, type),
+        actor,
+        item,
+        type,
+        extraData,
+      );
     }
     case CPRRolls.rollTypes.DAMAGE: {
       const damageType = extraData.damageType ? extraData.damageType : type;
-      return item._createDamageRoll(damageType, actor);
+      return damageNative(
+        item._createDamageRoll(damageType, actor),
+        actor,
+        item,
+      );
     }
     case CPRRolls.rollTypes.CYBERDECKPROGRAM:
       return item._createCyberdeckRoll(actor, extraData);

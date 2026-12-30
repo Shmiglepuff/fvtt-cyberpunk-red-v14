@@ -1,3 +1,4 @@
+// Installed universal booster also applies to treatment by NPCs.
 // Combat support only proposes a single Action. Movement is charged by the
 // same pathfinder as every other NPC order and rechecked by the director.
 export const switches = ["implants", "stims", "firstAid"];
@@ -47,7 +48,10 @@ export function doseHealing(patient) {
   if (patient.hp <= 0) return 0;
   return Math.max(
     0,
-    Math.min(patient.max - patient.hp, patient.body + patient.will),
+    Math.min(
+      patient.max - patient.hp,
+      patient.body + patient.will + (patient.booster ? 5 : 0),
+    ),
   );
 }
 export function inReach(board, p, q) {

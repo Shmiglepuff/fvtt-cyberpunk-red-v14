@@ -1,3 +1,11 @@
+import {
+  compatibleAmmo,
+  unloadMixed,
+  mixed,
+  feed,
+  bins,
+} from "../../../automation/c93/ammo.js";
+import { card as profileCard, applies } from "../../../automation/rules.js";
 import { text } from "../../../system/corgo/rules.js";
 import { reloadExtra } from "../../../system/corgo/gear.js";
 import { cprFormPrompt } from "../../../dialog/cpr-dialog.js";
@@ -22,6 +30,9 @@ export async function setDvTable(actor, dvTable) {
 }
 
 export async function unloadWeapon() {
+  if (bins(this).length) return unloadMixed(this);
+  if (profileCard(this) === 13 && applies(13))
+    return ui.notifications.warn("Несменный магазин • перезарядка невозможна");
   const [currentAmmo] = this.getInstalledItems("ammo");
   if (!currentAmmo) {
     if (this.system.magazine.value !== 0) {
@@ -42,13 +53,13 @@ export async function unloadWeapon() {
 }
 
 export async function loadWeapon() {
+  if (profileCard(this) === 13 && applies(13))
+    return ui.notifications.warn("Несменный магазин • перезарядка невозможна");
   if (!this.actor) return Promise.resolve();
 
   const [currentAmmo] = this.getInstalledItems("ammo");
   const ownedAmmo = this.actor.itemTypes.ammo ?? [];
-  const validAmmo = ownedAmmo.filter((ammo) =>
-    this.system.ammoVariety.includes(ammo.system.variety),
-  );
+  const validAmmo = ownedAmmo.filter((ammo) => compatibleAmmo(this, ammo));
   if (validAmmo.length === 0) {
     return SystemUtils.DisplayMessage(
       "warn",
@@ -101,10 +112,17 @@ export async function loadWeapon() {
 
   const selectedAmmoId = dialogData.selectedAmmo;
   if (!selectedAmmoId) {
+    if (mixed(this)) return unloadMixed(this);
     return currentAmmo ? this.uninstallItems([currentAmmo]) : Promise.resolve();
   }
 
   const selectedAmmo = this.actor.getOwnedItem(selectedAmmoId);
+  if (selectedAmmo && mixed(this))
+    return feed(
+      this,
+      selectedAmmo,
+      !bins(this).some((b) => b.id === selectedAmmo.id),
+    );
   if (selectedAmmo && selectedAmmo.id !== currentAmmo?.id) {
     if (currentAmmo) {
       await this.uninstallItems([currentAmmo]);
@@ -116,6 +134,8 @@ export async function loadWeapon() {
 }
 
 export async function reloadWeapon() {
+  if (profileCard(this) === 13 && applies(13))
+    return ui.notifications.warn("Несменный магазин • перезарядка невозможна");
   const [loadedAmmo] = this.getInstalledItems("ammo");
   if (!loadedAmmo) {
     return this.load();
@@ -135,6 +155,15 @@ export async function reloadWeapon() {
     );
   }
 
+  if (
+    [26, 33, 38].includes(profileCard(this)) &&
+    applies(profileCard(this)) &&
+    game.combat?.started &&
+    this.actor
+  ) {
+    const { reloadStep } = await import("../../../automation/equipment.js");
+    if (!(await reloadStep(this))) return;
+  }
   const extra = reloadExtra(this);
   if (extra) ui.notifications.info(text("reload") + " · " + extra);
   const roundsToLoad = Math.min(loadedAmmo.system.amount, magazineSpace);

@@ -1,3 +1,4 @@
+import { card as corgo, applies as allowed } from "../automation/rules.js";
 import { resist, makeSmoke } from "./npc-effects.js";
 import { blastWalls, hitCover } from "./npc-cover.js";
 import { SYSTEM_ID as sys, esc } from "../gm-console/core/util.js";
@@ -45,7 +46,8 @@ async function fire(c, item, type, to) {
   await item.confirmRoll(roll);
   await roll.roll();
   const jam =
-    item.system.quality === "poor" &&
+    (item.system.quality === "poor" ||
+      item?.flags?.["cyberpunk-red-core"]?.krUnreliable) &&
     item.system.critFailEffect === "jammed" &&
     roll.wasCritFail();
   if (jam) await item.setFlag(sys, "npcJam", true);
@@ -242,7 +244,11 @@ async function blast(c, plan, mode, { board, self, targets }, preview) {
     if (board.squad.options.breach) {
       const loss = await hitCover(
         c.token.parent,
-        blastWalls(point, board.scale),
+        blastWalls(
+          point,
+          board.scale,
+          corgo(item) === 31 && allowed(31) ? 3 : 5,
+        ),
         damage.resultTotal,
       );
       if (loss.length)
@@ -255,7 +261,12 @@ async function blast(c, plan, mode, { board, self, targets }, preview) {
     (token) =>
       token.actor &&
       token._source.level === level &&
-      inBlast(point, token.getMovementOrigin(token._source), board.scale),
+      inBlast(
+        point,
+        token.getMovementOrigin(token._source),
+        board.scale,
+        corgo(item) === 31 && allowed(31) ? 3 : 5,
+      ),
   );
   for (const token of victims) {
     const unit = c.parent.combatants.find((v) => v.token?.id === token.id);
@@ -330,7 +341,13 @@ async function blast(c, plan, mode, { board, self, targets }, preview) {
       0,
       0,
       true,
-      { damageReductionRole: true, damageReductionAE: true, useShield: true },
+      {
+        damageReductionRole: true,
+        damageReductionAE: true,
+        useShield: true,
+        ranged: true,
+        weaponRef: item?.uuid,
+      },
     );
   }
   if (manual) ui.notifications.warn(t("manualBlast"));

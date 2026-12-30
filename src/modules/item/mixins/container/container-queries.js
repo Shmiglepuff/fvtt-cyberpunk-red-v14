@@ -1,3 +1,8 @@
+import {
+  card as linkNumber,
+  installed as attached,
+  applies as feature,
+} from "../../../automation/rules.js";
 import { settings, text } from "../../../system/corgo/rules.js";
 import {
   powerSize,
@@ -37,6 +42,29 @@ export function getInstalledItems(type = false) {
     const item = lookupContainerItem(actor, id);
     if (item && (!type || item.type === type)) {
       installedItems.push(item);
+    }
+  }
+  if (
+    this.type === "cyberdeck" &&
+    actor?.items &&
+    ["program", "itemUpgrade"].includes(type)
+  ) {
+    for (const parent of actor.items) {
+      if (!parent.system?.installedItems?.list?.length || parent.id === this.id)
+        continue;
+      const profile = linkNumber(parent);
+      if (
+        ((type === "program" && profile === 69) ||
+          (type === "itemUpgrade" && profile === 91)) &&
+        attached(actor, parent) &&
+        feature(profile)
+      ) {
+        for (const childId of parent.system.installedItems.list) {
+          const child = actor.items.get(childId);
+          if (child?.type === type && !installedItems.includes(child))
+            installedItems.push(child);
+        }
+      }
     }
   }
   return installedItems;

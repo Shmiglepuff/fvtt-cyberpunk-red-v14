@@ -28,6 +28,7 @@ export async function applyActorDamage(
       ignoreArmorPercent,
       ignoreBelowSP,
       damageLethal,
+      ...(formData?.weaponRef ? { weaponRef: formData.weaponRef } : {}),
     },
     formData ?? {},
     null,

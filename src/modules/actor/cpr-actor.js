@@ -1,3 +1,4 @@
+import { prepare as prepareSix } from "../automation/rules.js";
 import CPRCharacterActorSheet from "./sheet/cpr-character-sheet.js";
 import CPRMookActorSheet from "./sheet/cpr-mook-sheet.js";
 import Container from "../item/mixins/cpr-container.js";
@@ -96,6 +97,7 @@ export default class CPRActor extends Actor {
     super.prepareBaseData();
     this.loadMixins();
     initActorBonuses(this);
+    prepareSix(this);
     // Interface RED: only installed FBC hydraulics raise the unmodified floor.
     if (this.flags?.["cyberpunk-red-core"]?.krShell?.now && this.system.stats) {
       let floor = 0;

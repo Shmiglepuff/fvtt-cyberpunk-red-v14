@@ -1,3 +1,4 @@
+import { drug as sixDrug, gear as sixGear } from "../automation/rules.js";
 import { SYSTEM_ID as sys } from "../gm-console/core/util.js";
 import { skillName } from "../apps/netrunning/site-turret.js";
 import { active, jammed } from "./npc-field.js";
@@ -152,8 +153,9 @@ export function careOptions(c, allies, options) {
       humanity: stats.humanity?.value ?? 0,
       stable: !!state.stable && hp > 0,
       attempted: previous?.hp === hp && previous.base >= provider.base,
-      usedHeal: state.speedheal > now,
-      usedStim: state.stim > now,
+      usedHeal: state.speedheal > now || sixDrug(a, "Speedheal")?.cool > now,
+      usedStim: state.stim > now || sixDrug(a, "Stim")?.cool > now,
+      booster: sixGear(a, 95),
       addiction: Array.from(a.allApplicableEffects()).some(
         (e) =>
           !e.disabled &&

@@ -17,9 +17,10 @@ export function blastDV(d, launcher) {
     ] ?? null
   );
 }
-export function inBlast(center, p, scale) {
+export function inBlast(center, p, scale, radius = 5) {
   return (
-    Math.max(Math.abs(center.x - p.x), Math.abs(center.y - p.y)) * scale < 5
+    Math.max(Math.abs(center.x - p.x), Math.abs(center.y - p.y)) * scale <
+    radius
   );
 }
 export function fireOptions(row, rounds, modes) {

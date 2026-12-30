@@ -1,9 +1,17 @@
+import {
+  has,
+  items,
+  slot,
+  meta,
+  turn,
+} from "../../../../automation/c93/profiles.js";
+import { edit } from "../../../../automation/c93/rolls.js";
+import { netCheck, netBonus } from "../../../../automation/c93/time.js";
 import CPRMod from "../../../../rolls/cpr-modifiers.js";
 import SystemUtils from "../../../../utils/cpr-systemUtils.js";
 import { buildChatData } from "../../../../chat/chat-data-setup.js";
 import {
   QUICKHACKS_2077_CATALOG,
-  computeImmunoblockerRestore,
   computeNeuroportProfile,
 } from "../../../../system/era-2077.js";
 
@@ -60,7 +68,16 @@ export function computeCheckModifiers(actor, keys) {
       }
     }
   }
-  return { totalMod: woundMod + aeMod, woundMod, aeMod };
+  const adjusted =
+    keys.includes("interface") && has(actor, 89)
+      ? Math.floor(woundMod / 2)
+      : woundMod;
+  return {
+    totalMod:
+      adjusted + aeMod + (keys.includes("interface") ? netBonus(actor) : 0),
+    woundMod: adjusted,
+    aeMod,
+  };
 }
 
 function formatModSuffix(totalMod) {
@@ -204,6 +221,13 @@ export async function executeQuickhack2077(sheet, quickhackId) {
   if (!actor) return;
   const qh = QUICKHACKS_2077_CATALOG.find((entry) => entry.id === quickhackId);
   if (!qh) return;
+  const grant = meta(actor).freeHack;
+  const direct =
+    grant?.turn === turn() &&
+    grant.target === getFirstTargetedActor()?.actor?.uuid &&
+    grant.id === qh.id;
+  if (items(actor, 106).some((i) => slot(i).quickhack === qh.id) && !direct)
+    return ui.notifications.warn("Скрипт загружен в моноструну");
 
   const profile = computeNeuroportProfile(actor);
   if (profile.interfaceRank < qh.minRank) {
@@ -226,7 +250,9 @@ export async function executeQuickhack2077(sheet, quickhackId) {
     mod: totalMod,
   }).evaluate();
   // Official CPR / CEMK rule: total must strictly BEAT DV (`>`).
-  const isSuccess = checkRoll.total > qh.dv;
+  if (direct) await edit(actor, { freeHack: null });
+  const score = await netCheck(actor, checkRoll, qh.dv);
+  const isSuccess = score > qh.dv;
   const rolls = [checkRoll];
 
   const qhName = SystemUtils.Localize(qh.nameKey);
@@ -240,6 +266,7 @@ export async function executeQuickhack2077(sheet, quickhackId) {
     : "";
 
   let damageBlock = "";
+  let bio = false;
   if (isSuccess && qh.directDamage) {
     let dmgTotal = Number.parseInt(qh.directDamage, 10);
     let dmgDetail = qh.directDamage;
@@ -247,6 +274,10 @@ export async function executeQuickhack2077(sheet, quickhackId) {
       const dmgRoll = await createRoll(qh.directDamage).evaluate();
       rolls.push(dmgRoll);
       dmgTotal = dmgRoll.total;
+      bio =
+        qh.id === "synapseBurnout" &&
+        has(actor, 62) &&
+        dmgRoll.dice[0].results.filter((v) => v.result === 6).length >= 2;
       dmgDetail = `${qh.directDamage} = ${dmgTotal}`;
     }
     const loc = qh.id === "synapseBurnout" ? "brain" : "body";
@@ -267,7 +298,7 @@ export async function executeQuickhack2077(sheet, quickhackId) {
            data-action="applyDamage"
            ${scopeAttrs}
            data-total-damage="${dmgTotal}"
-           data-bonus-damage="0"
+           data-c93-bio="${bio}" data-bonus-damage="${bio ? 5 : 0}"
            data-damage-location="${loc}"
            data-damage-lethal="true"
            data-ablation="0"
@@ -293,7 +324,7 @@ export async function executeQuickhack2077(sheet, quickhackId) {
         <span class="cpr-2077-chat-pill is-dv">DV ${qh.dv}</span>
       </div>
       <div class="cpr-2077-chat-roll">
-        <span class="cpr-2077-chat-total">${checkRoll.total}</span>
+        <span class="cpr-2077-chat-total">${score}</span>
         <span class="cpr-2077-chat-outcome ${outcomeClass}">${escapeHtml(outcomeText)}</span>
         ${targetBadge}
       </div>
@@ -311,182 +342,11 @@ export async function executeQuickhack2077(sheet, quickhackId) {
   });
 }
 
-/**
- * Inject a 2077 Immunoblocker dose (`+2d6 Humanity`, clamped to Max Humanity),
- * prompting confirmation with owned dose count, consuming 1 owned dose when
- * available, and posting a chat card with a 1-click DV 21 Comedown button.
- *
- * @param {object} sheet
- */
-export async function injectImmunoblocker2077(sheet) {
-  const { actor } = sheet;
-  if (!actor || !actor.isOwner) return;
-
-  const curHum = Number(actor.system?.derivedStats?.humanity?.value) || 0;
-  const maxHum =
-    typeof actor._calcMaxHumanity === "function"
-      ? Number(actor._calcMaxHumanity()) || 0
-      : Number(actor.system?.derivedStats?.humanity?.max) || 0;
-
-  if (curHum >= maxHum) {
-    SystemUtils.DisplayMessage(
-      "info",
-      `${SystemUtils.Localize("CPR.cp2077.actions.immunoblocker")}: ${curHum} / ${maxHum}`,
-    );
-    return;
-  }
-
-  const ownedDoses = (actor.items ?? []).filter(
-    (it) =>
-      (it.type === "drug" || it.type === "gear") &&
-      /immunoblocker|иммуноблокатор/i.test(
-        `${it.flags?.babele?.originalName || ""} ${it.name || ""}`,
-      ) &&
-      Number(it.system?.amount ?? 1) > 0,
-  );
-  const ownedDose = ownedDoses[0] ?? null;
-  const totalDoses = ownedDoses.reduce(
-    (sum, it) => sum + (Number(it.system?.amount ?? 1) || 0),
-    0,
-  );
-
-  const DialogV2 = foundry?.applications?.api?.DialogV2;
-  if (typeof DialogV2?.confirm === "function") {
-    const title = SystemUtils.Localize("CPR.cp2077.actions.immunoblocker");
-    const stockNote =
-      totalDoses > 0
-        ? `<p>${escapeHtml(SystemUtils.Localize("CPR.cp2077.chat.immunoblockerEffect"))} (${totalDoses} → ${totalDoses - 1})</p>`
-        : `<p class="cpr-2077-chat-warn">0 ${escapeHtml(title)} — ${escapeHtml(SystemUtils.Localize("CPR.cp2077.chat.immunoblockerEffect"))}</p>`;
-    const ok = await DialogV2.confirm({
-      window: { title },
-      content: `${stockNote}<p><strong>${curHum} / ${maxHum}</strong> (+2d6 HUM)</p>`,
-      rejectClose: false,
-      modal: true,
-    });
-    if (!ok) return;
-  }
-
-  const roll = await createRoll("2d6").evaluate();
-  const result = computeImmunoblockerRestore({
-    currentHumanity: curHum,
-    maxHumanity: maxHum,
-    rollTotal: roll.total,
-  });
-
-  await actor.update({
-    "system.derivedStats.humanity.value": result.newHumanity,
-    "system.derivedStats.humanity.max": maxHum,
-    "system.stats.emp.value": result.newEmp,
-  });
-
-  if (ownedDose) {
-    const qty = Number(ownedDose.system?.amount ?? 1);
-    if (qty > 1) {
-      await ownedDose.update({ "system.amount": qty - 1 });
-    } else {
-      await ownedDose.delete();
-    }
-  }
-
-  const content = `
-    <div class="cpr-2077-chat-card is-immuno">
-      <div class="cpr-2077-chat-head">
-        <strong><i class="fa-solid fa-syringe" aria-hidden="true"></i> ${escapeHtml(SystemUtils.Localize("CPR.cp2077.actions.immunoblocker"))}</strong>
-        <span class="cpr-2077-chat-pill is-cyan">+${result.restored} HUM</span>
-      </div>
-      <div class="cpr-2077-chat-roll">
-        <span class="cpr-2077-chat-total">${result.newHumanity} / ${maxHum}</span>
-        <span class="cpr-2077-chat-formula">2d6 (${roll.total}) · EMP ${result.newEmp}</span>
-      </div>
-      <div class="cpr-2077-chat-effect">${escapeHtml(SystemUtils.Localize("CPR.cp2077.chat.immunoblockerEffect"))}</div>
-      <div class="cpr-2077-chat-dmg-row">
-        <span>${escapeHtml(SystemUtils.Localize("CPR.cp2077.chat.comedownPrompt"))}</span>
-        <a class="clickable cpr-2077-chat-btn"
-           data-action="immunoComedown"
-           data-actor-id="${actor.id}"
-           data-token-id="${sheet.token?.id ?? ""}">
-          <i class="fa-solid fa-dice-d20" aria-hidden="true"></i> ${escapeHtml(SystemUtils.Localize("CPR.cp2077.actions.comedownCheck"))} (DV 21)
-        </a>
-      </div>
-    </div>
-  `;
-
-  await post2077ChatRoll({
-    actor,
-    token: sheet.token,
-    rolls: [roll],
-    content,
-  });
+export async function injectImmunoblocker2077({ actor }) {
+  const { useItem, stock } = await import("../../../../automation/health.js");
+  return useItem(actor, stock(actor, "block")[0]);
 }
-
-/**
- * Roll the official CEMK Immunoblocker Comedown Check:
- * `Resist Torture/Drugs + WILL + 1d10red + mods > DV 21`.
- *
- * @param {Actor} actor
- * @param {TokenDocument|null} [token=null]
- */
-export async function rollImmunoblockerComedown(actor, token = null) {
-  if (!actor) return;
-  const will = Number(actor.system?.stats?.will?.value) || 0;
-  const localizedResist = String(
-    SystemUtils.Localize("CPR.global.itemType.skill.resistTortureOrDrugs") ||
-      "",
-  ).toLowerCase();
-  const resistSkill = (actor.itemTypes?.skill ?? []).find((s) => {
-    const label =
-      `${s.flags?.babele?.originalName || ""} ${s.name || ""}`.toLowerCase();
-    return (
-      /resist\s*torture|сопротивление\s*пыткам/i.test(label) ||
-      (localizedResist &&
-        localizedResist !== "cpr.global.itemtype.skill.resisttortureordrugs" &&
-        label.includes(localizedResist))
-    );
-  });
-  const skillLvl = Number(resistSkill?.system?.level) || 0;
-  const { totalMod } = computeCheckModifiers(actor, [
-    "resistTortureOrDrugs",
-    "allActions",
-  ]);
-  const roll = await createRoll("1d10red + @will + @skill + @mod", {
-    will,
-    skill: skillLvl,
-    mod: totalMod,
-  }).evaluate();
-
-  const dv = 21;
-  // Official CPR / CEMK rule: total must strictly BEAT DV (`>`).
-  const passed = roll.total > dv;
-  const outcomeClass = passed ? "is-success" : "is-fail";
-  const outcomeText = SystemUtils.Localize(
-    passed
-      ? "CPR.cp2077.chat.comedownPassed"
-      : "CPR.cp2077.chat.comedownFailed",
-  );
-
-  const content = `
-    <div class="cpr-2077-chat-card is-immuno ${outcomeClass}">
-      <div class="cpr-2077-chat-head">
-        <strong><i class="fa-solid fa-biohazard" aria-hidden="true"></i> ${escapeHtml(SystemUtils.Localize("CPR.cp2077.actions.comedownCheck"))}</strong>
-        <span class="cpr-2077-chat-pill is-dv">DV ${dv}</span>
-      </div>
-      <div class="cpr-2077-chat-roll">
-        <span class="cpr-2077-chat-total">${roll.total}</span>
-        <span class="cpr-2077-chat-outcome ${outcomeClass}">${escapeHtml(outcomeText)}</span>
-      </div>
-      <div class="cpr-2077-chat-formula">1d10 (${roll.dice[0]?.total ?? 0}) + WILL ${will} + Resist ${skillLvl}${escapeHtml(formatModSuffix(totalMod))} &gt; DV ${dv}</div>
-      ${
-        passed
-          ? ""
-          : `<div class="cpr-2077-chat-effect">${escapeHtml(SystemUtils.Localize("CPR.cp2077.chat.comedownFailEffect"))}</div>`
-      }
-    </div>
-  `;
-
-  await post2077ChatRoll({
-    actor,
-    token,
-    rolls: [roll],
-    content,
-  });
+export async function rollImmunoblockerComedown(actor) {
+  const { useItem } = await import("../../../../automation/health.js");
+  return useItem(actor, null, true);
 }

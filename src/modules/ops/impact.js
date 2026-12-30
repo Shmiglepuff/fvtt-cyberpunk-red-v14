@@ -1,3 +1,19 @@
+import { state as corgoState, key as corgoKey } from "../automation/rules.js";
+import { plan, onImpact, sourceOf } from "../automation/c93/rolls.js";
+import {
+  applies as corgoEnabled,
+  sys as cid,
+  orig as corgoName,
+} from "../automation/rules.js";
+import {
+  has,
+  card as gearCard,
+  linkedArmor,
+  round,
+  key,
+  distanceShield,
+  initialReduction,
+} from "../automation/rules.js";
 import { enabled, shieldReduction } from "../system/corgo/rules.js";
 import {
   getEquippedArmors,
@@ -23,13 +39,16 @@ import {
 export function forecast(actor, attack, form = {}) {
   const {
     location,
-    damage,
-    bonusDamage,
+    damage: incoming,
+    bonusDamage: bonus,
     ammoVariety,
     ignoreArmorPercent,
     ignoreBelowSP,
     damageLethal,
   } = attack;
+  const shielded = distanceShield(actor, form);
+  const damage = Math.max(0, incoming - shielded);
+  const bonusDamage = Math.max(0, (bonus ?? 0) - initialReduction(actor, form));
   const brain = location === "brain",
     rez = ["blackIce", "demon"].includes(actor.type);
   const changes = [];
@@ -82,9 +101,11 @@ export function forecast(actor, attack, form = {}) {
       ? damage
       : blocked
         ? 0
-        : Math.max(0, damage - effective) * (location === "head" ? 2 : 1);
+        : Math.max(0, damage - effective) *
+          (location === "head" ? (has(actor, "Cracked Skull") ? 3 : 2) : 1);
   const totalDamageDealt =
-    rawDamageDealt + (blocked || brain || rez ? 0 : bonusDamage);
+    rawDamageDealt +
+    (blocked || (brain && !attack.bio) || rez ? 0 : bonusDamage);
   const { newHp, hpReduction } = resolveClampedHp(
     current,
     totalDamageDealt - reduction,
@@ -97,7 +118,25 @@ export function forecast(actor, attack, form = {}) {
       const before = a.system[location + "Location"].ablation;
       const after = Math.max(
         before,
-        Math.min(getEffectiveArmorMax(a, location), before + attack.ablation),
+        Math.min(
+          getEffectiveArmorMax(a, location),
+          before +
+            Math.max(
+              0,
+              attack.ablation -
+                Number(
+                  corgoEnabled(gearCard(a)) && [98, 135].includes(gearCard(a)),
+                ) -
+                Number(
+                  form.ranged &&
+                    ammoVariety !== "acid" &&
+                    !attack.tags?.includes("acid") &&
+                    linkedArmor(actor, 103, a) &&
+                    (gearCard(a) === 98 ||
+                      /subdermal|подкожн/i.test(corgoName(a))),
+                ),
+            ),
+        ),
       );
       if (after > before)
         changes.push({
@@ -120,6 +159,7 @@ export function forecast(actor, attack, form = {}) {
     totalDamageReduction: reduction,
     ablation,
     shieldAblation,
+    blocked,
     armorData: { value: bypass ? sp : effective, equipped: armor.length > 0 },
     ignoreArmorEntirely: bypass,
   };
@@ -181,12 +221,31 @@ export function reverse(actor, key) {
     if (
       !entry ||
       entry.undone ||
-      !entry.changes?.length ||
+      (!entry.changes?.length &&
+        !entry.nearRound &&
+        !("balanceBefore" in entry) &&
+        !actor.items?.some?.((i) => i.flags?.[cid]?.hitId === entry.id)) ||
       !["damage", "reward"].includes(entry.kind)
     )
       return false;
     const patch = patchChanges(actor, entry.changes, true);
+    if (corgoState(actor).balanceHit === entry.id) {
+      patch[corgoKey("balanceHit")] = null;
+      if (corgoState(actor).offBalance)
+        patch[corgoKey("offBalance")] = entry.balanceBefore ?? null;
+    }
+    if (entry.nearRound && corgoState(actor).near === entry.nearRound)
+      patch[corgoKey("near")] = null;
     await update(actor, { ...patch, ...swap(actor, entry, { undone: true }) });
+    const created =
+      actor.items?.filter?.(
+        (i) => i.type === "criticalInjury" && i.flags?.[cid]?.hitId === key,
+      ) ?? [];
+    if (created.length)
+      await actor.deleteEmbeddedDocuments(
+        "Item",
+        created.map((i) => i.id),
+      );
     return true;
   });
 }
@@ -194,9 +253,14 @@ export function hit(actor, attack, form, source, show) {
   return serial(actor.uuid, async () => {
     if (source && history(actor).some((e) => e.source === source && !e.undone))
       return false;
-    const { card, changes } = forecast(actor, attack, form);
+    const prepared = await plan(actor, attack, form);
+    const { card, changes } = forecast(actor, prepared.attack, prepared.form);
     const event = {
       id: id(),
+      ...(prepared.x?.marrow
+        ? { balanceBefore: corgoState(actor).offBalance ?? null }
+        : {}),
+      ...(distanceShield(actor, prepared.form) ? { nearRound: round() } : {}),
       kind: "damage",
       source: source || "",
       title:
@@ -208,8 +272,12 @@ export function hit(actor, attack, form, source, show) {
     };
     await update(actor, {
       ...patchChanges(actor, changes),
+      ...(distanceShield(actor, prepared.form)
+        ? { [key("near")]: round() }
+        : {}),
       ...record(actor, event),
     });
+    await onImpact(actor, prepared, card, event.id);
     await show({ ...card, actor, operation: event.id });
     return true;
   });
@@ -258,17 +326,19 @@ export async function damageRequest(q, { user } = {}) {
   );
   const { renderDamageApplicationCard } =
     await import("../chat/chat-card-renderers.js");
-  return hit(
-    actor,
-    parseAttack(ds),
-    form,
-    q.source,
-    renderDamageApplicationCard,
-  );
+  const parsed = parseAttack(ds);
+  const weapon = sourceOf(parsed);
+  if (weapon && !weapon.actor?.testUserPermission(message.author, "OWNER"))
+    delete parsed.weaponRef;
+  return hit(actor, parsed, form, q.source, renderDamageApplicationCard);
 }
 export function parseAttack(ds) {
   const n = (k) => Math.min(99999, Math.max(0, parseInt(ds[k], 10) || 0));
   return {
+    ...(ds.c93Weapon
+      ? { weaponRef: ds.c93Weapon, tags: readTags(ds.c93Tags) }
+      : {}),
+    ...(ds.c93Bio === "true" ? { bio: true } : {}),
     damage: n("totalDamage"),
     bonusDamage: n("bonusDamage"),
     damageLethal: ds.damageLethal === "true",
@@ -283,4 +353,19 @@ export function parseAttack(ds) {
     ),
     ignoreBelowSP: n("ignoreBelowSp"),
   };
+}
+
+function readTags(raw) {
+  try {
+    const list = JSON.parse(raw);
+    if (
+      Array.isArray(list) &&
+      list.length <= 4 &&
+      list.every((t) => typeof t === "string" && t.length <= 48)
+    )
+      return list;
+  } catch {
+    return undefined;
+  }
+  return undefined;
 }

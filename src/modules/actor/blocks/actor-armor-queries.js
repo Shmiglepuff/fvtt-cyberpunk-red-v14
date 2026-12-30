@@ -1,3 +1,4 @@
+import { armorBonus, shieldReady } from "../../automation/rules.js";
 import { packPenalty, weightPenalty } from "../../system/corgo/gear.js";
 /**
  * Read-only armor lookup, SP/penalty calculation, and upgrade-aware max/tracked
@@ -16,7 +17,9 @@ export function getEquippedArmors(actor, location) {
     return equipped.filter((item) => item.system.isHeadLocation);
   }
   if (location === "shield") {
-    return equipped.filter((item) => item.system.isShield);
+    return equipped.filter(
+      (item) => item.system.isShield && shieldReady(actor, item),
+    );
   }
   throw new Error(`Bad location given: ${location}`);
 }
@@ -70,6 +73,7 @@ export function getArmorPenaltyMods(actor, stat) {
 export function getEffectiveArmorMax(armor, location) {
   if (!armor) return 0;
   const upgradeKey = location === "shield" ? "shieldHp" : `${location}Sp`;
+  const boost = armorBonus(armor, location);
   const baseMax =
     location === "shield"
       ? (armor.system.shieldHitPoints?.max ?? 0)
@@ -82,10 +86,10 @@ export function getEffectiveArmorMax(armor, location) {
         upgradeData.type === "override"
           ? upgradeData.value
           : baseMax + upgradeData.value;
-      return Math.max(effective, 0);
+      return Math.max(effective + boost, 0);
     }
   }
-  return Math.max(baseMax, 0);
+  return Math.max(baseMax + boost, 0);
 }
 
 /**
