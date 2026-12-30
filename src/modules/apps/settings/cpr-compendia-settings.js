@@ -45,9 +45,7 @@ export default class CPRCompendiaSettings extends HandlebarsApplicationMixin(
   };
 
   get title() {
-    return `${game.system.title}: ${SystemUtils.Localize(
-      this.options.window.title,
-    )}`;
+    return SystemUtils.Localize(this.options.window.title);
   }
 
   /**
@@ -105,7 +103,11 @@ export default class CPRCompendiaSettings extends HandlebarsApplicationMixin(
       netCurr,
       dvCurr,
       buttons: [
-        { type: "submit", icon: "fas fa-floppy-disk", label: "SETTINGS.Save" },
+        {
+          type: "submit",
+          icon: "fas fa-floppy-disk",
+          label: "CPR.interface.save",
+        },
       ],
     };
   }

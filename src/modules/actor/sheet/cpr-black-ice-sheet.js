@@ -23,7 +23,7 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
   static DEFAULT_OPTIONS = {
     classes: ["cpr", "blackice"],
     position: {
-      width: 575,
+      width: 672,
       height: "auto",
     },
     window: {
@@ -54,9 +54,16 @@ export default class CPRBlackIceActorSheet extends CPRScrollableSheetMixin(
     context.system = this.actor.system;
     context.owner = this.actor.isOwner;
     context.editable = this.isEditable;
+    // Translate only the unedited old starter note and never update the actor.
+    const source = this.actor.system.notes;
+    const displayed =
+      source ===
+      '<p>This Actor is used for creating Black ICE Actors within the system, we suggest not deleting it.</p><p>See the <a href="https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/wikis/System-Documentation/Items/Programs#black-ice">Wiki: Programs page</a> for more information.</p>'
+        ? SystemUtils.Localize("CPR.blackIceSheet.defaultNotes")
+        : source;
     context.enrichedHTML = {
-      notes: this.actor.system.notes
-        ? await TextEditor.enrichHTML(this.actor.system.notes, {
+      notes: displayed
+        ? await TextEditor.enrichHTML(displayed, {
             relativeTo: this.actor,
             secrets: this.actor.isOwner,
           })

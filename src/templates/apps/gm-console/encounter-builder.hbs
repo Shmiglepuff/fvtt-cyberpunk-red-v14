@@ -47,6 +47,8 @@
                 type="button"
                 class="gmc-mini-btn primary"
                 data-action="addEntry"
+                aria-label="{{localize 'CPR.interface.add'}} — {{this.name}}"
+                data-tooltip="{{localize 'CPR.interface.add'}}"
                 data-key="{{this.key}}"
                 data-uuid="{{this.uuid}}"
                 data-pregen-id="{{this.pregenId}}"
@@ -81,7 +83,7 @@
                 <button type="button" class="gmc-mini-btn" data-action="stepCount" data-key="{{this.key}}" data-delta="-1">−</button>
                 <span class="gmc-mono" style="min-width: 1.4rem; text-align: center;">{{this.count}}</span>
                 <button type="button" class="gmc-mini-btn" data-action="stepCount" data-key="{{this.key}}" data-delta="1">+</button>
-                <button type="button" class="gmc-mini-btn danger" data-action="removeEntry" data-key="{{this.key}}">
+                <button type="button" class="gmc-mini-btn danger" data-action="removeEntry" aria-label="{{localize 'CPR.interface.remove'}} — {{this.name}}" data-key="{{this.key}}">
                   <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
               </div>
@@ -99,7 +101,7 @@
                 <span><strong>{{this.name}}</strong> {{#if this.hasDesign}}<i class="fa-solid fa-diagram-project"></i>{{/if}} <small class="gmc-muted">({{this.entries.length}} тип.)</small></span>
                 <div class="gmc-row-inline">
                   <button type="button" class="gmc-mini-btn" data-action="loadPreset" data-preset-id="{{this.id}}">Загрузить</button>
-                  <button type="button" class="gmc-mini-btn danger" data-action="deletePreset" data-preset-id="{{this.id}}">
+                  <button type="button" class="gmc-mini-btn danger" data-action="deletePreset" aria-label="{{localize 'CPR.interface.remove'}} — {{this.name}}" data-preset-id="{{this.id}}">
                     <i class="fa-solid fa-trash" aria-hidden="true"></i>
                   </button>
                 </div>

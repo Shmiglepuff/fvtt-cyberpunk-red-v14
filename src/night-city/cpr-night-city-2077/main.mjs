@@ -115,7 +115,7 @@ async function panel(a){
  try{
   return await foundry.applications.api.DialogV2.wait({
    window:{title:"2077 · Импланты и скрипты",resizable:true},position:{width:520},
-   content:'<div class="nc77-panel"></div>',buttons:[{action:"close",label:"Закрыть"}],rejectClose:false,
+   classes:['cpr-2077'],content:'<div class="nc77-panel"></div>',buttons:[{action:"close",label:"Закрыть"}],rejectClose:false,
    render:(_,dlg)=>{
     root=dlg.element.querySelector(".nc77-panel");opens.set(a.uuid,dlg);draw();
     if(!hooks.length)for(const h of ["updateWorldTime","updateCombat","createActiveEffect","deleteActiveEffect","updateActiveEffect","createItem","deleteItem","updateItem","updateActor"]){

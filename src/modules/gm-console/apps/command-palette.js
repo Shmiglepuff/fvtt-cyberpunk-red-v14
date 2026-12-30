@@ -711,6 +711,7 @@ function ensurePaletteDialog() {
   dlg.id = "cpr-gmc-command-palette";
   dlg.className = `${CSS_ROOT} gmc-cp-dialog`;
   dlg.setAttribute("closedby", "any");
+  dlg.setAttribute("aria-label", game.i18n.localize("CPR.interface.commands"));
 
   const isGM = Boolean(game.user?.isGM);
   const slashChipsHtml = isGM
@@ -726,6 +727,8 @@ function ensurePaletteDialog() {
       <input
         type="text"
         class="gmc-cp-input"
+        aria-label="${esc(game.i18n.localize("CPR.interface.commands"))}"
+        aria-controls="cpr-command-results"
         placeholder="${isGM ? "Поиск инструментов, сцен, НИП, меток или /команда..." : "Поиск оружия, навыков, скриптов, окон..."}"
         autocomplete="off"
         spellcheck="false"
@@ -733,7 +736,7 @@ function ensurePaletteDialog() {
       <span class="gmc-cp-mode-badge">${isGM ? "Пульт ГМ" : "Бегущий"}</span>
     </div>
     ${slashChipsHtml}
-    <div class="gmc-cp-list"></div>
+    <div class="gmc-cp-list" id="cpr-command-results"></div>
     <div class="gmc-cp-foot">
       <span>↑↓ выбор · Enter выполнить · Shift+Enter альт.${isGM ? " · Tab дополнить" : ""}</span>
       <span>Esc закрыть</span>

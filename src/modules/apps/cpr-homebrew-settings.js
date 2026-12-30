@@ -43,9 +43,7 @@ export default class CPRHomebrewSettings extends HandlebarsApplicationMixin(
   };
 
   get title() {
-    return `${game.system.title}: ${SystemUtils.Localize(
-      this.options.window.title,
-    )}`;
+    return SystemUtils.Localize(this.options.window.title);
   }
 
   /**
@@ -72,7 +70,11 @@ export default class CPRHomebrewSettings extends HandlebarsApplicationMixin(
       current: "CPR.settings.homebrewLuckRollVariant.current",
     };
     context.buttons = [
-      { type: "submit", icon: "fas fa-floppy-disk", label: "SETTINGS.Save" },
+      {
+        type: "submit",
+        icon: "fas fa-floppy-disk",
+        label: "CPR.interface.save",
+      },
     ];
     return context;
   }

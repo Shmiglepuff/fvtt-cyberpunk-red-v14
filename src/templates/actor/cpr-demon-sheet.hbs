@@ -7,7 +7,7 @@
          data-tooltip="{{actor.name}}"/>
   </div>
   <div class="demon-name text-hero">
-    <input name="name" type="text" value="{{actor.name}}"/>
+    <input aria-label="{{localize 'CPR.global.generic.name'}}" name="name" type="text" value="{{actor.name}}"/>
   </div>
   <div class="demon-stats-title text-semi">
     {{#each (cprFindConfigObj "demonStatList") as |stat s| }}
@@ -34,7 +34,7 @@
                  type="number"
                  value="{{this.value}}"/>
           <div class="of text-normal text-semi">
-            of
+            /
           </div>
           <input class="text-center"
                  name="system.stats.rez.max"

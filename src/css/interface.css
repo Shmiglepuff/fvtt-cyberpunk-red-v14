@@ -1,0 +1,1545 @@
+/* Shared interface. Inherit the active CPR palette, including light themes.
+ * Keep selectors inside our frames and standalone applications. */
+:is(
+  .cpr-frame,
+  #cpr-gmc-command-palette,
+  #cpr-everyday,
+  #cpr-npc-forge-root,
+  .cpr-agent-phone,
+  .ncm3d-overlay,
+  .chat-message:has(.rollcard, .item-card-grid-container)
+) {
+  --ui-paper: var(--cpr-hud-surface-0);
+  --ui-panel: var(--cpr-hud-surface-1);
+  --ui-lift: var(--cpr-hud-surface-2);
+  --ui-text: var(--cpr-hud-stat-value);
+  --ui-muted: color-mix(in srgb, var(--ui-text) 74%, var(--ui-paper));
+  --ui-focus: var(--cpr-hud-accent-secondary);
+  --ui-action: var(--cpr-hud-accent-primary);
+  --ui-action-text: var(--cpr-hud-accent-primary-ink);
+  --ui-danger: var(--cpr-hud-accent-danger);
+  --ui-rule: color-mix(in srgb, var(--ui-text) 17%, var(--ui-panel));
+  --ui-glow: color-mix(in srgb, var(--ui-focus) 12%, var(--ui-panel));
+  --ui-font: var(--cpr-font-hero), sans-serif;
+  --ui-digits: var(--cpr-font-display), sans-serif;
+
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: color-mix(in srgb, var(--ui-focus) 42%, var(--ui-lift))
+    transparent;
+  scrollbar-width: thin;
+}
+
+.application.cpr-frame:not(.minimized) {
+  max-width: calc(100vw - 0.75rem);
+  max-height: calc(100dvh - 0.75rem);
+  border: 0.0625rem solid
+    color-mix(in srgb, var(--ui-focus) 34%, var(--ui-rule));
+  border-radius: 0.3125rem;
+  background: var(--ui-paper);
+  color: var(--ui-text);
+  box-shadow:
+    0 1rem 2.75rem color-mix(in srgb, var(--cpr-color-black) 46%, transparent),
+    0 0 0 0.0625rem color-mix(in srgb, var(--cpr-color-black) 30%, transparent);
+  font-family: var(--ui-font);
+}
+
+.application.cpr-frame > header.window-header {
+  background:
+    linear-gradient(90deg, var(--ui-focus) 0 2.625rem, transparent 2.625rem) top
+      left / 100% 0.125rem no-repeat,
+    linear-gradient(
+      100deg,
+      var(--ui-glow),
+      var(--ui-panel) 40%,
+      var(--ui-paper)
+    ) !important;
+  border: 0;
+  border-bottom: 0.0625rem solid var(--ui-rule);
+  color: var(--ui-text);
+  gap: 0.35rem;
+  padding-inline: 0.75rem 0.35rem;
+}
+
+.application.cpr-frame > .window-header .window-title {
+  color: var(--ui-text) !important;
+  font: 600 0.91rem/1.35 var(--ui-font) !important;
+  letter-spacing: 0.012em;
+  text-shadow: none !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.application.cpr-frame > .window-header .header-control {
+  color: var(--ui-muted);
+  min-width: 1.7rem;
+  min-height: 1.7rem;
+  border-radius: 0.1875rem;
+  border: 0.0625rem solid transparent;
+  text-shadow: none;
+  background: transparent;
+}
+
+.application.cpr-frame > .window-header .header-control:hover {
+  background: var(--ui-glow);
+  color: var(--ui-focus);
+  border-color: var(--ui-rule);
+}
+
+.application.cpr-frame > .window-header [data-action="close"]:hover {
+  color: var(--ui-danger);
+  background: var(--cpr-hud-accent-danger-soft);
+}
+
+.cpr-frame .cp-switch[hidden],
+.cpr-frame .cp-switch-menu:not(:popover-open) {
+  display: none !important;
+}
+
+.application.cpr-frame .cp-switch-menu:popover-open {
+  display: grid;
+  position: fixed;
+  inset: auto;
+  width: min(17.75rem, 94vw);
+  max-height: min(16.875rem, 70dvh);
+  margin: 0;
+  padding: 0.3125rem;
+  overflow: auto;
+  background: var(--ui-panel);
+  border: 0.0625rem solid var(--ui-focus);
+  box-shadow: 0 0.5rem 2.25rem
+    color-mix(in srgb, var(--cpr-color-black) 48%, transparent);
+  gap: 0.1875rem;
+  border-radius: 0.25rem;
+}
+
+.application.cpr-frame .cp-switch-menu button {
+  display: block;
+  background: var(--ui-paper);
+  color: var(--ui-text);
+  font: 500 0.86rem/1.4 var(--ui-font);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  border: none;
+}
+
+.application.cpr-frame .cp-switch-menu button:is(:hover, :focus) {
+  color: var(--ui-focus);
+  background: var(--ui-glow);
+}
+
+.application.cpr-frame
+  :is(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"]
+    ),
+    select,
+    textarea
+  ) {
+  font-family: var(--ui-font);
+  caret-color: var(--ui-focus);
+  accent-color: var(--ui-focus);
+}
+
+.application.cpr-frame :is(input, textarea)::placeholder {
+  color: var(--ui-muted);
+  opacity: 0.86;
+}
+
+.application.cpr-frame :is(input, textarea, select):focus {
+  outline: 0.0625rem solid var(--ui-focus);
+  outline-offset: -0.0625rem;
+  box-shadow: 0 0 0 0.125rem var(--ui-glow);
+}
+
+:is(
+    .application.cpr-frame,
+    #cpr-gmc-command-palette,
+    #cpr-everyday,
+    #cpr-npc-forge-root,
+    .cpr-agent-phone,
+    .ncm3d-overlay,
+    .chat-message:has(.rollcard)
+  )
+  :is(button, a, input, select, textarea, [tabindex], summary):focus-visible {
+  outline: 0.125rem solid var(--ui-focus) !important;
+  outline-offset: -0.125rem;
+}
+
+.application.cpr-frame :is(.window-content, .scrollable) {
+  overscroll-behavior: contain;
+  min-width: 0;
+}
+
+.application.cpr-frame :is(button, [role="button"], a)[aria-disabled="true"],
+.application.cpr-frame button:disabled {
+  cursor: not-allowed;
+}
+
+.application.cpr-frame:is(
+    .dialog,
+    #compendia-config,
+    #cpr-browser-compendia,
+    .cpr-homebrew-settings,
+    .cpr-character-creation-prompt,
+    .c77
+  ) {
+  --color-text-primary: var(--ui-text);
+  --color-text-secondary: var(--ui-muted);
+
+  font: 400 0.9rem/1.45 var(--ui-font);
+}
+
+.application.cpr-frame
+  :is(
+    .form-group label,
+    .hint,
+    fieldset,
+    legend,
+    .form-footer,
+    .dialog-buttons,
+    .dialog-content,
+    .standard-form
+  ) {
+  font-family: var(--ui-font);
+}
+
+.application.cpr-frame :is(.form-group label, .hint, legend) {
+  line-height: 1.4;
+}
+
+.application.cpr-frame
+  :is(.standard-form, .dialog-content)
+  :is(.form-group, fieldset, .form-fields) {
+  min-width: 0;
+}
+
+.application.cpr-frame
+  :is(.standard-form, .dialog-content)
+  :is(.hint, p.notes) {
+  color: var(--ui-muted);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.application.cpr-frame .form-footer button,
+.application.cpr-frame .dialog-buttons button {
+  min-height: 2.15rem;
+  height: auto;
+  padding: 0.4rem 0.75rem;
+  font: 600 0.85rem/1.25 var(--ui-font);
+  white-space: normal;
+  color: var(--ui-text);
+  background: var(--ui-lift);
+  border: 0.0625rem solid var(--ui-rule);
+  border-radius: 0.1875rem;
+}
+
+.application.cpr-frame
+  .form-footer
+  button[type="submit"]:not(
+    .danger,
+    [data-action="cancel"],
+    [data-action="no"]
+  ),
+.application.cpr-frame .dialog-buttons button.default:not(.danger) {
+  background: var(--ui-action);
+  border-color: transparent;
+  color: var(--ui-action-text);
+}
+
+.application.cpr-frame
+  :is(.form-footer, .dialog-buttons)
+  button:hover:not(:disabled) {
+  border-color: var(--ui-focus);
+  box-shadow: inset 0 -0.125rem var(--ui-focus);
+}
+
+/* Foundry assigns type=submit to both dialog actions. */
+.application.cpr-frame
+  :is(.form-footer, .dialog-footer, .dialog-buttons)
+  button:is(
+    [data-action="cancel"],
+    [data-action="no"],
+    [name="cancel"],
+    [name="no"]
+  ) {
+  background: var(--ui-lift) !important;
+  color: var(--ui-text) !important;
+  border: 0.0625rem solid var(--ui-rule);
+  text-shadow: none;
+
+  &:hover {
+    background: var(--ui-glow) !important;
+    border-color: var(--ui-focus);
+  }
+}
+
+.application.cpr-frame .dialog-sheet .lifepath-list .lifepath-label {
+  margin-block: 0.42rem 0.24rem;
+  color: var(--ui-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+      .application.cpr-frame,
+      #cpr-everyday,
+      #cpr-npc-forge-root,
+      .cpr-agent-phone,
+      #cpr-gmc-command-palette
+    )
+    :is(button, a, input, [role="tab"], .cp-figure, .cp-nav, .cpr-cw-card) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+}
+
+/* One stable identity strip. Give the seven game views a separate row so that
+   optional actions, long roles and a six-digit balance never displace a tab. */
+.application.cpr-frame:has(.actor-sheet.character[data-profile])
+  > .window-content {
+  padding: 0;
+}
+
+.cpr-frame .actor-sheet.character[data-profile] .cpr-profile .cp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: start;
+  min-height: 0;
+  gap: 0.32rem;
+  padding: 0.45rem 0.85rem 0;
+  background: linear-gradient(110deg, var(--ui-panel), var(--ui-paper) 78%);
+  border-bottom: 0.0625rem solid var(--ui-rule);
+  color: var(--ui-text);
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  .cp-identity {
+  flex: 1 1 0;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  .cp-persona {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.12rem;
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  .cp-persona
+  b {
+  font: 700 1.12rem/1.1 var(--ui-font);
+  text-transform: none;
+  color: var(--ui-text);
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  .cp-persona
+  small {
+  color: var(--ui-muted);
+  font: 500 0.79rem/1.2 var(--ui-font);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cpr-frame .actor-sheet.character[data-profile] .cpr-profile .cp-nav > span {
+  flex: 0 0 auto;
+  margin: 0 0 0 0.35rem;
+  padding: 0.23rem 0.2rem 0.23rem 0.85rem;
+  border-left: 0.0625rem solid var(--ui-rule);
+  font: 600 0.95rem/1.25 var(--ui-digits);
+  color: var(--ui-focus);
+}
+
+.cpr-frame .actor-sheet.character[data-profile] .cpr-profile .cp-nav > button {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 2.12rem;
+  height: 2.12rem;
+  padding: 0 0.65rem;
+  border: 0.0625rem solid var(--ui-rule);
+  border-radius: 0.1875rem;
+  color: var(--ui-muted);
+  background: var(--ui-panel);
+  letter-spacing: 0;
+  gap: 0.42rem;
+  text-transform: none;
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  > button
+  :is(b, .cp-tool-label) {
+  font: 500 0.81rem/1.1 var(--ui-font);
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  > .c77-trigger {
+  color: var(--cp-gold);
+  font: italic 800 0.97rem var(--ui-font);
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  > button:is(:hover, [aria-expanded="true"]) {
+  color: var(--ui-focus);
+  background: var(--ui-glow);
+  border-color: var(--ui-focus);
+}
+
+.cpr-frame .actor-sheet.character[data-profile] .cpr-profile .cp-nav .cp-pages {
+  flex: 0 0 100%;
+  order: 2;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 0.0625rem solid var(--ui-rule);
+  gap: 0.125rem;
+  padding: 0;
+  margin: 0;
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  .cp-pages
+  [data-view] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.35rem;
+  min-height: 2rem;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 0 0.18rem;
+  gap: 0.48rem;
+  font: 600 clamp(0.74rem, 1.35cqw, 0.88rem)/1.2 var(--ui-font);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: var(--ui-muted);
+  background: transparent;
+  box-shadow: none;
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  .cp-pages
+  .cp-rel-label {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  .cp-pages
+  [data-view]
+  i {
+  display: inline-block;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  .cp-pages
+  [data-view]:hover {
+  color: var(--ui-text);
+  background: var(--ui-lift);
+}
+
+.cpr-frame
+  .actor-sheet.character[data-profile]
+  .cpr-profile
+  .cp-nav
+  .cp-pages
+  [aria-pressed="true"] {
+  color: var(--ui-focus);
+  background: linear-gradient(0deg, var(--ui-glow), transparent);
+  box-shadow: inset 0 -0.1875rem var(--ui-focus);
+}
+
+@container profile (width < 55rem) {
+  .cpr-frame
+    .actor-sheet.character[data-profile]
+    .cpr-profile
+    .cp-nav
+    > button
+    :is(.cp-tool-label, b),
+  .cpr-frame
+    .actor-sheet.character[data-profile]
+    .cpr-profile
+    .cp-nav
+    .cp-pages
+    [data-view]
+    i {
+    display: none;
+  }
+}
+
+@container profile (width < 35rem) {
+  .cpr-frame
+    .actor-sheet.character[data-profile]
+    .cpr-profile
+    .cp-nav
+    .cp-pages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container profile (height < 46rem) {
+  .cpr-frame .actor-sheet.character[data-profile] .cpr-profile .cp-nav {
+    padding-top: 0.25rem;
+    gap: 0.2rem;
+  }
+
+  .cpr-frame
+    .actor-sheet.character[data-profile]
+    .cpr-profile
+    .cp-nav
+    .cp-pages
+    [data-view] {
+    height: 2rem;
+  }
+
+  .cpr-frame
+    .actor-sheet.character[data-profile]
+    .cpr-profile
+    .cp-nav
+    button[data-portrait] {
+    height: 2.15rem;
+    width: 2.15rem;
+  }
+}
+
+.application.cpr-frame .nc-npc .nc-tabs button,
+.application.cpr-frame .item-sheet a.tab-label,
+.application.cpr-frame .cpr-cw-step-btn {
+  font-family: var(--ui-font);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.application.cpr-frame .item-sheet a.tab-label {
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.application.cpr-frame .cpr-cw-root .cpr-cw-step-btn {
+  font-size: 0.86rem;
+  min-height: 2.35rem;
+}
+
+.cpr-frame .cpr-cw-root .cpr-cw-card:focus-within,
+.cpr-frame .cpr-cw-root .cpr-cw-step-btn:hover {
+  border-color: var(--ui-focus);
+}
+
+/* Pack visibility is independent of the catalog's own item filters. */
+#cpr-browser-compendia.cpr-frame .window-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem;
+  gap: 0.8rem;
+  overflow: hidden;
+}
+
+#cpr-browser-compendia .cp-pack-picker {
+  display: grid;
+  min-height: 0;
+  max-height: none;
+  flex: 1;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 0.72rem;
+  padding: 0;
+  margin: 0;
+}
+
+#cpr-browser-compendia .cp-pack-picker [hidden] {
+  display: none !important;
+}
+
+#cpr-browser-compendia .cp-pack-picker .hint {
+  color: var(--ui-muted);
+  font: 400 0.84rem/1.45 var(--ui-font);
+  margin: 0;
+}
+
+#cpr-browser-compendia .cp-pack-tools {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 0.9rem;
+  position: relative;
+}
+
+#cpr-browser-compendia .cp-pack-tools > i {
+  position: absolute;
+  left: 0.7rem;
+  color: var(--ui-focus);
+  pointer-events: none;
+}
+
+#cpr-browser-compendia .cp-pack-tools input {
+  width: 100%;
+  height: 2.45rem;
+  padding-inline: 2.15rem;
+  font-size: 0.88rem;
+  background: var(--ui-panel);
+  border: 0.0625rem solid var(--ui-rule);
+  color: var(--ui-text);
+}
+
+#cpr-browser-compendia [data-clear-search] {
+  position: absolute;
+  grid-column: 1;
+  right: 0.1875rem;
+  padding: 0;
+  width: 1.8rem;
+  border: none;
+  color: var(--ui-muted);
+  background: transparent;
+}
+
+#cpr-browser-compendia .cp-pack-tools input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+#cpr-browser-compendia .cp-pack-tools > span {
+  color: var(--ui-muted);
+  font-size: 0.8rem;
+}
+
+#cpr-browser-compendia output {
+  font: 600 0.93rem var(--ui-digits);
+  padding-left: 0.22rem;
+  color: var(--ui-focus);
+}
+
+#cpr-browser-compendia .cp-pack-list {
+  overflow: auto;
+  min-height: 0;
+  padding: 0 0.35rem 0 0;
+}
+
+#cpr-browser-compendia .cp-pack-section {
+  background: var(--ui-panel);
+  border: 0.0625rem solid var(--ui-rule);
+  border-radius: 0.1875rem;
+  margin-bottom: 0.6rem;
+}
+
+#cpr-browser-compendia .cp-pack-section header {
+  display: flex;
+  align-items: center;
+  padding: 0 0.8rem;
+  gap: 0.68rem;
+  background: var(--ui-lift);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+#cpr-browser-compendia [data-pack-fold] {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  padding: 0.65rem 0;
+  gap: 0.8rem;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ui-text);
+  border: 0;
+  font: 600 0.93rem/1.3 var(--ui-font);
+}
+
+#cpr-browser-compendia [data-pack-fold] :is(i, small) {
+  color: var(--ui-focus);
+  font-size: 0.78rem;
+}
+
+#cpr-browser-compendia [data-pack-fold][aria-expanded="false"] i {
+  transform: rotate(-90deg);
+}
+
+#cpr-browser-compendia .cp-pack-options label {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  border-top: 0.0625rem solid var(--ui-rule);
+  padding: 0.48rem 0.8rem 0.48rem 1.8rem;
+  line-height: 1.22;
+  color: var(--ui-text);
+  cursor: pointer;
+  scroll-margin-top: 3rem;
+}
+
+#cpr-browser-compendia .cp-pack-options label:has(input:not(:checked)) {
+  color: var(--ui-muted);
+}
+
+#cpr-browser-compendia .cp-pack-options label:is(:hover, :focus-within),
+#cpr-browser-compendia .cp-pack-section header:hover {
+  background: var(--ui-glow);
+}
+
+#cpr-browser-compendia .cp-pack-section input {
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+
+  --checkbox-checked-color: var(--ui-focus);
+
+  accent-color: var(--ui-focus);
+}
+
+#cpr-browser-compendia .form-footer {
+  flex: 0 0 auto;
+  padding-top: 0.6rem;
+  border-top: 0.0625rem solid var(--ui-rule);
+}
+
+/* A result should read like a row, not a second full-size equipment sheet. */
+#cpr-document-browser.cpr-frame {
+  font-size: 0.88rem;
+  font-family: var(--ui-font);
+}
+
+#cpr-document-browser.cpr-frame
+  :is(
+    .cpr-browser-entry,
+    .cpr-browser-group-header,
+    .cpr-browser-globals,
+    select,
+    input,
+    button:not(.icon, .header-control, .fa-solid),
+    .cpr-browser-filter
+  ) {
+  font-family: var(--ui-font);
+}
+
+#cpr-document-browser.cpr-frame .cpr-browser-name-input {
+  width: 100%;
+  height: 2.25rem;
+  border: 0.0625rem solid var(--ui-rule);
+  background: var(--ui-lift);
+  padding-inline: 0.72rem;
+}
+
+#cpr-document-browser.cpr-frame .cpr-browser-entry .item-header-name {
+  font: 600 1rem/1.25 var(--ui-font);
+  letter-spacing: 0;
+  color: var(--ui-text);
+  text-transform: none;
+}
+
+#cpr-document-browser.cpr-frame .item-header-name-text {
+  font: inherit;
+  text-transform: none;
+  color: inherit;
+}
+
+#cpr-document-browser.cpr-frame
+  .cpr-browser-entry
+  :is(
+    .item-header-sources,
+    .item-header-breadcrumb,
+    .item-header-price-category
+  ) {
+  color: var(--ui-muted);
+  font: 400 0.77rem/1.35 var(--ui-font);
+  text-transform: none;
+}
+
+#cpr-document-browser.cpr-frame .cpr-browser-entry .item-header-price-value {
+  color: var(--ui-focus);
+  font: 600 0.87rem/1.2 var(--ui-digits);
+}
+
+#cpr-document-browser.cpr-frame .cpr-browser-entry .item-header-divider {
+  background: var(--ui-rule);
+  height: 0.0625rem;
+}
+
+#cpr-document-browser.cpr-frame .cpr-browser-entry {
+  border-inline-start: 0.1875rem solid transparent;
+}
+
+#cpr-document-browser.cpr-frame .cpr-browser-entry:is(:hover, :focus-within) {
+  background: var(--ui-glow);
+  border-inline-start-color: var(--ui-focus);
+}
+
+#cpr-document-browser.cpr-frame .cpr-browser-chip {
+  font: 500 0.77rem/1.35 var(--ui-font);
+  color: var(--ui-muted);
+  background: var(--ui-paper);
+  padding: 0.13rem 0.35rem;
+  border: 0.0625rem solid var(--ui-rule);
+  border-radius: 0.125rem;
+}
+
+/* GM utilities and the player command palette share the same controls. */
+#cpr-gmc-command-palette.gmc-cp-dialog {
+  font: 400 0.9rem/1.35 var(--ui-font);
+  color: var(--ui-text);
+  border: 0.0625rem solid var(--ui-focus);
+  background: var(--ui-paper);
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+#cpr-gmc-command-palette .gmc-cp-head {
+  background: var(--ui-lift);
+  border-bottom: 0.0625rem solid var(--ui-rule);
+  padding: 0.75rem;
+}
+
+#cpr-gmc-command-palette .gmc-cp-input {
+  font: 500 0.94rem var(--ui-font);
+  min-width: 0;
+  color: var(--ui-text);
+}
+
+#cpr-gmc-command-palette .gmc-cp-mode-badge {
+  flex: none;
+  white-space: nowrap;
+}
+
+#cpr-gmc-command-palette .gmc-cp-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 0.3rem;
+}
+
+#cpr-gmc-command-palette .gmc-cp-list .gmc-cp-item {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  flex: 0 0 auto;
+  gap: 0.7rem;
+  align-items: center;
+  height: auto;
+  min-height: 3.5rem;
+  padding: 0.55rem 0.72rem;
+  border: 0;
+  border-inline-start: 0.1875rem solid transparent;
+  background: transparent;
+  font: 500 0.9rem/1.3 var(--ui-font);
+  color: var(--ui-text);
+  text-align: left;
+}
+
+#cpr-gmc-command-palette .gmc-cp-list .gmc-cp-item:is(:hover, .sel) {
+  background: var(--ui-glow);
+  border-color: var(--ui-focus);
+}
+
+#cpr-gmc-command-palette .gmc-cp-item-main {
+  display: grid;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+#cpr-gmc-command-palette
+  .gmc-cp-item-main
+  :is(.gmc-cp-item-label, .gmc-cp-item-sub) {
+  font: inherit;
+  color: var(--ui-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-shadow: none;
+  line-height: 1.3;
+}
+
+#cpr-gmc-command-palette .gmc-cp-item-main .gmc-cp-item-sub {
+  font-size: 0.79rem;
+  font-weight: 400;
+  color: var(--ui-muted);
+}
+
+#cpr-gmc-command-palette .gmc-cp-item-cat {
+  font: 500 0.76rem/1.3 var(--ui-font);
+  color: var(--ui-focus);
+  max-width: 9rem;
+  white-space: normal;
+}
+
+.application.cpr-frame.cpr-gmc
+  :is(
+    .gmc-body,
+    button:not(.icon, .header-control, .fa-solid),
+    input,
+    select,
+    textarea,
+    .gmc-hub-section
+  ) {
+  font-family: var(--ui-font);
+}
+
+.application.cpr-frame.cpr-gmc .gmc-muted {
+  color: var(--ui-muted);
+  line-height: 1.35;
+}
+
+.application.cpr-frame.cpr-gmc :is(.gmc-btn, .gmc-mini-btn) {
+  min-height: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-mini-btn.danger {
+  background: var(--ui-panel);
+  border: 0.0625rem solid var(--ui-danger);
+  color: var(--ui-text);
+}
+
+.application.cpr-frame.cpr-gmc .gmc-mini-btn.danger:hover {
+  background: var(--cpr-hud-accent-danger-soft);
+}
+
+.application.cpr-frame.cpr-gmc .gmc-tabs {
+  gap: 0.1875rem;
+  padding: 0.24rem;
+  background: var(--ui-paper);
+  border-bottom: 0.0625rem solid var(--ui-rule);
+}
+
+.application.cpr-frame.cpr-gmc .gmc-tabs .gmc-tab {
+  color: var(--ui-muted);
+  background: transparent;
+  padding: 0.42rem 0.7rem;
+  font: 500 0.85rem/1.35 var(--ui-font);
+  text-transform: none;
+  letter-spacing: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-tabs .gmc-tab:is(.active, :hover) {
+  color: var(--ui-focus);
+  background: var(--ui-glow);
+  box-shadow: inset 0 -0.125rem var(--ui-focus);
+}
+
+.application.cpr-frame.cpr-gmc .gs-tabrail {
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+}
+
+.application.cpr-frame.cpr-gmc .gs-tabrail .gs-deck-tab {
+  font-family: var(--ui-font);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.application.cpr-frame.cpr-gmc .gs-tabrail .gs-deck-tab[aria-selected="true"] {
+  box-shadow: inset 0 -0.125rem var(--ui-focus);
+  background: var(--ui-glow);
+  color: var(--ui-focus);
+}
+
+.application.cpr-frame
+  :is(.gmc-hub-section, .c77-fields, .nc77-panel, .rb-toolbar, .nx-toolbar) {
+  font-family: var(--ui-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.application.cpr-frame.cpr-2077 .nc77-panel {
+  background: var(--ui-panel);
+  border: 0.0625rem solid var(--ui-rule);
+  color: var(--ui-text);
+}
+
+.application.cpr-frame.cpr-2077 .nc77-panel :is(p, small) {
+  font: 400 0.86rem/1.5 var(--ui-font);
+  color: var(--ui-muted);
+}
+
+.application.cpr-frame.cpr-2077 .nc77-panel button {
+  min-height: 2rem;
+  font: 500 0.84rem/1.25 var(--ui-font);
+  color: var(--ui-text);
+  border-color: var(--ui-rule);
+  background: var(--ui-lift);
+}
+
+.application.cpr-frame.cpr-2077 .nc77-panel button:is(:hover, .go) {
+  border-color: var(--ui-focus);
+  color: var(--ui-focus);
+  background: var(--ui-glow);
+}
+
+/* Breadcrumb labels remain secondary without dimming a second time. */
+#cpr-document-browser .cpr-browser-entry .item-header-breadcrumb-segment,
+.cpr-frame.item .item-header-breadcrumb-segment {
+  opacity: 1 !important;
+  color: var(--ui-muted);
+}
+
+/* Dark applications keep the active theme's accents. City night mode and the
+   Agent wallpaper remain separate user choices. */
+#cpr-npc-forge-root {
+  --cpr-f-body: var(--ui-font);
+  --cpr-f-display: var(--ui-digits);
+  --cpr-f-surface: var(--ui-panel);
+  --cpr-f-surface-hi: var(--ui-lift);
+  --cpr-f-void: var(--ui-paper);
+  --cpr-f-hairline: var(--ui-rule);
+  --cpr-f-text: var(--ui-text);
+  --cpr-f-muted: var(--ui-muted);
+  --cpr-f-cyan: var(--ui-focus);
+  --cpr-f-yellow: var(--ui-action);
+  --cpr-f-yellow-ink: var(--ui-action-text);
+}
+
+.cpr-agent-phone {
+  --cpr-ag-font-body: var(--ui-font);
+  --cpr-ag-font-display: var(--ui-digits);
+
+  max-inline-size: calc(100vw - 1.5rem);
+}
+
+html[data-cpr-theme]:not([data-cpr-theme="light"]) .cpr-agent-phone {
+  --cpr-ag-cyan: var(--ui-focus);
+  --cpr-ag-yellow: var(--ui-action);
+  --cpr-ag-yellow-ink: var(--ui-action-text);
+}
+
+html[data-cpr-theme]:not([data-cpr-theme="light"])
+  .ncm3d-overlay:not([data-mode="night"]) {
+  --nc-hot: var(--ui-action);
+  --nc-sky: var(--ui-focus);
+}
+
+html[data-cpr-theme]:not([data-cpr-theme="light"]) #volt-battlemaps .vb-root {
+  --a: var(--ui-focus);
+  --fx: var(--ui-action);
+  --vb: var(--ui-panel);
+  --vl: var(--ui-rule);
+}
+
+#cpr-everyday :is(input, select, textarea),
+#volt-battlemaps .vb-root :is(input, select, textarea),
+#cpr-npc-forge-root :is(input, select, textarea),
+.ncm3d-overlay :is(input, select, textarea),
+.cpr-agent-phone :is(input, select, textarea) {
+  font-family: var(--ui-font);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#cpr-everyday input:focus,
+#volt-battlemaps .vb-root input:focus,
+#cpr-npc-forge-root input:focus,
+.ncm3d-overlay input:focus,
+.cpr-agent-phone input:focus {
+  outline: 0.0625rem solid var(--ui-focus);
+  outline-offset: -0.0625rem;
+}
+
+.application.cpr-frame:not(.minimized) > .window-header .window-title {
+  max-width: 100%;
+}
+
+.application.cpr-frame .nc-tabs [data-npc-tab][aria-pressed="true"],
+.application.cpr-frame .item-sheet a.tab-label.active,
+.application.cpr-frame .cpr-cw-root .cpr-cw-step-btn[aria-current="step"] {
+  color: var(--ui-focus);
+  box-shadow: inset 0 -0.125rem var(--ui-focus);
+  background: linear-gradient(0deg, var(--ui-glow), transparent);
+}
+
+.application.cpr-frame .nc-tabs [data-npc-tab]:not([aria-pressed="true"]) {
+  color: var(--ui-muted);
+}
+
+.application.cpr-frame .nc-tabs [data-npc-tab]:hover {
+  color: var(--ui-focus);
+  background: var(--ui-glow);
+}
+
+.application.cpr-frame .nc-npc .nc-name input[data-npc-name] {
+  font: 600 0.96rem/1.2 var(--ui-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.application.cpr-frame .cp-pack button:not(.icon, .fa-solid),
+.application.cpr-frame .cp-manual button:not(.icon, .fa-solid),
+.application.cpr-frame.rb-window button:not(.icon, .fa-solid) {
+  font-family: var(--ui-font);
+}
+
+.application.cpr-frame .cpr-play-skills input[type="search"],
+.application.cpr-frame .nc-skills input[type="search"] {
+  min-height: 2rem;
+  color: var(--ui-text);
+  border: 0.0625rem solid var(--ui-rule);
+  background: var(--ui-panel);
+}
+
+.application.cpr-frame .cp-manual :is(input, textarea):focus {
+  border-color: var(--ui-focus);
+}
+
+.application.cpr-frame:is(.cpr-check-dialog, .dialog)
+  :is(select, input:not([type="checkbox"], [type="radio"], [type="range"])) {
+  min-height: 1.95rem;
+  border-radius: 0.1875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-message:has(.rollcard, .item-card-grid-container)
+  :is(input, select, textarea) {
+  font-family: var(--ui-font);
+  color: var(--ui-text);
+}
+
+.chat-message:has(.rollcard, .item-card-grid-container)
+  :is(button, a)[data-action]:focus-visible {
+  outline: 0.125rem solid var(--ui-focus);
+  outline-offset: -0.125rem;
+}
+
+/* Campaign tools share one toolbar rhythm and responsive form columns. */
+.application.cpr-frame.cpr-gmc .gmc-body > .gmc-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 0.0625rem solid var(--ui-rule);
+  background: var(--ui-panel);
+}
+
+.application.cpr-frame.cpr-gmc .gmc-body > .gmc-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.7rem;
+  overscroll-behavior: contain;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-body > .gmc-toolbar .gmc-tabs {
+  flex: 1 1 auto;
+  overflow-x: auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-body .gmc-hub-section {
+  background: var(--ui-panel);
+  padding: 0.75rem;
+  gap: 0.65rem;
+  border-color: var(--ui-rule);
+}
+
+.application.cpr-frame.cpr-gmc .gmc-hub-section .gmc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.8rem;
+}
+
+.application.cpr-frame.cpr-gmc
+  .gmc-hub-section
+  :is(.gmc-grid-2 > label, label:has(> textarea)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  color: var(--ui-muted);
+  font-size: 0.85rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-hub-section textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 4.65rem;
+  padding: 0.48rem 0.6rem;
+  line-height: 1.4;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-hub-section .gmc-hub-section-head {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-hub-section .gmc-hub-section-head h4 {
+  font: 600 0.93rem/1.35 var(--ui-font);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ui-text);
+}
+
+.application.cpr-frame.cpr-gmc .gmc-body .gmc-hub-section h4 i {
+  color: var(--ui-focus);
+  margin-right: 0.3rem;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-body .gmc-hub-section .gmc-empty {
+  font-size: 0.84rem;
+  color: var(--ui-muted);
+  line-height: 1.45;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-hub-section .gmc-row-inline {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.application.cpr-frame.cpr-gmc
+  .gmc-body:is(:has(.gmc-toolbar), :has(.gmc-scroll)) {
+  min-height: 0;
+}
+
+.application.cpr-frame.cpr-gmc .gmc-body:has(> .gmc-toolbar + .gmc-scroll) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.application.cpr-frame.cpr-gmc .gmc-body .gmc-tabs [data-tab] {
+  flex: 0 0 auto;
+}
+
+.application.cpr-frame .window-header > .cp-switch {
+  flex: none;
+}
+
+.application.cpr-frame .window-header > button.header-control.icon {
+  font-family: var(--fa-family-classic, "Font Awesome 7 Pro");
+}
+
+/* Keep the deck's red / cyan signal colors while using legible neutral panels. */
+.application.cpr-frame .cpr-nd-root[data-net-theme] {
+  --nd-bg-void: var(--ui-paper);
+  --nd-bg-inset: var(--ui-paper);
+  --nd-bg-panel: var(--ui-panel);
+  --nd-bg-card: var(--ui-lift);
+  --nd-border: var(--ui-rule);
+  --nd-text: var(--ui-text);
+  --nd-text-bright: var(--ui-text);
+  --nd-text-muted: var(--ui-muted);
+  --nd-scrollbar-track: var(--ui-paper);
+  --nd-disabled-primary-bg: var(--ui-panel);
+  --nd-disabled-primary-text: var(--ui-muted);
+  --nd-disabled-primary-border: var(--ui-rule);
+  --nd-scanline: transparent;
+  --nd-vignette: transparent;
+
+  font-family: var(--ui-font);
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-qh-grid {
+  gap: 0.35rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  grid-auto-rows: max-content;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-qh-card {
+  min-height: 3.2rem;
+  height: auto;
+  padding: 0.32rem 0.45rem;
+  text-shadow: none;
+  border-radius: 0.14rem;
+  font-family: var(--ui-font);
+  align-items: stretch;
+  justify-content: center;
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-qh-card:disabled {
+  opacity: 0.77;
+  background: var(--ui-panel);
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-qh-card.is-locked:disabled {
+  opacity: 0.67;
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-qh-name {
+  font: 500 0.8rem/1.26 var(--ui-font);
+  color: var(--nd-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.application.cpr-frame
+  .cpr-nd-root
+  :is(
+    .cpr-nd-log-empty,
+    .cpr-nd-log-item,
+    .cpr-nd-warn-text,
+    .cpr-nd-arch-empty,
+    .cpr-nd-modal-desc
+  ) {
+  font: 400 0.83rem/1.45 var(--ui-font);
+  color: var(--nd-text-muted);
+}
+
+.application.cpr-frame
+  .cpr-nd-root
+  :is(
+    .cpr-nd-label,
+    .cpr-nd-pill,
+    .cpr-nd-val,
+    .cpr-nd-mini-pill,
+    .cpr-nd-log-header
+  ) {
+  font-family: var(--ui-font);
+  font-size: 0.76rem;
+  letter-spacing: 0;
+  color: var(--ui-text);
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-title {
+  color: var(--ui-text);
+  font: 600 0.96rem/1.3 var(--ui-digits);
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-qh-dv {
+  font: 600 0.7rem var(--ui-digits);
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-controls-right {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-log-feed {
+  line-height: 1.4;
+}
+
+.application.cpr-frame .ns-field > span {
+  font-family: var(--ui-font);
+  font-size: 0.83rem;
+}
+
+.cpr-agent-phone .cpr-phone-display .pulse .pulse-row button.pulse-pin {
+  right: 0.25rem;
+  transform: none;
+  color: var(--ui-muted);
+}
+
+.cpr-agent-phone .cpr-phone-display .pulse .pulse-row button.pulse-pin i {
+  transform: rotate(36deg);
+}
+
+.cpr-agent-phone .cpr-phone-display .pulse-copy > span + span {
+  padding-inline-end: 2rem;
+}
+
+/* Compact actors keep the same type scale, fields and action colors. */
+.application.cpr-frame :is(.blackice-sheet, .demon-sheet, .container-sheet) {
+  font-family: var(--ui-font);
+  color: var(--ui-text);
+  background: var(--ui-paper);
+  gap: 0.48rem;
+}
+
+.application.cpr-frame .container-sheet {
+  grid-template-columns: minmax(15rem, 27%) minmax(0, 1fr);
+}
+
+.application.cpr-frame .container-sheet .left-pane {
+  grid-template-rows: minmax(7rem, 13rem) minmax(2.5rem, auto) auto auto minmax(
+      0,
+      1fr
+    );
+  gap: 0.4rem;
+  padding: 0.4rem;
+  min-height: 0;
+  background: var(--ui-panel);
+  border-color: var(--ui-rule);
+}
+
+.application.cpr-frame .container-sheet .left-pane .settings-gm-section {
+  overflow: auto;
+  min-height: 0;
+  line-height: 1.4;
+}
+
+.application.cpr-frame
+  .container-sheet
+  .left-pane
+  :is(.settings-gm-section, .settings-section)
+  > .item:has(select) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+  min-height: 0;
+  gap: 0.34rem;
+  padding: 0.35rem;
+}
+
+.application.cpr-frame
+  .container-sheet
+  .left-pane
+  .item:has(select)
+  :is(.item-end, select) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+}
+
+.application.cpr-frame .container-sheet .left-pane .item select {
+  min-height: 2rem;
+  font: 500 0.83rem var(--ui-font);
+  background: var(--ui-lift);
+  color: var(--ui-text);
+}
+
+.application.cpr-frame .container-sheet .left-pane .name-section,
+.application.cpr-frame .blackice-sheet .blackice-info .blackice-info-name,
+.application.cpr-frame .demon-sheet .demon-name {
+  background: var(--ui-glow);
+  border: 0;
+  border-inline-start: 0.1875rem solid var(--ui-focus);
+  color: var(--ui-text);
+  min-width: 0;
+}
+
+.application.cpr-frame
+  :is(.container-sheet, .blackice-sheet, .demon-sheet)
+  input[name="name"] {
+  font: 650 1.02rem/1.26 var(--ui-font);
+  max-width: 100%;
+  color: var(--ui-text);
+  text-transform: none;
+  text-shadow: none;
+  padding: 0.2rem 0.55rem;
+  letter-spacing: 0;
+}
+
+.application.cpr-frame .blackice-sheet .blackice-info {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 6.5rem;
+  grid-template-rows: 1fr 1fr;
+}
+
+.application.cpr-frame .blackice-sheet .blackice-info .blackice-info-class {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.application.cpr-frame .blackice-sheet .blackice-info-class-value {
+  flex: 1;
+  min-width: 0;
+}
+
+.application.cpr-frame .blackice-sheet .blackice-info-class-value select {
+  font: 500 0.81rem var(--ui-font);
+  max-width: 100%;
+  color: var(--ui-text);
+}
+
+.application.cpr-frame :is(.blackice-notes, .demon-notes) {
+  background: var(--ui-panel);
+  border: 0.0625rem solid var(--ui-rule);
+  padding: 0.62rem;
+  color: var(--ui-muted);
+  font: 400 0.87rem/1.46 var(--ui-font);
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-qh-tag {
+  line-height: 1.3;
+  font-size: 0.71rem;
+  text-align: left;
+}
+
+.application.cpr-frame .container-sheet .right-pane .right-content {
+  min-width: min(36rem, 100%);
+}
+
+.application.cpr-frame
+  .container-sheet
+  .left-pane
+  .settings-gm-section
+  .container-type-dropdown {
+  padding-inline-end: 1.4rem;
+  text-overflow: ellipsis;
+}
+
+.application.cpr-frame .cpr-nd-root .cpr-nd-controls-right button {
+  line-height: 1.3;
+}
+
+/* The hologram casts a dark shadow behind dark type on light backgrounds. */
+html[data-cpr-theme="light"]
+  .cpr-frame
+  .cpr-profile
+  .ca-nodes
+  button
+  > span:last-child {
+  text-shadow: none !important;
+  background: color-mix(in srgb, var(--ui-paper) 94%, transparent);
+  border-radius: 0.1875rem;
+  padding-block: 0.125rem;
+
+  &::before {
+    display: none;
+  }
+}

@@ -39,9 +39,7 @@ export default class ModuleMigrationSettings extends HandlebarsApplicationMixin(
   };
 
   get title() {
-    return `${game.system.title}: ${SystemUtils.Localize(
-      this.options.window.title,
-    )}`;
+    return SystemUtils.Localize(this.options.window.title);
   }
 
   /**

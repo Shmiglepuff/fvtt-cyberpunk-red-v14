@@ -1,18 +1,32 @@
-<section class="standard-form scrollable cpr-browser-compendia-settings">
+<section class="cp-pack-picker cpr-browser-compendia-settings">
   <p class="hint">{{localize "CPR.settings.browserCompendiaMenu.desc"}}</p>
-  {{#each groups}}
-  <div class="cpr-browser-compendia-group-block">
-    <h3 class="cpr-browser-compendia-group">
-      <input type="checkbox" class="cpr-browser-compendia-group-toggle"
-        {{#if allActive}}checked{{/if}} />
-      <span class="cpr-browser-compendia-group-name">{{name}}</span>
-    </h3>
-    {{#each packs}}
-    <div class="cpr-browser-compendia-row">
-      <label>{{label}}</label>
-      <input type="checkbox" data-pack-id="{{id}}" {{#if active}}checked{{/if}} />
-    </div>
-    {{/each}}
+  <div class="cp-pack-tools">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" data-pack-search value="{{query}}" autocomplete="off"
+      placeholder="{{localize 'CPR.interface.packs'}}" aria-label="{{localize 'CPR.interface.packs'}}"/>
+    <button type="button" data-clear-search aria-label="{{localize 'CPR.interface.clear'}}" data-tooltip="{{localize 'CPR.interface.clear'}}">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <span>{{localize "CPR.interface.enabled"}} <output aria-live="polite"></output></span>
   </div>
-  {{/each}}
+  <div class="cp-pack-list scrollable">
+    {{#each groups}}
+    <section class="cp-pack-section">
+      <header>
+        <input type="checkbox" class="cpr-browser-compendia-group-toggle"
+          aria-label="{{localize 'CPR.interface.group'}} — {{name}}" data-tooltip="{{localize 'CPR.interface.group'}}"
+          {{#if allActive}}checked{{/if}} />
+        <button type="button" data-pack-fold aria-expanded="true">
+          <span>{{name}}</span><small></small><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="cp-pack-options">
+      {{#each packs}}
+        <label><input type="checkbox" data-pack-id="{{id}}" {{#if active}}checked{{/if}} /><span>{{label}}</span></label>
+      {{/each}}
+      </div>
+    </section>
+    {{/each}}
+    <p class="hint" data-no-packs hidden>{{localize "CPR.interface.empty"}}</p>
+  </div>
 </section>

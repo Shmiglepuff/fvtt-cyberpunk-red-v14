@@ -1,3 +1,4 @@
+import { bindPackFilter } from "./pack-filter.js";
 import { activePacks, isSelected } from "../browser/pack-visibility.js";
 import CPR from "../../system/config.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
@@ -22,12 +23,12 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
     id: "cpr-browser-compendia",
     classes: ["cpr"],
     tag: "form",
-    position: { width: 520, height: "auto" },
+    position: { width: 650, height: 680 },
     window: {
       icon: "fa-solid fa-book-open",
-      title: "CPR.settings.browserCompendiaMenu.title",
+      title: "CPR.interface.packsTitle",
       contentClasses: ["standard-form"],
-      resizable: false,
+      resizable: true,
     },
     form: {
       handler: CPRBrowserCompendiaSettings.#onSubmit,
@@ -45,9 +46,7 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
 
   /** @override */
   get title() {
-    return `${game.system.title}: ${SystemUtils.Localize(
-      this.options.window.title,
-    )}`;
+    return SystemUtils.Localize(this.options.window.title);
   }
 
   // A concurrent rules change can add or remove a row while the GM edits
@@ -59,7 +58,9 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
         (box) => [box.dataset.packId, box.checked],
       ),
     );
-    return this.render({ parts: ["form"], draft });
+    const query = this.element.querySelector("[data-pack-search]")?.value;
+    const scrollTop = this.element.querySelector(".cp-pack-list")?.scrollTop;
+    return this.render({ parts: ["form"], draft, query, scrollTop });
   }
 
   /** @inheritDoc */
@@ -102,9 +103,14 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
     }
 
     return {
+      query: options.query ?? "",
       groups: ordered,
       buttons: [
-        { type: "submit", icon: "fas fa-floppy-disk", label: "SETTINGS.Save" },
+        {
+          type: "submit",
+          icon: "fas fa-floppy-disk",
+          label: "CPR.interface.save",
+        },
       ],
     };
   }
@@ -119,34 +125,7 @@ export default class CPRBrowserCompendiaSettings extends HandlebarsApplicationMi
     super._attachPartListeners(partId, htmlElement, options);
     if (partId !== "form") return;
 
-    const blocks = htmlElement.querySelectorAll(
-      ".cpr-browser-compendia-group-block",
-    );
-    for (const block of blocks) {
-      const groupToggle = block.querySelector(
-        ".cpr-browser-compendia-group-toggle",
-      );
-      if (!groupToggle) continue;
-      const packBoxes = [...block.querySelectorAll("input[data-pack-id]")];
-      const sync = () => {
-        const checked = packBoxes.filter((box) => box.checked).length;
-        groupToggle.checked = checked === packBoxes.length;
-        groupToggle.indeterminate = checked > 0 && checked < packBoxes.length;
-        // Collapse the pack list when the whole group is disabled.
-        block.classList.toggle(
-          "cpr-browser-compendia-collapsed",
-          checked === 0,
-        );
-      };
-      sync();
-      groupToggle.addEventListener("change", () => {
-        packBoxes.forEach((box) => {
-          box.checked = groupToggle.checked;
-        });
-        sync();
-      });
-      packBoxes.forEach((box) => box.addEventListener("change", sync));
-    }
+    bindPackFilter(htmlElement, options.scrollTop);
   }
 
   /**

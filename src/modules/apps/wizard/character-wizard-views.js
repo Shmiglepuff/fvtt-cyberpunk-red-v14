@@ -1628,7 +1628,7 @@ export function renderWizardShellHtml(
         </ol>
       </nav>
       <div class="cpr-cw-body">
-        <aside class="cpr-cw-aside" aria-label="Досье персонажа">
+        <aside class="cpr-cw-aside" tabindex="0" aria-label="Досье персонажа">
           <div class="cpr-cw-dossier">
             ${rolePortrait(state.role)}
             <div class="cpr-cw-id-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Найт-Сити &nbsp; / &nbsp; ${state.era2077 ? "2077" : "2045"}</div>

@@ -121,9 +121,7 @@ export default class CPRDocumentBrowser extends HandlebarsApplicationMixin(
 
   /** @override */
   get title() {
-    return `${game.system.title}: ${SystemUtils.Localize(
-      this.options.window.title,
-    )}`;
+    return SystemUtils.Localize(this.options.window.title);
   }
 
   static #sanitizeMode(mode) {

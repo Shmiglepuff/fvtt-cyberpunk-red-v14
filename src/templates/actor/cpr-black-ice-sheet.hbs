@@ -8,14 +8,14 @@
   </div>
   <div class="blackice-info">
     <div class="blackice-info-name text-hero text-large">
-      <input name="name" type="text" value="{{actor.name}}"/>
+      <input aria-label="{{localize 'CPR.global.generic.name'}}" name="name" type="text" value="{{actor.name}}"/>
     </div>
     <div class="blackice-info-class">
       <div class="blackice-info-class-title text-padding-right-small text-semi">
         {{localize "CPR.global.generic.class"}}:
       </div>
       <div class="blackice-info-class-value">
-        <select name="system.class">
+        <select name="system.class" aria-label="{{localize 'CPR.global.generic.class'}}">
           {{selectOptions (cprFindConfigObj "blackIceType") selected=actor.system.class localize=true}}
         </select>
       </div>
@@ -25,7 +25,7 @@
         {{localize "CPR.blackIceSheet.cost"}}:
       </div>
       <div class="blackice-info-price-value">
-        <input name="system.cost" type="number" value="{{actor.system.cost}}"/>
+        <input aria-label="{{localize 'CPR.blackIceSheet.cost'}}" name="system.cost" type="number" value="{{actor.system.cost}}"/>
       </div>
     </div>
   </div>

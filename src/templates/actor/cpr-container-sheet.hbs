@@ -8,10 +8,10 @@
       {{!-- Name --}}
       <div class="name-section text-hero text-semi text-large">
         {{#if isGM }}
-          <input name="name"
+          <input aria-label="{{localize 'CPR.global.generic.name'}}" name="name"
                  type="text"
                  value="{{actor.name}}"
-                 placeholder="Handle"/>
+                 placeholder="{{localize 'CPR.global.generic.name'}}"/>
         {{else}}
           {{actor.name}}
         {{/if}}
@@ -23,7 +23,7 @@
             {{localize "CPR.containerSheet.action.tradeWith"}}:
           </div>
           <div class="item-end trade-with-dropdown">
-            <select name="trade-with-dropdown" class="item-end trade-with-dropdown">
+            <select aria-label="{{localize 'CPR.containerSheet.action.tradeWith'}}" name="trade-with-dropdown" class="item-end trade-with-dropdown">
               {{selectOptions userOwnedActors selected=tradePartnerId labelAttr="name" valueAttr="id"}}
             </select>
           </div>
@@ -67,7 +67,7 @@
               {{localize "CPR.containerSheet.containerType.title"}}:
             </div>
             <div class="item-end">
-              <select class="container-type-dropdown">
+              <select aria-label="{{localize 'CPR.containerSheet.containerType.title'}}" class="container-type-dropdown">
                 {{selectOptions (cprFindConfigObj "containerType") selected=actor.flags.cyberpunk-red-core.container-type localize=true}}
               </select>
             </div>

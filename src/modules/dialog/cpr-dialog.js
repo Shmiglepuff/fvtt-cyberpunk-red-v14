@@ -103,7 +103,11 @@ export async function cprFormPrompt({
       : {}),
     modal,
     ...(render ? { render } : {}),
-    classes: ["cpr", "cpr-dialog"],
+    classes: [
+      "cpr",
+      "cpr-dialog",
+      ...(!height || height === "auto" ? ["cpr-fit"] : []),
+    ],
     content,
     buttons: [
       {
