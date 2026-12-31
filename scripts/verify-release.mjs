@@ -1,3 +1,4 @@
+import { checkJournalPages } from "./changelog-versions.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -68,7 +69,7 @@ function removePackCopy(parent, dir) {
     throw Error("Unexpected temporary directory");
   fs.rmSync(dir, { recursive: true });
 }
-async function inspectPack(zip, pack, files) {
+async function inspectPack(zip, pack, files, journals) {
   const parent = fs.realpathSync(os.tmpdir());
   const dir = fs.mkdtempSync(path.join(parent, "cpr-pack-"));
   try {
@@ -94,6 +95,20 @@ async function inspectPack(zip, pack, files) {
         if (match) ids.push(match[1]);
       }
       if (!ids.length) throw Error("Empty pack: " + pack);
+      if (journals) {
+        for (const id of ids) {
+          const raw = await db.get("!journal!" + id);
+          if (!raw) continue;
+          const journal = JSON.parse(raw);
+          const pages = [];
+          for (const pageId of journal.pages) {
+            const entry = await db.get("!journal.pages!" + id + "." + pageId);
+            if (!entry) throw Error(journal.name + " missing page " + pageId);
+            pages.push(JSON.parse(entry));
+          }
+          journals.set(journal.name, pages);
+        }
+      }
       return ids;
     } finally {
       await db.close();
@@ -172,15 +187,42 @@ export async function verifyRelease(root, zip) {
   checkFiles(required, names, "System");
   for (const n of required)
     if (!zip.getEntry(n).header.size) throw Error("Empty release file: " + n);
+  const changelog = manifest.packs.find((p) => p.name === "other_changelog");
+  const journals = new Map();
   let total = 0;
   for (const [pack, ids] of packs) {
     const packFiles = output.filter(
       (file) => path.posix.dirname(file) === pack,
     );
-    const compiled = await inspectPack(zip, pack, packFiles);
+    const compiled = await inspectPack(
+      zip,
+      pack,
+      packFiles,
+      pack === changelog?.path ? journals : null,
+    );
     checkPackIds(pack, ids, compiled);
     total += ids.length;
   }
+  let pageCount = 0;
+  for (const { lang, name } of manifest.languages) {
+    const file = lang === "en" ? "CHANGELOG.md" : "CHANGELOG." + lang + ".md";
+    const sourceFile = path.join(root, file);
+    if (!fs.existsSync(sourceFile) && !["en", "ru"].includes(lang)) continue;
+    const pages = journals.get("Changelog " + name) ?? [];
+    pageCount += checkJournalPages(read(sourceFile), pages, file);
+    if (
+      ["ru", "en"].includes(lang) &&
+      !pages.some((page) => page.name === "v" + manifest.version)
+    )
+      throw Error(file + " missing current version " + manifest.version);
+  }
+  console.log(
+    "Verified " +
+      pageCount +
+      " embedded changelog pages in " +
+      journals.size +
+      " journals.",
+  );
   console.log(
     "Verified " +
       names.size +

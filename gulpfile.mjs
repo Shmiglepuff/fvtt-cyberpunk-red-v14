@@ -4,6 +4,8 @@ import gulp from "gulp";
 import * as BuildTools from "./gulp/build.mjs";
 import * as ImageTools from "./gulp/images.mjs";
 import * as CssTools from "./gulp/css.mjs";
+import { normalizeVersionHeadings } from "./scripts/changelog-versions.mjs";
+import { MarkdownUtils } from "./gulp/utils/MarkdownUtils.mjs";
 import { buildChangelog } from "./gulp/changelog.mjs";
 import { buildCredits } from "./gulp/credits.mjs";
 import { PackUtils } from "./gulp/utils/PackUtils.mjs";
@@ -111,7 +113,34 @@ gulp.task("copyStaticAssets", BuildTools.copyStaticAssets(config));
 gulp.task("generateDevMode", BuildTools.generateDevMode(config));
 gulp.task("compileCss", CssTools.compileCss(config));
 gulp.task("processImages", ImageTools.processImages(config));
-gulp.task("buildChangelog", buildChangelog(config));
+// Keep the shared task's cleanup and language handling. Regenerate only
+// translations whose localized or abbreviated headings it cannot recognize.
+async function completeChangelogs() {
+  if (!config.changelog.enabled) return;
+  const pack = config.manifest.packs.find(
+    (p) => p.name === config.changelog.packName,
+  );
+  for (const { lang, name } of config.manifest.languages) {
+    const source =
+      lang === "en"
+        ? config.changelogPath
+        : path.join(config.root, "CHANGELOG." + lang + ".md");
+    if (!fs.existsSync(source)) continue;
+    const markdown = fs.readFileSync(source, "utf8");
+    const normalized = normalizeVersionHeadings(markdown);
+    if (markdown !== normalized)
+      await MarkdownUtils.generateChangelogJournal(
+        config,
+        normalized,
+        name,
+        PackUtils.fragmentDir(config, pack),
+      );
+  }
+}
+gulp.task(
+  "buildChangelog",
+  gulp.series(buildChangelog(config), completeChangelogs),
+);
 gulp.task("buildCredits", buildCredits(config));
 gulp.task("compilePacks", PackUtils.compilePacks(config));
 gulp.task("extractPacksTask", PackUtils.extractPacks(config));
