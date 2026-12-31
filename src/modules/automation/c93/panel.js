@@ -6,7 +6,7 @@ import {
   equipped,
   now,
   state,
-  helmet,
+  helmetIssue,
 } from "../rules.js";
 import { cards, skills as skillBook } from "../data.js";
 
@@ -167,10 +167,13 @@ export function controls(a, b, i, ui) {
   const linked = a.items.get(g.host) ?? links(a, i)[0];
   const uses = on || i.type === "ammo" || n === 14;
   const visible = enabled(i);
+  const issue = helmetIssue(i);
   const status = !visible
     ? "Выключено в настройках"
     : on
-      ? "Активно"
+      ? issue
+        ? game.i18n.localize("CPR.cityTools.inactive")
+        : "Активно"
       : i.type === "ammo"
         ? "В запасе"
         : "В рюкзаке";
@@ -261,13 +264,9 @@ export function controls(a, b, i, ui) {
   if (n === 76)
     main.push(btn("Соединить / отключить", () => send("sync", { id: i.id })));
   if (main.length) el.push(line(...main));
-  if ([53, 48, 135].includes(n) && on)
+  if ([53, 48, 135].includes(n))
     el.push(
-      note(
-        helmet(i)
-          ? "Программный бонус активен"
-          : "Проверьте ранг, уровень навыка и положение забрала",
-      ),
+      note(issue ? game.i18n.localize(issue) : "Программный бонус активен"),
     );
   if (n === 76)
     el.push(

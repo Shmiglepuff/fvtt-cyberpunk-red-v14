@@ -1,3 +1,4 @@
+import { helmetIssue } from "../../modules/automation/rules.js";
 import { feature, updateFeatureFlag } from "../../modules/night-city/registry.js";
 import {ID,SYS,implants,programs} from "./rules.mjs";
 import {installEffects,flag,hack,deck,activate,installed,blocked,left,warn,guard,esc,profile} from "./effects.mjs";
@@ -6,7 +7,7 @@ import {openDeck,stop,attach} from "./deck.mjs";
 import {installRuntime,select} from "./corgo-runtime.mjs";
 import {original,rule,project} from "./corgo-logic.mjs";
 import {take,finish,checkSkill,machine,hit,link} from "./corgo-actions.mjs";
-import {equipment,bindSheets} from "./corgo-panel.mjs";
+import {equipment,openEquipment,bindSheets} from "./corgo-panel.mjs";
 let catalog;
 async function upgrade(a){
  catalog??=await (await fetch(foundry.utils.getRoute("systems/cyberpunk-red-core/night-city/" + ID + "/catalog.json"))).json();
@@ -58,8 +59,14 @@ async function panel(a){
   const btn=(name,fn,cls="")=>'<button type="button" class="'+cls+'" data-nc="'+(actions.push(fn)-1)+'">'+esc(name)+'</button>';
   const row=(i,note,cta)=>'<div class="nc77-row"><img src="'+esc(i.img)+'" alt=""><div><strong>'+esc(i.name)+'</strong><small>'+esc(note)+'</small></div>'+cta+'</div>';
   const group=(title,rows)=>rows?'<h3>'+title+'</h3>'+rows:"";
-  let active="",hardware="",software="",passive="";
+  let active="",hardware="",software="",passive="",decks="";
   const d=deck(a),list=d?.system.installedItems?.list??[];
+  if(!d)for(const cd of a.itemTypes.cyberdeck??[]){
+   decks+=row(cd,game.i18n.localize("CPR.cityTools.stored"),btn(game.i18n.localize("CPR.cityTools.equip"),async()=>{
+    const {setItemEquipState}=await import("../../modules/actor/sheet/blocks/character/character-equipment.js");
+    await setItemEquipState(a,cd,"equipped");
+   },"go"));
+  }
   for(const ef of a.effects){
    const f=flag(ef),h=hack(ef);
    if(!f.owned&&!h)continue;
@@ -93,15 +100,23 @@ async function panel(a){
    }
    for(const e of i.effects){
     if(flag(e).managed||i.type==="drug"&&rule(i).seconds&&e.disabled)continue;
-    const hint=e.disabled?"Выключен":e.isSuppressed?"Не действует · проверьте установку или экипировку":"Включён";
-    const note=(e.name!==i.name?e.name+" · ":"")+hint;
+    const issue=e.isSuppressed && helmetIssue(i);
+    const hint=e.disabled?"Выключен":issue?game.i18n.localize(issue):e.isSuppressed?"Не действует · проверьте установку или экипировку":"Включён";
+    const bonus=e.changes.map(c=>{
+     if(!c.key.startsWith("bonuses."))return "";
+     const key="CPR.global.itemType.skill."+c.key.slice(8);
+     if(!game.i18n.has(key))return "";
+     const value=Number(c.value);
+     return game.i18n.localize(key)+(Number.isFinite(value)&&c.mode===CONST.ACTIVE_EFFECT_MODES.ADD?" "+(value>0?"+":"")+value:"");
+    }).filter(Boolean).join(", ");
+    const note=[e.name!==i.name?e.name:"",bonus,hint].filter(Boolean).join(" · ");
     passive+=row(i,note,btn(e.disabled?"Включить":"Выключить",()=>e.update({disabled:!e.disabled})));
    }
   }
   const pos=root.scrollTop;
   root.innerHTML='<header><div><b>'+esc(a.name)+'</b><small>'+esc(d?.name??"Нет экипированной кибердеки")+'</small></div>'+btn("Кибердека",()=>openDeck(a),"go")+'</header>'+
-   '<div class="cv3-entry">'+btn("Коллекция Корго · "+a.items.filter(i=>original(i)).length+" предм.",()=>equipment(a),"go")+'</div>'+
-   group("Действующие эффекты",active)+group("Импланты",hardware)+group("Скрипты",software)+group("Эффекты предметов",passive)+
+   '<div class="cv3-entry">'+btn("Коллекция Корго · "+a.items.filter(i=>original(i)).length+" предм.",()=>openEquipment(a),"go")+'</div>'+
+   group(game.i18n.localize("CPR.cityTools.decks"),decks)+group("Действующие эффекты",active)+group("Импланты",hardware)+group("Скрипты",software)+group("Эффекты предметов",passive)+
    (!active&&!hardware&&!software&&!passive?'<p>Перетащите имплант или скрипт из сборника 2077 на лист. Имплант нужно установить, кибердеку — экипировать.</p>':"")+
    '<footer>'+btn("Обновить предметы версии 1.0",()=>upgrade(a))+btn("Обновить панель",draw)+'</footer>';
   root.scrollTop=pos;

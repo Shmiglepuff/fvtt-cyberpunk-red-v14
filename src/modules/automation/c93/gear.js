@@ -289,7 +289,10 @@ export async function wearItem(i) {
     );
     return;
   }
-  await i.update({ "system.equipped": equipped(i) ? "owned" : "equipped" });
+  // Use the same hand limits, armor slots and installed-item updates as the backpack.
+  const { setItemEquipState } =
+    await import("../../actor/sheet/blocks/character/character-equipment.js");
+  await setItemEquipState(a, i, equipped(i) ? "owned" : "equipped");
 }
 export async function action(i, what, f) {
   const a = i.actor,

@@ -1,3 +1,8 @@
+import {
+  CORGO_PACK,
+  packShown,
+  corgoAvailable,
+} from "../apps/browser/pack-visibility.js";
 import { gunShield, shieldHost, shieldReady, equipped } from "./rules.js";
 import { profile } from "./c93/profiles.js";
 import { controls } from "./c93/panel.js";
@@ -658,6 +663,27 @@ export function renderPage(app, a, b) {
     entry = cards[card(item)];
   const table = part(
     "Справочник • " + cards.length,
+    line(
+      ...(packShown(CORGO_PACK) && game.packs.get(CORGO_PACK)?.visible
+        ? [
+            btn(game.i18n.localize("CPR.cityTools.pack"), () => {
+              game.packs.get(CORGO_PACK).render(true);
+            }),
+          ]
+        : []),
+      ...(game.user.isGM
+        ? [
+            btn(game.i18n.localize("CPR.cityTools.rules"), async () => {
+              const { CorgoSettings } = await import("../system/corgo/menu.js");
+              const app =
+                foundry.applications.instances.get("cpr-corgo-settings") ??
+                new CorgoSettings();
+              if (app.rendered) app.bringToFront();
+              else await app.render({ force: true });
+            }),
+          ]
+        : []),
+    ),
     input("find", "Найти по названию или правилу", "", "search"),
     `<div class="sixlist">${cards.map((c) => row(c.ru + " • с. " + c.page, note(c.note))).join("")}</div>`,
   );
@@ -667,7 +693,9 @@ export function renderPage(app, a, b) {
       part(
         "Рюкзак",
         note(
-          "Из этих 137 предметов пока ничего нет. Перенесите предмет из компендиума CORGO в рюкзак.",
+          !corgoAvailable()
+            ? game.i18n.localize("CPR.cityTools.off")
+            : game.i18n.localize("CPR.cityTools.noGear"),
         ),
       ) +
       table

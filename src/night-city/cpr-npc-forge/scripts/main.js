@@ -21,10 +21,11 @@ export function register() {
   if (game.keybindings?.register) {
     game.keybindings.register(game.system.id, "toggleNpcForge", {
       name: "CPR_FORGE.keybindName",
+      restricted: true,
       hint: "CPR_FORGE.keybindHint",
       editable: [
         {
-          key: "KeyN",
+          key: "KeyF",
           modifiers: [foundry.helpers.interaction.KeyboardManager.MODIFIER_KEYS.SHIFT],
         },
       ],

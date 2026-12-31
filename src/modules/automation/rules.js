@@ -415,6 +415,16 @@ export function helmet(i) {
     )[0];
   return winner?.id === i.id;
 }
+// Shared by the equipment and 2077 panels. The actual bonus is resolved
+// by the same predicates used by CPRActiveEffect.determineSuppression.
+export function helmetIssue(i) {
+  const n = card(i);
+  if (![48, 53, 135].includes(n)) return null;
+  if (!applies(n)) return "CPR.cityTools.helmetOff";
+  if (!installed(i.parent, i)) return "CPR.cityTools.helmetWear";
+  if (!qualified(i)) return "CPR.cityTools.helmet" + n;
+  return helmet(i) ? null : "CPR.cityTools.helmetOther";
+}
 function qualified(i) {
   const a = i?.parent,
     n = card(i);

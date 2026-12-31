@@ -1,3 +1,4 @@
+import { ownedActors, actorLabel } from "../night-city/owners.js";
 import data from "./data.js";
 import css from "./style.js";
 import { ensure, matchScore } from "./rules.js";
@@ -6,10 +7,7 @@ const SYS = "cyberpunk-red-core";
 const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
 const id = "cpr-kr45";
 const gm = () => game.user.isGM;
-const actors = () =>
-  game.actors
-    .filter((a) => a.isOwner && ["character", "mook"].includes(a.type))
-    .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+const actorKey = (a) => (a?.isToken ? a.uuid : a?.id);
 // Do not put GM notes in world flags. Foundry may replicate them to players.
 const archiveKey = () => ["kr45-v1", game.world.id, game.user.id].join("/");
 const readGM = () => (gm() ? localStorage.getItem(archiveKey()) || "{}" : "{}");
@@ -229,15 +227,15 @@ export class InterfaceBook extends foundry.applications.api.ApplicationV2 {
     return this.options.window.title;
   }
   _replaceHTML(_, content) {
-    const list = actors();
+    const list = ownedActors(this.seed);
     this.actorId =
-      list.find((t) => t.id === this.actorId)?.id ??
+      actorKey(list.find((t) => actorKey(t) === this.actorId)) ??
       list.find((t) => t.id === game.user.character?.id)?.id ??
-      list.find((t) => t.type === "character")?.id ??
-      list[0]?.id;
+      actorKey(list.find((t) => t.type === "character")) ??
+      actorKey(list[0]);
     content.innerHTML = `<style>${css}</style><div class="kr"><aside><div class="sign">ИНТЕРФЕЙС<b>KR45N1Y &nbsp; / &nbsp; 23 ГЛАВЫ</b></div><input aria-label="Найти главу" data-find type="search" placeholder="Поиск по главам"><nav>${data.chapters.map(([title], i) => `<button type="button" data-page="${i + 1}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(title)}</button>`).join("")}</nav></aside><main><div class="top"><b>Персонаж</b><select data-actor aria-label="Персонаж">${
       options(
-        list.map((t) => [t.id, t.name]),
+        list.map((t) => [actorKey(t), actorLabel(t)]),
         this.actorId,
       ) || '<option value="">Нет доступных персонажей</option>'
     }</select>${btn("sheet", "Лист")}${btn("refresh", "Обновить")}${gm() ? btn("backup", "Архив ГМа") : ""}</div><div class="result" role="status"></div><div class="page"></div></main></div>`;
@@ -327,7 +325,7 @@ export class InterfaceBook extends foundry.applications.api.ApplicationV2 {
   }
   draw(top = false) {
     const n = this.num,
-      actor = actors().find((t) => t.id === this.actorId),
+      actor = ownedActors(this.seed).find((t) => actorKey(t) === this.actorId),
       f = this.draft;
     const page = this.root.querySelector(".page"),
       scroll = top ? 0 : page.scrollTop;
@@ -528,13 +526,19 @@ export class InterfaceBook extends foundry.applications.api.ApplicationV2 {
     this.say(this.result);
   }
 }
+export function openBook(actor) {
+  const app = foundry.applications.instances.get(id) ?? new InterfaceBook();
+  if (app.rendered) app.bringToFront();
+  if (app.busy) return;
+  if (actor?.isOwner && !actor.compendium) {
+    app.seed = actor;
+    app.actorId = actorKey(actor);
+    app.result = "";
+  } else if (app.rendered) return;
+  return app.render({ force: true });
+}
 export default function registerInterfaceBook() {
-  const open = () => {
-    const old = foundry.applications.instances.get(id);
-    const app = old ?? new InterfaceBook();
-    if (old?.rendered) old.bringToFront();
-    else void app.render({ force: true });
-  };
+  const open = () => openBook();
   Hooks.once("init", () => {
     game.settings.registerMenu(SYS, "krMenu", {
       name: "Интерфейс Kr45n1y",
@@ -555,7 +559,7 @@ export default function registerInterfaceBook() {
   });
   Hooks.on("updateWorldTime", (now, delta) => {
     if (delta <= 0 || !game.ready) return;
-    for (const a of actors()) {
+    for (const a of ownedActors()) {
       const timers = a.getFlag(SYS, "krDoses");
       if (!Array.isArray(timers)) continue;
       for (const t of timers) {

@@ -66,6 +66,18 @@ async function install(i){
 }
 const charges={"Synaptic Accelerator":[14400,"Переброс провала"],"Titanium Bones":[86400,"Отменить эффект травмы"],"RAM Recoup":[3,"Нейтрализовать эффект"],"Behavioral Imprint-Synced Faceplate":[1800,"Сменить личность"],"Cockatrice Optics":[3,"Активировать оптику"],"Reinforced Tendons":[3,"Прыжок"],"C-Link Socket":[86400,"Применить суточный эффект"],"Blood Pump":[172800,"Израсходовать Speedheal"],"Pax":[3600,"Разрядить батарею"]};
 const tracked=new Map();
+// Use the system's inventory unless the GM opted in to the separate 2077 runtime.
+export async function openEquipment(actor,item){
+ if(!actor?.isOwner||actor.compendium)return;
+ if(!game.settings.get(SYS,"nightCityCorgoRuntime")&&["character","mook"].includes(actor.type)){
+  const {card}=await import("../../modules/automation/rules.js");
+  if(item ? card(item)!==undefined : actor.items.some(i=>card(i)!==undefined)||!actor.items.some(i=>original(i))){
+   const {openSix}=await import("../../modules/automation/main.js");
+   return openSix(actor,5,item);
+  }
+ }
+ return equipment(actor,item);
+}
 export async function equipment(a,first=null){
  if(!a?.isOwner||a.compendium)return;
  if(tracked.has(a.uuid)){const other=tracked.get(a.uuid);other.dlg.bringToFront();other.go(first);return}
@@ -297,6 +309,6 @@ export function bindSheets(){
   if(i?.documentName!=="Item"||!original(i)||!i.actor?.isOwner||i.actor.compendium)return;
   const el=app.element?.querySelector(".window-header");
   if(!el||el.querySelector(".cv3-open"))return;
-  const btn=document.createElement("button");btn.type="button";btn.textContent="Корго";btn.className="nc77-launch cv3-open";btn.onclick=guard(()=>equipment(i.actor,i));el.append(btn);
+  const btn=document.createElement("button");btn.type="button";btn.textContent="Корго";btn.className="nc77-launch cv3-open";btn.onclick=guard(()=>openEquipment(i.actor,i));el.append(btn);
  });
 }

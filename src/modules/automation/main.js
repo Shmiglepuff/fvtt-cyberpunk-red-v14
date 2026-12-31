@@ -1,6 +1,5 @@
 import { contest, smash } from "./c93/fight.js";
 import { shared } from "./c93/gear.js";
-import { profile } from "./c93/profiles.js";
 import { registerTime, tick93 } from "./c93/time.js";
 import css from "../kr45/style.js";
 import { esc } from "../ops/core.js";
@@ -332,13 +331,17 @@ export class Actions extends foundry.applications.api.ApplicationV2 {
     page.scrollTop = keep ? scroll : 0;
   }
 }
-export function openSix(actor, tab) {
+export function openSix(actor, tab, item) {
   const app = foundry.applications.instances.get(id) ?? new Actions();
+  if (app.busy) {
+    app.bringToFront();
+    return app;
+  }
   if (actor) {
     app.source = actor.uuid;
     app.target = null;
     app.seed = actor;
-    app.sel = {};
+    app.sel = item && item.actor === actor ? { gear: item.id } : {};
   }
   if (tab !== undefined) app.tab = tab;
   if (app.rendered) {
@@ -405,7 +408,7 @@ export default function registerSix() {
     const header = app.element.querySelector(":scope > .window-header");
     if (!header) return;
     let dock = header.querySelector(".c93-open");
-    if (actor.items.some((i) => profile(i) !== undefined)) {
+    if (actor.items.some((i) => card(i) !== undefined)) {
       if (!dock) {
         dock = document.createElement("button");
         dock.type = "button";
@@ -429,6 +432,45 @@ export default function registerSix() {
       "width:auto;padding:0 7px;color:#60ffee;font-weight:700;font-size:12px";
     btn.onclick = () => openSix(actor);
     header.querySelector(".window-title")?.after(btn);
+  });
+  // Only refresh the active inventory. Preserve an in-progress search when
+  // a GM changes equipment or the player adds a compendium item.
+  let pending = false;
+  function refreshGear(item) {
+    const app = foundry.applications.instances.get(id);
+    if (!app?.rendered || app.tab !== 5 || app.busy || pending) return;
+    if (
+      item &&
+      (item.parent?.uuid !== app.source ||
+        (card(item) === undefined && !["skill", "role"].includes(item.type)))
+    )
+      return;
+    pending = true;
+    queueMicrotask(() => {
+      pending = false;
+      if (!app.rendered || app.busy || app.tab !== 5) return;
+      const search = app.root.querySelector('[name="find"]');
+      const focused = search === document.activeElement;
+      const value = search?.value;
+      app.draw("", true);
+      const next = app.root.querySelector('[name="find"]');
+      if (!next) return;
+      if (value) {
+        next.value = value;
+        next.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      if (focused) next.focus({ preventScroll: true });
+    });
+  }
+  for (const name of ["createItem", "updateItem", "deleteItem"])
+    Hooks.on(name, refreshGear);
+  Hooks.on("updateSetting", (setting) => {
+    if (
+      [sys + ".corgoRules", sys + ".browserActiveCompendia"].includes(
+        setting.key,
+      )
+    )
+      refreshGear();
   });
   Hooks.once("ready", tick);
   Hooks.on("updateWorldTime", (_, delta) => {
