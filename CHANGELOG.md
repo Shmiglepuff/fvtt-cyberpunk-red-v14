@@ -2,6 +2,17 @@
 
 # Changelog
 
+## Version 0.111.0
+
+### Night City tools and equipment
+
+- Open Add-ons from the character sheet, top bar or settings. Choose a character for actions, CORGO equipment, the 2077 panel and Interface Kr45n1y. GMs also have access to NPC Forge and VOLT.
+- Shift+F opens NPC Forge. Shift+N opens Scene Nexus. Repeated syncs of the same NPC retain its Agent contact and edits.
+- Existing VOLT scenes, Agent portraits and posts resolve bundled artwork when the former modules are disabled. Custom files and message text are preserved.
+- The CORGO inventory refreshes when gear changes and keeps the current search. Equipping gear now uses the backpack's hand and armor checks. Conditional helmet bonuses show their requirements.
+- Equip a cyberdeck and install quickhacks in the 2077 panel. Item effects now identify the affected skills and bonus values.
+- Restored missing pages in the Russian changelog. Packaging now checks the embedded journal pages against the source versions in each language.
+
 ## Version 0.110.1
 
 ### Bar map and release checks
