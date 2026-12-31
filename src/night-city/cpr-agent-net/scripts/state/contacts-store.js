@@ -152,6 +152,10 @@ export function buildContactsDirectory(worldState, actors = [], users = []) {
       map.set(base.id, {
         ...base,
         handle: contact.handle || base.handle,
+        role: contact.role || base.role,
+        faction: contact.faction || base.faction,
+        verified: contact.verified || base.verified,
+        tradeBase: contact.tradeBase ?? base.tradeBase,
         bio: contact.bio || base.bio,
         district: contact.district || base.district,
         statusText: contact.statusText || base.statusText,

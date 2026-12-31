@@ -1,10 +1,11 @@
+import { resolveMedia } from "../../../modules/night-city/legacy.js";
 import { BASE, ID, CELL, props, sides, structure, bounds } from "./plan.mjs";
 const uid = () => foundry.utils.randomID();
 const flags = (data) => ({ [ID]: data });
 const gm = () => {
   if (!game.user.isGM) throw Error("Действие доступно только мастеру.");
 };
-export const getPlan = (s) => s?.flags?.[ID]?.["plan"];
+export const getPlan = (s) => resolveMedia(s?.flags?.[ID]?.["plan"]);
 export const built = () =>
   game.scenes
     .filter((s) => getPlan(s))

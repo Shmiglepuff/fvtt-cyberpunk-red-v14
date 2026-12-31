@@ -1,3 +1,4 @@
+import { resolveMedia } from "../../../../modules/night-city/legacy.js";
 import { citySocket, citySettings } from "../../../../modules/night-city/registry.js";
 /**
  * Real-Time Multiplayer State Coordinator & Socket Sync v2 for Foundry VTT v14.
@@ -116,7 +117,7 @@ export function getWorldState() {
   try {
     const raw = citySettings.get(MODULE_ID, SETTINGS_KEYS.WORLD_STATE);
     if (raw && typeof raw === "object" && Array.isArray(raw.chats)) {
-      return raw;
+      return resolveMedia(raw);
     }
   } catch {
     // pre-init

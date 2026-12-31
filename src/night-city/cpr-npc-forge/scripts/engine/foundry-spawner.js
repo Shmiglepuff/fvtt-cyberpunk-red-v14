@@ -423,12 +423,20 @@ export async function placeActorsOnActiveScene(actors = []) {
  */
 export async function syncNpcToAgentPhone(rawBlueprint, actor = null) {
   const agentMod = feature("cpr-agent-net");
-  if (!agentMod?.active || !agentMod.api?.dispatch) return false;
+  if (!game.user?.isGM || !agentMod?.active || !agentMod.api?.dispatch) return false;
   const bp = hydrateNpcBlueprint(rawBlueprint);
   const name = actor?.name || bp.nameRu;
   try {
-    await agentMod.api.dispatch("upsertNpc", {
+    // Match by identity, never by display name. Different actors can share a blueprint.
+    const actorId = actor?.id || "";
+    const id = actorId ? "actor-" + actorId : bp.id ? "forge-" + bp.id : undefined;
+    const saved = agentMod.api.getWorldState?.()?.customContacts?.find(
+      (c) => (actorId && c.actorId === actorId) || (id && c.id === id),
+    );
+    const result = await agentMod.api.dispatch("upsertNpc", {
       contact: {
+        id,
+        actorId,
         name,
         handle: slugifyHandle(name),
         role: `${bp.role || "NPC"} · ${bp.tierMeta?.shortRu || ""}`.trim(),
@@ -438,9 +446,12 @@ export async function syncNpcToAgentPhone(rawBlueprint, actor = null) {
         bio: bp.appearanceRu || bp.tacticsRu || "",
         verified: bp.tier === "miniboss" || bp.tier === "boss" || bp.purpose === "social",
         defaultSubscribed: false,
+        // Keep edits made in the phone, including links, status and trade skill.
+        ...saved,
+        ...(actorId ? { actorId, name } : {}),
       },
     });
-    return true;
+    return result?.ok !== false;
   } catch (err) {
     console.warn(`[${MODULE_ID}] Agent phone sync skipped:`, err);
     return false;
